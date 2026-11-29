@@ -1,51 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795851264;
-	b=ab+G3TGXXaG6IZ8OsDLa9a78qz/n07hUlaE6ah6eS/C2xyQg5j43mADZcVumElxDd/c5
-	 XpL8vVKozlF32KMQyVqRo0f3Yi3tGCTGEpxUlkwhVcmzMhAdW+2d1SAI8eE/L+7sK6lDN
-	 MKBtj29yQ7tG0TCYM+oPoa9g0ODmJCFqwelY0sNRLjArqi/XqiKAj7YoKLhefxsoM/gzI
-	 kdWkPUV/C/ZfJXq7+xuVe0BA3x+GvgeXgRIPg1MaVO0q8HpxEOGrg1NovuDZuwDU6EJjy
-	 pU0owF6MBK7RFNSaxt8btNYC+kDr0sv8TEJ25ZGVXm6VIvHWc6Wbnt5iaQlZlZiJp9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795851264;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pQ5uqYUTt69pvlirMD5f0Jz3I14uJXUx+jsS7NcKyfM=;
-	b=wuU2mLqh4ln5EMtDiqueKedmHgPQ52hgZm0k2Bxi9IzN+gE2mpNlie58LYWHUNZaoici
-	 jYa7/2zEgOYPx+jX/fkveQZkZKcl0/WeBOfAexAbCr8iLgr0yHnUnOzHdOwOFz1bp6c3F
-	 eEDnLBk4w6U1GifjUkOhyzeribhpoLja19BuIK5ciURLAHNxviPKySyusaOuoebPhZ8bq
-	 JgUt8vloOiDul+9ghaDJ7COn0eO2/jiQR751hkeqE9L2OzKJQmYsy/m1Jyr5StQfADF2Y
-	 vxbWnZ6jagWQM3gpzUBptogU8jiDz0YLgYGp7aTIqViXd38mMRcJswbO9B5QHrhNRCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="tIfaUA/d";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795934391;
+	b=kyvv3yWeFnxlgaqj/Vmsh5U5YucYVZTcL9cfKXN2i5RbkpY/ZW1zydzuYWaYMjz9Nhhg
+	 ud1cbmy+WnVwWspcVOkjOmi0CFv/yrscYT0ASJpc/KeHyzklKeN6W5Z+BKAnbSqZLmntc
+	 FZ/MAjh5KtHzjhgjxXA5NWuWhX7tBNOzi4LD5i9BRoOfACYb7CuzJoT83UEKZts4BZtJm
+	 fjSsLLx+uhPLfn49NojW0BXXoEX9TiUcAKqPtmJBAxbfEo22hok9g2d+/7eEu1/P2AK9N
+	 GLLEJ6d6VqiDqiwYtPbgBZVBDiYppUJYnKoDJM7ZdJCMeKO0PaSvzhk/nxDpJB/v2ZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795934391;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wPPlATwLj9qFxxPTr2592Ij1tryUz3gNfSOejGTb1j0=;
+	b=pOrzyqvMATxZdNzsVbxV9ja8zfP79AOyvjSyEJQkcmZkjob9YYgNKs7oFcN1DiV8aCKA
+	 WLevRpZymO40HOM3HVjUGVe3bK9mRpQ2HrCvGnIYow5graE6jMNRQa5q7SCxVpsCYpQ5n
+	 a7plMS6/7clF0C71fPbOewxCwOTqtlBSyFH3U6SgyMLw2EWL7WW4b6aGH2vWRTk2v7r+t
+	 Mtod1knZFtahvKuF1Ld/beUi4C539K6EReMfO5n+EOFNnQySY5UFFKQ0l7U8yC0WZOVH0
+	 eBn9cHrP0+Rimy2O0XgS/7FJBhw+lHPRShe9WibPis8ijp7eaAUpr4Rfy6hbdK+YXnQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ucCUgZHh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.42
+Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33C70606A31C;
-	Sat, 28 Nov 2026 07:34:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B9E606A323
+	for <linux-fbdev@vger.kernel.org>; Sun, 29 Nov 2026 06:39:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B9E606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tIfaUA/d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28F361F00893;
-	Sat, 28 Nov 2026 07:34:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1795851263;
-	bh=pQ5uqYUTt69pvlirMD5f0Jz3I14uJXUx+jsS7NcKyfM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=tIfaUA/dc8Fw16Y2o713NlL3rfwGuIj7u2MO0/XN7mw8/gAuO/p6+RHMG0STxcs+R
-	 EALkIwJc+zjQtmf+8nUwdOFgz74IIY+e574FKThjUNhuhugdeG8C5s1+IgM5wJ710a
-	 1jKVr1IfTRNR7t1qbmFYsqBJjUv3aIK0hP5nDBiY=
-Date: Sat, 28 Nov 2026 08:34:20 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: akafelixab@gmail.com
-Cc: Andy Shevchenko <andy@kernel.org>, dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] staging: fbtft: fb_tinylcd: align arguments with open
- parenthesis
-Message-ID: <2026112807-risk-saloon-83e0@gregkh>
-References: <20261127-fbtft-align-v1-1-92de6f92ebe8@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ucCUgZHh
+Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71aea92f666so6019018eaf.2
+        for <linux-fbdev@vger.kernel.org>; Sat, 28 Nov 2026 22:39:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795934390; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hQwdgLZDbyRu48cjbXdefsuCnmKEZJxJsFVblKmiaXOSY0n1ZtdUrbfr+viLbuMyZa
+         lcb0OEGXYxwb8hZQqSdwxrevjsvrhM6x3EPalq7R+9OlYmqHNsJXmLyA5fkRChQYLetD
+         AMOziDYOJ2mJKhzIlVoivF+ndpxFxuiY4S36a06Y0KF4PzSk7PHNC8fSQhLTzXlTbHS5
+         Av+SSGTUQGDsXfcjxyXnQBUzzhmNtavE/l/yTBCq7vZmNqskng422NXq7sQCK4p7kU2S
+         TUVicObSnrifBT10ZSY9I8iYS+2rRoaJWJnyTW4WzQ68ndwSD/xQ0jDCzbCFk5dbmg/4
+         yrlQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=wPPlATwLj9qFxxPTr2592Ij1tryUz3gNfSOejGTb1j0=;
+        fh=FvOXpmLMRrGoWy6Bgim5Itok9E/lCh8T2Si6NkFEX1Q=;
+        b=IlPYThNwZOTvSwrTOYXUwTx0yugN/9Ipc1goEc5nxplgi0uefszpuV3tjwQ25IdQEv
+         hkMsaHmY2RcYKVLPELcm5W7B7QFbOogOiGcniCQfUiTzqMn6ZXumWuXK8+vXDsEcTYTv
+         uS+YTOqBmp6u8HA/9RG5Thcbj2VtVDCvnhpwabmM6e2i9PEG/9w+n80vsdbz6eD8YaaF
+         X8fxHummNlstBTqUlv+bDRymCQTQno/sznpUjCHRFnq2mpZfcBT+0f2xxxngRCBh7hnB
+         l39ObrJfLY3f5zup4mkQdfMvNnt7UZgmtql3DMvdsMXVBztDJ2KUGWUp8VEKURUa6AA4
+         fo3w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795934390; x=1796539190; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wPPlATwLj9qFxxPTr2592Ij1tryUz3gNfSOejGTb1j0=;
+        b=ucCUgZHhVkDNgHDiBK4NF6pQ4QlHIS1FS02Z0cuhAMJ81TO+qzwb9Q8IAGFyoNudvs
+         HgjUqgCXJycHqp6XXge3ohc3Pkg7YMyFjug0H/5odDgqw4SD/uOImq31Rll9+B8TltkB
+         iAnAa5WFgC0oWDgBsoDd6kiCwRg7IDVMV2Zr0huCcuSuz3FK6nx6b3JVcZwkKJETi9JJ
+         WDS6b4yI5gpej18KqPqncJman4Zt6D9OeYumeFDOf9pOE1TN4kEYJO6EJ0d3K3Cn9V6a
+         5TLu8r8HctdJfodDeJUkL87+/TkvWI8H7BjeBUgLP9Yjbw8z8ge8meREE01BZUDqlVQ7
+         wctA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795934390; x=1796539190;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wPPlATwLj9qFxxPTr2592Ij1tryUz3gNfSOejGTb1j0=;
+        b=alK99oC5m6HXWUGm+6Fxg7RS7TsUW3E77WpMPBoY40IuoV3jmWTQvfiSPgGzC7/nek
+         dqwg1n8NHQLXiE1lJqLAtvCJv0JdS/O6FjowukBeWKl408a8zwlaKZFPRk55GMHeqlXy
+         qT4rNTiHWAynyYvCQpL30S8PU+vVVA7FnmAUZffCNeR6MojmmUbFhRLaXEWVcy6jiDpB
+         jEPdFibR5HoVI1JeSVMgnrO3Ix1+cjg9JbJtU+UlKa9mMcAuOOChV4amdLsdaNPzjmVO
+         qhOGtQazwhcGgviItiiGxoUGLqr47Sa0StvkU+oJ4ONKgWfQwoDnHg10FGlFaGKEfhS7
+         oqhw==
+X-Forwarded-Encrypted: i=1; AL+hErGqxP6Gm3Sicf7qrck2rVF+YAUk6vhbBySAK0C/bVoNhOz1P4KkM8V/vjvE0Az/6xkCdej2GRWaOfNsjA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ugcfB30wJajSw3xae9IXFSWGXLDGztxNsPyTIWcyj7iteOI1k
+	FaJcyTNmSDNnk+9/Js5Z/30cORG4/BYN3W+/Gi46mt4sEohEFqPl4AYtIQVTOSsYJwe++FrMSb+
+	mzeGF4SPZQU7WJ/zFOjdFOy+EaCjc14A=
+X-Gm-Gg: AZFdTZcjEA8mIJTnAqk3xia+HYLsiAoJu1DYAq/YKWyEDmJYTqDS/SOwgOHoXJxh53l
+	gL/m6UbUo3VBeIyoGghef6ltU0mu5ynuKSu4QkUJ8H2JjOg1Kv+pwpxOMt2Z0nw8AzBnCm5h5Wq
+	zYfBmqfDRat7BhvSsxEPrAtRicrvklG+dPgH8dJUEap39zaHSPcnsUn2B+XtIbOpBSxsq6RtWuK
+	K3WVdPAb9VNi+fpvnmqYdcmW53p49O5kO59J64s6CKlm10ntYG4uE8IXOp9SlgDQtdY18xLKhfp
+	7RjzIE/toSJwHjjGpgymS2gBq9CcnUk7t+2NNWHUnhfDnc2M0jBysTpi2WiR3xhAio/MbisxETA
+	esR2nPkvY6ZXnNSm6gceBQhRfTFExBZAQgUMwhA==
+X-Received: by 2002:a05:6820:4185:b0:71a:fb4b:a990 with SMTP id
+ 006d021491bc7-71b395919c2mr21462582eaf.79.1795934390314; Sat, 28 Nov 2026
+ 22:39:50 -0800 (PST)
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -55,31 +104,33 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-fbtft-align-v1-1-92de6f92ebe8@gmail.com>
+References: <20261111163819.143147-1-himanshu.bakshi478@gmail.com>
+In-Reply-To: <20261111163819.143147-1-himanshu.bakshi478@gmail.com>
+From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+Date: Sun, 29 Nov 2026 12:09:38 +0530
+X-Gm-Features: Aa3M54o0rRDRrWx3AHDaizIOfyHKpiD1YFZ-gvG2siEhrcSibJ4QQj74iUNWGEo
+Message-ID: <CAGLmz9+PdyZbZ4u5UJ+n19nwoYKR4gOgVYMoogZ7CdmNG-=M2Q@mail.gmail.com>
+Subject: Re: [PATCH v4] staging: fbtft: remove unused fbtft_init_dbg()
+To: gregkh@linuxfoundation.org
+Cc: andy@kernel.org, error27@gmail.com, cenzhang@linux.microsoft.com, 
+	dennylin0707@gmail.com, dri-devel@lists.freedesktop.org, 
+	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Andy Shevchenko <andriy.shevchenko@intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 07:16:55PM -0500, Felix Huang via B4 Relay wrote:
-> From: Felix Huang <akafelixab@gmail.com>
-> 
-> Align multi-line function call arguments with the opening parenthesis
-> to adhere to the Linux kernel coding style and fix checkpatch.pl
-> alignment checks.
-> 
-> Signed-off-by: Felix Huang <akafelixab@gmail.com>
-> ---
->  drivers/staging/fbtft/fb_tinylcd.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/staging/fbtft/fb_tinylcd.c b/drivers/staging/fbtft/fb_tinylcd.c
-> index afa8f1c74..d58b12472 100644
-> --- a/drivers/staging/fbtft/fb_tinylcd.c
-> +++ b/drivers/staging/fbtft/fb_tinylcd.c
-> @@ -38,7 +38,7 @@ static int init_display(struct fbtft_par *par)
->  	write_reg(par, 0xE5, 0x00);
->  	write_reg(par, 0xF0, 0x36, 0xA5, 0x53);
->  	write_reg(par, 0xE0, 0x00, 0x35, 0x33, 0x00, 0x00, 0x00,
-> -		       0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
-> +		  0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
+On Wed, Nov 11, 2026 at 10:09=E2=80=AFPM himanshu bakshi
+<himanshu.bakshi478@gmail.com> wrote:
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Reviewed-by: Dan Carpenter <error27@gmail.com>
+> Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
 
-Nope, look at the archives for why we keep rejecting this :)
+Hi Andy and Greg,
+
+Just a gentle ping on this patch, It received Reviewed-by tags from
+Andy Shevchenko, Dan Carpenter and Hungyu Lin about 18 days ago, and I
+wanted to check if anything else is needed from my side before it can
+applied.
+
+Thanks and Regards,
+Himanshu Bakshi

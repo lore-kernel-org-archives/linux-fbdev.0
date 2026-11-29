@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795957934;
-	b=LnTnDo88qttyxk1Yklg7NKsWtbItDBbZBdRae1RHx7SQNuuMRRKxjFGBHcXsZwf0azGQ
-	 LmqApao4oOxVFGxVUCzKEuxbuk/XFuBvvAkHfoTNrdR5iB7VvGJPL5BrZVB7cxdWMvacu
-	 QKeDz4fGrOBmkfaUu7TJsDPe4EgNlSUf2uz0/dhmAufMhpJ0dpDZ8anSe55cW/UlFadDi
-	 oAL9ebr4Fe0FJN1y6iVCvRg18fq951Ypal7r6cTlgdTzGgbmQ0T1R5+BvDOeGLcDdOwcD
-	 HeWINi+2EofM224TFg7wY2De5BKlZh1IRpT40tSVTx1mI5RA+ROSAi+y2cdYxRn+O6w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795957934;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795958064;
+	b=ecRsX3U3TYf0JG7g7isLtyzowtSGrTACauKRBqayOixDmiMDIrdQMC/EOpHafj/vEVds
+	 qc7l09FnN2a7KCFKMRKN+AqaH19QsfbVobUyQb6pTR6g3E1fSLZCSVpGLxSDdyOHSXUvk
+	 YLI6CEeEFFSljujF2Ri6sUbUbD1CokUqM7iKMEG6LKxYR6fem7YzTFhg7y5JueXrjgf9D
+	 wYy2CT5gJ9Wa7IboshSRn4oView1h0E9YznSB6GIEI1XbT+Gxx/2S0L7BgzuPknkp5APv
+	 jN06fMA4VcIKkWWDoo+Eu4ziGMMriOmzlFhPR9D0NFiPoYsQ26HktR2GoyX1u3tseaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795958064;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/mHJsNA2cxZ23lZuIofuRv4p89lmMXRrHxjWayH5/wc=;
-	b=XxViUXuu1Jn7edV3O9Q5JjS0D37bwdwGEZ7X2lQoLHLSXzMLIjgVStCsvenH9pdOlQ/r
-	 Eojte4hulJt6aWTyjMt5y8+QimkNo5ILT9X2z0nt+GWwiBepZmMprXTriX7GDoQ50lizz
-	 YkkJAvGS2RRW3Hbi4WLIGytPe8V18eaq72/W9bIzFcy1FB2zNxwUmT64KaBA7BZ21pKUq
-	 BdP1h78FtSS+qxb8/WhASfkzjYnbH27PrhOJpzgc/RsHUkXTmK6MDFM8lbX2w9x46n4q0
-	 TLUttY9KIfnc8UY9boyxLcRpVuohQsQzmppo8ihJMsjOv0ZshLvDqBeGxam2C8HpARA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=CdiQnlyqAma/phJCfJ9em09nT3rBueoV5mCizmYUSnA=;
+	b=dpJks2+K0E8Te0TM35uDj3Jq2yB0YYnHaO862rR4AdHj7lnZD4pCZ/J6D0SfxvgTltog
+	 X/LA6ayhikDrWwJVZQlNMVMXzdAVNPpTtRlqm7xCDp+AwXavcsGvqVEF2bN43d3BQmE4v
+	 tRgvb/vcY6VqpPEH4xvOEvS9ATm8pT3Mv02Y/uCkGQiRDsGbSAMYRVhbSWxe/DSHkvYfR
+	 E4vJSCE9xLE870SjD0Ingi/RlAS1OIHU9Gm7WwzbiNT1yj5K+Ewz7Mc/1yiCGuWrNTkdR
+	 +u93VEnR9b0gT2DHelxy2vzjuybnAQPDdpC8WYkBZjWeZ/n3Y0vktW4WeDPD+esN+oQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOGkNMMp;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X0Kl6T3u;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC0CF606A323
-	for <linux-fbdev@vger.kernel.org>; Sun, 29 Nov 2026 13:12:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC0CF606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD09606A325
+	for <linux-fbdev@vger.kernel.org>; Sun, 29 Nov 2026 13:14:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD09606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOGkNMMp
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38644aedba1so15797267eec.0
-        for <linux-fbdev@vger.kernel.org>; Sun, 29 Nov 2026 05:12:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X0Kl6T3u
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-85ac281604dso4859352a34.0
+        for <linux-fbdev@vger.kernel.org>; Sun, 29 Nov 2026 05:14:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795958063; cv=none;
+        d=google.com; s=arc-20260327;
+        b=m5YHQDxrC3z+Stivr1r2Xe0nTeHVrFmdn9ube2w+XhxlbANQwnnTssbI9s3RoalpdL
+         L4ggykhyLsK7FC3uK0/VD5lh3sMH8ZKctk2GUKmQAOFXYLkXnwwSte/uIMyqkYB/hXO1
+         zJv91C486VAxqLNjr/oJ7rr3NPlLb2dWEZVO556vFsKGit5XRV3mwgQQqSm5iWF165Zj
+         aRvqSrdUnEV0y+73/SdcJQ0dCmpOt+szEI4P14ciiFkRoNGevKKXP+dnlq14ZNyYDIPE
+         0RJRHyPAD68IWk3jQE4AHRi/GcR6vwOpnM+PYgi7MmALOO86cpXYN+81K8UzRuTvZMPB
+         6Ttg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=CdiQnlyqAma/phJCfJ9em09nT3rBueoV5mCizmYUSnA=;
+        fh=ofLrG0drTz7d7rF4eCgRnzvs83hOB5YDiuYtAoXVVTA=;
+        b=qzExoqWsa8rbdUtDAnMejjEgHZ6RrHBEK6AEBw+PkCgeQZ+Rnij8VxvKcLYS/WRLLp
+         1IaBNEP0KJCg6bKt+l/ZfrIiHjgta15Ij3rPxiBCuhWstZuA7jLIH571OFhkIO2AzQQr
+         8d5Je+kkwY5oCCxT05o1O/ucLY0UdAi0mu9f1+Jcyi1FZV55s/qAze4fqmyGGh3hWF27
+         /GAKobdU+c85zmnUSMU+whzO+xD6OxGkvfCn0Rt7+hGMjOGe1rveaedlkaejnDu/fz/R
+         x9uCxXdugItBcukBp0UzpuoSKdkjIwhP0t2y62Ijvbt8e7KknXn+MvsJBWo1iNapq0Ul
+         SAxw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795957933; x=1796562733; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/mHJsNA2cxZ23lZuIofuRv4p89lmMXRrHxjWayH5/wc=;
-        b=YOGkNMMpbdTmVLVlO/hVQojVj7ZFHZPbZLOGuUuvYhW96NBpb/dlN6RCygR8/fH6a7
-         jIpKNEj5YUlfoG8Fs40uHJCRvI20aCLJfRDboAkhwBPnJtASx/EH8qDcak4AdJRd7lJQ
-         8UvD0RNxJR/fgJkT//R3GdZXo3aYCInBanCPWbWHrc90KEw78adGkEid9y2hYbFiibhV
-         5Rx6p8AgI9AzZEeKlc7UoCdcqQwx4kYnmXmzuq+uFLIWJeuK2bmF63q51JYN9O6LPMvB
-         0tsbflDlJCdAClLZOaMPtKpR0T/wdohdw5XQANn7VL7iSPueQIiMAswSAjOHoBJQ2c91
-         74Ww==
+        d=gmail.com; s=20260707; t=1795958063; x=1796562863; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CdiQnlyqAma/phJCfJ9em09nT3rBueoV5mCizmYUSnA=;
+        b=X0Kl6T3uoBqdW/fL1ZBWMev4bXKdz2S0iKdevDE8HJ+tkqu3NPZCznzpf7jrIu7J3E
+         7nVJhBYUPToxPSBEkywRlzDioPwoG5ASE/mr8WgTs8AsCErt1OE3gWV+Ei8EVjP3xV6N
+         il+ahiuQMr68r+P/Gi8Lo2MGFTeINFC1k1UL+as5vD970yi2bt11LCCOf+W6YxiRwKU2
+         FTtV8s6kQmZSIq/x1B7+J01DXzJM6qepUiRQHz2QWpWKDM6c8c8QrzOva20U9zKOXgZf
+         XZr6E1Dhs9sEZXjU5k9lVSLkKwTMxCwnyZzyeHYfy5yv2rCNsQagc4vhh4VzPfiAYRjD
+         bqdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795957933; x=1796562733;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/mHJsNA2cxZ23lZuIofuRv4p89lmMXRrHxjWayH5/wc=;
-        b=A3uxvZ9op6isZW8f44Oh/O0qIaBkeuuovrzl8Rzj9wP3JRnBpRvoA4YgXPcOO/k+0J
-         r2LSeoiRXdWNMRGNfd9CtIB+Hjlf1SwKaV6Vq3N52+5/+GrBIPKBRR1ZWnz7aaSDJdT9
-         jvdEpHgWkmg2lnHilVU6Os0m4ZET9A+0Z9PVuaGITqcempdoAChbpDZHEAcHkZ4eu8Hp
-         h9jhtTK0HT/PONhgXJCKu1AebygbSebaAeMOLQE0+1OwMC+YQOgbV4/qLdVHQRUBV0yQ
-         NqpMzERiLjtvlxbSP5XDUNK61IqogxWRtaQ78pPGuxVaOvqQUajGesVPpUrq/P/EtWO5
-         iLiQ==
-X-Forwarded-Encrypted: i=1; AL+hErEEXqY68I+uX2WyR+3VWniwvbkVb4WLML1oAOomgGuR80nN6O8yK/QhibXdlIuKf+aUkIQdSbl1fcjieA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8kkfEKPl1gFAa46+wQtXIgbRA0PpHc3mgbj9vhAFNroxx2qR+t
-	aII5tUNjwbDyVOZz2y4nFKHXFNdsDd13QptSZF7o3uiibL+e5VDR4BQm
-X-Gm-Gg: AZFdTZcHGUM6v+DJq37ukLjLcjNym2xP60vHUUOpG0Oi+jK6xh62rG3mqM19EoY7PyW
-	MzOePzwXZ4qwU1jovE3k0kaoYAMmp8vorvaMgojiLxBqbDZHYvOVwTCBnp7wzoDgOshKcQPqqc0
-	4qE2u3WAPewIuOxoh1PK5NS4L/AUGlQb8p3srQgzCaGgkNcELe9/zpFVKylOe1V6V8wDvWeHo4H
-	xxGDeVPzqTLTpKtgBGCGwZdhVgqkl7g+rxNrm9b1eNm+/hUdZ+rXsXnToNOY+BsblAYY05jqNDL
-	jf0Gz2KP3mAy6wuNKzkhlpynjsTd10VFjESjQa85XMi/Ps6ST0e98kzIPaFeAJJ1mzT5Ohfz0yD
-	/FNJaQobM4hPRq1IXsKPX0M+6Gnx+aE6uuurv3FlqMeO9yz6iHwMXHu9uZ9t+xINx3UgYBzJBqJ
-	kL9+tbSqMqRcR2I8ph6inGaJj6b1pLpdtxbifFRdFqfpiDxVtGANzXWuTZ9u9gL8Np+D1AJtT/1
-	L7kL2vxBx9ZVSnPQ3ktJGlVTxMVsUs0CNQM0HAi6M2j/vmNaTYYK0w7/54x9B1STGmGfi4khoLl
-	ePB2Y921W8HbZsg+Wru+Y19CXJJZP7x7wa5p0OXCX8+IBCL5ahUQ/w==
-X-Received: by 2002:a05:693c:83cf:10b0:386:b526:24d1 with SMTP id 5a478bee46e88-386b52638e1mr21516915eec.9.1795957932888;
-        Sun, 29 Nov 2026 05:12:12 -0800 (PST)
-Received: from localhost.localdomain ([106.213.83.188])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm155799412eec.3.2026.11.29.05.12.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 05:12:12 -0800 (PST)
-From: himanshu bakshi <himanshu.bakshi478@gmail.com>
-To: gregkh@linuxfoundation.org,
-	andy@kernel.org
-Cc: error27@gmail.com,
-	dennylin0707@gmail.com,
-	cenzhang@linux.microsoft.com,
-	himanshu.bakshi478@gmail.com,
-	dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: [PATCH v5] staging: fbtft: remove unused fbtft_init_dbg()
-Date: Sun, 29 Nov 2026 18:41:49 +0530
-Message-ID: <20261129131149.37642-1-himanshu.bakshi478@gmail.com>
-X-Mailer: git-send-email 2.56.0
+        d=1e100.net; s=20260707; t=1795958063; x=1796562863;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CdiQnlyqAma/phJCfJ9em09nT3rBueoV5mCizmYUSnA=;
+        b=jOFmb64ysIXcN59a1aFHIztur2D7znkcgQ1ofwNi17aTwSYigR4Y81pAIn3tx/LLrR
+         LAaZdL5ojqjrZ7nRPQfLibNBGHFstF5AaAFEiP6bNu0i/jZ882E7nXCiDpoV0rU+JPbn
+         ZNefLo6+x1TKfd97Nx8lx3UIly/fu0HIH0yADCA5im3mlpKpdkla9o8A5VuIRT8gogDV
+         D9ImexemVpHxDNy9v1rB9yNR5HxWkXBu+Czc/Lkej4IK4QvnZyIfdi0srbQuIBHSQd0I
+         CqXXAGgaBDdbWmwpyWqUYMoP8nPQXWxmYDNb/OT5Yri1or6ZC76Vd7xxf5cWlqaTkrsM
+         8z5w==
+X-Forwarded-Encrypted: i=1; AL+hErHfcRooQtAtRRqIhPgXrUp4q7ORVvLuSt6I4awM1gMR3vjXU9Ulh44VeM/SFwlR6PW1NO1L4argLFI3YQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/xjiOOIpqBvfBSdzbeKtzm4SInlO7IbYgTJ4HKJZ7cjHIpLhqK
+	zJr58RL66ranVFrjsI5vOVubfiwVHN4dGnSXW55qw4PYiu53UcCNVxS3XZWwpc0NqhDKXE1JebR
+	aa9S1nN1mshRyfkgkbrBL/GbfTfV0r8hM1+FnmDFRiw==
+X-Gm-Gg: AZFdTZdrrCwV3epxcd6AZvx+y46gL5r3ERMkboffMPQ+A8MNl9wUzjpPHUpTpzY2vna
+	6RuwZx38mm2OnDJL9J+mDrs55yndHbUfgn8l1Fad+oYF2ekDoTA9HZxTO8aLYnRmsZz6BL7Oh6s
+	uO7KSLNPNpRVpK8yam8wGTpAssDfCoRu9BJelbvhzd2YyRzQrqvihceLbk64L7G/ejzowikynlp
+	BCREseBH9qrskOtYrmXF62MdbIOnKOsL8KdY3ZlqKB01moqN4cUvQnwIcKM3PykS3JLQP28O4iM
+	mxSdJYD7LkhCmvjGne6fjyxhwDz4FUOLYWcRy/v44Q+fx+oOZ8JHLVryz2Ntwme4OIWYcr99yUi
+	WwxZjzxugORtY9OsXRmVXmt9slWcp1EHhJxbCRwKuSEKm+HEmRtYNaoZgmKs=
+X-Received: by 2002:a05:6830:25d0:b0:862:c685:84b9 with SMTP id
+ 46e09a7af769-863157cd1a0mr29652154a34.10.1795958063661; Sun, 29 Nov 2026
+ 05:14:23 -0800 (PST)
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -102,53 +104,51 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-
+References: <20261111163819.143147-1-himanshu.bakshi478@gmail.com>
+ <CAGLmz9+PdyZbZ4u5UJ+n19nwoYKR4gOgVYMoogZ7CdmNG-=M2Q@mail.gmail.com> <2026112955-revivable-unwelcome-6b95@gregkh>
+In-Reply-To: <2026112955-revivable-unwelcome-6b95@gregkh>
 From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+Date: Sun, 29 Nov 2026 18:44:10 +0530
+X-Gm-Features: Aa3M54plQ3jr7uWCsKmgn0xy3gvCX0kTUILeCOMrRdqDd1RUXKMM4fm7rNuPYcg
+Message-ID: <CAGLmz9Lq2xY1vgSN4=-pOC98j-1aDCj3PrKB8c27k3ZBrc259A@mail.gmail.com>
+Subject: Re: [PATCH v4] staging: fbtft: remove unused fbtft_init_dbg()
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: andy@kernel.org, error27@gmail.com, cenzhang@linux.microsoft.com, 
+	dennylin0707@gmail.com, dri-devel@lists.freedesktop.org, 
+	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Andy Shevchenko <andriy.shevchenko@intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The fbtft_init_dbg() macro is not being used, so delete it.
+Hi Greg,
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Reviewed-by: Dan Carpenter <error27@gmail.com>
-Reviewed-by: Hungyu Lin <dennylin0707@gmail.com>
-Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
----
-Changes in v5:
-- Rebase on staging-next as requested by Greg KH. 
-- Add Reviewed-by tag from Hungyu Lin.
+I've rebased the patch on staging-next and resent it as v5 in a
+separate discussion.
 
-Changes in v4:
-- Add Reviewed-by from Andy Shevchenko.
+Thanks and Regards,
+Himanshu
 
-Changes in v3:
-- Fix tag formatting as requested by Andy Shevchenko.
-- Add revision history and testing details following review feedback.
-
-Testing:
-- Built the fbtft driver successfully.
-- Verified that fbtft_init_dbg() has no call sites in the kernel tree.
----
- drivers/staging/fbtft/fbtft.h | 7 -------
- 1 file changed, 7 deletions(-)
-
-diff --git a/drivers/staging/fbtft/fbtft.h b/drivers/staging/fbtft/fbtft.h
-index 40a7567df1eb..16459e4e0ba0 100644
---- a/drivers/staging/fbtft/fbtft.h
-+++ b/drivers/staging/fbtft/fbtft.h
-@@ -420,13 +420,6 @@ module_spi_driver(fbtft_driver_spi_driver);
- #define DEBUG_REQUEST_GPIOS_MATCH   BIT(30)
- #define DEBUG_VERIFY_GPIOS          BIT(31)
- 
--#define fbtft_init_dbg(dev, format, arg...)                  \
--do {                                                         \
--	if (unlikely((dev)->platform_data &&                 \
--	    (((struct fbtft_platform_data *)(dev)->platform_data)->display.debug & DEBUG_DRIVER_INIT_FUNCTIONS))) \
--		dev_info(dev, format, ##arg);                \
--} while (0)
--
- #define fbtft_par_dbg(level, par, format, arg...)            \
- do {                                                         \
- 	if (unlikely((par)->debug & (level)))                    \
--- 
-2.56.0
-
+On Sun, Nov 29, 2026 at 6:00=E2=80=AFPM Greg KH <gregkh@linuxfoundation.org=
+> wrote:
+>
+> On Sun, Nov 29, 2026 at 12:09:38PM +0530, Himanshu Bakshi wrote:
+> > On Wed, Nov 11, 2026 at 10:09=E2=80=AFPM himanshu bakshi
+> > <himanshu.bakshi478@gmail.com> wrote:
+> > > Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> > > Reviewed-by: Dan Carpenter <error27@gmail.com>
+> > > Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+> >
+> > Hi Andy and Greg,
+> >
+> > Just a gentle ping on this patch, It received Reviewed-by tags from
+> > Andy Shevchenko, Dan Carpenter and Hungyu Lin about 18 days ago, and I
+> > wanted to check if anything else is needed from my side before it can
+> > applied.
+>
+> Odd, for some reason this isn't in my queue anymore, thanks for
+> checking.  Can you rebase it and resend based on the staging-next
+> branch?
+>
+> thanks,
+>
+> greg k-h

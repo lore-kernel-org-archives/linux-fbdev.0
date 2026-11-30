@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795991295;
-	b=kemXRFuKEp9odOvV3pRO4pPvyNG7hhYOAINbE60N5DLU21/QMSzjLZiaeoDQQrfu67dx
-	 zWwc++MVBlkdfIWJNTWsHLl/GP+ZmwWjXw5ZL7IF1XSMfCozXy1NK6HZYjBJdLvIOwcMf
-	 IzfnGwde4P/64U/bdXIkCvO4RVPPflGpXiEu+U4Uv7yomI1CglhcHbsnRLXPWkOEXrVdm
-	 dQrabwZVk+aaTqRZlA0XIVisxDX8ECcXTedjKIzWlV7owyZZSO8D588mdc17DKlL5M62Q
-	 DytzmyDrKFaK4Y08uLAmvMo7E2nLF18aveqw4v1ELOVg7xXiOU7xD/1mePQ91bdg/xQ==
+	t=1796063388;
+	b=BHcw3atxHqh809RRYFs7netL7Af6C2Y9UGOhDYBTyVgDC32Xq9RUFob3usqYH0nw62dx
+	 hapzielLbZk68fzVgrBKDc3bXUuDUIA7TdH6qyAk8zuXju+n89r7i9u8FxcKk/ATt4puj
+	 hHw4QS4uyEQVbV3V9VnTd8XS50w+QNW1q9F324yPZpHPgJFI/zFgCP+h1ws/mAtxjCSwi
+	 iP0j7z1Ef794mCh+ezBwm+mXI4iJyIBP5CtKp5JzakUwDIzdqukzOH11jrIj4jzJHECPo
+	 /OlZH9OBUHp/2igJ3O3s9fpYNEXC2LOKH79l5QAyJDSsKPiOG+lzZ0/jBv+dQfGYmUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991295;
-	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZBT0FUzh5wImX+Lx3CSb8pqRX6b22XJInxTx+3jlMX4=;
-	b=VrzKU3AF0IYWAUl6SwBont7BIT2f7JnA6cf13zJ8+LxRWvr0aK0j54VBjwW3tAEmLy86
-	 TCEes2y9g5yXnKcD0ZVnDR1hvGAvB2V6YN1xHSgCmMqaF1YGVB5AcI1LSYXBl7EqjsOXL
-	 kg1mYiCIhPRnFPbFIC7DMtJE+kYosMv8Tdm2s9NUTvJbKEkNbibPAqv5R6P3E/1xPDlnR
-	 uDWR/0sf5xMD3i2hcTAr6ph+sV4qrdFWhNry2X7oFk1iNRKeEe8toTE/lgKVoInQmsXmj
-	 F90lNM3gKbMXccKnkIhX9F2Dv7zVt8OqqjapIaJFUIsNwgTCh2/rtsgk7N3UOOit5dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=46xiGicX6GMD9/LPI/9ZErX4De24KAP7GTIJcoawg0c=;
+	b=2DYNHzTAbnOdcei9ECNw6io1FLASrLNfDbimNKF1M2+fAcyGH/AT4hP/x7NWfZAzGUsG
+	 jX666/xW9MzBWvO6WrVTzxECzKzv5a8lRODbYKzTlT/KH2jC2I6aHhUwJAlzX/0Ou1Myt
+	 IzoOOG/W1MTpWxYMDxPtBOUL6u0sg999aCx0C6hXHczV9eM+P3KpeXuY6AZZYbvOKO3zJ
+	 1upn7sEyYKcawsgrNB/tAtKEp5j7mPuae3OudpwWGMfKs42peYzsdd9zc8qZc7n4FvxlO
+	 dqM5vEcj7a6qvVsUF3VbQsNHa6cIhxJ5wMo5cMVvL3P+R6K34IfEzBqEjjkNUi5zWQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=itx.no;
-	spf=pass smtp.mailfrom=itx.no;
-	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=WUVgvQJt;
-	arc=none smtp.remote-ip=91.189.121.228
-Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0f5mxZ9R;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81454606A31C;
-	Sun, 29 Nov 2026 22:28:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81454606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55342606A32E
+	for <linux-fbdev@vger.kernel.org>; Mon, 30 Nov 2026 18:29:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55342606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=WUVgvQJt
-From: Stian Halseth <stian@itx.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
-	t=1795991286;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=ZBT0FUzh5wImX+Lx3CSb8pqRX6b22XJInxTx+3jlMX4=;
-	b=WUVgvQJt23z3dvSiPNKa5vcFOICSeoA9XozRPI/MfHad7djV3tzLoBnW8nVPkKPap0ix3c
-	IUTOSwWBu5l3IqINWFsPZogiwPvEI4JVWLZjKpPbyQwRCdO1ZpmTmIvuEhKAnqBb0DrLQe
-	5DVKlyksPoqndso1fqAmW4omQRA+8S4=
-To: Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0f5mxZ9R
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38431138772so14660071eec.1
+        for <linux-fbdev@vger.kernel.org>; Mon, 30 Nov 2026 10:29:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796063387; x=1796668187; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=46xiGicX6GMD9/LPI/9ZErX4De24KAP7GTIJcoawg0c=;
+        b=0f5mxZ9RvD+TcWn3840kp9RRc/tglrgPjyaCFK9igwtooBRiGgY2Oc6dJRbk4WU7DK
+         CSapYiE34EGU4FClX27VFb5Nf1K6a/QRXB2GBhYH4jsutiYiG7NgXT1aXESJEhuDhRo2
+         QEcUNWxygVlUCDvCyHolJk7qa/G3cKWbQ+o0G4ns0ze7+9M46pqCd0JjlF65D48XC42T
+         XOY5fg6rulD6wrs+59zfVomvewLSEnU5vJz51qY1JhPKh4CGue+d1/a0aNRHs2Oq22vk
+         4NmgVEhcC/sGMo1GU/t0pY4LcsPQn0jnS69kSNwRbQxhYIrsavnZGJXLpz82HyLuoVK6
+         RgDQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796063387; x=1796668187;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=46xiGicX6GMD9/LPI/9ZErX4De24KAP7GTIJcoawg0c=;
+        b=BDmmMhGUQGQ1UKRcUYvi6U2HHkuTBiuIQE/lh3c84OGpeEDj6p5YerEJnzzuXpunje
+         U+2UySRDxPyoyPR/LI4s/5f6uf/Traa9856Is4OIFbH5i0T9L/HlbmxDf6qMjVgLBvQ1
+         9ny8gOHglR66k2sm/VcMD/t0kDKoUTxV7fllTcpjPYi+VbMayh47hUoXb3LE+g/NYrUf
+         A+1TeZ9bbtZJUZIo7U+OIKhvFoExJBSQ2vH01PLrtUt5yQcjJEo6pRT4bCLRXoW3bKfo
+         Nh0Z2ytp1WP0+RgefNLbDuxPLTKKnpa/QgARtIHE9rRulaKDmg07rN+E4mhW6rNLrYWh
+         GP8g==
+X-Forwarded-Encrypted: i=1; AL+hErH5T5LYszntEwVLqhoXI/nm2fM4o/LdtB+5dr5bN75Rmb1FAblD9ACkgC/R5hoaeIN/qcSdvedfDHj9nw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9OaUzjM2ustyRHYAH5X1oTez11GOdhFr/unMPEgBHUYdhuusOW
+	reB1a1wSqi/Ci5ahxIZ2HpygoLotleu/5W7xHrAscZOsnn5nR86gkCX3
+X-Gm-Gg: AZFdTZdWHeoMNdekOHCc4MBxqjeWRBa3SCISqCx+RqZdC28clMqVo+DBjJ2n3nujmhZ
+	h1fTndl999U84tVswvpBqJs1hgON9n3WrKsDHSlw8zmw8RRuiX/bnw0OQhH3vKnEguA6OqMKJrV
+	c4ZwpA6odsXu0Tw1ciE3IPVtf5hbQrSrY67/RQtBabDUNADpPucTPSYbMIhg8eQ+pNCibpZXVAL
+	cgPdPYFvWoMcY2+KQjuBnlFlbUOPs/1HsWEhSCCtEdKH12JbB2xDoZFoMmM8nFxuzG4OFNt0Fak
+	zaXA/2ItLSI7orlWpXJe2Lkqyrv6QRJAu7dmKmKZE0I1PNuD7/bi3ZWbWpb5BN0VtejyKYpBtVf
+	6F10eO+RITdCdOnAn5TC+j+gYsLE/QyiX8kyeBP2nMM1+eBFFGGzTQqnbMDO4HX3IN1WVXruXZ1
+	iv2F4qfh7ySGMgNO5hPUoy896fjC5eODga9fhdgL+P9yhIE54IrYtT2pc6ZbvmMYpYF2nUvve9O
+	tF2IWXiYxrQ2KabGSSsSZoBFQWXlKxJwhUJMGz4002AQHeYZjoDld2Akol2F3DyK6UnOJLQX9nO
+	NUjqJwgcSvOOlfER2RfB0fPgC108hZyxnHi55Szs
+X-Received: by 2002:a05:693c:87da:10b0:386:aaac:7017 with SMTP id 5a478bee46e88-386aaac73a6mr25462222eec.26.1796063387363;
+        Mon, 30 Nov 2026 10:29:47 -0800 (PST)
+Received: from vineet-kernel.. ([106.51.245.14])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm127684682eec.11.2026.11.30.10.29.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:29:46 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Andy Shevchenko <andy@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Mark Brown <broonie@kernel.org>,
 	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Shixiong Ou <oushixiong@kylinos.cn>,
-	Stian Halseth <stian@itx.no>,
-	stable@vger.kernel.org
-Subject: [PATCH] fbdev: atyfb: Fix the pcim_request_region() check
-Date: Sun, 29 Nov 2026 23:27:47 +0100
-Message-ID: <20261129222747.499487-1-stian@itx.no>
+	linux-fbdev@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: [PATCH] staging: fbtft: fb_ra8875: replace udelay with usleep_range
+Date: Mon, 30 Nov 2026 18:29:13 +0000
+Message-ID: <20261130182913.247536-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -63,46 +100,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pcim_request_region() returns 0 on success and a negative error code
-on failure. atyfb_pci_probe() tests it with "!". That was right for
-request_mem_region(), which it replaced and which returned a pointer.
-Now every probe that gets its region fails:
+Replace busy-waiting udelay(100) calls with usleep_range(100, 150) in
+write_reg8_bus8() since SPI transfers execute in sleepable process context.
 
-  atyfb 0000:01:02.0: probe with driver atyfb failed with error -16
-
-On a Sun Ultra 5 (onboard Mach64) there is no framebuffer console.
-The screen stops at the early boot messages.
-
-Test the return value for non-zero.
-
-Tested on a Sun Ultra 5 with 7.3.6: atyfb binds the onboard Mach64
-and fbcon takes over the console.
-
-Fixes: 27c97be7f3c6 ("fbdev: atyfb: Convert to managed PCI and ioremap API")
-Closes: https://github.com/sparclinux/issues/issues/133
-Cc: stable@vger.kernel.org # 7.3
-Signed-off-by: Stian Halseth <stian@itx.no>
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
-aty128fb has the same inverted check twice, from e36aa3669e0f
-("fbdev: aty128fb: Convert to managed PCI and ioremap API"). I have no
-Rage 128 to test a fix on, so it is not part of this patch.
+ drivers/staging/fbtft/fb_ra8875.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
- drivers/video/fbdev/aty/atyfb_base.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/video/fbdev/aty/atyfb_base.c b/drivers/video/fbdev/aty/atyfb_base.c
-index b1f3364..d19949c 100644
---- a/drivers/video/fbdev/aty/atyfb_base.c
-+++ b/drivers/video/fbdev/aty/atyfb_base.c
-@@ -3549,7 +3549,7 @@ static int atyfb_pci_probe(struct pci_dev *pdev,
- 	/* Reserve space */
- 	res_start = rp->start;
- 	res_size = resource_size(rp);
--	if (!pcim_request_region(pdev, rp - pdev->resource, "atyfb"))
-+	if (pcim_request_region(pdev, rp - pdev->resource, "atyfb"))
- 		return -EBUSY;
+diff --git a/drivers/staging/fbtft/fb_ra8875.c b/drivers/staging/fbtft/fb_ra8875.c
+index 0ab1de664..edd467c6b 100644
+--- a/drivers/staging/fbtft/fb_ra8875.c
++++ b/drivers/staging/fbtft/fb_ra8875.c
+@@ -210,7 +210,7 @@ static void write_reg8_bus8(struct fbtft_par *par, int len, ...)
+ 	}
+ 	len--;
  
- 	/* Allocate framebuffer */
+-	udelay(100);
++	usleep_range(100, 150);
+ 
+ 	if (len) {
+ 		buf = (u8 *)par->buf;
+@@ -231,7 +231,7 @@ static void write_reg8_bus8(struct fbtft_par *par, int len, ...)
+ 
+ 	/* restore user spi-speed */
+ 	par->fbtftops.write = fbtft_write_spi;
+-	udelay(100);
++	usleep_range(100, 150);
+ }
+ 
+ static int write_vmem16_bus8(struct fbtft_par *par, size_t offset, size_t len)
 -- 
 2.43.0
 

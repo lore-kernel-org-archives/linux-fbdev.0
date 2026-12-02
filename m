@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796178026;
-	b=CPseFfKZlnI/YgIbnIJkC43xaQtAB0DwVIGsfAS7hsQp0LfS0nJgDKlb0j75+3WN6COh
-	 4CnYmoA+kkv19MwLg2yPMyEX03NHLj+lyXYP+dwkaROFINn2sOUJHt1uQ+w2ViH0shltn
-	 CIeyD5+6eb1VGaC1KsBjbpnl6v7ws29go3zTbQ45VQGaMi1s0jeMGLQcqDS8oKcDmXZFf
-	 Vz7PPd8qkXFYczcl/Kmwij74MnRfAfKAnoVsv2G5BE0QVG+Gtm6/Xb4xs6P/Wnfn7mjdp
-	 xi2ChiAK5TvFBKVGTfalbpJK6WNOuraOhaUFX6nzNq0+5LHAVduUhoU97ukwwKkSDQg==
+	t=1796178033;
+	b=On4e/PqlK8LYzhVCT7phzUdQIJ46b7tTxgrMCDkzTOh/be8VLDax3U2aY5VnMhKh0UrA
+	 IoNj/6/TVw62mBHewkhBycoU1cMav7PakFbHNeXGGZIJsyFKQxTajNY9DJOTrgiQP2W9t
+	 H5MLfJWvaKuLOeXOwOJsmYdMT5svnkUEOkCojHvbMbR/4EnFIbq0XvxAjbi3quAoUxthe
+	 Q+ZVTl226bHwH1bcLCRXw+ycx1xg1uUTK1B8YiobOJrPjHSlyZNL8mAzoocB7U4MTltAB
+	 +eRPV7Hla/Vk7RLf4NyFOPv6+j5CvkbZa1UMSzM3t15iPD67puPcr7fl19IqlFHJi9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796178026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178033;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=dm3LGeBwlyWWbsL2c5ruJTULPsxDbGOpDi3vUwcNpMY=;
-	b=azigkRZRjmX2EJfH57EdQXCe5rYZMwHF9cZd3k4lQOOqM4S1fuUS8hubqX0gxl34j23i
-	 J0GDaK9mdF4EQis2KjzqB0CMC3Oa3zbjGOJ31jlRRHU6eu9LXVd8eNMgXVlwTusnpOQW0
-	 oIK0NtCW3k6GSpeaHdzwG6o3vJtUVZ5UXYK3U9kbqlA6LqfppVAwMwX3MFxTp9bAcJpUN
-	 lkNYfxx8yXmfQAJYLc5ADmZondwoyc2r9AYLKTN9+IlQiAyqOPMYfQoaYQGEV1b/v8XJH
-	 mLcA1mQomKdLuFfaIXxnGdTymOlH8rOmXre/FlHVZa2SJEDhYIQfxE+xAOp6YsKeSUQ==
+	bh=+omWkKNskpJ+VnOJvFu1rnqIPLIUatnhuQBEUA8BvCg=;
+	b=khZU7V0lRDZARulouXriA5Zor/HUpVx4WjZY6RJiJS2vT/YcIM+Y/EHeVQ5UgO5kfVUZ
+	 qo5aw769lRb8zxyR3s0PJWJdm8fjzc/3MgBS41WlGnXkznyhyY7TTwjcb5PCJq9ZDGHGh
+	 krbGGPGyF5ueWpRSFEstJSkq/F2BRCFaybyWKBaBQRKOFzm5e/Khch9ovg1OYsiucz3ty
+	 8loPfMQjF1zw6tGu0QZtVIzncO35H66vbSEDEs0ha/Ri2Q3W8/ilNBb2VCn/8yZrv6Nge
+	 IFo6X47IiZ5P4U0GY31JmAwpluR8z7p5DoreUMoTvPT5GWWf2RuTmvjXgrfY98jiYWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=NmBtftpm;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=GKZUdUHY;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47460606A322;
-	Wed,  2 Dec 2026 02:20:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47460606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03AD460A2601;
+	Wed,  2 Dec 2026 02:20:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03AD460A2601
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=NmBtftpm
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=GKZUdUHY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796178018;
-	bh=MussHfnoCzVm/dch2BXd7+QiTUMujWyXhd+PMVOZ+uk=;
+	s=mail; t=1796178031;
+	bh=/NB3VZ1pAVLiHqMvh/6iGKAiEKYBYPYXeRXnlYzeWL0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=NmBtftpmkOdoNdnBJvsZmsYutevj6xU4dvDp3RuxHavEglzYqM9jkBuWNITnkdKRH
-	 yFEQODr78zmz6j+DzumNfc9MyOIIJXGBPWqQdum6UTMukxvx4CkwKzgQLRPhx+hZ+9
-	 cREaJPCOsJhBYWXnIVxk1LUbyJYsiGYhSRgDpu9jSAvEl1Uxdk3yx8gMuHWhrCSsbr
-	 bk7up8UNIHFkIVDbJXyGElpNQM2kO2byYHJT6TtktkOqVghcgUkaifArcgxEyVi3lp
-	 W1yiEzceHexfrdk06PSZ5yOjLzZR5QSzZSamdxjlONqZ2WJs9b+o0bPxhgZKiavHFf
-	 SwMUIjfJkgbLg==
+	b=GKZUdUHYP5caF+RJhlUJ6lwF4lyXqnVHgK1/STHueNdmlEXntJHJ/HsprM4p6OEBZ
+	 0ZWraKBnPcFza+rFpywJN8OZYCBDN72AEBbSu7mXlYL5IOFjVPdMLZOiDy66+5SVws
+	 vFhcK9HEFokklcc7INIvcJdRtLnPvoJjaGBoj+7EgvuANOsMa9ojS7h/nQUZGF2AQ5
+	 oQlgP9EfpYtTu+nS9tjGkSWEXkOwHpsxxLsrR1ouxNVSJ92xVAdvWaKa3rSizoG3IN
+	 DD8ZWjIRyrGFTDEzDZp4o2ELjLsJribHIEZxUGs36iLEuzeUVFsfCv9Lhyh5Qqfrz1
+	 vDMz8jzfqW5LQ==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id BA74E17E0883;
-	Wed, 02 Dec 2026 03:20:18 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 389C717E39DA;
+	Wed, 02 Dec 2026 03:20:31 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 02 Dec 2026 04:19:55 +0200
-Subject: [PATCH v2 01/25] video/hdmi: Copy SPD vendor/product with
- strtomem_pad()
+Date: Wed, 02 Dec 2026 04:20:11 +0200
+Subject: [PATCH v2 17/25] drm/tests: connector: Add HDMI source-side
+ scrambler coverage
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-drm-conn-hdmi-cleanup-v2-1-ba7d32550ea4@collabora.com>
+Message-Id: <20261202-drm-conn-hdmi-cleanup-v2-17-ba7d32550ea4@collabora.com>
 References: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
 In-Reply-To: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
 To: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -74,76 +74,167 @@ To: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>,
  Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>
 Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-The HDMI specification defines the SPD InfoFrame Vendor Name and Product
-Description as fixed-size fields, padded with zeros and left without any
-trailing NUL when a name spans the whole field.
+Add KUnit tests for the HDMI source-side scrambling validation done by
+the new drmm_connector_hdmi_init() helper.
 
-Mark the fields as non-strings, so that the copies can be handed over to
-strtomem_pad(), which implements precisely the required semantics.  This
-also bounds the reads from the source strings, whereas the open-coded
-strlen() could run past the end of the buffer in the
-hdmi_spd_infoframe_unpack() path, where the names come straight from the
-wire and are not NUL-terminated.
+Connector initialization derives scrambler support from the
+driver-provided supported_hdmi_ver capability.  Therefore, connectors
+that advertise HDMI 2.0 or later must provide both .scrambler_enable()
+and .scrambler_disable() callbacks.  Registration is rejected if either
+callback is missing.  Conversely, connectors advertising an earlier
+version are never reported as scrambling capable, even when providing
+those callbacks.
 
-Fixes: 35bed3fa9ec5 ("drivers/video: Fix -Wstringop-truncation in hdmi.c")
-Cc: stable@vger.kernel.org # v6.1+
-Reviewed-by: Maxime Ripard <mripard@kernel.org>
+Acked-by: Maxime Ripard <mripard@kernel.org>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/video/hdmi.c | 11 +++++------
- include/linux/hdmi.h |  4 ++--
- 2 files changed, 7 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/tests/drm_connector_test.c | 125 +++++++++++++++++++++++++++++
+ 1 file changed, 125 insertions(+)
 
-diff --git a/drivers/video/hdmi.c b/drivers/video/hdmi.c
-index 45b42f14a750..cd18121afa20 100644
---- a/drivers/video/hdmi.c
-+++ b/drivers/video/hdmi.c
-@@ -217,23 +217,22 @@ EXPORT_SYMBOL(hdmi_avi_infoframe_pack);
-  * @vendor: vendor string
-  * @product: product string
-  *
-+ * Both strings are copied into the fixed-size infoframe fields,
-+ * truncated if too long and padded with zeros otherwise.
-+ *
-  * Returns 0 on success or a negative error code on failure.
-  */
- int hdmi_spd_infoframe_init(struct hdmi_spd_infoframe *frame,
- 			    const char *vendor, const char *product)
- {
--	size_t len;
--
- 	memset(frame, 0, sizeof(*frame));
- 
- 	frame->type = HDMI_INFOFRAME_TYPE_SPD;
- 	frame->version = 1;
- 	frame->length = HDMI_SPD_INFOFRAME_SIZE;
- 
--	len = strlen(vendor);
--	memcpy(frame->vendor, vendor, min(len, sizeof(frame->vendor)));
--	len = strlen(product);
--	memcpy(frame->product, product, min(len, sizeof(frame->product)));
-+	strtomem_pad(frame->vendor, vendor, 0);
-+	strtomem_pad(frame->product, product, 0);
- 
- 	return 0;
+diff --git a/drivers/gpu/drm/tests/drm_connector_test.c b/drivers/gpu/drm/tests/drm_connector_test.c
+index 698706fca5db..1520e4f8a9ab 100644
+--- a/drivers/gpu/drm/tests/drm_connector_test.c
++++ b/drivers/gpu/drm/tests/drm_connector_test.c
+@@ -1429,6 +1429,126 @@ static void drm_test_connector_hdmi_init_max_tmds_rate_no_version(struct kunit *
+ 	KUNIT_EXPECT_LT(test, ret, 0);
  }
-diff --git a/include/linux/hdmi.h b/include/linux/hdmi.h
-index b80a5ee63bb2..08922d5330d6 100644
---- a/include/linux/hdmi.h
-+++ b/include/linux/hdmi.h
-@@ -271,8 +271,8 @@ struct hdmi_spd_infoframe {
- 	enum hdmi_infoframe_type type;
- 	unsigned char version;
- 	unsigned char length;
--	char vendor[8];
--	char product[16];
-+	char vendor[8] __nonstring;
-+	char product[16] __nonstring;
- 	enum hdmi_spd_sdi sdi;
+ 
++/*
++ * Test that the registration of an HDMI connector advertising HDMI 2.0 support
++ * succeeds when the .scrambler_{enable,disable} callbacks are provided.
++ */
++static void drm_test_connector_hdmi_init_scrambler_valid(struct kunit *test)
++{
++	struct drm_connector_init_priv *priv = test->priv;
++	int ret;
++
++	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
++				       &dummy_funcs,
++				       &dummy_hdmi_funcs_scrambler,
++				       DRM_MODE_CONNECTOR_HDMIA,
++				       &priv->ddc);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_TRUE(test, drm_connector_hdmi_scrambler_supported(&priv->connector));
++}
++
++/*
++ * Test that the registration of an HDMI connector not advertising HDMI 2.0
++ * support succeeds, and the connector is not reported as scrambling capable.
++ */
++static void drm_test_connector_hdmi_init_scrambler_unsupported(struct kunit *test)
++{
++	struct drm_connector_init_priv *priv = test->priv;
++	int ret;
++
++	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
++				       &dummy_funcs,
++				       &dummy_hdmi_funcs,
++				       DRM_MODE_CONNECTOR_HDMIA,
++				       &priv->ddc);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_FALSE(test, drm_connector_hdmi_scrambler_supported(&priv->connector));
++}
++
++/*
++ * Test that the registration of an HDMI connector not advertising HDMI 2.0
++ * support, but providing the .scrambler_{enable,disable} callbacks anyway,
++ * succeeds and the connector is still not reported as scrambling capable.
++ */
++static void drm_test_connector_hdmi_init_scrambler_cb_ignored(struct kunit *test)
++{
++	struct drm_connector_init_priv *priv = test->priv;
++	int ret;
++
++	priv->hdmi_funcs = dummy_hdmi_funcs_scrambler;
++	priv->hdmi_funcs.supported_hdmi_ver = HDMI_VERSION_1_4;
++
++	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
++				       &dummy_funcs,
++				       &priv->hdmi_funcs,
++				       DRM_MODE_CONNECTOR_HDMIA,
++				       &priv->ddc);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_FALSE(test, drm_connector_hdmi_scrambler_supported(&priv->connector));
++}
++
++enum drm_connector_hdmi_scrambler_cb {
++	SCRAMBLER_CALLBACK_ENABLE,
++	SCRAMBLER_CALLBACK_DISABLE,
++	SCRAMBLER_CALLBACK_ALL,
++};
++
++struct drm_connector_hdmi_init_scrambler_missing_cb_case {
++	const char *desc;
++	enum drm_connector_hdmi_scrambler_cb cb;
++};
++
++/*
++ * Test that the registration of an HDMI connector advertising HDMI 2.0 support
++ * fails when any single .scrambler_* callback is missing.
++ */
++static void drm_test_connector_hdmi_init_scrambler_missing_cb(struct kunit *test)
++{
++	const struct drm_connector_hdmi_init_scrambler_missing_cb_case *params = test->param_value;
++	struct drm_connector_init_priv *priv = test->priv;
++	int ret;
++
++	priv->hdmi_funcs = dummy_hdmi_funcs_scrambler;
++
++	switch (params->cb) {
++	case SCRAMBLER_CALLBACK_ENABLE:
++		priv->hdmi_funcs.scrambler_enable = NULL;
++		break;
++	case SCRAMBLER_CALLBACK_DISABLE:
++		priv->hdmi_funcs.scrambler_disable = NULL;
++		break;
++	case SCRAMBLER_CALLBACK_ALL:
++		priv->hdmi_funcs.scrambler_enable = NULL;
++		priv->hdmi_funcs.scrambler_disable = NULL;
++		break;
++	}
++
++	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
++				       &dummy_funcs,
++				       &priv->hdmi_funcs,
++				       DRM_MODE_CONNECTOR_HDMIA,
++				       &priv->ddc);
++	KUNIT_EXPECT_LT(test, ret, 0);
++}
++
++static const struct drm_connector_hdmi_init_scrambler_missing_cb_case
++drm_connector_hdmi_init_scrambler_missing_cb_tests[] = {
++	{ "scrambler_enable",	SCRAMBLER_CALLBACK_ENABLE },
++	{ "scrambler_disable",	SCRAMBLER_CALLBACK_DISABLE },
++	{ "scrambler_*",	SCRAMBLER_CALLBACK_ALL },
++};
++
++static void
++drm_connector_hdmi_init_scrambler_missing_cb_desc(const struct drm_connector_hdmi_init_scrambler_missing_cb_case *t,
++						  char *desc)
++{
++	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_scrambler_missing_cb,
++		  drm_connector_hdmi_init_scrambler_missing_cb_tests,
++		  drm_connector_hdmi_init_scrambler_missing_cb_desc);
++
+ static struct kunit_case drmm_connector_hdmi_init_tests[] = {
+ 	KUNIT_CASE(drm_test_connector_hdmi_init_valid),
+ 	KUNIT_CASE(drm_test_connector_hdmi_init_bpc_8),
+@@ -1461,6 +1581,11 @@ static struct kunit_case drmm_connector_hdmi_init_tests[] = {
+ 	KUNIT_CASE(drm_test_connector_hdmi_init_max_tmds_rate_at_limit),
+ 	KUNIT_CASE(drm_test_connector_hdmi_init_max_tmds_rate_off_limit),
+ 	KUNIT_CASE(drm_test_connector_hdmi_init_max_tmds_rate_no_version),
++	KUNIT_CASE(drm_test_connector_hdmi_init_scrambler_valid),
++	KUNIT_CASE(drm_test_connector_hdmi_init_scrambler_unsupported),
++	KUNIT_CASE(drm_test_connector_hdmi_init_scrambler_cb_ignored),
++	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_scrambler_missing_cb,
++			 drm_connector_hdmi_init_scrambler_missing_cb_gen_params),
+ 	{ }
  };
  
 

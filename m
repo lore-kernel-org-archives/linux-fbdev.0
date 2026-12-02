@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796178039;
-	b=SxYucG3FgkOLmP8lgdFkxe9o0wB6GLiahsVVCwvTK7RCFIycIEDgV7kEuUY4AvOfheFU
-	 9B80vrO16sH08+RtKzLM2PE+27Zaz7qpc0kDpbzRJwD37CEd+tJdLpolsMKO4lS3ykMfG
-	 zzZoe5G0vTo2M6XC3p13KsLEUubaSnDcvyp3QWLQnwj1YUFUclvtbnTgJoiKJ4ofU2tAE
-	 /0n1VlmoDDIVDzmtFPIQjLQy8BIBd2y9HXywtaVmkUdJsZV227gxjrAqnGdNpXlVIBgB+
-	 KD+xhqQqQJfNdtGJG56fVXgxvkpmEuc1UhCiWYciKkGGXz2HXB+aB3L85gF8vnuX9Gw==
+	t=1796182669;
+	b=VlJDWgF7l4mDzA7LVbaaxdsVp1NOl6vVuhZoDJvzTCGqLKTrszOdbOX2hOHFhG/odfA2
+	 Xi3Vv7NVYHs6Xv0UPYryYKeJhUpqR+k9mdv5kbe/l09KUJEKf+WR7lz+QYNAtvAXPtqtu
+	 cG1D/SeUBe37qfX7in+LHj3wnn8X41H5F80sNaqnmXpnvjamQpBculubwTPMkuFuxBTeX
+	 6zmdU0vSCBabKdz9BcQhUiEgP44Wc9TVubbFxfgk10d7pOpoI5Gp3t7Nph7Y7ISzqW5ev
+	 Uk46FEk+aUPkDlXnIoQx2++m7VgIeveVcCQbFgOmZzAwBO2LNeuiwivtRQqd6rscasw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796178039;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=tvrlBCAz84IHnVHjiXPVpSOzxSHOVov+E7/ouzhKgDE=;
-	b=IxlHdE5zUa8BC56jpxGC4d1/HDilxbPlND1XkAYeSpVdg2vxiOagVUSVaSpeaN0Arg0b
-	 hYmc7pfMlH/S9bMpiZlWTUyYqxH6n0zIVSf4ZNg6phrEfYAwyTnHAdqK/sKp01eFYiFhE
-	 6eaI6z73m15o2nfBF7BFN461qhRTDb3aN0pS3+2GkOVmytfUeen6dHsAshuLi8hw3zUmt
-	 UcbHa/buSYAQC5E/7iYr2bRVFg+uTisteSFaM3QRjQxpe18a+56fWV8GFKr3NN0uwjaIo
-	 WRSED73v++iYRoEEvviLPX+YkqHMlRJ9tqp1J2rzxuWbyv8qfTeeN4Wc2hQihxkxxzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796182669;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=8Hqpw3I8qrn4mjEZ3gV+xobFx5+R6fM7gJdR9sPjC8w=;
+	b=P6RuE2k/V9iaCTObqf6C0HLo6ZjktEBupTGfcso+HVbpVc6nP/A7TildlYX7yQHF4DLp
+	 opmIS2w8PAM59uT2LQRfamteSlTTphpkF/RiSbicogEA03eKtdMzZD/xSJ6jMe98grtcU
+	 boc21plGejWXvMHFB+S25sKhlyzvF/nH9CpE6C7vS2YWxcqR77c4fKzcHDPMcDvQ8B0wA
+	 Z+SYltxPQyX0yxlk1GsM+K9QNPciOBmtVjX5UHKNEi++6cscT9Mdm1P57VUUBpcRg3RZL
+	 AtdUf6IEyTV8K4K/maXPxN4MNd4zwZ4smykPfwuZ91fHShlTx4LaFOvYufIh23oJCLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aanfm8HG;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qYl3PI9t;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11B3F60A5BE8;
-	Wed,  2 Dec 2026 02:20:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11B3F60A5BE8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCDF606A31A
+	for <linux-fbdev@vger.kernel.org>; Wed,  2 Dec 2026 03:37:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FCDF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aanfm8HG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796178037;
-	bh=q8YxitCLXIoiDyHwWcus3cdVy65RpFGHngoEFCcMx6o=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=aanfm8HGQZwxf1L6zbsBRABS2OzFt+mKNJSMq3zKoUUKXE7v6UHnQuTbYla+9Db9L
-	 dAT2vwEjJNXeIxvUxSj7GG3jaMCMJyulEwclExKcgeYdiOdoc+b7FXk/J5UDOpR1Ye
-	 1XRZmbx9tNM3hgcdDok7hTQx8v9WGM7OMLCpEHwNyRD5/p2O5dJB6lBnG6vF8dlSvf
-	 qJmQ9Qfbc3MtfNmJqj3zXoq8uXMYJMhbAaPtuDZ65EPnR6NuLvTIs5evPxOIMMObVj
-	 EFhTQYmmPrCllEXmm65wN874RPwC8qtPlrw7ND992cu2hGDCzgMPsBQZGWQwFP6uAE
-	 MJLbt+6YCCsFw==
-Received: from localhost (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 72C1617E0967;
-	Wed, 02 Dec 2026 03:20:37 +0100 (CET)
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 02 Dec 2026 04:20:19 +0200
-Subject: [PATCH v2 25/25] drm/tests: probe-helper: Add .force_ctx()
- callback coverage
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qYl3PI9t
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=8H
+	qpw3I8qrn4mjEZ3gV+xobFx5+R6fM7gJdR9sPjC8w=; b=qYl3PI9t4XDPTBGyMN
+	2ZRgxKwEaEFABGB16QWM2gZoKM/8Z4Pd3DSn7hvU9vBMMWtdmMHAGP8OJvsCPb2z
+	wHy52Yo2jtUHMwRBia06+romLDUz75ufGhI8Srw3VSLM3z5BYQpNfzgBD+N9IN6q
+	LF6+WvGPk3y9r62wx8FSsSwI8=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDn_3Rpkg9rIlO+Lw--.18951S2;
+	Wed, 02 Dec 2026 11:37:14 +0800 (CST)
+From: Haoxiang Li <haoxiang_li2024@163.com>
+To: sudipm.mukherjee@gmail.com,
+	teddy.wang@siliconmotion.com,
+	gregkh@linuxfoundation.org
+Cc: linux-fbdev@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	Haoxiang Li <haoxiang_li2024@163.com>
+Subject: [PATCH] staging: sm750fb: Unmap PCI resources on framebuffer probe failure
+Date: Wed,  2 Dec 2026 11:37:12 +0800
+Message-Id: <20261202033712.3970503-1-haoxiang_li2024@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -63,374 +62,91 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-drm-conn-hdmi-cleanup-v2-25-ba7d32550ea4@collabora.com>
-References: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
-In-Reply-To: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
-To: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Sam Ravnborg <sam@ravnborg.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>
-Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDn_3Rpkg9rIlO+Lw--.18951S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGFWUXw1UZw4xKw45Kr48WFg_yoW5Wr4fpa
+	48Z3W5ury8tws8uF1UtF4kZry3CFyft34xG3sFyw1rur18tFyFvrW5ta4DAr93JFZ7Cw1U
+	Zas8Gw4UW347tFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRLmiAUUUUU=
+X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7Qtdy2sPkmt-uAAA3q
 
-The .force_ctx() connector helper callback takes precedence over the
-.force() connector callback when probing a forced connector.
+hw_sm750_map() allocates the PCI region and maps both the
+registers and video memory, but not freed on probe failure,
+causing a potential leak. Add a unmap helper and call it
+on probe failure. Also call arch_phys_wc_del() as done in
+lynxfb_pci_remove() and change the error label.
 
-Add tests to make sure that:
-
-- .force_ctx() is called instead of .force(), with the forced status
-  already set and the connection_mutex held through the acquire context
-- errors other than -EDEADLK don't prevent the connector from being
-  probed
-- .force() is still called when .force_ctx() is not provided
-- -EDEADLK makes the probe back off and retry, while restoring the
-  connector status beforehand, so that the status change gets detected
-
-For the latter, a genuine deadlock is needed, since
-drm_modeset_backoff() expects a contended lock.  Create one with an
-older acquire context in a kthread, which wounds the probe context by
-requesting the connection_mutex while holding a lock that the probe
-context tries to take from .force_ctx().
-
-Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Fixes: 81dee67e215b ("staging: sm750fb: add sm750 to staging")
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 ---
- drivers/gpu/drm/tests/drm_probe_helper_test.c | 296 ++++++++++++++++++++++++++
- 1 file changed, 296 insertions(+)
+ drivers/staging/sm750fb/sm750.c    | 10 +++++-----
+ drivers/staging/sm750fb/sm750.h    |  1 +
+ drivers/staging/sm750fb/sm750_hw.c |  7 +++++++
+ 3 files changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/tests/drm_probe_helper_test.c b/drivers/gpu/drm/tests/drm_probe_helper_test.c
-index ebc0392585e7..5d7dc4725518 100644
---- a/drivers/gpu/drm/tests/drm_probe_helper_test.c
-+++ b/drivers/gpu/drm/tests/drm_probe_helper_test.c
-@@ -3,6 +3,9 @@
-  * Kunit test for drm_probe_helper functions
-  */
+diff --git a/drivers/staging/sm750fb/sm750.c b/drivers/staging/sm750fb/sm750.c
+index 6ce02ea48d2c..6e5c6de2fcfb 100644
+--- a/drivers/staging/sm750fb/sm750.c
++++ b/drivers/staging/sm750fb/sm750.c
+@@ -1024,13 +1024,15 @@ static int lynxfb_pci_probe(struct pci_dev *pdev,
+ 	for (fbidx = 0; fbidx < max_fb; fbidx++) {
+ 		err = sm750fb_framebuffer_alloc(sm750_dev, fbidx);
+ 		if (err)
+-			goto release_fb;
++			goto release;
+ 	}
  
-+#include <linux/completion.h>
-+#include <linux/kthread.h>
-+
- #include <drm/drm_atomic_state_helper.h>
- #include <drm/drm_connector.h>
- #include <drm/drm_device.h>
-@@ -11,14 +14,24 @@
- #include <drm/drm_mode.h>
- #include <drm/drm_modes.h>
- #include <drm/drm_modeset_helper_vtables.h>
-+#include <drm/drm_modeset_lock.h>
- #include <drm/drm_probe_helper.h>
+ 	return 0;
  
- #include <kunit/test.h>
+-release_fb:
++release:
+ 	sm750fb_framebuffer_release(sm750_dev);
++	arch_phys_wc_del(sm750_dev->mtrr.vram);
++	hw_sm750_unmap(sm750_dev);
+ 	return err;
+ }
  
-+struct drm_probe_helper_contender;
-+
- struct drm_probe_helper_test_priv {
- 	struct drm_device *drm;
- 	struct device *dev;
- 	struct drm_connector connector;
-+
-+	unsigned int force_count;
-+	unsigned int force_ctx_count;
-+	int force_ctx_ret;
-+	bool force_ctx_locked;
-+	enum drm_connector_status force_ctx_status;
-+	struct drm_probe_helper_contender *contender;
- };
+@@ -1043,9 +1045,7 @@ static void lynxfb_pci_remove(struct pci_dev *pdev)
+ 	sm750fb_framebuffer_release(sm750_dev);
+ 	arch_phys_wc_del(sm750_dev->mtrr.vram);
  
- static const struct drm_connector_helper_funcs drm_probe_helper_connector_helper_funcs = {
-@@ -212,6 +225,289 @@ static struct kunit_suite drm_test_connector_helper_tv_get_modes_suite = {
+-	iounmap(sm750_dev->mmio);
+-	iounmap(sm750_dev->vmem);
+-	pci_release_region(pdev, 1);
++	hw_sm750_unmap(sm750_dev);
+ 	kfree(g_settings);
+ }
  
- kunit_test_suite(drm_test_connector_helper_tv_get_modes_suite);
+diff --git a/drivers/staging/sm750fb/sm750.h b/drivers/staging/sm750fb/sm750.h
+index fd1cf9eb5797..b7f33fbf2138 100644
+--- a/drivers/staging/sm750fb/sm750.h
++++ b/drivers/staging/sm750fb/sm750.h
+@@ -178,6 +178,7 @@ static inline unsigned long ps_to_hz(unsigned int psvalue)
+ }
  
-+/*
-+ * Runs an acquire context older than the probe one, which first takes @lock,
-+ * then waits to be told to also request the connection_mutex held by the
-+ * probe context.  Being older, it wounds the probe context, which will get
-+ * -EDEADLK as soon as it tries to take @lock.
-+ */
-+struct drm_probe_helper_contender {
-+	struct drm_device *drm;
-+	struct drm_modeset_lock lock;
-+	struct completion locked;
-+	struct completion go;
-+	struct completion done;
-+	int ret;
-+};
-+
-+static int drm_probe_helper_contender_fn(void *data)
+ int hw_sm750_map(struct sm750_dev *sm750_dev, struct pci_dev *pdev);
++void hw_sm750_unmap(struct sm750_dev *sm750_dev);
+ int hw_sm750_inithw(struct sm750_dev *sm750_dev, struct pci_dev *pdev);
+ void hw_sm750_init_accel(struct sm750_dev *sm750_dev);
+ int hw_sm750_de_wait(void);
+diff --git a/drivers/staging/sm750fb/sm750_hw.c b/drivers/staging/sm750fb/sm750_hw.c
+index c4358d3e5091..fd357527ba4c 100644
+--- a/drivers/staging/sm750fb/sm750_hw.c
++++ b/drivers/staging/sm750fb/sm750_hw.c
+@@ -64,6 +64,13 @@ int hw_sm750_map(struct sm750_dev *sm750_dev, struct pci_dev *pdev)
+ 	return ret;
+ }
+ 
++void hw_sm750_unmap(struct sm750_dev *sm750_dev)
 +{
-+	struct drm_probe_helper_contender *contender = data;
-+	struct drm_modeset_acquire_ctx ctx;
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+	contender->ret = drm_modeset_lock(&contender->lock, &ctx);
-+	complete(&contender->locked);
-+
-+	if (!contender->ret) {
-+		if (wait_for_completion_timeout(&contender->go, 5 * HZ))
-+			contender->ret =
-+				drm_modeset_lock(&contender->drm->mode_config.connection_mutex,
-+						 &ctx);
-+		else
-+			contender->ret = -ETIMEDOUT;
-+	}
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+
-+	complete(&contender->done);
-+
-+	return 0;
++	iounmap(sm750_dev->vmem);
++	iounmap(sm750_dev->mmio);
++	pci_release_region(sm750_dev->pdev, 1);
 +}
 +
-+static struct drm_probe_helper_test_priv *
-+connector_to_probe_priv(struct drm_connector *connector)
-+{
-+	return container_of(connector, struct drm_probe_helper_test_priv, connector);
-+}
-+
-+static void drm_probe_helper_test_force(struct drm_connector *connector)
-+{
-+	connector_to_probe_priv(connector)->force_count++;
-+}
-+
-+static int drm_probe_helper_test_force_ctx(struct drm_connector *connector,
-+					   struct drm_modeset_acquire_ctx *ctx)
-+{
-+	struct drm_probe_helper_test_priv *priv = connector_to_probe_priv(connector);
-+	struct drm_probe_helper_contender *contender = priv->contender;
-+	int ret;
-+
-+	priv->force_ctx_count++;
-+	priv->force_ctx_status = connector->status;
-+	priv->force_ctx_locked =
-+		drm_modeset_is_locked(&connector->dev->mode_config.connection_mutex);
-+
-+	if (contender && priv->force_ctx_count == 1) {
-+		complete(&contender->go);
-+
-+		ret = drm_modeset_lock(&contender->lock, ctx);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return priv->force_ctx_ret;
-+}
-+
-+static int drm_probe_helper_test_get_modes(struct drm_connector *connector)
-+{
-+	return 0;
-+}
-+
-+static const struct drm_connector_helper_funcs drm_probe_helper_force_ctx_helper_funcs = {
-+	.get_modes	= drm_probe_helper_test_get_modes,
-+	.force_ctx	= drm_probe_helper_test_force_ctx,
-+};
-+
-+static const struct drm_connector_helper_funcs drm_probe_helper_force_helper_funcs = {
-+	.get_modes	= drm_probe_helper_test_get_modes,
-+};
-+
-+static const struct drm_connector_funcs drm_probe_helper_force_connector_funcs = {
-+	.force			= drm_probe_helper_test_force,
-+	.atomic_create_state	= drm_atomic_helper_connector_create_state,
-+	.atomic_destroy_state	= drm_atomic_helper_connector_destroy_state,
-+	.atomic_duplicate_state	= drm_atomic_helper_connector_duplicate_state,
-+};
-+
-+static int drm_probe_helper_force_test_init(struct kunit *test)
-+{
-+	struct drm_probe_helper_test_priv *priv;
-+	int ret;
-+
-+	priv = kunit_kzalloc(test, sizeof(*priv), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+	test->priv = priv;
-+
-+	priv->dev = drm_kunit_helper_alloc_device(test);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv->dev);
-+
-+	priv->drm = __drm_kunit_helper_alloc_drm_device(test, priv->dev,
-+							sizeof(*priv->drm), 0,
-+							DRIVER_MODESET | DRIVER_ATOMIC);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv->drm);
-+
-+	ret = drmm_connector_init(priv->drm, &priv->connector,
-+				  &drm_probe_helper_force_connector_funcs,
-+				  DRM_MODE_CONNECTOR_HDMIA,
-+				  NULL);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	drm_connector_helper_add(&priv->connector,
-+				 &drm_probe_helper_force_ctx_helper_funcs);
-+
-+	priv->connector.force = DRM_FORCE_ON;
-+
-+	return 0;
-+}
-+
-+static int drm_probe_helper_test_probe(struct drm_probe_helper_test_priv *priv)
-+{
-+	int count;
-+
-+	mutex_lock(&priv->drm->mode_config.mutex);
-+
-+	count = drm_helper_probe_single_connector_modes(&priv->connector, 1920, 1080);
-+
-+	mutex_unlock(&priv->drm->mode_config.mutex);
-+
-+	return count;
-+}
-+
-+/*
-+ * Test that probing a forced connector calls .force_ctx(), in favour of
-+ * .force(), with the forced status already set and the connection_mutex held
-+ * through the acquire context.
-+ */
-+static void drm_test_probe_helper_force_ctx(struct kunit *test)
-+{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	int count;
-+
-+	count = drm_probe_helper_test_probe(priv);
-+	KUNIT_EXPECT_GT(test, count, 0);
-+
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->force_count, 0);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_connected);
-+	KUNIT_EXPECT_TRUE(test, priv->force_ctx_locked);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
-+}
-+
-+/*
-+ * Test that probing a connector forced off calls .force_ctx() with the
-+ * disconnected status set.
-+ */
-+static void drm_test_probe_helper_force_ctx_off(struct kunit *test)
-+{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	int count;
-+
-+	priv->connector.force = DRM_FORCE_OFF;
-+
-+	count = drm_probe_helper_test_probe(priv);
-+	KUNIT_EXPECT_EQ(test, count, 0);
-+
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_disconnected);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_disconnected);
-+}
-+
-+/*
-+ * Test that a .force_ctx() error other than -EDEADLK doesn't prevent the
-+ * forced connector from being probed.
-+ */
-+static void drm_test_probe_helper_force_ctx_error(struct kunit *test)
-+{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	int count;
-+
-+	priv->force_ctx_ret = -EIO;
-+
-+	count = drm_probe_helper_test_probe(priv);
-+	KUNIT_EXPECT_GT(test, count, 0);
-+
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
-+}
-+
-+/*
-+ * Test that a .force_ctx() returning -EDEADLK makes the probe back off and
-+ * retry, while restoring the connector status beforehand, so that the status
-+ * change still gets detected.
-+ */
-+static void drm_test_probe_helper_force_ctx_deadlock(struct kunit *test)
-+{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	struct drm_probe_helper_contender *contender;
-+	struct task_struct *task;
-+	int count = 0;
-+	bool done;
-+
-+	KUNIT_ASSERT_EQ(test, priv->connector.status, connector_status_unknown);
-+	KUNIT_ASSERT_FALSE(test, priv->drm->mode_config.delayed_event);
-+
-+	contender = kunit_kzalloc(test, sizeof(*contender), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, contender);
-+
-+	contender->drm = priv->drm;
-+	drm_modeset_lock_init(&contender->lock);
-+	init_completion(&contender->locked);
-+	init_completion(&contender->go);
-+	init_completion(&contender->done);
-+
-+	task = kthread_run(drm_probe_helper_contender_fn, contender,
-+			   "drm-probe-contender");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, task);
-+
-+	/* Make sure the contender context is the older one */
-+	wait_for_completion(&contender->locked);
-+	if (!contender->ret) {
-+		priv->contender = contender;
-+		count = drm_probe_helper_test_probe(priv);
-+	}
-+
-+	/* The contender must be gone before releasing its resources */
-+	done = wait_for_completion_timeout(&contender->done, 10 * HZ);
-+	KUNIT_ASSERT_TRUE(test, done);
-+	KUNIT_ASSERT_EQ(test, contender->ret, 0);
-+
-+	KUNIT_EXPECT_GT(test, count, 0);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 2);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_connected);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
-+	KUNIT_EXPECT_TRUE(test, priv->drm->mode_config.delayed_event);
-+}
-+
-+/*
-+ * Test that probing a forced connector still calls .force() when no
-+ * .force_ctx() is provided.
-+ */
-+static void drm_test_probe_helper_force(struct kunit *test)
-+{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	int count;
-+
-+	drm_connector_helper_add(&priv->connector,
-+				 &drm_probe_helper_force_helper_funcs);
-+
-+	count = drm_probe_helper_test_probe(priv);
-+	KUNIT_EXPECT_GT(test, count, 0);
-+
-+	KUNIT_EXPECT_EQ(test, priv->force_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 0);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
-+}
-+
-+static struct kunit_case drm_test_probe_helper_force_tests[] = {
-+	KUNIT_CASE(drm_test_probe_helper_force_ctx),
-+	KUNIT_CASE(drm_test_probe_helper_force_ctx_off),
-+	KUNIT_CASE(drm_test_probe_helper_force_ctx_error),
-+	KUNIT_CASE(drm_test_probe_helper_force_ctx_deadlock),
-+	KUNIT_CASE(drm_test_probe_helper_force),
-+	{ }
-+};
-+
-+static struct kunit_suite drm_test_probe_helper_force_suite = {
-+	.name = "drm_probe_helper_force",
-+	.init = drm_probe_helper_force_test_init,
-+	.test_cases = drm_test_probe_helper_force_tests,
-+};
-+
-+kunit_test_suite(drm_test_probe_helper_force_suite);
-+
- MODULE_AUTHOR("Maxime Ripard <maxime@cerno.tech>");
- MODULE_DESCRIPTION("Kunit test for drm_probe_helper functions");
- MODULE_LICENSE("GPL");
-
+ int hw_sm750_inithw(struct sm750_dev *sm750_dev, struct pci_dev *pdev)
+ {
+ 	struct initchip_param *parm;
 -- 
-2.56.0
+2.25.1
 

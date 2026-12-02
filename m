@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796178029;
-	b=IuVbpyf+nQBzo3dlC7Pxdwd2KZ0ilrqCFfeBzA2+qOXg6EuDcDX7uBuVZaxCzQ3jpYNo
-	 qDroBsZ8HzVvYbNv0c5ebDI9cZyfA9opZ4HzB+DUa2OAszLDbqhsCqlCjYa0wjgL1mOWL
-	 JLYipyNm18wo/kNbONeZysEkTJwrI/7bJz6sLY6WFg38w3yfAANvz1LqtBlELU4ugZLBK
-	 bFZUTQZNfv4QJXPGXnWgfPmOR4agI8FlqaWkAG17PJefYNX7O5eScuL1/DfXf7tEHmNYZ
-	 hRKkctvIKHb5SQpmS3Nedu3pwkAVzpNto80iIrnn9vEb9Kz2tpyxGcXta9YVJ/C8KHA==
+	b=2Sv5RWrFHk0PWI/Ak8DHpHfbK8teX7/9SiUUk7Jwoq6RsnjSZZ2OXHT8RFmk2oN5buki
+	 UhZVrPewty5EtSF3kJ0+E7cIFtTdNGjngQpkBAVAuoRXhM5zq6oUMDmjOrnHm74IZJ69s
+	 AcqhMdn8I8PlC5kYmq93aJkyg7m7lJryYsiNWy3r94m+6NJQ5vZO365w3AywHrsky7fVD
+	 Dqi+zHbj+FDZRD+ydR7LtsTxtccTjVmHXtY4S8uTVHP/Lip5exhApozJF4BBV1mYiL4Tt
+	 JkWJctYldnn9tk7r5/lJFKATO+jQQI2wDEC2NPVLTsEBbAnhGGD+G1GLiw1QTX7NFGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796178029;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=URw/H24GIoD5iJJdIYlUZOxmrVoBH/qf6lHFUxoX6UY=;
-	b=ku3HigYdjmc9b4dmLwR8DXfPxJ9sTIQ1+mLDUHVY2ftwfx6Vs6P6IYwQVCIEG4dUS7Om
-	 QLQC9N/jmHEK9Lba2Y7Dm9Fj9B4oS/uoLXyMKwTRi/mK+baKc5bGO4HKpGPEa1vEN1LPe
-	 l2srM3r6/rn8bk7pVBXHU5sGEyC6yR7rl1QK8SUuFVHPp7tkofoyeUDRmcNXQtFcp/h1j
-	 JAyvwSqfNLmJu5k8Ozwk8/PY8kkv04darFlqhZUGlztMmKAaJlb0Khi7i1ZK6ms1JQyny
-	 6YqtB3NIkzaLV5CsOldj94uxbZY6FYpj5cICUypgBf6cXckz2v0adCah6CHegP2st/Q==
+	bh=eSTvsFRbvK1vU7K75R4pgwZdUOqvhUEoTvVPZQiwssk=;
+	b=HtxaO8O2Mz5it3tZQcu8eFurkc/qPEdtDWapED/a5PYM7sYkv/ii4W3gWKN4ExEg72dg
+	 ewjD+crkKq2F4HwyLZbDGj8jk+p0+y/pVnBtPQ15m+2DVXPDTBPsKyZhWpNgR4W9dGGm5
+	 0s4g5gyV6YsKQylFswESXGfPlHqfJ/8dd3RcrgAxIWM2VyAcYmKdE/Uh8ak3J4cPNZBhG
+	 yTyNfT5t4A8/Wjaf7f0fWGyU4hVtVwXdfGKpV5YjZ1WTc9SCru0jrJFHzQpQAGZds9B7/
+	 7y4d3jtT/3uXrUa9OhSfB2uTlsiZd3J5KvW0zzga9gcgVUZvexzjgZ7+ZIcMxn/KkeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=OOtshb70;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="ALPkcQ7/";
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE10606A336;
-	Wed,  2 Dec 2026 02:20:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FE10606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4044C606A685;
+	Wed,  2 Dec 2026 02:20:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4044C606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=OOtshb70
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ALPkcQ7/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796178022;
-	bh=u/EVG7WQFzZ0agGenKXg1BwllmHubMEV4PvyVrFwz1E=;
+	s=mail; t=1796178024;
+	bh=TgJAZ9LGtg9uybSku1JkV4IaemUdYFUbqTQAK3MbLbs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=OOtshb702M9AyHTz+cmd/49YqZx2V7gDVwLSzA3iAL43Ac0WT14ZPCxfIlZ4uYBpD
-	 p9peRMn/alttvKPfjuWtjJc8hyh12AQ1jrhaekbDOyu5t6uEJo+XsFta3A3dLKIdS2
-	 ijjoNieMJ9soJ0yCWtUq3Z+vtV3FfoPLYKt2DV17pbixIQK1Tjs2FUIU8rZwpn1c0Z
-	 QmN0XlD6+cZZ1Ul+VsVvlv9m+201oINByhU3OCntDcGqkFtaj24qQPhMy7n6zlocyV
-	 WF+/wmnS2uwGmk5TJrXBRoVetqcq4d/j4bsom1Yt3jQpjp6N5K5YUzme8Z3+7/WJZU
-	 TnHXKZGUHcVsg==
+	b=ALPkcQ7/6uG23XfPjZJGRfyf8jeeSmHktvbcrh0oNs7+3FdL4UwgIVm4zqWXQ9g1u
+	 aPN1n3G8O60n/bV9TrJy4rmOhzIZNp8hRuRE8WtjrbxYg8sCT3MbcpmQPrSI7dxHAF
+	 kpA3jm/BMiqqzZ/f1pnPpoMcKqXiNbcxBoOHXTYWkxgIdL7xLNQ9Q/BNnybeRnw8Pc
+	 7YyYoTcq+6sXR7ToG2zDUUVH/Q/Y8gQLVxnVnVoc5XhmsiFL9iCcbIcIRmNOdd3PlC
+	 UJnwekFVKyr1CWMMbweCWiY7Ka3c7T8Dhx/u5G/tHvDSzeXXa/Y8aluFVqayVF2j66
+	 s6c3U79AB/Klw==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 94CE917E151D;
-	Wed, 02 Dec 2026 03:20:22 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 381E917E35DB;
+	Wed, 02 Dec 2026 03:20:24 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 02 Dec 2026 04:20:00 +0200
-Subject: [PATCH v2 06/25] drm/tests: hdmi: Convert to
- drmm_connector_hdmi_init()
+Date: Wed, 02 Dec 2026 04:20:02 +0200
+Subject: [PATCH v2 08/25] drm/connector: Drop redundant hdmi vendor/product
+ fields
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -64,8 +64,8 @@ List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-drm-conn-hdmi-cleanup-v2-6-ba7d32550ea4@collabora.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261202-drm-conn-hdmi-cleanup-v2-8-ba7d32550ea4@collabora.com>
 References: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
 In-Reply-To: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
 To: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -74,943 +74,215 @@ To: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>,
  Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>
 Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Diederik de Haas <diederik@cknow-tech.com>, 
+ =?utf-8?q?Robin_R=C3=A4ber?= <robin.raebi@gmail.com>, 
+ Igor Paunovic <royalnet026@gmail.com>
 X-Mailer: b4 0.15.2
 
-Switch tests over to the new drmm_connector_hdmi_init() signature, where
-the vendor, product, supported_formats and max_bpc values previously
-passed as arguments are now provided through struct
-drm_connector_hdmi_funcs.
+Now that all users migrated to the new drmm_connector_hdmi_init()
+signature, vendor and product are provided through struct
+drm_connector_hdmi_funcs, a reference to which is already stored in
+drm_connector_hdmi.
 
-As a consequence, the tests exercising those values can no longer share
-the static hdmi_funcs and need a modified copy of their own.  Since the
-connector retains a pointer to it, such a copy must not live on the
-caller's stack, which is gone by the time the DRM-managed actions
-release the connector.
+Drop the redundant fields from drm_connector_hdmi and point its users to
+hdmi.funcs->vendor and hdmi.funcs->product instead.
 
-Let __connector_hdmi_init() store it in struct
-drm_atomic_helper_connector_hdmi_priv instead.  This structure embeds
-the DRM device and is freed through managed.final_kfree only after
-drm_dev_release() has run all DRM-managed actions, so it strictly
-outlives the connector.
+The connector registration tests used to verify that both names were
+stored zero-padded and without any trailing NUL, as the SPD InfoFrame
+requires.  That will be covered by dedicated SPD InfoFrame tests, hence
+drop the KUNIT_EXPECT_MEMEQ() checks on the removed fields.
 
+Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
+Tested-by: Robin Räber <robin.raebi@gmail.com>
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # RK3588 Orange Pi 5 Plus, dual HDMI
 Acked-by: Maxime Ripard <mripard@kernel.org>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 334 ++++++++++-----------
- 1 file changed, 164 insertions(+), 170 deletions(-)
+ drivers/gpu/drm/display/drm_hdmi_state_helper.c |  4 +--
+ drivers/gpu/drm/drm_connector.c                 |  4 ---
+ drivers/gpu/drm/tests/drm_connector_test.c      | 41 +++----------------------
+ include/drm/drm_connector.h                     | 14 ++-------
+ 4 files changed, 8 insertions(+), 55 deletions(-)
 
-diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-index 35c551b4a35d..c88d511e3108 100644
---- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-+++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-@@ -32,6 +32,7 @@ struct drm_atomic_helper_connector_hdmi_priv {
- 	struct drm_crtc *crtc;
- 	struct drm_encoder encoder;
- 	struct drm_connector connector;
-+	struct drm_connector_hdmi_funcs hdmi_funcs;
+diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+index 37f4810db7c6..3b35e1e619ee 100644
+--- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
++++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+@@ -791,8 +791,8 @@ static int hdmi_generate_spd_infoframe(const struct drm_connector *connector,
+ 		return 0;
  
- 	const void *current_edid;
- 	size_t current_edid_len;
-@@ -124,6 +125,11 @@ static int accept_infoframe_write_infoframe(struct drm_connector *connector,
- }
+ 	ret = hdmi_spd_infoframe_init(frame,
+-				      connector->hdmi.vendor,
+-				      connector->hdmi.product);
++				      connector->hdmi.funcs->vendor,
++				      connector->hdmi.funcs->product);
+ 	if (ret)
+ 		return ret;
  
- static const struct drm_connector_hdmi_funcs dummy_connector_hdmi_funcs = {
-+	.vendor = "Vendor",
-+	.product = "Product",
-+	.supported_hdmi_ver = HDMI_VERSION_1_4,
-+	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
-+	.max_bpc = 8,
- 	.avi = {
- 		.clear_infoframe = accept_infoframe_clear_infoframe,
- 		.write_infoframe = accept_infoframe_write_infoframe,
-@@ -143,6 +149,11 @@ reject_connector_tmds_char_rate_valid(const struct drm_connector *connector,
- }
+diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
+index e1cd4f720b37..898b619aa699 100644
+--- a/drivers/gpu/drm/drm_connector.c
++++ b/drivers/gpu/drm/drm_connector.c
+@@ -646,10 +646,6 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
+ 		connector->hdmi.max_tmds_char_rate = hdmi_funcs->supported_tmds_char_rate;
+ 	}
  
- static const struct drm_connector_hdmi_funcs reject_connector_hdmi_funcs = {
-+	.vendor = "Vendor",
-+	.product = "Product",
-+	.supported_hdmi_ver = HDMI_VERSION_1_4,
-+	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
-+	.max_bpc = 8,
- 	.tmds_char_rate_valid	= reject_connector_tmds_char_rate_valid,
- 	.avi = {
- 		.clear_infoframe = accept_infoframe_clear_infoframe,
-@@ -163,6 +174,11 @@ reject_100mhz_connector_tmds_char_rate_valid(const struct drm_connector *connect
- }
+-	/* TODO: remove after conversion to new drmm_connector_hdmi_init() */
+-	strtomem_pad(connector->hdmi.vendor, hdmi_funcs->vendor, 0);
+-	strtomem_pad(connector->hdmi.product, hdmi_funcs->product, 0);
+-
+ 	/*
+ 	 * drm_connector_attach_max_bpc_property() requires the
+ 	 * connector to have a state.
+diff --git a/drivers/gpu/drm/tests/drm_connector_test.c b/drivers/gpu/drm/tests/drm_connector_test.c
+index 354e3088cf0f..d98c6a42ccae 100644
+--- a/drivers/gpu/drm/tests/drm_connector_test.c
++++ b/drivers/gpu/drm/tests/drm_connector_test.c
+@@ -760,14 +760,11 @@ static void drm_test_connector_hdmi_init_null_product(struct kunit *test)
  
- static const struct drm_connector_hdmi_funcs reject_100mhz_connector_hdmi_funcs = {
-+	.vendor = "Vendor",
-+	.product = "Product",
-+	.supported_hdmi_ver = HDMI_VERSION_1_4,
-+	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
-+	.max_bpc = 8,
- 	.tmds_char_rate_valid	= reject_100mhz_connector_tmds_char_rate_valid,
- 	.avi = {
- 		.clear_infoframe = accept_infoframe_clear_infoframe,
-@@ -240,8 +256,6 @@ static const struct drm_encoder_helper_funcs test_encoder_helper_funcs = {
- static
- struct drm_atomic_helper_connector_hdmi_priv *
- __connector_hdmi_init(struct kunit *test,
--		      unsigned int formats,
--		      unsigned int max_bpc,
- 		      const struct drm_connector_hdmi_funcs *hdmi_funcs,
- 		      const void *edid_data, size_t edid_len)
+ /*
+  * Test that the registration of a connector with a valid, shorter than
+- * the max length, product name succeeds, and is stored padded with 0.
++ * the max length, product name succeeds.
+  */
+ static void drm_test_connector_hdmi_init_product_valid(struct kunit *test)
  {
-@@ -282,16 +296,15 @@ __connector_hdmi_init(struct kunit *test,
- 	enc->possible_crtcs = drm_crtc_mask(priv->crtc);
+ 	struct drm_connector_init_priv *priv = test->priv;
+-	const unsigned char expected_product[DRM_CONNECTOR_HDMI_PRODUCT_LEN] = {
+-		'P', 'r', 'o', 'd',
+-	};
+ 	int ret;
  
- 	conn = &priv->connector;
--	conn->ycbcr_420_allowed = !!(formats & BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420));
-+	conn->ycbcr_420_allowed = !!(hdmi_funcs->supported_formats &
-+				     BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420));
- 
--	ret = drmm_connector_hdmi_ini2(drm, conn,
--				       "Vendor", "Product",
-+	priv->hdmi_funcs = *hdmi_funcs;
-+	ret = drmm_connector_hdmi_init(drm, conn,
- 				       &dummy_connector_funcs,
--				       hdmi_funcs,
-+				       &priv->hdmi_funcs,
+ 	priv->hdmi_funcs = dummy_hdmi_funcs;
+@@ -782,25 +779,15 @@ static void drm_test_connector_hdmi_init_product_valid(struct kunit *test)
  				       DRM_MODE_CONNECTOR_HDMIA,
--				       NULL,
--				       formats,
--				       max_bpc);
-+				       NULL);
- 	KUNIT_ASSERT_EQ(test, ret, 0);
- 
- 	drm_connector_helper_add(conn, &dummy_connector_helper_funcs);
-@@ -308,18 +321,14 @@ __connector_hdmi_init(struct kunit *test,
- 	return priv;
+ 				       &priv->ddc);
+ 	KUNIT_EXPECT_EQ(test, ret, 0);
+-	KUNIT_EXPECT_MEMEQ(test,
+-			   priv->connector.hdmi.product,
+-			   expected_product,
+-			   sizeof(priv->connector.hdmi.product));
  }
  
--#define drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test, formats, max_bpc, funcs, edid) \
--	__connector_hdmi_init(test, formats, max_bpc, funcs, edid, ARRAY_SIZE(edid))
-+#define drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test, funcs, edid)	\
-+	__connector_hdmi_init(test, funcs, edid, ARRAY_SIZE(edid))
- 
- static
- struct drm_atomic_helper_connector_hdmi_priv *
--drm_kunit_helper_connector_hdmi_init(struct kunit *test,
--				     unsigned int formats,
--				     unsigned int max_bpc)
-+drm_kunit_helper_connector_hdmi_init(struct kunit *test)
- {
- 	return drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				formats,
--				max_bpc,
- 				&dummy_connector_hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_max_200mhz);
- }
-@@ -343,9 +352,7 @@ static void drm_test_check_broadcast_rgb_crtc_mode_changed(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    8);
-+	priv = drm_kunit_helper_connector_hdmi_init(test);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	drm = &priv->drm;
-@@ -418,9 +425,7 @@ static void drm_test_check_broadcast_rgb_crtc_mode_not_changed(struct kunit *tes
- 	struct drm_crtc *crtc;
- 	int ret;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    8);
-+	priv = drm_kunit_helper_connector_hdmi_init(test);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	drm = &priv->drm;
-@@ -493,9 +498,7 @@ static void drm_test_check_broadcast_rgb_auto_cea_mode(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    8);
-+	priv = drm_kunit_helper_connector_hdmi_init(test);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	drm = &priv->drm;
-@@ -560,9 +563,7 @@ static void drm_test_check_broadcast_rgb_auto_cea_mode_vic_1(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    8);
-+	priv = drm_kunit_helper_connector_hdmi_init(test);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	drm = &priv->drm;
-@@ -627,9 +628,7 @@ static void drm_test_check_broadcast_rgb_full_cea_mode(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    8);
-+	priv = drm_kunit_helper_connector_hdmi_init(test);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	drm = &priv->drm;
-@@ -696,9 +695,7 @@ static void drm_test_check_broadcast_rgb_full_cea_mode_vic_1(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    8);
-+	priv = drm_kunit_helper_connector_hdmi_init(test);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	drm = &priv->drm;
-@@ -765,9 +762,7 @@ static void drm_test_check_broadcast_rgb_limited_cea_mode(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    8);
-+	priv = drm_kunit_helper_connector_hdmi_init(test);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	drm = &priv->drm;
-@@ -834,9 +829,7 @@ static void drm_test_check_broadcast_rgb_limited_cea_mode_vic_1(struct kunit *te
- 	struct drm_crtc *crtc;
- 	int ret;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    8);
-+	priv = drm_kunit_helper_connector_hdmi_init(test);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	drm = &priv->drm;
-@@ -893,6 +886,7 @@ static void drm_test_check_broadcast_rgb_limited_cea_mode_vic_1(struct kunit *te
+ /*
+  * Test that the registration of a connector with a valid, at max
+- * length, product name succeeds, and is stored padded without any
+- * trailing \0.
++ * length, product name succeeds.
   */
- static void drm_test_check_broadcast_rgb_cea_mode_yuv420(struct kunit *test)
+ static void drm_test_connector_hdmi_init_product_length_exact(struct kunit *test)
  {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	enum drm_hdmi_broadcast_rgb broadcast_rgb;
- 	struct drm_modeset_acquire_ctx ctx;
-@@ -905,12 +899,11 @@ static void drm_test_check_broadcast_rgb_cea_mode_yuv420(struct kunit *test)
+ 	struct drm_connector_init_priv *priv = test->priv;
+-	const unsigned char expected_product[DRM_CONNECTOR_HDMI_PRODUCT_LEN] = {
+-		'P', 'r', 'o', 'd', 'u', 'c', 't',
+-		'P', 'r', 'o', 'd', 'u', 'c', 't',
+-		'P', 'r',
+-	};
  	int ret;
  
- 	broadcast_rgb = *(enum drm_hdmi_broadcast_rgb *)test->param_value;
-+	hdmi_funcs.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420);
- 
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420),
--				8,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -994,6 +987,7 @@ KUNIT_ARRAY_PARAM(check_broadcast_rgb_cea_mode_yuv420,
-  */
- static void drm_test_check_output_bpc_crtc_mode_changed(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_connector_state *old_conn_state;
-@@ -1006,10 +1000,9 @@ static void drm_test_check_output_bpc_crtc_mode_changed(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 10;
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				10,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_dc_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -1076,6 +1069,7 @@ static void drm_test_check_output_bpc_crtc_mode_changed(struct kunit *test)
-  */
- static void drm_test_check_output_bpc_crtc_mode_not_changed(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_connector_state *old_conn_state;
-@@ -1088,10 +1082,9 @@ static void drm_test_check_output_bpc_crtc_mode_not_changed(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 10;
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				10,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_dc_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -1155,6 +1148,7 @@ static void drm_test_check_output_bpc_crtc_mode_not_changed(struct kunit *test)
-  */
- static void drm_test_check_output_bpc_dvi(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_connector_state *conn_state;
-@@ -1165,12 +1159,12 @@ static void drm_test_check_output_bpc_dvi(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444);
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444),
--				12,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_dvi_1080p);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -1223,8 +1217,6 @@ static void drm_test_check_tmds_char_rate_rgb_8bpc(struct kunit *test)
- 	int ret;
- 
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				8,
- 				&dummy_connector_hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
-@@ -1268,6 +1260,7 @@ static void drm_test_check_tmds_char_rate_rgb_8bpc(struct kunit *test)
-  */
- static void drm_test_check_tmds_char_rate_rgb_10bpc(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_connector_state *conn_state;
-@@ -1277,10 +1270,9 @@ static void drm_test_check_tmds_char_rate_rgb_10bpc(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 10;
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				10,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_dc_max_340mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -1323,6 +1315,7 @@ static void drm_test_check_tmds_char_rate_rgb_10bpc(struct kunit *test)
-  */
- static void drm_test_check_tmds_char_rate_rgb_12bpc(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_connector_state *conn_state;
-@@ -1332,10 +1325,9 @@ static void drm_test_check_tmds_char_rate_rgb_12bpc(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 12;
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				12,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_dc_max_340mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -1391,9 +1383,7 @@ static void drm_test_check_hdmi_funcs_reject_rate(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    8);
-+	priv = drm_kunit_helper_connector_hdmi_init(test);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	drm = &priv->drm;
-@@ -1448,6 +1438,7 @@ static void drm_test_check_hdmi_funcs_reject_rate(struct kunit *test)
-  */
- static void drm_test_check_max_tmds_rate_bpc_fallback_rgb(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_connector_state *conn_state;
-@@ -1459,10 +1450,9 @@ static void drm_test_check_max_tmds_rate_bpc_fallback_rgb(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 12;
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				12,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_dc_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -1522,6 +1512,7 @@ static void drm_test_check_max_tmds_rate_bpc_fallback_rgb(struct kunit *test)
-  */
- static void drm_test_check_max_tmds_rate_bpc_fallback_yuv420(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_connector_state *conn_state;
-@@ -1533,11 +1524,11 @@ static void drm_test_check_max_tmds_rate_bpc_fallback_yuv420(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420);
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420),
--				12,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -1598,6 +1589,7 @@ static void drm_test_check_max_tmds_rate_bpc_fallback_yuv420(struct kunit *test)
-  */
- static void drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv422(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_connector_state *conn_state;
-@@ -1609,12 +1601,12 @@ static void drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv422(struct kunit
- 	struct drm_crtc *crtc;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444);
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444),
--				12,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_dc_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -1679,6 +1671,7 @@ static void drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv422(struct kunit
-  */
- static void drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv420(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_connector_state *conn_state;
-@@ -1690,11 +1683,11 @@ static void drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv420(struct kunit
- 	struct drm_crtc *crtc;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420);
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420),
--				12,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -1750,6 +1743,7 @@ static void drm_test_check_max_tmds_rate_bpc_fallback_ignore_yuv420(struct kunit
-  */
- static void drm_test_check_driver_unsupported_fallback_yuv420(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_connector_state *conn_state;
-@@ -1762,10 +1756,9 @@ static void drm_test_check_driver_unsupported_fallback_yuv420(struct kunit *test
- 	struct drm_crtc *crtc;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 12;
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				12,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -1836,6 +1829,7 @@ static void drm_test_check_driver_unsupported_fallback_yuv420(struct kunit *test
-  */
- static void drm_test_check_output_bpc_format_vic_1(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_connector_state *conn_state;
-@@ -1847,12 +1841,12 @@ static void drm_test_check_output_bpc_format_vic_1(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444);
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444),
--				12,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_dc_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -1907,6 +1901,7 @@ static void drm_test_check_output_bpc_format_vic_1(struct kunit *test)
-  */
- static void drm_test_check_output_bpc_format_driver_rgb_only(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_connector_state *conn_state;
-@@ -1918,10 +1913,9 @@ static void drm_test_check_output_bpc_format_driver_rgb_only(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 12;
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				12,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_dc_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -1980,6 +1974,7 @@ static void drm_test_check_output_bpc_format_driver_rgb_only(struct kunit *test)
-  */
- static void drm_test_check_output_bpc_format_display_rgb_only(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_connector_state *conn_state;
-@@ -1991,12 +1986,12 @@ static void drm_test_check_output_bpc_format_display_rgb_only(struct kunit *test
- 	struct drm_crtc *crtc;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444);
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444),
--				12,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -2068,8 +2063,6 @@ static void drm_test_check_output_bpc_format_driver_8bpc_only(struct kunit *test
- 	int ret;
- 
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				8,
- 				&dummy_connector_hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_dc_max_340mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
-@@ -2122,6 +2115,7 @@ static void drm_test_check_output_bpc_format_driver_8bpc_only(struct kunit *test
-  */
- static void drm_test_check_output_bpc_format_display_8bpc_only(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_connector_state *conn_state;
-@@ -2133,12 +2127,12 @@ static void drm_test_check_output_bpc_format_display_8bpc_only(struct kunit *tes
- 	struct drm_crtc *crtc;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444);
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444),
--				12,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_max_340mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -2197,9 +2191,7 @@ static void drm_test_check_disable_connector(struct kunit *test)
- 	struct drm_crtc *crtc;
- 	int ret;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    8);
-+	priv = drm_kunit_helper_connector_hdmi_init(test);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	drm_modeset_acquire_init(&ctx, 0);
-@@ -2266,6 +2258,7 @@ struct color_format_test_param {
-  */
- static void drm_test_check_hdmi_color_format(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	const struct color_format_test_param *param = test->param_value;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_connector_state *conn_state;
-@@ -2276,13 +2269,13 @@ static void drm_test_check_hdmi_color_format(struct kunit *test)
- 	struct drm_display_mode *preferred;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444);
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444),
--				12,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -2374,6 +2367,7 @@ KUNIT_ARRAY_PARAM_DESC(check_hdmi_color_format, hdmi_color_format_params, desc);
-  */
- static void drm_test_check_hdmi_color_format_420_only(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	const struct color_format_test_param *param = test->param_value;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_connector_state *conn_state;
-@@ -2383,13 +2377,13 @@ static void drm_test_check_hdmi_color_format_420_only(struct kunit *test)
- 	struct drm_display_mode *dank;
- 	int ret;
- 
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444);
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420) |
--				BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444),
--				12,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -2517,9 +2511,7 @@ static void drm_test_check_broadcast_rgb_value(struct kunit *test)
- 	struct drm_connector_state *conn_state;
- 	struct drm_connector *conn;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    8);
-+	priv = drm_kunit_helper_connector_hdmi_init(test);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	conn = &priv->connector;
-@@ -2539,9 +2531,7 @@ static void drm_test_check_bpc_8_value(struct kunit *test)
- 	struct drm_connector_state *conn_state;
- 	struct drm_connector *conn;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    8);
-+	priv = drm_kunit_helper_connector_hdmi_init(test);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	conn = &priv->connector;
-@@ -2559,13 +2549,15 @@ static void drm_test_check_bpc_8_value(struct kunit *test)
-  */
- static void drm_test_check_bpc_10_value(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_connector_state *conn_state;
- 	struct drm_connector *conn;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    10);
-+	hdmi_funcs.max_bpc = 10;
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&hdmi_funcs,
-+				test_edid_hdmi_1080p_rgb_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	conn = &priv->connector;
-@@ -2583,13 +2575,15 @@ static void drm_test_check_bpc_10_value(struct kunit *test)
-  */
- static void drm_test_check_bpc_12_value(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_connector_state *conn_state;
- 	struct drm_connector *conn;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    12);
-+	hdmi_funcs.max_bpc = 12;
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&hdmi_funcs,
-+				test_edid_hdmi_1080p_rgb_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	conn = &priv->connector;
-@@ -2605,15 +2599,17 @@ static void drm_test_check_bpc_12_value(struct kunit *test)
-  */
- static void drm_test_check_format_value(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_connector_state *conn_state;
- 	struct drm_connector *conn;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444),
--						    8);
-+	hdmi_funcs.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444);
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&hdmi_funcs,
-+				test_edid_hdmi_1080p_rgb_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	conn = &priv->connector;
-@@ -2627,15 +2623,18 @@ static void drm_test_check_format_value(struct kunit *test)
-  */
- static void drm_test_check_tmds_char_value(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_connector_state *conn_state;
- 	struct drm_connector *conn;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444),
--						    12);
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
-+				       BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444);
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&hdmi_funcs,
-+				test_edid_hdmi_1080p_rgb_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	conn = &priv->connector;
-@@ -2669,9 +2668,7 @@ static void drm_test_check_mode_valid(struct kunit *test)
- 	struct drm_connector *conn;
- 	struct drm_display_mode *preferred;
- 
--	priv = drm_kunit_helper_connector_hdmi_init(test,
--						    BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--						    8);
-+	priv = drm_kunit_helper_connector_hdmi_init(test);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
- 	conn = &priv->connector;
-@@ -2694,8 +2691,6 @@ static void drm_test_check_mode_valid_reject_rate(struct kunit *test)
- 	struct drm_display_mode *preferred;
- 
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--					BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--					8,
- 					&reject_100mhz_connector_hdmi_funcs,
- 					test_edid_hdmi_1080p_rgb_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
-@@ -2726,8 +2721,6 @@ static void drm_test_check_mode_valid_reject(struct kunit *test)
- 	int ret;
- 
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--					BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--					8,
- 					&reject_connector_hdmi_funcs,
- 					no_edid);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
-@@ -2756,8 +2749,6 @@ static void drm_test_check_mode_valid_reject_max_clock(struct kunit *test)
- 	struct drm_display_mode *preferred;
- 
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				8,
- 				&dummy_connector_hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_max_100mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
-@@ -2779,15 +2770,15 @@ static void drm_test_check_mode_valid_reject_max_clock(struct kunit *test)
-  */
- static void drm_test_check_mode_valid_yuv420_only_max_clock(struct kunit *test)
- {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_display_mode *dank;
- 	struct drm_connector *conn;
- 
-+	hdmi_funcs.supported_formats = BIT(HDMI_COLORSPACE_RGB) |
-+				       BIT(HDMI_COLORSPACE_YUV420);
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(HDMI_COLORSPACE_RGB) |
--				BIT(HDMI_COLORSPACE_YUV420),
--				8,
--				&dummy_connector_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -2819,8 +2810,6 @@ drm_test_check_mode_valid_reject_yuv420_only_connector(struct kunit *test)
- 	struct drm_connector *conn;
- 
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(HDMI_COLORSPACE_RGB),
--				8,
- 				&dummy_connector_hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
-@@ -2845,8 +2834,6 @@ drm_test_check_mode_valid_accept_yuv420_also_connector_rgb(struct kunit *test)
- 	struct drm_connector *conn;
- 
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(HDMI_COLORSPACE_RGB),
--				8,
- 				&dummy_connector_hdmi_funcs,
- 				test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
-@@ -2895,8 +2882,6 @@ static void drm_test_check_infoframes(struct kunit *test)
- 	int ret;
- 
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				8,
- 				&dummy_connector_hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
-@@ -2961,6 +2946,11 @@ static int reject_infoframe_write_infoframe(struct drm_connector *connector,
+ 	priv->hdmi_funcs = dummy_hdmi_funcs;
+@@ -815,10 +802,6 @@ static void drm_test_connector_hdmi_init_product_length_exact(struct kunit *test
+ 				       DRM_MODE_CONNECTOR_HDMIA,
+ 				       &priv->ddc);
+ 	KUNIT_EXPECT_EQ(test, ret, 0);
+-	KUNIT_EXPECT_MEMEQ(test,
+-			   priv->connector.hdmi.product,
+-			   expected_product,
+-			   sizeof(priv->connector.hdmi.product));
  }
  
- static const struct drm_connector_hdmi_funcs reject_avi_infoframe_hdmi_funcs = {
-+	.vendor = "Vendor",
-+	.product = "Product",
-+	.supported_hdmi_ver = HDMI_VERSION_1_4,
-+	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
-+	.max_bpc = 8,
- 	.avi = {
- 		.clear_infoframe = accept_infoframe_clear_infoframe,
- 		.write_infoframe = reject_infoframe_write_infoframe,
-@@ -2989,8 +2979,6 @@ static void drm_test_check_reject_avi_infoframe(struct kunit *test)
- 	int ret;
+ /*
+@@ -846,14 +829,11 @@ static void drm_test_connector_hdmi_init_product_length_too_long(struct kunit *t
  
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				8,
- 				&reject_avi_infoframe_hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
-@@ -3051,6 +3039,11 @@ static void drm_test_check_reject_avi_infoframe(struct kunit *test)
- }
- 
- static const struct drm_connector_hdmi_funcs reject_hdr_infoframe_hdmi_funcs = {
-+	.vendor = "Vendor",
-+	.product = "Product",
-+	.supported_hdmi_ver = HDMI_VERSION_1_4,
-+	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
-+	.max_bpc = 8,
- 	.avi = {
- 		.clear_infoframe = accept_infoframe_clear_infoframe,
- 		.write_infoframe = accept_infoframe_write_infoframe,
-@@ -3084,8 +3077,6 @@ static void drm_test_check_reject_hdr_infoframe_bpc_8(struct kunit *test)
- 	int ret;
- 
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				8,
- 				&reject_hdr_infoframe_hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_max_200mhz_hdr);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
-@@ -3173,6 +3164,7 @@ static void drm_test_check_reject_hdr_infoframe_bpc_8(struct kunit *test)
+ /*
+  * Test that the registration of a connector with a vendor name smaller
+- * than the maximum length succeeds, and is stored padded with zeros.
++ * than the maximum length succeeds.
   */
- static void drm_test_check_reject_hdr_infoframe_bpc_10(struct kunit *test)
+ static void drm_test_connector_hdmi_init_vendor_valid(struct kunit *test)
  {
-+	struct drm_connector_hdmi_funcs hdmi_funcs = reject_hdr_infoframe_hdmi_funcs;
- 	struct drm_atomic_helper_connector_hdmi_priv *priv;
- 	struct drm_modeset_acquire_ctx ctx;
- 	struct drm_atomic_commit *state;
-@@ -3188,10 +3180,9 @@ static void drm_test_check_reject_hdr_infoframe_bpc_10(struct kunit *test)
- 	bool replaced;
+ 	struct drm_connector_init_priv *priv = test->priv;
+-	const char expected_vendor[DRM_CONNECTOR_HDMI_VENDOR_LEN] = {
+-		'V', 'e', 'n', 'd',
+-	};
  	int ret;
  
-+	hdmi_funcs.max_bpc = 10;
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				10,
--				&reject_hdr_infoframe_hdmi_funcs,
-+				&hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_max_200mhz_hdr);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
- 
-@@ -3281,6 +3272,11 @@ static void drm_test_check_reject_hdr_infoframe_bpc_10(struct kunit *test)
+ 	priv->hdmi_funcs = dummy_hdmi_funcs;
+@@ -868,24 +848,15 @@ static void drm_test_connector_hdmi_init_vendor_valid(struct kunit *test)
+ 				       DRM_MODE_CONNECTOR_HDMIA,
+ 				       &priv->ddc);
+ 	KUNIT_EXPECT_EQ(test, ret, 0);
+-	KUNIT_EXPECT_MEMEQ(test,
+-			   priv->connector.hdmi.vendor,
+-			   expected_vendor,
+-			   sizeof(priv->connector.hdmi.vendor));
  }
  
- static const struct drm_connector_hdmi_funcs reject_audio_infoframe_hdmi_funcs = {
-+	.vendor = "Vendor",
-+	.product = "Product",
-+	.supported_hdmi_ver = HDMI_VERSION_1_4,
-+	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
-+	.max_bpc = 8,
- 	.avi = {
- 		.clear_infoframe = accept_infoframe_clear_infoframe,
- 		.write_infoframe = accept_infoframe_write_infoframe,
-@@ -3315,8 +3311,6 @@ static void drm_test_check_reject_audio_infoframe(struct kunit *test)
+ /*
+  * Test that the registration of a connector with a vendor name at the
+- * maximum length succeeds, and is stored padded without the trailing
+- * zero.
++ * maximum length succeeds.
+  */
+ static void drm_test_connector_hdmi_init_vendor_length_exact(struct kunit *test)
+ {
+ 	struct drm_connector_init_priv *priv = test->priv;
+-	const char expected_vendor[DRM_CONNECTOR_HDMI_VENDOR_LEN] = {
+-		'V', 'e', 'n', 'd', 'o', 'r',
+-		'V', 'e',
+-	};
  	int ret;
  
- 	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
--				BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
--				8,
- 				&reject_audio_infoframe_hdmi_funcs,
- 				test_edid_hdmi_1080p_rgb_max_200mhz);
- 	KUNIT_ASSERT_NOT_NULL(test, priv);
+ 	priv->hdmi_funcs = dummy_hdmi_funcs;
+@@ -900,10 +871,6 @@ static void drm_test_connector_hdmi_init_vendor_length_exact(struct kunit *test)
+ 				       DRM_MODE_CONNECTOR_HDMIA,
+ 				       &priv->ddc);
+ 	KUNIT_EXPECT_EQ(test, ret, 0);
+-	KUNIT_EXPECT_MEMEQ(test,
+-			   priv->connector.hdmi.vendor,
+-			   expected_vendor,
+-			   sizeof(priv->connector.hdmi.vendor));
+ }
+ 
+ /*
+diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
+index 11cf4e886a7c..62a10cdd8f1e 100644
+--- a/include/drm/drm_connector.h
++++ b/include/drm/drm_connector.h
+@@ -1485,11 +1485,13 @@ struct drm_connector_infoframe_funcs {
+  * and controller capabilities
+  */
+ struct drm_connector_hdmi_funcs {
++#define DRM_CONNECTOR_HDMI_VENDOR_LEN	8
+ 	/**
+ 	 * @vendor: HDMI Controller Vendor name.
+ 	 */
+ 	const char *vendor;
+ 
++#define DRM_CONNECTOR_HDMI_PRODUCT_LEN	16
+ 	/**
+ 	 * @product: HDMI Controller Product name
+ 	 */
+@@ -2178,18 +2180,6 @@ struct drm_connector_hdmi_audio {
+  * struct drm_connector_hdmi - DRM Connector HDMI-related structure
+  */
+ struct drm_connector_hdmi {
+-#define DRM_CONNECTOR_HDMI_VENDOR_LEN	8
+-	/**
+-	 * @vendor: HDMI Controller Vendor Name
+-	 */
+-	unsigned char vendor[DRM_CONNECTOR_HDMI_VENDOR_LEN] __nonstring;
+-
+-#define DRM_CONNECTOR_HDMI_PRODUCT_LEN	16
+-	/**
+-	 * @product: HDMI Controller Product Name
+-	 */
+-	unsigned char product[DRM_CONNECTOR_HDMI_PRODUCT_LEN] __nonstring;
+-
+ 	/**
+ 	 * @supported_formats: Bitmask of @drm_output_color_format
+ 	 * supported by the controller.
 
 -- 
 2.56.0

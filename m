@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225314;
-	b=WcsK57I8+B7vEoJChpzo8Z8xi9xV21C8KlZeSyifZ1yeeoy6D4mxUdB/58K7Ca5sBDK0
-	 xvT848CFcualrFs+xEIeQlYVIydOsK24D8Le4N2RJwXhvdqMkGJXGE9+Z013o+R7My+pC
-	 HMEFKz14vW1psgGzINPdR31CPt9tZir4Whsa/zcgLDbfJZS+mZleVcvD+Z/KdEVrYfdcx
-	 hEu5TuAfOs2yx7KBktSMGq9phP2MsED32gSE04z4R9EAGLngEZW4znlDA+mojeZ/bCk9d
-	 A4gYb9FmkkhqI0B4YO5xJro9robqX/tS0eCRpApjfV0fF5XUc1wGGqurXcxX78vQAQg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225314;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796225771;
+	b=BmmUgFIQIx8fQd2xkoZa6LO90+P4q3U9ZDdYE9lhVkNvBRpvjE3ouMBEmqz8iYh6myx2
+	 3NdPHXeFUklyZm4/S9AObtUiTkiJfGY6VXK6fXtuYWPA4V9ILpi50Rig/FGDe5HlzP+4C
+	 fHWNqkCNPfvfiyJq0xdmDDh3zcHcmLfM5/883/J+56a3k5+hQLpM0NmqLkoHDBgHXfavr
+	 +YOK0/9IRL2yrLKLogNzuKle/wg3bTPDStHkk9NGVKcRzbzMrJ7F/uZbORh/tmsLinWC2
+	 gNv0ZqJMwQvuPeEaawSMk0n+KGG7330YPv1kFJwEIm+qM7NMof3A6b4WyNjiELNWUJw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225771;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=s5DLokuxr9ruNQnfDH6SPw9BRK484IltPjqThIN6r1o=;
-	b=W5V7p+TX29vtJod585epRlT5xNQLlQLu0nd1GsYjYxIn51hNJ9B72Og8NjmtHJUZgVkJ
-	 cuuf+yOS0PyoDSUL3sK7IeE13aKhwk22/WIRrcXGuRVyjyRduiEvS7zkln5vY4qHZjBo5
-	 +LZK6JlCn1Kf3aZJUkkygFwpLAaTVMYeFeXB/nAY3MKxHki4bpo28tF/gkg/BKpNcBOlZ
-	 SnLhWVd3UV7Q6lYhPSKpipQueppiPJLP2bCPUbHP8xedg1DcPEYKOaM8Snmu6dkgKQ3AR
-	 sUImDIBLaWJ05RkiDJHp9FrkCriYf/BfTP1l4INjLNPUYHA1SA/pYk5QIj2y7GXgoFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=mF9ZNXXw5A6+ZrDfX9V2jbMGN+xZB+V2IY+MN7ZMCEk=;
+	b=cm8NzP0itg24bDzKCmv7YVzg7o4Lgs9TLxhBc8CXqQe2t7jmarKTpvjZCrmrZgOmyGo1
+	 G+Arf2mxMg93HWqF2CghCrlwFnDUPsk8YHEHYF+Fps149E4pzqLcucbSjw0qz2kbsWdFp
+	 TtxXdBYjM85ORoN0Uv1gbvXJYBMvqzBfxP6wUYEj5VhMgw1pcE/6NW33ae5so6GoAxmOX
+	 +HBufhtIvmqYZJ/OE1Mf6VwZP0hdT9UUjxCLkJ8RSmc57J01ba3BPQn2UkhV1YJqpyUjK
+	 2s7sN4aByxLNRRqHrNHAia3RA9eFoxJL//TA84E6hpGwdrPq3+rQ/3w6vTDpPP81l2w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r3yLALhz;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ifLSyh+g;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.49
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E95606A325
-	for <linux-fbdev@vger.kernel.org>; Wed,  2 Dec 2026 15:28:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82E95606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF82D606A691
+	for <linux-fbdev@vger.kernel.org>; Wed,  2 Dec 2026 15:36:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF82D606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r3yLALhz
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so121014115e9.1
-        for <linux-fbdev@vger.kernel.org>; Wed, 02 Dec 2026 07:28:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ifLSyh+g
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-86288992de5so9472153a34.1
+        for <linux-fbdev@vger.kernel.org>; Wed, 02 Dec 2026 07:36:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796225770; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EITLR/V9dfY/n691ManYoLa9eqbOSzmyzk1OQCqAzhN8Yw63jFfzrLLHQ3uMG3Oy1H
+         fZWg1p8YWmM8ldWIFlENpaqCfK/09H9eHXLUuJF5HdXVkxRGL/lMTeUiyVtSu3CoSBWa
+         Mt/1zn/Rs/d45GUNojqxDMDQlXf91jttBt3noGhGCh2YPCTfOBcDyq5zsXrPAhTWuFRL
+         2tD35MaoSxNLzyON2r+cFRU1vCgUxVj36bZmHu77B+GqcenUvGmq6HSuFppP9DEyyZz4
+         xob/SJ0BPNqFGIJJP9/d0hur/eXHMFjf/3mlDu2NT4ZXULvfDgRbbKRjdJNmiZ4ByJnQ
+         yPAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=mF9ZNXXw5A6+ZrDfX9V2jbMGN+xZB+V2IY+MN7ZMCEk=;
+        fh=SnDhMJNAV+2zMQt8qaLmpdyU02O1YdiqYrwKlO2Bgd4=;
+        b=VkLep+2FsMH2CuWAPv0QRBHWj9le1DxykLy1ideubFS0UuUxNFZT//2B1oEBglvKSH
+         t7mY7qI5Xmi9dTXyXnh+EMHEfkOTQK4VUhciTgi298VY1Abfys7D52monqoUPv+9vShw
+         k/AaytrdGWNDuoHtiJi1JkEBgL5P+y18wex2wLzZcRxxNZuX9+tGzfQwY5gVAYoRa4ZC
+         YqR1gnws7fHBqy5VmiiZhUVLLVuNRmRHqFxYVuakwADh+vqQ4Kk6RN2R+jGrCJ6BWtJQ
+         l2pxMEy7noLObxn7iKkMNlq54+XlFdk5PYP7L95S/oNNmUvkrJ8DEzPsjP5ZpoWXrX2w
+         eWnw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796225313; x=1796830113; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796225770; x=1796830570; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=s5DLokuxr9ruNQnfDH6SPw9BRK484IltPjqThIN6r1o=;
-        b=r3yLALhzzPEUXT9ZKzU8A9CRU4CCtH+DLMC28TRJqEs4NtPNySl9COhNUNf0jG9/VG
-         KFsTj4ajJDaxgzLUtpiy5IqD0M4agVFSSkEDk12u62ZcXXNMegP8YOluLx/9gLpecWK4
-         YvB5SByOZ9tmyGjDW2h9BkUM4vDM+x+C/IiQ/8/TKYWKlbn/h2XMpbdaLvfQcQBy2NdG
-         i5JJNmJecHYiwYD1MPJkueMZDjOp1+ZJYyFCBqfb20F8PegyqD6Lorg9EHhw+KFJoPjt
-         QE5z7c3nLattmOccM/1qaB0/ilHck/2p5+t9RYnHBj6DMwZaDTZ8IQOfWJlBunQfX8Qq
-         7XnA==
+        bh=mF9ZNXXw5A6+ZrDfX9V2jbMGN+xZB+V2IY+MN7ZMCEk=;
+        b=ifLSyh+g8mRG6ZixceOX3sT+XY986KiXmCiFvmjn0xitOH4JkEa34S6uOczV6/CeyS
+         8KrQRTOdCZX7uM0shBhwZCgrGttaBOyAm8wF7aJ5KjsJ3DhikY9XlqHZh1YBnbymn/ED
+         Yq5HjT7s80RlEaNFsuF54xcIsG9XvmLxURF9Vd9QAYiP8jXBoL16rYdANu92YSpPZQt9
+         Y/JFfRN2w7WFGp1vdYTdCL/c55r5ZRgC6qfV41TVW56M5RaCIsSOfbSIchrRMypDAgnG
+         rhCVkI8lg0P5VbXRi6N++BfjW9ZqrsU/t9626G4QQjfZBNaqYGAT0Lfag27Qwgi2Ne6y
+         7CYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796225313; x=1796830113;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796225770; x=1796830570;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=s5DLokuxr9ruNQnfDH6SPw9BRK484IltPjqThIN6r1o=;
-        b=Qb3zYpbWLY9rNbH0/G5GMWVYSmrdEtnk3d5/u5JC+xF6KJEoNE04X6NU232F1sqa/c
-         XI9DR5Ud7rj+WUvLCiC7G7QSpqLk201Nnp0aPXWrZy5h9USu5UBN/VNWPcjRQcil5MhR
-         KrFr2Oh9ra8QyibQOs14zdSpJ4ndMfqeDEIvPxSv4MpuRSAwAargUa47Jgz2m8VE9mAx
-         Rk7e3MuXh9M05ZZIdXZbQhGuOt6aUG6WNsRmGKJKdTtXmAeyJZYjxf8BGvIaCOESiY6Q
-         5bZIAjEFW84oc+a26k1pRDHcGS7HPL2UDGRWOpTfC/eQUL5VjXmr63kT3sVI7dVZ5/hG
-         y7dA==
-X-Forwarded-Encrypted: i=1; AL+hErHJoNeFZ9KZTWQuNEEm4TQNqkFZ7thdAwmQRxn1wGyu0d0O7X3XQJ1YCbuXKBpJ0UOT+v6YTgo3me86ag==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+wsBVVk2MhbR1npsZ8xQT/2VSgSufH8kzcGGUKULsG/xYJOlmH
-	1MDbWFZxcqorC+ofkA2BeH0jT0bf+ux9pFSbEuyTCt9ndu6HiQO2q7dh1Fa7FnZAD6p4MYMv
-X-Gm-Gg: AZFdTZfF+sNVwNnoSA/iVqHyhw8Tos8hjQBgnN5h2LoT8Z11dt3m+zQPtbi1kY0f5vD
-	OsfTv2wfqygX2KNPXr1yGGm+VHQIzHEMPz+DdLUm1p7bIxdDtlzNXIw+eBhWHsUd3ACvc09y2o2
-	Kksmf8x6Ge/s2YbRJUYksjB+GBeaW2liGuYaSOAYYIDtxs6kt2QxOCNIF91WO5n8k9GTOIbBwyT
-	RKhSB/ZJU9JjUTCEueOgIfdAvNXDwHIexLIFCLgJyvID8yhmFNs1+KQViEjNxWchFrrlyEA3Vk9
-	we4kk3n/liICglCzTrPb3SFlWfVEQ/Ma/rKmINEwJuR3uLoJau11guuPn9kVSo2wrwrb7WHaypK
-	5Ys0yf68+Zvp5XSFnUcGizCrfN4RwdIIDg1xp560Uj8umxTQGoKoCuHwmAiIV+g5JYVI225e5vE
-	YolcysgO3CXxk9+ApdALlhYrIzQFlXUzpDVUuJY2LGDO0qZm81/D+X3DpK9g1Nog9zcqUY7LHki
-	4EUNnF2c4gbH0zRV4eQf0TfHq/V8Bo1dSvOv+pxciUyI+SER2KlE89oEWeFZnTtBs7sKk59vGja
-	rP5G3pqW+pBTSlo75v/od6DVexjpijnod7bmimjMtFcgHVqtsHJzNXnhvI015V+1pZUQNiLRWLX
-	15n0OCLg9iqnUJaqA/auacbRJ8+eNjANIdl41zcVKKEYDEmANZJyVriUA6keJiH19+RgffbCQ1m
-	+35siKNsG6W8c=
-X-Received: by 2002:a05:600c:674b:b0:4b2:61e5:b2f4 with SMTP id 5b1f17b1804b1-4bb8880f25cmr744674495e9.11.1796225312806;
-        Wed, 02 Dec 2026 07:28:32 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbbaeb1e4csm388964355e9.13.2026.12.02.07.28.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:28:32 -0800 (PST)
-Date: Wed, 2 Dec 2026 18:28:28 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
-Cc: sudip.mukherjee@gmail.com, teddy.wang@siliconmotion.com,
-	gregkh@linuxfoundation.org, linux-fbdev@vger.kernel.org,
-	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v1] staging: sm750fb: add hardware-accelerated color
- imageblit support
-Message-ID: <axA5HMGKTQ-xIi7z@stanley.mountain>
-References: <20261202145543.121935-1-himanshu.bakshi478@gmail.com>
- <axAzp_ANsU0bbCqv@stanley.mountain>
- <CAGLmz9L4JCvb5chc2kyO2ZWRHQARYRZc7AnyL_mUzHMiw83zyg@mail.gmail.com>
+        bh=mF9ZNXXw5A6+ZrDfX9V2jbMGN+xZB+V2IY+MN7ZMCEk=;
+        b=mz1HabxKDB9ovL6ZShWDDa4adtFha5DZkCUctWmNntqpNUs2awLFT3Iy1wz74junmK
+         ziMxA17CQqVzZyQnQ+7oHNnGJPC9MyF7KUEeyYBb0r2o3pkZ3Y16TRHMRT14h9JLIfJH
+         1bV/zthczgpUjpqEin6YcftKxgHmjxqJfwBWCYn6UmeBaVDe3iDI92XKucIwvvZv69Qf
+         1o9CoGFlX5AP02T+Ehs5O9QTb6J+BcuqdoPhEN/WqDrDWihvCHCLJlfcjgeNFSP05Njh
+         6ZLi6vrrDBI3tmfCHfnU70sGRFhtcbMMfZ3Y+sOa2BWThaDOIEbNdjIZt2OMcgwkEIGU
+         FPHA==
+X-Forwarded-Encrypted: i=1; AL+hErHPQwU+JMFH/wRT9VNsrd93L63OBU8Zz9Kbn+fVut4Jps0QJjKDDmmZdAGZA4rU7nIJ1vZDFEqLaQNXwQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+N+449OMXmsD4oHnXqdD9BoszOm2tZd61yZDNqtnFuWh3wK8ub
+	iO/XHJQDOTMJM0t+3aZxfqtvbjpqa00PPZVHxO69Ta94zWeo8Qbb/jlvVPstO/FxvpyK60MoPhN
+	NwYNcrFMn1s/qX5FBdXxzGeMn1Oma0+k=
+X-Gm-Gg: AZFdTZeK7Sk+p9o8YQ1G+tUGG8lMcFZWXJDZSIVQ0P4/L+feYnvzzhKc6F6GqyIqlpX
+	44WH/RZ0iJnHWDdWT3lmvBQyf+gGKVqLt2tlx6bvbLUlSYECP9FaSB7+BiS/AbjFKhY4Tk5C/Iv
+	0qSSbVx2ipGX8Gjf7iTx1j4dZIhSfyGbrO2MNGkgXe17a8tKdadm0FO6l+7k/YIPMlXBBt/sYPJ
+	m+5NhsEWWi6uDErxpO/b2cwbH/XD73M9PwvOfbEy3JXUgOd/lrxjPdg3ahzJW1W3GnwmhmvLeDo
+	BDFhDFeqC5hmgA6EWrQ6RKeJ7elvpx6Bck5cFHcdVzhuheN3jaEGjUCz/+atVpdSaBzi217tpZV
+	5jQ4dx9R/GxvZgIz77m1PpUOMa5NOmUGTh7Cy/Q==
+X-Received: by 2002:a05:6830:3491:b0:863:3892:70d3 with SMTP id
+ 46e09a7af769-86338927828mr25585775a34.14.1796225769965; Wed, 02 Dec 2026
+ 07:36:09 -0800 (PST)
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -102,21 +104,34 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAGLmz9L4JCvb5chc2kyO2ZWRHQARYRZc7AnyL_mUzHMiw83zyg@mail.gmail.com>
+References: <20261202145543.121935-1-himanshu.bakshi478@gmail.com>
+ <axAzp_ANsU0bbCqv@stanley.mountain> <CAGLmz9L4JCvb5chc2kyO2ZWRHQARYRZc7AnyL_mUzHMiw83zyg@mail.gmail.com>
+ <axA5HMGKTQ-xIi7z@stanley.mountain>
+In-Reply-To: <axA5HMGKTQ-xIi7z@stanley.mountain>
+From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+Date: Wed, 2 Dec 2026 21:05:58 +0530
+X-Gm-Features: Aa3M54pzHRoYsPCusTA33-EfMr8m-5pHO0Ler2LEjscE8vysUY4uORrmbwz4kOE
+Message-ID: <CAGLmz9+zqiY61xpuft93RzkH23r74U7-QGYjkzR-3ZKZyMGeag@mail.gmail.com>
+Subject: Re: [PATCH v1] staging: sm750fb: add hardware-accelerated color
+ imageblit support
+To: Dan Carpenter <error27@gmail.com>
+Cc: sudip.mukherjee@gmail.com, teddy.wang@siliconmotion.com, 
+	gregkh@linuxfoundation.org, linux-fbdev@vger.kernel.org, 
+	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 08:40:06PM +0530, Himanshu Bakshi wrote:
-> Hi Dan,
-> 
-> You are really mistaken. I developed this entire code all on my own.
-> For reference, I took inspiration from aty video driver and I studied
-> Sm750 SiliconMotion documentation.
-> If there is any way that will clarify that I did not take any help
-> from an LLM, please let me know.
+Hi Dan,
 
-Great.  Have you tested this on real hardware?
 
-regards,
-dan carpenter
+On Wed, Dec 2, 2026 at 8:58=E2=80=AFPM Dan Carpenter <error27@gmail.com> wr=
+ote:
+> Great.  Have you tested this on real hardware?
 
+No, I have not tested this on real hardware since I lack it. It is
+compile tested only.
+And the patch doesn't get flagged by checkpatch. Real hardware testing
+is pending for this patch.
+
+Thanks and Regards,
+Himanshu Bakshi

@@ -1,50 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796252365;
-	b=RtPCPVwZaEf+dk7SowqK9/B4PPiobF73fXumCdrqrV9ADZvTPMrJeJ/zXf8usjtf7HUL
-	 vSKvMu9BJew0VC6KbbFSThDxTcZjJaSBKYpP49bF1XyejSpaMi3yNl5PlierQsHw3N5Dn
-	 k8PdTUH0Vj6TKC3u1RkyAb+IdVDOtFQUgxHi4sDNXQvD9Unvmn+Ck3qMqSdVHApkjBsmX
-	 YLBEMIykQj1kPzAxK+QEms6g+l3C6boKAUXAHgrxRwUmLr/2va7FiFLhU2B0Mha0XY24p
-	 7WcYx/I7OnPwptnltnJVhlzTs/+OoUSkks6MkYChdYy8G+RpPKXarCNluHuUMqKpeKg==
+	t=1796294373;
+	b=EV7nlEBmk3blA6IdZct9enhdHqG3RgtOC6i4D2A+ARtdtUh1Vwoq18HBQ/SjTKsfVQam
+	 notoYDwCPoVp630x3d9JjSqxmOSwWB11+bl8yldzxQnTpmj4hQtZ1HTv6todL2F7FPFR1
+	 wymVYt26/y+4HOFKAx+ZlebA3i6uYZVH3T/v3DNLNL1YHMixB2lIZmqfr5qlDAHTJMbFf
+	 IwsLWlqJiBPvEz1jET4xFH9Kv/agP4RWx1qJK0mJp0pymIf3gpmcLoqGKyVu36bp2UvuK
+	 x2pJk40Uqg9PoMtwuT74jfcSSZhjlAY2uUK8DO9m5Q2Og5wI8WQ/DC/C9szJhdC+uoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796252365;
-	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=uZEk0F3W1xs36PeUe+Eg/I+tB2jW5kRot58KtaVO5Pk=;
-	b=foSOnJ47dXZUi4AU7pLqz5YwJA48phrhMvvPPJR3Id+aaneqqssJAdoS5eGItIgYEV7h
-	 lVWDK1a+Nxx6Tpzzzqgfvz4BEfkRBTSJ9pX6bTVtDAU3hP9rjoVe18aPja4o3B20EjvZS
-	 xfRBPJNlkg2wZjj1B6nNkccA3KnQfZtalhUOGJR2zDd12ZWzfO1dyzeUqyG0xm7kNvcB0
-	 nFea/0TBrBdtOGvrc89vR629edqR5JSAaAYllFmXmtLidrOTi+ZC8klfNBRocnol/lBb/
-	 uDGGUbx9VBgcvtX+HHPMnLxTN1CbVQ0+zl+88gQtBo9SFlKLTVGMatc0bPC6x9q2WFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294373;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
+	b=bxSUu6/SkF45ogaCF1CKL5b34AbsTvUaMjJOce8vq5DRfATfHjhKUDJguDE4C8tLXtWM
+	 JZjQ1Mj/1ZKprNaNGKljRxTMAIBXziyguskxkP8Th7z87JiOhWW8RAolfcVkV0NiOUN6y
+	 fp8Z3uLHLPQQI/rPoiDzKEdNK/IKSguXC0ZaLG3tIsK/prHurv5o+f1NTpgRmZ0MADvfr
+	 SVOjZ3iuFg/kkO8xd/THyVt+1yGQKrU65YIVbU1C092ftVVBGvLmyL+6af5jEBzGaFogj
+	 cuobQMH+tp0fJjfnVpch0ALMrRT2O21SzfI0eqUwdTqSfxSACRWB7bGsfdi0ufFR8gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=LYNHAnqa;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UPdCmt8q;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B4F606A32C;
-	Wed,  2 Dec 2026 22:59:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80B4F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D659606A683
+	for <linux-fbdev@vger.kernel.org>; Thu,  3 Dec 2026 10:39:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D659606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=LYNHAnqa
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=uZEk0F3W1xs36PeUe+Eg/I+tB2jW5kRot58KtaVO5Pk=; t=1796252365; x=1797461965; 
-	b=LYNHAnqadbOqNYb9nu28PfQLsrAkiai1gUuC01WGlkW4BENOQZBPRvAhsIpWPAZEzOXBmMPQx+N
-	8KAUwxith+sdbWwJQU8r/eGagleu+kVMfEWJ7TWxYZoeeYoZnxbQUzniskZLOxUxNxT/wbbzwdOCQ
-	rsWVu7AbMLkI/Tu6GqwvtjZmFTRbwRXL1rDlIEsj3ZkLl4dpGoXWMezFkna5viz7ds55LsVkWF5hl
-	LVL0ai3nqf6KOl+xPzNe6Jse5VEWoSDObz+35Yb8hX+B3DZOAV9m1UiytsABrVzcyYj0UPXxlQ3J2
-	eIe+F12/hk3fhUWxHhThO5hj2gG0qnai5Wyg==;
-From: Andreas Kemnade <andreas@kemnade.info>
-Date: Wed, 02 Dec 2026 23:57:38 +0100
-Subject: [PATCH v2 3/4] ARM: dts: imx: Add backlight for Kobo Clara 2e
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UPdCmt8q
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso75555835e9.0
+        for <linux-fbdev@vger.kernel.org>; Thu, 03 Dec 2026 02:39:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796294372; x=1796899172; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
+        b=UPdCmt8qWTlXQxga3nL946HenpdpJCnMFhxOfDrG57FygItaEMHh+YWoJRp2n5c+NC
+         pEl3ZpPBpCoec3wBBkF3cVxrmD4YYX9WMeOm8TwAxRszJnN+S4cFgSLVKPh2dsjNasVm
+         zjL624ea6/LuoUB/Po12kZgmoFXpzZN4vDUP9KQa4gteC41hV6HY4si4bha7GsMT5M8s
+         5lu5F2/hW2jfAo8D9f5aRJMNYMDt+XNxcviVwDlJNpTg7+V3rW1QRlXJIGrapjVZn6Gp
+         EfhEGJ2BW9we1jTFvlN3CiQMIEJnuzLbVTGbEtpzJNxzys3ZFiQlycCg/z9grX0FHtyS
+         u9zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796294372; x=1796899172;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
+        b=vn0oXpKycXETl650zqcVikye+gDtzPg9mvvAjcsi7OE40UGzsUXRXbsLM8laZTwqo7
+         9AWRx1SgZjaexwvvCqAJMXuyUZlxlhvJ+Xc4u40PACmQ1LlBrUr92S8gEvkzDhv741m2
+         fkhgxTsLW5iSdi4z8fSw6o/zi+W3oHeoIuT1GG8lhUhxtovHYDhPsN0gHX5LSoOSmutq
+         hwHmeE+5iJgF0MebGsRbZD/deW9AJZjY6BnwHufv4tqH54n/BWXqTeJnWbJboPngf40i
+         TP11vtaSxA+LlO5ebGRSmbNU4dezQVuPP8uPNn6jXf+BO3M8AjYvTRr8G/nAezLOieu4
+         Z+8g==
+X-Forwarded-Encrypted: i=1; AL+hErHwiTsa7IHs6VX61o9urxlPin4FYNb5N7KV3JtocnYyf9ySIquzfyY3PM8rRr2p7b1Ke0ktR23qAGK39Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9YREeZFpjLy/BJtXnwipuX0QcJBKmvBCgwOqWNKlStCao/8pO/
+	wW+ZeEsvlwEaU7PQj1nCR0EPKATa7y6sa+R+seD4bUYs1Bnr2sx4Slk7GELFuQUluWw=
+X-Gm-Gg: AZFdTZcuNDC/S9o2glMSdGqqytUW6B/G9yjTcNUX3MEUV4ZrhwXvkSo0xiQknTtmthS
+	8N3A353JzLpSZfUmo86HAgaHVlX37u6oSvi+R9RH6ECAwGbYJlO4mBSDCVSfEyyhpGBfpc5Ei7z
+	g6bT6bfTuGKWvv4YoHiBJcnfjBwDMCWNk786kgQzVA4yxYlXFwFbaGVApfP0MqtmR/VekL9zhB4
+	yFttUPmxQm8lEXn4t32AGhi5Ml8aS1YnTcdJBKiXOxjG0m5SDOzxRJDoLNrCG2v0/+KQLFjmfPw
+	rFZ9iqBInJ5+QPBX/AcQoq4uqfE1eWduAZ9rj7zo+8ida/U79KIutSTCvUT2+nL1NErMuBWoI9O
+	QSDkdMb4C34nZa3+CGGIjuxFEStGgkVX7pl42jxIYRpnKhLCjK01qH/moY7sFFl4sIDYhuYi/lr
+	EKhkrvTSn9I4jTVju++GfWWN8D5Cpvx30MSuV8eJQEmzC3fhBUjtWx3yiXtq/t8sYm4GrE7QUpd
+	0XFNRzvafxdOmHegc7v9Ds8yB0uJ21I+BDVG09zr5CqR3NnExvAdq4hnPaTMZxMD0dU+fGgC9y1
+	jTIej6dA4KeMLodN1hrdKGia3fikpzhINhgOi3shTUMoMGEz9VAeMBzC0S2lf9RQUVeBEHEgg5o
+	+zk3C4k49
+X-Received: by 2002:a05:600c:5246:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bb887fe892mr892634395e9.7.1796294371548;
+        Thu, 03 Dec 2026 02:39:31 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0066657sm52104925e9.11.2026.12.03.02.39.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 02:39:31 -0800 (PST)
+Message-ID: <87f9f71a-97f5-4d3d-8e90-c1ac8f579a74@linaro.org>
+Date: Thu, 3 Dec 2026 11:39:29 +0100
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -54,110 +93,100 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v2 12/20] drm/panel: td043mtea1: Attach DT backlight
+To: "H. Nikolaus Schaller" <hns@goldelico.com>,
+ Linus Walleij <linus.walleij@linaro.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
+ Pavel Machek <pavel@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+ Russell King <linux@armlinux.org.uk>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ Helge Deller <deller@gmx.de>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>, Peter Ujfalusi <peter.ujfalusi@gmail.com>,
+ Jarkko Nikula <jarkko.nikula@bitmer.com>
+Cc: Jessica Zhang <jessica.zhang@oss.qualcomm.com>,
+ linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, linux-sound@vger.kernel.org,
+ linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-pwm@vger.kernel.org, linux-fbdev@vger.kernel.org,
+ letux-kernel@openphoenux.org, kernel@pyra-handheld.com
+References: <cover.1795505160.git.hns@goldelico.com>
+ <163581590b662ebc7a12ccac3cc191b9a3ed4240.1795505160.git.hns@goldelico.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <163581590b662ebc7a12ccac3cc191b9a3ed4240.1795505160.git.hns@goldelico.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-bl-aw99703-upstr-v2-3-cc41570c0404@kemnade.info>
-References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
-In-Reply-To: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
-To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
- Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>
-Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-fbdev@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, 
- Andreas Kemnade <andreas@kemnade.info>
-X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1979; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=J2eTPek+XZSVt5xH6C0Fpkf2b7GTYSl6MLt4R1eLb4U=;
- b=owEBbAKT/ZANAwAKAYRhRfpAKNzxAcsmYgBrEKKGZqxY3k5At79J7hGaHAqrY7SKVQ7Id68Tv
- jU9shG+uEeJAjIEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxCihgAKCRCEYUX6QCjc
- 8TusD/dvyQwgAme5CblzAhICVvOXDcjLXD9TspY4fk/90FuJB3W8H3wDD3hinGQP/ThhRGA8h5O
- 6dZEwessvKcvmr+IIfgmjAmfbFeprHkCyj2bjWRei/JvwcDFg0TF34mikafsFJ7kvdxsDFmjdnp
- PrD2smAwi47W7BMOOoYycQKb99dWIKxtQ19XVEZLHFiOYcbHOrh7xyJJBgeeaWAXQ51YDpTjpgY
- /osFkrb7RoojjWuaJM++AJu19lv+Sgn4NNfb51vMQIk/WSB8kCKqSAHdcBXPonNN5a4qelT4Qyr
- FcLM43XHj2QYdRgPxImirDDIkmBuxJp1dxwJSWBeY/pXkylNWi2ILd6B1dYvPMwykTmKwPEjmmz
- 88eFyh1tB/H9U7iZUJN6lFfLcYU99NMiE6tLTqlgFDC79U3R+BOngIyuZ0+dD5WGDgWc5aLI/S3
- f5Bnm/Z8k2oH8VTc+RkxkfggyXjCusFnijebG07Alqnqp4tYtvVGM+MK/AEEwtxugaNW/GgGrbF
- v80n46QRyVkEE6mD+KdRQBaonxqgdhMobDSD1SIh2z237vdjp8hJUY88HFM7N8kUg4+wdPpFTtq
- 5WnPTBty7wciznVKXjTP/F0rK8XSoUKgSXYlSQ5PjTcYe8Dmzzv2pTRwSPLIfPNdeIAhL9ZE9C4
- k0bc+atJyknGk
-X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
- fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-Describe the backlights for Kobo Clara 2e. The device has two backlights
-with different color temperature.
+On 11/24/26 08:25, H. Nikolaus Schaller wrote:
+> Connect the TPO TD043MTEA1 DRM panel to its backlight described in
+> Device Tree by calling drm_panel_of_backlight() during probe. Without
+> this association, the panel does not control the DT backlight.
+> 
+> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
+> ---
+> 
+> Notes:
+>      Changes against V1:
+>      - Explain the DT backlight lookup performed by drm_panel_of_backlight().
+>        Commit-message review assisted by ChatGPT; code unchanged.
+> 
+>   drivers/gpu/drm/panel/panel-tpo-td043mtea1.c | 4 ++++
+>   1 file changed, 4 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c b/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
+> index b18af526b54c5..cb2fa393591c8 100644
+> --- a/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
+> +++ b/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
+> @@ -450,6 +450,10 @@ static int td043mtea1_probe(struct spi_device *spi)
+>   		return ret;
+>   	}
+>   
+> +	ret = drm_panel_of_backlight(&lcd->panel);
+> +	if (ret)
+> +		return ret;
+> +
+>   	ret = sysfs_create_group(&spi->dev.kobj, &td043mtea1_attr_group);
+>   	if (ret < 0) {
+>   		dev_err(&spi->dev, "failed to create sysfs files\n");
 
-Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
----
- .../dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi   | 34 ++++++++++++++++++++--
- 1 file changed, 32 insertions(+), 2 deletions(-)
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-index 6f2deb366e029..6b60c94e21579 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-@@ -53,6 +53,14 @@ memory@80000000 {
- 		reg = <0x80000000 0x20000000>;
- 	};
- 
-+	reg_bl: regulator-backlight {
-+		compatible = "regulator-fixed";
-+		regulator-name = "bl_power";
-+		gpio = <&gpio5 13 GPIO_ACTIVE_HIGH>;
-+		startup-delay-us = <20000>;
-+		enable-active-high;
-+	};
-+
- 	reg_wifi: regulator-wifi {
- 		compatible = "regulator-fixed";
- 		regulator-name = "SD3_SPWR";
-@@ -80,7 +88,18 @@ &i2c1 {
- 	clock-frequency = <100000>;
- 	status = "okay";
- 
--	/* backlight aw99703 at 0x36 */
-+	backlight@36 {
-+		compatible = "awinic,aw99703";
-+		reg = <0x36>;
-+		vin-supply = <&reg_bl>;
-+		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-+		label = "cold";
-+
-+		awinic,ovp-microvolt = <24000000>;
-+		awinic,ocp-microamp = <900000>;
-+		awinic,channel-mask = <1>;
-+		awinic,inductor-nanohenry = <10000>;
-+	};
- };
- 
- &i2c2 {
-@@ -90,7 +109,18 @@ &i2c2 {
- 	clock-frequency = <100000>;
- 	status = "okay";
- 
--	/* backlight aw99703 at 0x36 */
-+	backlight@36 {
-+		compatible = "awinic,aw99703";
-+		reg = <0x36>;
-+		vin-supply = <&reg_bl>;
-+		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-+		label = "warm";
-+
-+		awinic,ovp-microvolt = <24000000>;
-+		awinic,ocp-microamp = <900000>;
-+		awinic,channel-mask = <1>;
-+		awinic,inductor-nanohenry = <10000>;
-+	};
- 
- 	touchscreen@38 {
- 		compatible = "focaltech,ft5426";
-
--- 
-2.47.3
-
+Thanks,
+Neil

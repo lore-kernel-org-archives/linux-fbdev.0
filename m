@@ -1,50 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420861;
-	b=NSN/0agPFpMEhI8K/aMTWd1sPodFkqPB1L24J0EFZI1942yZ91WnfFJBctes+c415gvA
-	 s76IWMVkCgJwtA4By7ZDeWWvRK0ds45+2gW2Zd/lSWhIg5yvpZvJUhDcGNduddTxjYFAf
-	 Mka3u1v3VQjJIDktwbbNmb3S+f7po6/hSBFDjJBOpbRhwxRRc9+d/uwuaV6aoxlZJqEaR
-	 c7VLHjO9Y4wP2r122FE8T93INcOlJKXyVm/mMPGftTMx8MtvhhmMtUOmGXwOHRp3yTo1o
-	 MWxzDky7UhQhaSjhYvK0fZRh+KknAlQCNSrhe+yqyMItAn+yVfgH29FxJFpnAK/OIOg==
+	t=1796422054;
+	b=So6J3FbhnZXYSwRsO8e+vXL/YD9PoU/P6y2doEVuisAlUOdPyt1o6gg4Q75w9xeCnxCX
+	 h/+BUGnLqS+G1tXYZJ93919YzI3mQpnWlhGuyf4SUka78/IGLNCOEAjPOyz2P01eZVJDQ
+	 QbTDrH5BBqdJroKosEsDDZwRuCRoDnwtAddPWtN0szalI7+0RAefyWwg6ehcXAS+Ksybg
+	 fgQssQgF8ua+sLdR4+z6lq7HERud2hFGjX7PLnGmVPcPfQ+A04zzV6RZrFFi5Hqmhd9fq
+	 MONi31IazQ7CJcQ1IHwgSKQvuPSdzTebx+MC1g0IgcRNjg70XuHeKpwktX6SBesrsbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420861;
-	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7h30wf2XXfP6VszkG5RexRIvOXE8w7M60MZW2Y3HOoM=;
-	b=pL+R4XgDMwg9GPL8xnWuqJEysS0oJmUYi/sot1IwbNJt578poM/Pw1HvAaX3w3HIRmED
-	 vZycIV+LtjHBylqezJAwdm9Ix07pbaAcSRQ5WSHmshrJ79l+jZVAbKWQufdV3ylkOp1xh
-	 063/KpCeMHOOwhP2u1cNqw7q5EWRNhMPVav81bMDc3HB6Uq37zCeCgqBIYYRSoeBUWpNL
-	 ZgzrFXCaWDv95UquhYBLqa9qz1T0p3nfAGHiHxc5Em0XCaSaxo5GbE+qNy8lV2mgrlNV4
-	 +3pWK3215fKd9zKSt0zWQYq6CDLSnxkLEYNjXyALtKVKruAA418WHrSd+AYoB9cMcUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422054;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=ljSvkj3CGsuCVCNXYKDC28loLrSIZZv7ZMmfC0BRbnw=;
+	b=F0XLaA0I05Kkd2rEGejHRndjucqW+VSbk8tieXc1/6vPLF8wNeitbiB70agvhQVfEXue
+	 yqQIDoOXF6eb1YgbrQ1h2lr+B86v2l4cynGU21LzNWi9OwNRTyVyXFKseusOtsprvCHOb
+	 jCW/jWIADb+cEPJX6G67aZ8Lal/90MyLbKCoimwvW2Xy3a4JJnN0hvAaKFcJbbE1xLvFb
+	 3YPoA/bhmuFq6b2ZyEu9QAmObc/it8ZNJ5hEMgcqkI8BnCZlnaQ/XujIWdw7Uv597f+mB
+	 4rfxvr5AoLo9HR8NohBlvK25QIU8hcb3nJKZufDZD3yqDEr3F+NkrKEPQN5H1+vgYPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b="r6/hOpGd";
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=r4SDRqVl;
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32348606A691;
-	Fri,  4 Dec 2026 21:47:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32348606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E16606A68C
+	for <linux-fbdev@vger.kernel.org>; Fri,  4 Dec 2026 22:07:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E16606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=r6/hOpGd
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=7h30wf2XXfP6VszkG5RexRIvOXE8w7M60MZW2Y3HOoM=; t=1796420861; x=1797630461; 
-	b=r6/hOpGd0DV+l72f6yK1ZpJZYafXyrOAaqGksQja7fSjd62I8CVLqrRtUGd7bVmwiqosivU8kqF
-	+xJj3h2o/dJozURtxZS8mqmMG1hUQD+wUTIWBk7eRi2u7040U80U5AxAV6cZQRi7dZGEITVdQwWUr
-	aPsfzeaGq/k8tyjHx6fOTNwukQvAoH24v+8vBLq3uglwF3Lpnw7Y5fM0ejbU1LDnvfMEUOqqwaGJ3
-	ocXLbj3BvDhBLfnzd9OIbR/aivzrj0NElvskSjJ7pkmTH6vOxMgIghXYhXxeu9WK4eGpz8Q104ySc
-	ov4kzBaEGIQ4xrCThoQYSkBm1dLp4mZsQmgg==;
-From: Andreas Kemnade <andreas@kemnade.info>
-Date: Fri, 04 Dec 2026 22:44:07 +0100
-Subject: [PATCH v3 2/4] video: backlight: Add Awinic AW99703
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=r4SDRqVl
+DKIM2-Signature:  i=1; m=1; t=1796422051;
+ mf=PGRlbGxlckBnbXguZGU+;
+ rt=PGxpbnV4LWZiZGV2QHZnZXIua2VybmVsLm9yZz4=;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:jpTw+vHfldyXksgZu0IhPd5uQHK8
+   LIFLBiZ7nu7CGer0xI7r+7+dMoHnMSMCnRzcspaDTzhG7V+knfSLFz9/iOHLS7inX/UXXnmR+KB
+   ZzyfqbNwsnhWj8uT3syPHQsJCfQgZzjg4G3vg+jjH7XucnmA6ANX12c1c6guHLRq7DlgRAfY4G1
+   Pn853B5j3Z4vis/4WdI8hjnFsS9jzrAjpFeHDbG7eguj9WTkBKL/vFvF6wnYtxB9bqMwjYASHp9
+   k3jQ0jji7h9pqC8a9sQFAjGgBS59oqpJCTzxZ7yGATwTQ/V2WkYCdr3CFOwHxoM9xeA8OElTcbr
+   7hpY4IvRRYYObQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   9sCmx3uQEu55pFdXfSGyU1/ZZ79TFccft9Ck4FOymm8=:
+   ljSvkj3CGsuCVCNXYKDC28loLrSIZZv7ZMmfC0BRbnw=,
+  sha512:
+   bvy/RQGhEWC2O+IgABvuG02PyNUefR63DtLOeVSpP0pMLDpWsudt7sSUVKGjuEU8f6LNX2L8Y1nfPX6YC3Rcng==:
+   16WVvU1cEQbZNqRYa335dVmpyl3XNAVg/PW6BYowuETTdwCcAvLAD3TUaBXFdykUs8EfLj359Ydkuvg+fz8iYg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1796422048; x=1797026848; i=deller@gmx.de;
+	bh=ljSvkj3CGsuCVCNXYKDC28loLrSIZZv7ZMmfC0BRbnw=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=r4SDRqVlwStkzbn4D8LQPoxAaCUtnybkqJEfgO7OGwMdoAxWxmhepXo3AwnDTQTs
+	 AFUX6IlR6JyYZdFufTFFt2JyyRbYudkfaRbL6X5Pba8fQlZPiRxV1Ti1Zz3NVaVOI
+	 b6kVpIPIZ27par91VJ1YrTlfl9VJIRPHy2Xd/4rh0nHNihlz7ANJDdTHEV4krjvXC
+	 2ab0iSQ4hC33YhN+cozhZIWtG4XZuKP7q1jcjBDAyqvbuKxAqcfZGBk0pl8QVdG3q
+	 BtMcJR3DqxdCRIUR4zd9RCNfAhiPEuDQnlsdvHOXRLg4W3FuIoLWw2LCzb3Q/ICUC
+	 sXezVRerLNbmoZjxXQ==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MRmjq-1y1gAU1ezC-00VX4S; Fri, 04
+ Dec 2026 23:07:28 +0100
+Message-ID: <23ba8aca-d76f-406b-b202-02e623585f28@gmx.de>
+Date: Fri, 4 Dec 2026 23:07:27 +0100
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -54,560 +81,188 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] various fixes for viafb framebuffer
+To: Johann Klammer <klammerj@a1.net>, linux-kernel@vger.kernel.org,
+ linux-fbdev@vger.kernel.org
+References: <3f46d935-231a-412e-b58d-38fa50b6dfdd@a1.net>
+Content-Language: en-US
+From: Helge Deller <deller@gmx.de>
+Autocrypt: addr=deller@gmx.de; keydata=
+ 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
+In-Reply-To: <3f46d935-231a-412e-b58d-38fa50b6dfdd@a1.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-bl-aw99703-upstr-v3-2-b98b78720ac2@kemnade.info>
-References: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
-In-Reply-To: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
-To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
- Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>
-Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-fbdev@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, 
- Andreas Kemnade <andreas@kemnade.info>
-X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14150; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=/J5ukuUfJY2zWuwJDVOzrx/wItvxiA00YEbju83ZFuo=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrEzSQGKY7n8cYuo4QWW8oAAYt0PEqmmT0AT93I
- /t8sdQC9OCJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxM0kAAKCRCEYUX6QCjc
- 8dkeD/9sFOo5gqx5ASNBe417mY0LXWXUtX7awF+ftrvMWTjCB1Nxk1JXrfanWG0sEPTqb8e5bjV
- 9Aj+2eqWJjEFvS0rg3zJNCLC1cyqut1zPdwgi4kkUXpELchc3MD8oOygvk+wJ5tbbtNi3YHNMZ/
- e4gCJdI0C1mEj8PQh+E8w6/NnScCsRgl8kidEORiizZn98n6yHUwZ5TT4gjAv+tMghfoILUaCfl
- xn3jj6q3fvTk/MZ6DGBlmgRsJnWZkRvZxZTrT/rCTy/PEZ2TS6HZRCiX7hfYbkyar+rQbXsfOLO
- 0pULoaf3pGIux60RTCxOVstg/f4PQ9/dK5DRd4YioEtIB6bwcyRwd3dVzw9XIeRIpbEI+3IijRZ
- wnR+B+KF12oCHa+MeeP3CjXc8AXzmJHsNvPzffT45AoBC3gx/vtGPrSrmuXHQJ377ZI8oX/zkFL
- BqqiKYlEzW+5WjG82dD8Cdo5BTSVeDHGq8xh52vddk2GI97JwaWw/C+z/X/G87DQWs7PiICozKO
- 4/bDZ/xBzSF9T4oE/fx3hP2tuaGTiAn3Hu1BS28m0QeZr3AmM5KIVwgeuo3EdL+wBdOsQj81M6t
- OpF3QsPCp0QX408pCFHXb7KLcqb/s+Bbg3+sd1LGsmDFq2veKo+6nhk6cpo4UTQ09n334FBNc0l
- D2RuE0r2CxpVWbw==
-X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
- fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
+X-Provags-ID: V03:K1:p9fOaD9G34ca1MsrnfgL9OQinU7Di98kSorpSPpHhLHZdDZLWo6
+ GRQ4Ujz+Y1cEjU3peS/gH+uBlypHcI7Oy3SPusVi4XkWnEF/tHeY3e/b3uBOd0HEiISJfFI
+ SgE7CHisRWKL/b0RvaiDg94JOSbbUR1juxoP9MJi6NGv3Ybd2pTSQmUYLYGmEIJBPXqjPQ1
+ e7B4aFk2f3AY+azQ8s9DA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:NMWfELO5kiI=;JuPM3Je7fZbqdKCQFM0sRw4j2IX
+ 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
 
-Add a driver for the Awinic AW99703. It currently only implements
-controlling the brightness via I2C. Controlling it
-via PWM input is not supported at the moment.
+On 12/4/26 09:26, Johann Klammer wrote:
+> Good morning,
 
-Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
----
- drivers/video/backlight/Kconfig   |  10 +
- drivers/video/backlight/Makefile  |   1 +
- drivers/video/backlight/aw99703.c | 467 ++++++++++++++++++++++++++++++++++++++
- 3 files changed, 478 insertions(+)
+Hello Johann,
 
-diff --git a/drivers/video/backlight/Kconfig b/drivers/video/backlight/Kconfig
-index dbf4ca23a9b6d..2df54994d057e 100644
---- a/drivers/video/backlight/Kconfig
-+++ b/drivers/video/backlight/Kconfig
-@@ -156,6 +156,16 @@ config BACKLIGHT_ATMEL_LCDC
- 	  If in doubt, it's safe to enable this option; it doesn't kick
- 	  in unless the board's description says it's wired that way.
- 
-+config BACKLIGHT_AW99703
-+	tristate "Backlight Driver for Awinic AW99703"
-+	depends on I2C
-+	select REGMAP_I2C
-+	help
-+	  If you have a backlight connected to the Awininc AW99703
-+	  and want to set the brightness through I2C, say y here.
-+	  Controlling the brightness through PWM input is not supported
-+	  by this driver yet.
-+
- config BACKLIGHT_AW99706
- 	tristate "Backlight Driver for Awinic AW99706"
- 	depends on I2C
-diff --git a/drivers/video/backlight/Makefile b/drivers/video/backlight/Makefile
-index 34469711c6cd9..09ec9bd71c92a 100644
---- a/drivers/video/backlight/Makefile
-+++ b/drivers/video/backlight/Makefile
-@@ -25,6 +25,7 @@ obj-$(CONFIG_BACKLIGHT_ADP8870)		+= adp8870_bl.o
- obj-$(CONFIG_BACKLIGHT_APPLE)		+= apple_bl.o
- obj-$(CONFIG_BACKLIGHT_APPLE_DWI)	+= apple_dwi_bl.o
- obj-$(CONFIG_BACKLIGHT_AS3711)		+= as3711_bl.o
-+obj-$(CONFIG_BACKLIGHT_AW99703)		+= aw99703.o
- obj-$(CONFIG_BACKLIGHT_AW99706)		+= aw99706.o
- obj-$(CONFIG_BACKLIGHT_BD6107)		+= bd6107.o
- obj-$(CONFIG_BACKLIGHT_CGBC)		+= cgbc_bl.o
-diff --git a/drivers/video/backlight/aw99703.c b/drivers/video/backlight/aw99703.c
-new file mode 100644
-index 0000000000000..cc6715b246839
---- /dev/null
-+++ b/drivers/video/backlight/aw99703.c
-@@ -0,0 +1,467 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * aw99703.c   aw99703 backlight module
-+ *
-+ * Copyright (c) 2026 Andreas Kemnade <andreas@kemnade.info>
-+ *
-+ */
-+
-+#include <linux/bits.h>
-+#include <linux/bitfield.h>
-+#include <linux/i2c.h>
-+#include <linux/slab.h>
-+#include <linux/types.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/device.h>
-+#include <linux/module.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/delay.h>
-+#include <linux/backlight.h>
-+#include <linux/regmap.h>
-+
-+#define AW99703_REG_MAX				0x10
-+#define AW99703_REG_MODE			0x02
-+#define AW99703_REG_LEDCUR			0x03
-+#define AW99703_REG_BSTCTR1			0x04
-+#define AW99703_REG_LEDLSB			0x06
-+#define AW99703_REG_LEDMSB			0x07
-+#define AW99703_REG_TURNCFG			0x09
-+
-+/* MODE:0x02 */
-+#define AW99703_MODE_PDIS_MASK			BIT(4)
-+#define AW99703_MODE_MAP_MASK			BIT(2)
-+#define AW99703_MODE_WORKMODE_MASK		GENMASK(1, 0)
-+#define AW99703_MODE_WORKMODE_STANDBY		0
-+#define AW99703_MODE_WORKMODE_BACKLIGHT		BIT(0)
-+
-+/* LEDCUR:0x03 */
-+#define AW99703_LEDCUR_BLFS_MASK		GENMASK(7, 3)
-+#define AW99703_LEDCUR_CHANNEL_MASK		GENMASK(2, 0)
-+
-+/* BSTCTR1:0x04 */
-+#define AW99703_BSTCTR1_OVPSEL_MASK		GENMASK(4, 2)
-+#define AW99703_BSTCTR1_OCPSEL_MASK		GENMASK(1, 0)
-+
-+/* BSTCTR2:0x05 */
-+#define AW99703_BSTCTR2_IDCTSEL_MASK		BIT(6)
-+#define AW99703_REG_BSTCTR2			0x05
-+
-+/* TURNCFG:0x09 */
-+#define AW99703_TURNCFG_ON_TIM_MASK		GENMASK(7, 4)
-+#define AW99703_TURNCFG_OFF_TIM_MASK		GENMASK(3, 0)
-+
-+#define MAX_BRIGHTNESS		(2047)
-+
-+struct aw99703_data {
-+	struct device *dev;
-+	struct regmap *regmap;
-+	struct regulator *vin;
-+	/* indicates that gpio and vin are properly enabled */
-+	bool enable;
-+	/* indicates registers are set */
-+	bool initialized;
-+	u8 full_scale_current;
-+	struct gpio_desc *hwen_gpio;
-+	const char *label;
-+	u8 ovp_level;
-+	u8 ocp_level;
-+	u8 channel_mask;
-+	u8 map_type;
-+	u8 inductor;
-+};
-+
-+static int aw99703_set_channel_mask(struct aw99703_data *drvdata)
-+{
-+	int ret = 0;
-+	unsigned int val = FIELD_PREP(AW99703_LEDCUR_CHANNEL_MASK, drvdata->channel_mask);
-+
-+	ret = regmap_update_bits(drvdata->regmap,
-+				 AW99703_REG_LEDCUR,
-+				 AW99703_LEDCUR_CHANNEL_MASK,
-+				 val);
-+
-+	return ret;
-+}
-+
-+static int aw99703_i2c_mode_enable(struct aw99703_data *drvdata)
-+{
-+	unsigned int v = FIELD_PREP(AW99703_MODE_PDIS_MASK, 1);
-+
-+	return regmap_update_bits(drvdata->regmap, AW99703_REG_MODE,
-+				  AW99703_MODE_PDIS_MASK,
-+				  v);
-+}
-+
-+static int aw99703_set_ovp_level(struct aw99703_data *drvdata)
-+{
-+	unsigned int v;
-+
-+	v = FIELD_PREP(AW99703_BSTCTR1_OVPSEL_MASK, drvdata->ovp_level);
-+
-+	return regmap_update_bits(drvdata->regmap,
-+				  AW99703_REG_BSTCTR1,
-+				  AW99703_BSTCTR1_OVPSEL_MASK, v);
-+}
-+
-+static int aw99703_set_ocp_level(struct aw99703_data *drvdata)
-+{
-+	unsigned int v = FIELD_PREP(AW99703_BSTCTR1_OCPSEL_MASK,
-+				    drvdata->ocp_level);
-+
-+	return regmap_update_bits(drvdata->regmap,
-+				  AW99703_REG_BSTCTR1,
-+				  AW99703_BSTCTR1_OCPSEL_MASK,
-+				  v);
-+}
-+
-+static int aw99703_set_full_scale_cur(struct aw99703_data *drvdata)
-+{
-+	unsigned int v = FIELD_PREP(AW99703_LEDCUR_BLFS_MASK,
-+				    drvdata->full_scale_current);
-+
-+	return regmap_update_bits(drvdata->regmap,
-+				  AW99703_REG_LEDCUR,
-+				  AW99703_LEDCUR_BLFS_MASK,
-+				  v);
-+}
-+
-+static int aw99703_set_work_mode(struct aw99703_data *drvdata, int work_mode)
-+{
-+	int v = FIELD_PREP(AW99703_MODE_WORKMODE_MASK,
-+			   work_mode);
-+
-+	return regmap_update_bits(drvdata->regmap,
-+				  AW99703_REG_MODE,
-+				  AW99703_MODE_WORKMODE_MASK,
-+				  v);
-+}
-+
-+static int aw99703_set_inductor(struct aw99703_data *drvdata)
-+{
-+	int v = FIELD_PREP(AW99703_BSTCTR2_IDCTSEL_MASK, drvdata->inductor);
-+
-+	return regmap_update_bits(drvdata->regmap,
-+				  AW99703_REG_BSTCTR2,
-+				  AW99703_BSTCTR2_IDCTSEL_MASK,
-+				  v);
-+}
-+
-+static int aw99703_set_map_type(struct aw99703_data *drvdata)
-+{
-+	unsigned int v = FIELD_PREP(AW99703_MODE_MAP_MASK, drvdata->map_type);
-+
-+	return regmap_update_bits(drvdata->regmap,
-+				  AW99703_REG_MODE,
-+				  AW99703_MODE_MAP_MASK,
-+				  v);
-+}
-+
-+static int aw99703_backlight_init(struct aw99703_data *drvdata)
-+{
-+	int r;
-+
-+	r = aw99703_set_ovp_level(drvdata);
-+	if (r)
-+		return r;
-+
-+	r = aw99703_set_ocp_level(drvdata);
-+	if (r)
-+		return r;
-+
-+	r = aw99703_set_full_scale_cur(drvdata);
-+	if (r)
-+		return r;
-+
-+	r = aw99703_set_channel_mask(drvdata);
-+	if (r)
-+		return r;
-+
-+	r = aw99703_set_inductor(drvdata);
-+	if (r)
-+		return r;
-+
-+	r = aw99703_i2c_mode_enable(drvdata);
-+	if (r)
-+		return r;
-+
-+	return aw99703_set_map_type(drvdata);
-+
-+}
-+
-+static int aw99703_powerup(struct aw99703_data *drvdata)
-+{
-+	int ret;
-+
-+	ret = regulator_enable(drvdata->vin);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
-+	if (ret < 0) {
-+		regulator_disable(drvdata->vin);
-+		return ret;
-+	}
-+
-+	usleep_range(250, 1000);
-+	return 0;
-+}
-+
-+static int aw99703_powerdown(struct aw99703_data *drvdata)
-+{
-+	int ret;
-+
-+	ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 0);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = regulator_disable(drvdata->vin);
-+	if (ret < 0) {
-+		gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+
-+static int aw99703_set_brightness(struct aw99703_data *drvdata, int brt_val)
-+{
-+	int ret;
-+
-+	if (brt_val > 0) {
-+		if (!drvdata->enable) {
-+			ret = aw99703_powerup(drvdata);
-+			if (ret < 0)
-+				return ret;
-+
-+			drvdata->enable = true;
-+		}
-+
-+		if (!drvdata->initialized) {
-+			ret = aw99703_backlight_init(drvdata);
-+			if (ret < 0)
-+				return ret;
-+
-+			drvdata->initialized = true;
-+		}
-+
-+		ret = regmap_write(drvdata->regmap,
-+				   AW99703_REG_LEDLSB,
-+				   brt_val & 0x07);
-+		if (ret < 0)
-+			return ret;
-+
-+		ret = regmap_write(drvdata->regmap,
-+				   AW99703_REG_LEDMSB,
-+				   (brt_val >> 3) & 0xff);
-+		if (ret < 0)
-+			return ret;
-+
-+		ret = aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_BACKLIGHT);
-+		if (ret < 0)
-+			return ret;
-+
-+	} else {
-+		if (drvdata->initialized) {
-+			ret = aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_STANDBY);
-+			if (ret < 0)
-+				return ret;
-+		}
-+
-+		if (drvdata->enable) {
-+			/*
-+			 * do not report error, the backlight is off with a bit
-+			 * more power consumption, turning it back on together
-+			 * with an error is probably even worse.
-+			 * Do not assume tha backlight is initialized after
-+			 * successful or unsuccesful call to powerdown.
-+			 */
-+			drvdata->initialized = false;
-+			ret = aw99703_powerdown(drvdata);
-+			if (ret < 0)
-+				return 0;
-+		}
-+		drvdata->enable = false;
-+	}
-+
-+	return 0;
-+}
-+
-+static int aw99703_bl_update_status(struct backlight_device *bl_dev)
-+{
-+	struct aw99703_data *drvdata = bl_get_data(bl_dev);
-+	int brt;
-+
-+	brt = backlight_get_brightness(bl_dev);
-+
-+	return aw99703_set_brightness(drvdata, brt);
-+}
-+
-+static const struct backlight_ops aw99703_bl_ops = {
-+	.update_status = aw99703_bl_update_status,
-+	.options = BL_CORE_SUSPENDRESUME,
-+};
-+
-+static const struct regmap_config aw99703_regmap_config = {
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+	.max_register = AW99703_REG_MAX,
-+};
-+
-+static void parse_dt_prop_list(struct device *dev, const char *name, u32 def,
-+			       const u32 *values, u8 num_values,
-+			       u8 *dest, int *err)
-+{
-+	int ret;
-+	u32 dt_val;
-+	u8 i;
-+
-+	if (*err)
-+		return;
-+
-+	ret = device_property_read_u32(dev, name, &dt_val);
-+	if (ret < 0)
-+		dt_val = def;
-+
-+	for (i = 0; i < num_values; i++)
-+		if (values[i] == dt_val) {
-+			*dest = i;
-+			return;
-+		}
-+
-+	*err = -EINVAL;
-+	dev_err_probe(dev, *err, "invalid value for prop %s\n", name);
-+}
-+
-+#define PARSE_DT_LIST(name, def, values, dest, err) \
-+	parse_dt_prop_list(dev, name, def, values, ARRAY_SIZE(values), dest, err)
-+
-+static const u32 ovp_level_vals[] = {17500000, 24000000, 31000000, 38000000, 41500000};
-+static const u32 ocp_level_vals[] = {900000, 1800000, 2700000, 3400000};
-+/* auto freq high/low */
-+static const u32 channel_mask_vals[] = {0, 1, 2, 3, 4, 5, 6, 7};
-+static const u32 map_type_vals[] = {0, 1};
-+static const u32 henry_vals[] = {4700, 10000};
-+
-+static int aw99703_get_dt_data(struct aw99703_data *drvdata)
-+{
-+	int rc = 0;
-+	u32 dtval;
-+	struct device *dev = drvdata->dev;
-+
-+	PARSE_DT_LIST("awinic,ovp-microvolt", 38000000, ovp_level_vals, &drvdata->ovp_level, &rc);
-+	PARSE_DT_LIST("awinic,ocp-microamp", 2700000, ocp_level_vals, &drvdata->ocp_level, &rc);
-+	PARSE_DT_LIST("awinic,inductor-nanohenry", 4700, henry_vals, &drvdata->inductor, &rc);
-+
-+	if (rc < 0)
-+		return rc;
-+
-+	if (device_property_read_u32(dev, "awinic,iled-max-microamp", &dtval) < 0)
-+		dtval = 20000;
-+
-+	if ((dtval % 800) || dtval < 4800 || dtval > 29600)
-+		return dev_err_probe(dev, -EINVAL, "invalid value for max current\n");
-+
-+	drvdata->full_scale_current = dtval / 800 - 6;
-+
-+	PARSE_DT_LIST("awinic,channel-mask", 7, channel_mask_vals, &drvdata->channel_mask, &rc);
-+	PARSE_DT_LIST("awinic,map-type", 0, map_type_vals, &drvdata->map_type, &rc);
-+	if (device_property_read_string(dev, "label", &drvdata->label) < 0)
-+		drvdata->label = dev_name(dev);
-+
-+	return rc;
-+}
-+
-+static void aw99703_disable(void *d)
-+{
-+	struct aw99703_data *drvdata = d;
-+
-+	if (drvdata->enable) {
-+		aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_STANDBY);
-+		aw99703_powerdown(drvdata);
-+	}
-+}
-+
-+static int aw99703_probe(struct i2c_client *client)
-+{
-+	struct aw99703_data *drvdata;
-+	struct backlight_device *bl_dev;
-+	struct backlight_properties props = {};
-+	int ret = 0;
-+
-+	drvdata = devm_kzalloc(&client->dev, sizeof(struct aw99703_data),
-+			       GFP_KERNEL);
-+	if (!drvdata)
-+		return -ENOMEM;
-+
-+	drvdata->dev = &client->dev;
-+	drvdata->enable = false;
-+	ret = aw99703_get_dt_data(drvdata);
-+	if (ret < 0)
-+		return ret;
-+
-+	i2c_set_clientdata(client, drvdata);
-+
-+	drvdata->regmap = devm_regmap_init_i2c(client, &aw99703_regmap_config);
-+	if (IS_ERR(drvdata->regmap))
-+		return dev_err_probe(&client->dev, PTR_ERR(drvdata->regmap),
-+				    "Failed to init regmap\n");
-+
-+	drvdata->hwen_gpio = devm_gpiod_get_optional(&client->dev, "enable",
-+						     GPIOD_OUT_LOW);
-+	if (IS_ERR(drvdata->hwen_gpio))
-+		return dev_err_probe(&client->dev,
-+				     PTR_ERR(drvdata->hwen_gpio),
-+				     "Failed to get gpio\n");
-+
-+	drvdata->vin = devm_regulator_get(&client->dev, "vin");
-+	if (IS_ERR(drvdata->vin))
-+		return dev_err_probe(&client->dev,
-+				     PTR_ERR(drvdata->vin),
-+				     "Failed to get regulator\n");
-+
-+	props.type = BACKLIGHT_RAW;
-+	props.scale = drvdata->map_type ? BACKLIGHT_SCALE_LINEAR :
-+					  BACKLIGHT_SCALE_NON_LINEAR;
-+	props.max_brightness = MAX_BRIGHTNESS;
-+
-+	ret = devm_add_action_or_reset(&client->dev, aw99703_disable, drvdata);
-+	if (ret)
-+		return ret;
-+
-+	bl_dev = devm_backlight_device_register(&client->dev,
-+						drvdata->label,
-+						&client->dev, drvdata,
-+						&aw99703_bl_ops, &props);
-+	if (IS_ERR(bl_dev))
-+		return dev_err_probe(&client->dev, PTR_ERR(bl_dev),
-+				     "Failed to register backlight!\n");
-+
-+	return 0;
-+}
-+
-+static const struct i2c_device_id aw99703_id[] = {
-+	{ .name = "aw99703" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, aw99703_id);
-+
-+static const struct of_device_id match_table[] = {
-+	{.compatible = "awinic,aw99703"},
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, match_table);
-+
-+static struct i2c_driver aw99703_i2c_driver = {
-+	.probe = aw99703_probe,
-+	.id_table = aw99703_id,
-+	.driver = {
-+		.name = "aw99703",
-+		.of_match_table = match_table,
-+	},
-+};
-+
-+module_i2c_driver(aw99703_i2c_driver);
-+MODULE_DESCRIPTION("Backlight driver for aw99703");
-+MODULE_LICENSE("GPL");
-+
+> This patch adds support for doublescanned modes to IGA1. It also
+> cleans up several typoes in the hardcoded mode list and associated
+> visfb.modes that prevented those from working. The 1024x600 only
+> produced snow on my display, so I had the timing fudged by a chatbot.
+> Chat-GPT6 also claimed there was a off-by one in the timing
+> calculations. I fixed that too.(no idea if that was hallucinated or
+> not.) GPT-6 wrote the code for rescaling the cursor image for the lo-
+> res modes, and a bunch of the modelines, too. Most of the lores ones
+> were lifted from modedb without changes. They seem to work well
+> enough. -- Johann Klammer (with GPT6)
+Thank you for the patch and your efforts to enhance the driver (and
+especially for really testing the changes!).
+But to submit such patches we have some guidelines, as documented here:
+https://docs.kernel.org/process/submitting-patches.html
+In your case, please split the patch up logically into 2-3 patches,
+document what each patch fixes, add signed-off tags and send them inline
+in an email (not as attachment).
 
--- 
-2.47.3
-
+Thanks!
+Helge

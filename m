@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431891;
-	b=MenQC9xO8dLoVD8T+OIrfQeiA8wOZQDhTN0L6dIC8qE2uT7mtY4WShgLfv06trTn4mr0
-	 lodhqhFIBcO/tT11M5lFLPvlfMBPD6kWntLuk3ela0aqWV6IAnAJ/GqjsE2aXHV9xyGux
-	 eMeB274+omO9qHgyWwVDAuEboFnANnD4YV80tmrJ6yAf+o+OO3wVf4CqQO2OPBL6HpH/W
-	 h4tOTuKJ9OuvyW5ls5K4DHAS3GB89B1zUZoxn71VM0HddLeMwpJ0uVezM/iQ2X2wzcjRG
-	 Jx9w7gLonpnZmDz2Vx+mNxeba6LgHsrSIIDQ++odzThTN6DHg80jRdvah8BWVXCjLlg==
+	t=1796431895;
+	b=B51uuHqO7vYXPJYfIqJp3nPdkfGFt9wcs0V6LrTDujulyv+js4qXDDEL+Zo0vaIcd+7M
+	 gOtkOoEFlTJkuml6pb0TlDKdEmb6II3QIBrZuiv4Yk11wFNvbOhUffNzid82Om2tzEnOu
+	 8bPN2zAZEJ6LFRgJrtq7Zn5RzsqbfP0tWB8Mz/Oypw6LdPXBConWjVePcn87XnFQjmyLp
+	 yAoAtTFb0igdXSB3EGIg/oY03J8FARsa0XWkCmALf0ijsHOW8Jwlurt28RbxGbgHgZfIS
+	 V6CoKjhj8j9vCRlFM2/EaQiS1B6uldVo1U4dChMqI9tW0CO3Xv+ECozyh8ivBIteepw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431895;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0buDACAwFKs1enLXmCk6BOLtqHzil033Ys3VHq/xbU0=;
-	b=qfa1jGN0r5i2/LzAUjdnp+gOlABNSNXjLxC8vw7r+XUGB3oQvBqu8HeMvrHGdQkSkoQb
-	 YlIUdKL3jwd7ftuTlyPnpVa/08UjcCM3Ic7hOjW3AE/qEQGOv2Sz054rvuYpYiL/nOHDq
-	 k9DQXu06ijijXH7ha7ZSVxVnCpUXtUAFrk7mmcdxZCDUHbFyqg3SmHIwBnZnpnraBDxHB
-	 cCkzXThDGaHFZX6QlPW/v6dtDO/VCx3kXBMTUgob8tkINV5tpM1kW3aH65iGXbtq8IAIY
-	 l7dstr+tY86zT0EcgZaITpmAx1Zic+IGh3UO3Duf0RYxAGwMi6UKDe8/+efTXhNEtVQ==
+	bh=+Gp9K/0AQXzcsY4qNw0jz4/oUQBnzQ+Hd/lUQ1wP0Sc=;
+	b=K6eik+sGggSmM7ovp2mFiulajTEPPta0DHrE4bAykyl207LA0gnEdmFErBsyXCvlpIGe
+	 QfuXySqX48JCPIMCY3LfbUiP0RlQMfuBpOPpURqA+J/3HseaiRbVxWtx3qsXKCTHthNkh
+	 gz3LUJCVfx38vFu24WJQPeUqPX3degSSnTFC6RxpOSEP7dO7H1JaAGi/nppryAbCYE7oU
+	 fpvPpTlgqRW0TRLxw9cxeqDO4tvES6AimXaBZ4kszGQTXOhQk27VmyB6mFt2QEQmPsm8f
+	 8jv8PAd56ezbswKpPHtpgbkJTK47tMrLfRHEb2zi5EfPP6h7mReMTeUCKmpsNlIrESA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bRPsJPuD;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DDeiGldx;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3874606A333
-	for <linux-fbdev@vger.kernel.org>; Sat,  5 Dec 2026 00:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3874606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F3C606A334
+	for <linux-fbdev@vger.kernel.org>; Sat,  5 Dec 2026 00:51:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29F3C606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bRPsJPuD
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so14732885e9.1
-        for <linux-fbdev@vger.kernel.org>; Fri, 04 Dec 2026 16:51:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DDeiGldx
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a358881793so795510f8f.0
+        for <linux-fbdev@vger.kernel.org>; Fri, 04 Dec 2026 16:51:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796431889; x=1797036689; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796431893; x=1797036693; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0buDACAwFKs1enLXmCk6BOLtqHzil033Ys3VHq/xbU0=;
-        b=bRPsJPuDy5jVTFJjMp+KNTUsVq5SNe40TTi8e+NOukaRAHGrc/iKW+odskH6Tu27ZB
-         6kw6aqY5G3zaZkC4Sd57SIqjN5SQoQWp1MUxtPwWRCGct1W+/4gpnrRBx5b5V64m1RtW
-         RQdOZrvS5ipjHBmhHZxqXUvuhOekg/1LA7V94A9VU43vnQ7u2Gu7yXs2xvo1wzuAnAf7
-         43ibSe0YIeRaQ563CXNXHw6244BGG+nKXmtQRvQvGAIvzJ4TkvTlOFiINCrZdYpsybjo
-         ZOpSId5mqslfGB3zINiMPOazczrASp4yVh2rTD5MYe2n1VD65VxNXALdMg3//4nSuHgA
-         ZBQg==
+        bh=+Gp9K/0AQXzcsY4qNw0jz4/oUQBnzQ+Hd/lUQ1wP0Sc=;
+        b=DDeiGldxpJWFbGHuYVI8a8XcRUMd2mhpYc3vCIuc0cOf7MG1nOi4DRqrHG5iAcbe35
+         wsB69bA/DFGfUEr09fyhiHp4yWhjFxO/bdv5wr046fo/TcLmuEKprMM2p6FiWA0dJCgY
+         fxbcwBD/TgL9ocYcqDN8eUa7ete1ejVK1+A2eRmmTmoFVb9B2/IGEPsNdjwehBooxY/V
+         Gx0S5FCnCIDK7QkqkWyMbbaGqUPISpEPhVhhUrHUvp1gpj6R3jbkUQ6VbLk1TFgTLiil
+         KgxfwZC+P/70OZPj/+M9HEWdejLv+uVIJhU+CPscUa3wwKGDXuaZ98xJxeXP1svx5ZD8
+         xX8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796431889; x=1797036689;
+        d=1e100.net; s=20260707; t=1796431893; x=1797036693;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0buDACAwFKs1enLXmCk6BOLtqHzil033Ys3VHq/xbU0=;
-        b=B5fQHNGwiGmBo3RGFY1IQ525JE/1gYMs9tXr0Bn3EgKRhtCmXdXMVv2uzevEdY7Ky1
-         qomnANRIDx1BViP69/0gdAUzYexyRswBWjScnrqCfixe3Mdb6KtbPst2vqSDOA3DOBhQ
-         k6bj6fou7/67Jqj7mXgBrjGXPQel/TbQK2dKhP4ir9DMC+cGtabrPYTrVK4lnK/b8Z/b
-         Y3HupecaxfDriZ0LAURu0emfBjasBM5hnokImgSozmO0Mc0C1+i9k50uamV7PKvByMo0
-         uXQcE3Dls/zOv5cjD1c9WWWO2DXgPndu21xmqMnHbQwy7uGKuz3NWZzn9t2wUGJNLf+9
-         t7HA==
-X-Forwarded-Encrypted: i=1; AL+hErEWz7FYTtncGJcCyW0ky/z8bCrNNBgr1+7zagUhNifhW5WhDOHJGYdX3K/zFFYGPb1h0hNzk7pcTF1NQA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Nk+OTWUqUV3aYKjjIbEeEfhPMatPkY8tamnD05D+/WSxR6wmM
-	CkNDOrWyObdEZ4RBzZ24JjlMgotzpaf6vP5MYw7HulFWl61FTWphbM80
-X-Gm-Gg: AZFdTZeQ0dbhXYRUa+A2NyYCPLRhA/0/HBwx9kMZfOrUwTZDqW11E4fN1FORfVF/u59
-	P3rwaEY9VLE3Hh+mAaoyLy3TIlTxYIqrByUehrA92LhN9NXxV1mj1Qrh6Nk3AKl8S6gE94eZZ7a
-	IEehZ9S6e4GxgyItuvMJlI2LgmWWRg9qEEZ14LTTAOq18HeuaITovfEYkqrkAKv1qSPn6oZnsID
-	n6aXqKdWMcCGRqBo+ip1XfxC7nKimx93ag1ExLq8cu/Ad0DEm5clJ/I0gkiO3QZUkFAh4t5lRjD
-	XLQOUKNE6eanEEgDjjCJKohuXmJ7p6j+K/Xu/ScGnOixZCtl6ssKiGOGedxZDW66kRcJeF2lNSN
-	DZcKCSd1c9+tpwQctpow5Q9saYYTS/lWRgLl5Wh4JjL/hbWJtyoqxJkkaDjEOkwQdPHx8UQSHg0
-	+bKd/xA32MtKMy682KfexyFoFh2FEHrzLaoZsoZq+tOKT17Pp8SZcykl4AwaG4WkYjPy43oTPK7
-	szOl2htp3XMryPiLDSUj4SKW02p09o3AdJMA88tfv3EKhVdEZOVtHQh/c6U0bHokzKs94c/C6wF
-	iSszE/1RO2ooxBh2Z9UYeyGQP+OMBEOzM5ijhAjkkkLIornXq3YBcZW3nqQmj6nRF38JauKPvoz
-	houasRisdiRO+2aqKhxr2WENWqB7HF2XQy2tAa5cQNL8t/Z/Z3RVK71QwWDb8s6UJ3DAvgjuwL1
-	SFopI=
-X-Received: by 2002:a05:600c:4714:b0:4bb:d8fc:22f9 with SMTP id 5b1f17b1804b1-4bbeb877146mr68792755e9.8.1796431889328;
-        Fri, 04 Dec 2026 16:51:29 -0800 (PST)
+        bh=+Gp9K/0AQXzcsY4qNw0jz4/oUQBnzQ+Hd/lUQ1wP0Sc=;
+        b=nXLU2cIun90dsal8eW0mBq+vWgw/DFyoEP9wvdyFagxgMcKQnL0v7bW/n2W59xISRS
+         4cgq3ETAo9+yKbMYfXOFwgTG5ZdCTTfJ9uZd66JHQooM8uIP4otA2VQ10gGiGuFjTRGz
+         jak7CPZQ5TtKBwA2fp71IJEfn09185H+MfuMKvu0mDFArIRuWAFm4a8lAg6uphUQIB5s
+         zG3R5wHMhlSvlVekK3Vq1pZLOY3CCib2rQtnKMn25MtBWWWbQ+OM12aCb7GOC+kgc7e5
+         AO3Gf0tMMRZSZvqkJHkFovP94GySa3aj/fY1QsvDaRL5hAmDKifUmqYC6S3H04kHZ2eU
+         YFzQ==
+X-Forwarded-Encrypted: i=1; AL+hErE37ONixTCmFx545t7dKXQC6Ul9lmJzWJYIOpR5K04PFsYqw8luTg9sZsgMHkVNiohheVWxZ3k5Hp6Qsw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0JsYwQX7Ai5ALd7WX3iBr5nEo1tJ9FqMK+VXEwpXmsfgQfFAS
+	DbKxJn2WUCsXN8XCsIk8KzaTV5bQAV2Z2tAOa1Tb0SJ1WbFuwgIETX94
+X-Gm-Gg: AZFdTZfiEYTKiMDltU9f4+7xzF8W6la2mdZo9ZjsRuYWFIO241XJ5RiGo1pidYRtNKT
+	6LTxSQaszBNb7wOitMBxmDGbvCPbLrQvPD1sd8CUfvu3sY0EdJW/rL3i4/Fz3YVyMJ96NFXcg5F
+	ctY9bEPenCBu5W4DTlloa9avLF4LQZR+Xk1pV3cNkzUjpIc/kfxgid4413I3ayJFG4yAX6MeOXR
+	NMMLE56KhRtALNyUv6fPVfI3fPEyr5fBJQY+kP4aM1W5cm/37MZya9uKxsP3OwSh8I5NCa8Kudl
+	E+8/TjtY3Molh0ee7JfkmxqSgtQpln/VyNbt+qKnVbTjE6fAYM+L8G8Vv9jHEkhXlMMKcSvQIn0
+	nkQmt8rbQjpoGnGjg572iWkm4S+BwdjUj9xD6d6LJT5l+eOSTHMLSQV7gJ5DiXE8VusE8z1r2uw
+	34EMDyG0HnKYkPhdSKGeKBySNR8O0lVPiAlM8PAQ536s2XEnMPU/gdYI0ZaKyuu7J7qBgZOLo0P
+	bXLyZMR23qK18jjvBFird79cdZ61mJ3Pe/rRnQ/md1tJqbn+F6WQTfQqD7MHT/zsXmChM1SBvNm
+	jtLrgcphJ9fMRRR+t8s1F5b3wLMRLJiHGqG9A8KlSsawLQeCjAnrn/WirfAC1glYLt67MCyVU6Q
+	1H2wZ/ZWwjlzbIgbAXNUM5ul35wHWaHDNFgP1q9vNHDzkdRHvxxJswDb51dDlwSIodr0TKl+UDC
+	Zmozk=
+X-Received: by 2002:a05:6000:4009:b0:4a6:d298:8329 with SMTP id ffacd0b85a97d-4d1ebd962dcmr7784821f8f.43.1796431892434;
+        Fri, 04 Dec 2026 16:51:32 -0800 (PST)
 Received: from machine.tailc46b99.ts.net ([2a0d:3344:57f6::100a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm8901839f8f.41.2026.12.04.16.51.26
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm8901839f8f.41.2026.12.04.16.51.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 16:51:28 -0800 (PST)
+        Fri, 04 Dec 2026 16:51:31 -0800 (PST)
 From: Luka Panio <lukapanio@gmail.com>
 To: lee@kernel.org,
 	danielt@kernel.org,
@@ -99,9 +99,9 @@ Cc: pavel@kernel.org,
 	linux-fbdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Luka Panio <lukapanio@gmail.com>
-Subject: [PATCH v2 1/6] dt-bindings: leds: backlight: aw99706: Use standard led-max-microamp
-Date: Sat,  5 Dec 2026 01:51:13 +0100
-Message-ID: <20261205005118.884885-2-lukapanio@gmail.com>
+Subject: [PATCH v2 2/6] dt-bindings: leds: backlight: Add Awinic AW99703 backlight
+Date: Sat,  5 Dec 2026 01:51:14 +0100
+Message-ID: <20261205005118.884885-3-lukapanio@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261205005118.884885-1-lukapanio@gmail.com>
 References: <20261205005118.884885-1-lukapanio@gmail.com>
@@ -116,48 +116,155 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace awinic,iled-max-microamp with generic led-max-microamp.
-awinic,iled-max-microamp is kep as deprecated for existing device trees.
+The Awinic AW99703 is a 3-channel WLED driver with an integrated boost
+converter and 11-bit brightness control over I2C, optionally combined
+with a PWM input.
 
 Signed-off-by: Luka Panio <lukapanio@gmail.com>
 ---
- .../bindings/leds/backlight/awinic,aw99706.yaml        | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../leds/backlight/awinic,aw99703.yaml        | 118 ++++++++++++++++++
+ MAINTAINERS                                   |   2 +
+ 2 files changed, 120 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
 
-diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.yaml
-index 60eae50ff742..0690e0e0de65 100644
---- a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.yaml
-+++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.yaml
-@@ -45,12 +45,20 @@ properties:
-     enum: [ 1500000, 2000000, 2500000, 3000000 ]
-     default: 3000000
- 
+diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+new file mode 100644
+index 000000000000..a08da356542c
+--- /dev/null
++++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+@@ -0,0 +1,118 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/leds/backlight/awinic,aw99703.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Awinic AW99703 3-channel WLED Backlight Driver
++
++maintainers:
++  - Luka Panio <lukapanio@gmail.com>
++
++description:
++  The AW99703 is a 3-channel WLED driver with an integrated boost converter
++  and 11-bit brightness control over I2C, optionally combined with a PWM
++  input.
++
++allOf:
++  - $ref: common.yaml#
++
++properties:
++  compatible:
++    const: awinic,aw99703
++
++  reg:
++    maxItems: 1
++
++  enable-gpios:
++    description: GPIO connected to the HWEN pin.
++    maxItems: 1
++
++  vin-supply:
++    description: Regulator supplying the VIN pin.
++
++  label:
++    description:
++      Name of the backlight device, e.g. to tell several AW99703 on one board
++      apart.
++
++  led-sources:
++    description: |
++      LED strings connected to the device:
++        0 - LED1
++        1 - LED2
++        2 - LED3
++    minItems: 1
++    maxItems: 3
++    items:
++      maximum: 2
++    default: [0, 1, 2]
++
 +  led-max-microamp:
-+    description: Maximum LED current setting in uA.
-+    minimum: 5000
-+    maximum: 50000
-+    multipleOf: 500
++    description:
++      Full-scale current of each enabled LED string. All strings share the
++      same setting.
++    minimum: 4800
++    maximum: 29600
++    multipleOf: 800
 +    default: 20000
 +
-   awinic,iled-max-microamp:
-     description: Maximum LED current setting in uA.
-     minimum: 5000
-     maximum: 50000
-     multipleOf: 500
-     default: 20000
-+    deprecated: true
- 
-   awinic,uvlo-thres-microvolt:
-     description: UVLO(Under Voltage Lock Out) in uV.
-@@ -93,7 +101,7 @@ examples:
-             awinic,sw-freq-hz = <750000>;
-             awinic,sw-ilmt-microamp = <3000000>;
-             awinic,uvlo-thres-microvolt = <2200000>;
--            awinic,iled-max-microamp = <20000>;
++  awinic,ovp-microvolt:
++    description: Boost over-voltage protection threshold.
++    enum: [17500000, 24000000, 31000000, 38000000, 41500000]
++    default: 38000000
++
++  awinic,ocp-microamp:
++    description: Boost over-current protection threshold.
++    enum: [900000, 1800000, 2700000, 3400000]
++    default: 2700000
++
++  awinic,sw-freq-hz:
++    description: Boost switching frequency.
++    enum: [500000, 1000000]
++    default: 1000000
++
++  awinic,inductor-nanohenry:
++    description: Value of the boost inductor fitted on the board.
++    $ref: /schemas/types.yaml#/definitions/uint32
++    enum: [4700, 10000]
++    default: 4700
++
++  awinic,pwm-input:
++    description:
++      The PWM input pin is connected and its duty cycle is combined with the
++      brightness set over I2C.
++    type: boolean
++
++  default-brightness:
++    maximum: 2047
++
++  max-brightness:
++    maximum: 2047
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        backlight@36 {
++            compatible = "awinic,aw99703";
++            reg = <0x36>;
++            enable-gpios = <&gpio 7 GPIO_ACTIVE_HIGH>;
++            vin-supply = <&vreg_bl>;
++            label = "lcd-backlight";
++            led-sources = <0 1>;
 +            led-max-microamp = <20000>;
-             awinic,ramp-ctl = <2>;
-         };
-     };
++            awinic,ocp-microamp = <3400000>;
++            awinic,inductor-nanohenry = <10000>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index bb36b126e531..e46fc60bc623 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4605,7 +4605,9 @@ F:	sound/hda/codecs/side-codecs/aw88399*
+ 
+ AWINIC AW99706 WLED BACKLIGHT DRIVER
+ M:	Junjie Cao <junjie.cao@linux.dev>
++R:	Luka Panio <lukapanio@gmail.com>
+ S:	Maintained
++F:	Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+ F:	Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.yaml
+ F:	drivers/video/backlight/aw99706.c
+ 
 -- 
 2.55.0
 

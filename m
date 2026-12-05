@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796475486;
-	b=s7jGRv4d0pWtZN30IgscPuvb0mrJ7yAIeH9gMkC9+KkAs0Axh8khZ9aezl1Ki+HvkdFm
-	 J4Ud2allKg2qIYdCWG09N8/h196XyejQICgO41BjFoKy7KXRsnEcfznrDQVfR6cFew02R
-	 CaBsY+4cRQ58NK/Gt161aXOAuiWX82ntj5X0kC/wcgYrVbhGVkuTfsvtktDGzfVUWAXN7
-	 DuI4sRc94Oabtgm8OyOdbMHT4yd9qOUwkg32boQIo5NJ9sif6jnK7xS3GUx6Q9wjRjmkt
-	 YZc9hIz1+q/B2NHo9Qmmt8t522vQJi/rM2vi6TD5hOJJnEzgGHTqOa3nnhdpa+t9k9A==
+	t=1796493024;
+	b=wYLhPqoQxx6a88RWJDg7ShMIfbG/rQylcjginu1RWC7RI5sGl6b6k71fquD5gXSLJrwv
+	 YyCgiaHjRf7vir1KufC4dGYdRiELTL7y/wGnCRd/KeUbJgcexGCKtGfaE21Gl4pYVW/dG
+	 1DQhF95PEn9wuIh8TfkCJnOE4BgDai5MhmuScTrhxKUO47jYjO6wR7aTOEMES0H7yOC6f
+	 67uNEQbRUs0MqiMCggRNKcUPWG2VN8tvIHH/RRurcQHXU8rylzzegw+Wb4B8bU/jk0TWd
+	 2wMjXX9lmgdm11jUJv1oWYq8Qv51+xO6CTBW8gPsOtbEl+wtjKY2y7/WbwjqUnf2DtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796475486;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=xKTmwPWhrOYjfnRwugTEIZfO2aAsNUiYiMPVqRxPopA=;
-	b=sCq1dH0CVIqIwxv5EV8yNDuq9xYJAyMhu4+Fn702Fri+CaGHIE51Xe/WHiLsHM99D72h
-	 6C6j//rjeVzU6KD5ziPN8cLWu9YWf+V0s1Ox2Nj1JDnxnVdY7eg1CFJVELz9WSWaXxgN2
-	 ckFWtPnRa9BSt+rJe+CAfA5eYb3SHVkE66k7yGFSvVNS3SclisGPJZgKWk1Ezinz8PEu1
-	 aKGyNG8WyCeqGqidA/lWOK9kShVg2SjAf0ol1/V30obWsKq+TW2wrW7EN0g2I601/M8Yb
-	 HK2bSS9We0Nl9TmrZokAGmii0yz7ndI8EtELx0hi4RWxrooLdgvIZmSACWE0wWci0Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796493024;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=FSqT1XyRMFosB6uvRzp3rUWpu306D50UXlBLg9qL9h0=;
+	b=0B7hjVDg6wELK987RbuRe8jR4K8ntGl5uvLt/UPkCtdGIYw0SbuX6xE9AJJ34CMVYKZB
+	 yBh/hzJt5H/9RllftRcN3zeaHCTRflzvHxEs/HpjtqeSLx1kj734yik4UpRnUoxVrMloO
+	 SgrS72bwmUsW2kJc98B3598ZqhcxMv5lOLgDzSX1Nuu8AY8NTXRwjxVITYA9MPdMClZZb
+	 Z0HleeQ9vQJr+TdOKXwGMbq3qbG5RtmkZxi4y3fwAZA2cY2YrJNPSDfcTgcDYFayfw/Ls
+	 uA7Ogdoh80RzdWMiDNyEev38niz2MOZSDQvxrSYxGvQ1PHbpp3QVNm8Ovm6XiZcgRyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=np99IO5b;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C0F606A322
-	for <linux-fbdev@vger.kernel.org>; Sat,  5 Dec 2026 12:58:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23C0F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=np99IO5b
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Subject:Cc:To:From:Reply-To:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=xKTmwPWhrOYjfnRwugTEIZfO2aAsNUiYiMPVqRxPopA=; t=1796475485; x=1797685085; 
-	b=np99IO5bAlHsKmnobJZXklnNn/EqJ15FiDF1rUCvsWOqWntoD40cpvmXHj9tn8wBV6uQfPAhtRf
-	8sBdJrYI1yy3fzpUFbJJvtQ/GB7f1ZqXXOT6q+LBvG4DWX/cvwdMad8JoqIJ9iROdC6qItneG5KlV
-	a0tW3Wh7HbSoSfpkLRzYy+megfPuwIPUwEhmXtCU5tLGNUBiU/pzf2dGUrT2WQfhSX+0PlDE8iQHS
-	NYLg8LlwUaS/mddbdt3mutWPWRc0HRc6ZwUkbtj/mwSFTqlZARn7TS0K2aog8yQqvQnFrVkXYIjHk
-	k/t8vRuOkbTVMewaKfAvl7SgjWsqhXN5yfVw==;
-From: Andreas Kemnade <andreas@kemnade.info>
-To: junjie.cao@linux.dev,
-	lukapanio@gmail.com,
-	lee@kernel.org,
-	danielt@kernel.org,
-	jingoohan1@gmail.com,
-	deller@gmx.de,
-	mitltlatltl@gmail.com,
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C486F606A31F;
+	Sat,  5 Dec 2026 17:50:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C486F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=FSqT1XyRMFosB6uvRzp3rUWpu306D50UXl
+	BLg9qL9h0=; b=gIqp6WstQamDLm4h2VBbXntAcD1tO19vKKRJudod/hHsA+HFGD
+	VqI8I/Dn5kUGyIIsHe7UtzGTp9LASoAlPOasN66c86kBR71Yzr4BdZaMQrMj0gcd
+	SyBPtOm0wXFzePpnHtxrpwlx7zbrcZbbDE3VwO5wbF7lolQIAKFqcFXVA=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkAmSwHRThRrUUOVAg--.11045S3;
+	Sun, 06 Dec 2026 01:50:11 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Bernie Thompson <bernie@plugable.com>,
+	Simona Vetter <simona.vetter@ffwll.ch>
+Cc: Helge Deller <deller@gmx.de>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	linux-fbdev@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org
-Cc: Andreas Kemnade <andreas@kemnade.info>
-Subject: [PATCH] backlight: aw99706: Fix initial backlight state
-Date: Sat,  5 Dec 2026 13:57:34 +0100
-Message-ID: <20261205125734.97403-1-andreas@kemnade.info>
-X-Mailer: git-send-email 2.47.3
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v4 1/2] fbdev: udlfb: fix shadow buffer handling when the framebuffer grows
+Date: Sun,  6 Dec 2026 01:50:08 +0800
+Message-Id: <20261205175009.9119-2-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261205175009.9119-1-25031212351@stu.xidian.edu.cn>
+References: <20261205175009.9119-1-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -66,34 +65,148 @@ List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkAmSwHRThRrUUOVAg--.11045S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxAFW8GF1DCr45ZF4xWw4Uurg_yoWrtr1xpr
+	W5Kay5trs8JrWxWF4qka1rXF4Yya1kWFyfKrZrK34fC343XF1Y9ryxCry29r18ArZ7ZF1j
+	vrWY9F18C3W5J3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUQvb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280aVCY
+	1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2
+	xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2
+	jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YV
+	CY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GwCF04k20xvY
+	0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I
+	0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAI
+	cVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcV
+	CF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIE
+	c7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jSWlkUUUUU=
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUSD2sUKNsOQwABsZ
 
-Backlight does not set its default state initially, So it suddenly gets
-turned on after suspend but stays initially disabled.
+dlfb_realloc_framebuffer() grows the virtual framebuffer when a larger
+video mode is set, but keeps the previous, smaller shadow buffer when
+shadowing is disabled at runtime or when the allocation of a new one
+fails. dlfb_render_hline() then compares lines of the larger
+framebuffer against that buffer and reads beyond its end.
 
-As the backlight is generally not unregistered after i2c errors whilst
-updating status, do not return an error here, either. As with other i2c
-errors during backlight status update, there might be a state
-inconsistency.
+Replace the shadow buffer even when no new one could be allocated, and
+publish the framebuffers together with their line length under
+dlfb->render_mutex, which already serializes damage rendering. The
+replaced shadow buffer is only used by that rendering and can be freed
+directly afterwards.
 
-Fixes: 147b38a5ad068 ("backlight: aw99706: Add support for Awinic AW99706 backlight")
-Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+info->var can describe the new mode before dlfb_ops_set_par() installs
+the matching framebuffer, so also reject damage requests that do not fit
+the framebuffer that is installed right now.
+
+Fixes: 7433914efd58 ("udlfb: allow reallocating the framebuffer")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
- drivers/video/backlight/aw99706.c | 2 ++
- 1 file changed, 2 insertions(+)
+Changes in v4:
+  - Publish the buffers and the line length under the existing
+    dlfb->render_mutex only; drop the local geometry snapshots.
 
-diff --git a/drivers/video/backlight/aw99706.c b/drivers/video/backlight/aw99706.c
-index f898df0d4ed15..9ef9ee47a4df5 100644
---- a/drivers/video/backlight/aw99706.c
-+++ b/drivers/video/backlight/aw99706.c
-@@ -654,6 +654,8 @@ static int aw99706_probe(struct i2c_client *client)
+Changes in v3:
+  - Publish the new buffers under dlfb->render_mutex and free the
+    stale shadow buffer directly instead of deferring it.
+  - Validate damage requests against the installed framebuffer.
+
+ drivers/video/fbdev/udlfb.c | 44 ++++++++++++++++++++++++++++---------
+ 1 file changed, 34 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/video/fbdev/udlfb.c b/drivers/video/fbdev/udlfb.c
+index 8b7b4bdac4fb..30d711884ce5 100644
+--- a/drivers/video/fbdev/udlfb.c
++++ b/drivers/video/fbdev/udlfb.c
+@@ -639,9 +639,17 @@ static int dlfb_handle_damage(struct dlfb_data *dlfb, int x, int y, int width, i
+ 	width = DL_ALIGN_UP(width + (x-aligned_x), sizeof(unsigned long));
+ 	x = aligned_x;
  
- 	aw->bl_dev = bl_dev;
++	/*
++	 * info->var can describe the new mode before dlfb_ops_set_par()
++	 * installs the matching framebuffer; never render past the
++	 * framebuffer that is installed right now.
++	 */
+ 	if ((width <= 0) ||
+ 	    (x + width > dlfb->info->var.xres) ||
+-	    (y + height > dlfb->info->var.yres)) {
++	    (y + height > dlfb->info->var.yres) ||
++	    (height > 0 &&
++	     ((u64)y + height - 1) * dlfb->info->fix.line_length +
++	     (u64)(x + width) * BPP > dlfb->info->fix.smem_len)) {
+ 		ret = -EINVAL;
+ 		goto unlock_ret;
+ 	}
+@@ -1085,7 +1093,9 @@ static int dlfb_ops_set_par(struct fb_info *info)
+ 		return result;
  
-+	backlight_update_status(bl_dev);
+ 	dlfb->current_mode = fvs;
++	mutex_lock(&dlfb->render_mutex);
+ 	info->fix.line_length = line_length;
++	mutex_unlock(&dlfb->render_mutex);
+ 
+ 	if (dlfb->fb_count == 0) {
+ 
+@@ -1209,6 +1219,7 @@ static int dlfb_realloc_framebuffer(struct dlfb_data *dlfb, struct fb_info *info
+ 	const void *old_fb = info->screen_buffer;
+ 	unsigned char *new_fb;
+ 	unsigned char *new_back = NULL;
++	char *old_back;
+ 
+ 	new_len = PAGE_ALIGN(new_len);
+ 
+@@ -1235,11 +1246,6 @@ static int dlfb_realloc_framebuffer(struct dlfb_data *dlfb, struct fb_info *info
+ 			dlfb_deferred_vfree(dlfb, info->screen_buffer);
+ 		}
+ 
+-		info->screen_buffer = new_fb;
+-		info->fix.smem_len = new_len;
+-		info->fix.smem_start = (unsigned long) new_fb;
+-		info->flags = udlfb_info_flags;
+-
+ 		/*
+ 		 * Second framebuffer copy to mirror the framebuffer state
+ 		 * on the physical USB device. We can function without this.
+@@ -1251,10 +1257,28 @@ static int dlfb_realloc_framebuffer(struct dlfb_data *dlfb, struct fb_info *info
+ 		if (!new_back)
+ 			dev_info(info->dev,
+ 				 "No shadow/backing buffer allocated\n");
+-		else {
+-			dlfb_deferred_vfree(dlfb, dlfb->backing_buffer);
+-			dlfb->backing_buffer = new_back;
+-		}
 +
++		/*
++		 * dlfb_render_hline() reads these buffers under
++		 * dlfb->render_mutex. Publish them under the same lock, so that
++		 * rendering never pairs the new framebuffer with the old shadow
++		 * buffer, and replace the shadow buffer even when no new one
++		 * could be allocated.
++		 */
++		mutex_lock(&dlfb->render_mutex);
++		old_back = dlfb->backing_buffer;
++		dlfb->backing_buffer = new_back;
++		info->screen_buffer = new_fb;
++		info->fix.smem_len = new_len;
++		info->fix.smem_start = (unsigned long) new_fb;
++		info->flags = udlfb_info_flags;
++		mutex_unlock(&dlfb->render_mutex);
++
++		/*
++		 * Only damage rendering used the old shadow buffer, and it
++		 * holds dlfb->render_mutex, so it can be freed directly.
++		 */
++		vfree(old_back);
+ 	}
  	return 0;
- 
- err_power_off:
+ }
 -- 
-2.47.3
+2.34.1
 

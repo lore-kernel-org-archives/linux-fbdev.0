@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.75.33.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796493024;
-	b=BexI3MfUf3p7TdMKNCajwMo9z3mjkiPZqzkeBBoJER6pnxWO43yJZUwxAJTUqup9FWcU
-	 RBWZojvsaFqxMMo6L7Q7GX6Wskd90ItrE1Hwrj8p6II4keR7AE+G1VS3Q7sYIZLA5XMHW
-	 3f7sMsjydK0U/4Oj3KnjCx9s7ToecyJX8wOE3vcO9N10Pq3hc67zzqZyj2ksSWr/N4VPR
-	 7ESq6Js2Nx49Qk9BFy/AXVMGXAusSvYkmPdS4hxsMbZLKo4fDNfbXLkJyAx+y6I2CNZHc
-	 Mmx3s4NecFse1UeTj3MifxA542R5MX8GLzg7yXov5XV/ttIbPpkX8HnKpaYWzjazETA==
+	t=1796509219;
+	b=GBYvYV3d+rpC5jibF4hKuQLLG5a4ZD++TCJSf5e+xcVWBlwytalYZj0QlnDc+XElTiG/
+	 EUSaRj3Ve6uIDEY/RGTx8OxdiFtzG6yq/5zZoTeTRSkKah3jkMxi7jOutyrtwdGB22bSq
+	 +wb2weX9HtKw0bAmeAB/A6uwrfEJBVgLuCw87XQ9KctKgZND9XwcCHCOj0UbZpXArtX37
+	 V/1WMV6U48oPwFwepD4kplp6V/tN+1hFXDJUnmuVbuNPyMNPDvzFXF4EIYzTjM8S8YUTi
+	 zyeQt8c8FJAS29iVnjwOCjHc5OGmLGAaNKrbTxcCh9eoPNPH6ZjlOGRJbgM7TXWDQEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493024;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=kParabjp9XZit1ShLw2/PDl/qVMt5RTBDC6vss9TqGc=;
-	b=GXJHac3gk9Vbu+ljJv7Ot+4M/iVZ20oYsEdf8/JY1LkrQaKtWTwevlWQxp6NQIS1KpGY
-	 vVPqOFrBSGuBeNc5RLafUlVlZMi93RrJFMWDXaMYkfVkwyUvbCSs8oJ7xvdguGYRva3AQ
-	 XJsSr18Nshgk+aqK8b0iRsG/eMIsHrhE5xf59xVywMWV4IYHTgBWY+x0sWRYT41iZz6Ds
-	 /a+ZXYzILDEhjztseEYqiME0QjplCjY271A6Fkmr6fJtkNNGBZyeq3RlD4STX2W8fcOty
-	 t45AUVAzku0Up9l/SvxoC82E89yYZZFnkn31ou+kt2ov8+x7pEWbdqY+gZkqCXA4+CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796509219;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Subject:To:Content-Language:Content-Type:
+	 Content-Transfer-Encoding:X-Spam-Level;
+	bh=awaUHGcb1KvsME27HGVlL2he+4IXBwVto/0cGz575zo=;
+	b=vbOdM6i2dIPkB1qKgQduHycvBMdMjlPt1uyFLRGB2QpaRSXHKXAIrbsGkdRwstDfMQK0
+	 TEPFEhl6PK1RZpd3KzMU99JFcQg8Z6KoRTcD8Zb4OH94i0abPvcp7mETUI7/i6zETftZ3
+	 jGxYoIAH7ERjQXAsm61Elp2/H8Ln5VGrYIP/kJ3Cj9lk/+iRreNej6//bMthSo5X3fedo
+	 6px8R5aV2aLKrHyMJm4xaa6UFPQWCCOjea5KC/bd34ieAm/aPBKVkkLdl0EtGYM55eme1
+	 tSwtP0L7V7zuVvCW7xA/RRFMQyjVR94oEg/dQt/eoE19dVCWoaYJ9SQv7O+LwSPBwng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4890606A322;
-	Sat,  5 Dec 2026 17:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4890606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=kParabjp9X
-	Zit1ShLw2/PDl/qVMt5RTBDC6vss9TqGc=; b=vzIfsR5aksvGntu/xQyBSFv41G
-	yI+TLUqtTiqL6T3FA/xbqFpu1gVKvsLX7OKT0IohZswumU/3Tt6QHK6/JWdzRAqr
-	FDiMHC3nNhQiDqzYSvnyWy/kCJYakAb8m5mrE5DOici/1WhK29U2GLlKvovZV5G2
-	KmAhP7bzOeVJi2tbM=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkAmSwHRThRrUUOVAg--.11045S2;
-	Sun, 06 Dec 2026 01:50:10 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Bernie Thompson <bernie@plugable.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Helge Deller <deller@gmx.de>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v4 0/2] fbdev: fix udlfb shadow buffer and framebuffer registration
-Date: Sun,  6 Dec 2026 01:50:07 +0800
-Message-Id: <20261205175009.9119-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=a1.net;
+	spf=pass smtp.mailfrom=a1.net;
+	dkim=pass header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=M8RYF0T9;
+	arc=none smtp.remote-ip=80.75.33.5
+Received: from smtpout05.a1.net (smtpout05.a1.net [80.75.33.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8A1606A31F;
+	Sat,  5 Dec 2026 22:20:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F8A1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=a1.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a1.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (4096-bit key, unprotected) header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=M8RYF0T9
+Received: from [192.168.0.2] (unknown [100.64.120.221])
+	by smtpout05.a1.net (Postfix) with ESMTPA id 4jhjV00PydzGrqnw;
+	Sat,  5 Dec 2026 23:20:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a1.net; s=resmail1;
+	t=1796509208;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=awaUHGcb1KvsME27HGVlL2he+4IXBwVto/0cGz575zo=;
+	b=M8RYF0T9cTvLlstJ5j+7UW+aAozLCL6kMpmNS4W4aDbPnbqUpsPZfUa05DPf4vK++w3nHq
+	GLgIPXqQC0+p65gtptTI2h0ki1Uw5/WNpza26jQlJOL3nCVuKNbrq/R/sixtvwVKHtgMjh
+	Oq6hREgsWo1OGW7mfVHvpo8i06Dp15dupjIhg8kO01JERffATU6mz3TSDx+31ppApG4x51
+	Ak74AOXFU43jeGNZnQcp2tCWcgrp6GUUX8ikOtZ35GL/ItdfR+9lk10RKI6XY+RrwGf5Zp
+	FxmqzBAdEK9nxUt2029rs8LUJMsyCJT1N+qlmEW6We4bA8uRqn42Og+bo5v+bDzximW7Zr
+	gBPxZSkVoI0rEW802+j1hYW5OHoK7YjoxRWtAOkzVmnuH7i0JwIe1+fFzjzq6NlH/u9Jjx
+	m3IzCRl+digsZkfYkCwO/kdyncq+hxFZ05NB+tlP5OJYS8+Tn5n3im/oI/glNiljal0iBY
+	PcduOnc/DycIr+jeatUdM5f6ENM+EJ/LiygX1t251KVvvoovyOqf6b8OyyGtQzm4hPpLuS
+	8moxqZ+8yg20mLaisYueUmm1bik9S2uu/MoCj+24quFZl+8JQCy6/mYY7gWhx+aJ2UCipq
+	zttwTqmtwOjDxmjkHdGAetVgqj039YhLDOJ08uolNmFJsa2vEGfg4=
+Message-ID: <59ad6a8f-a53b-4a7c-9009-04a27cc9e6dd@a1.net>
+Date: Sat, 5 Dec 2026 23:19:47 +0100
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -61,70 +63,108 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkAmSwHRThRrUUOVAg--.11045S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF4DAr4DCw1UJr18XF17GFg_yoW8Zr18pF
-	W5Kay5tr4DGr17uFsrCF4fJF9Ykan7GFWUKFWDtw15Xr15WF1F9r48KFyUWFyIyrn2yr1j
-	9r4Y9F18Ca1DA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4l42
-	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
-	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
-	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4U
-	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I
-	8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUk-eoUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUSD2sUKNsOQwAAsY
+User-Agent: Mozilla Thunderbird
+From: Johann Klammer <klammerj@a1.net>
+Subject: [PATCH 01/08] viafb: add doublescan support
+To: FlorianSchandinat@gmx.de, linux-kernel@vger.kernel.org,
+ linux-fbdev@vger.kernel.org
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Spam-Level: **
 
-This series fixes two independent problems in the fbdev paths used by
-the udlfb driver. Both were found while analyzing failures observed on
-a DisplayLink USB adapter; the changes are compile-tested only and no
-hardware testing was performed.
+Motivation: get those low-res modes working.
+IGA1 has a working doublescan bit. use it.
 
-Patch 1 fixes an out-of-bounds read when the framebuffer is switched to
-a larger mode while the shadow buffer is disabled or its allocation
-fails. The driver kept the previous, smaller shadow buffer and
-dlfb_render_hline() used it to compare lines of the larger framebuffer.
-
-Patch 2 fixes framebuffer registration reporting a failure after the
-framebuffer has already been registered. A failed console takeover is
-not fatal for the framebuffer itself, but drivers treated the error as
-fatal, freed the live fb_info and left a dangling entry in
-registered_fb[]; the next open then dereferenced freed memory.
-
-Changes in v4:
-  - Patch 1: keep the change local to the driver and reuse
-    dlfb->render_mutex for publishing the buffers and the line length;
-    no local geometry snapshots.
-  - Patch 2: unchanged; the return-value cleanup of the fbcon hooks is
-    left for a separate patch.
-
-Changes in v3:
-  - Patch 1: capture line_length and smem_len under dlfb->render_mutex
-    and use the captured values for the bounds check and for rendering;
-    publish the new line length under the same lock.
-  - Patch 2: drop the now unused return value from fbcon_fb_registered()
-    and do_fb_registered().
-
-Changes in v2:
-  - Patch 1: publish the new buffers under dlfb->render_mutex and free
-    the stale shadow buffer directly instead of deferring it.
-
-Based on v7.3.5.
-
-YuanZhe Liu (2):
-  fbdev: udlfb: fix shadow buffer handling when the framebuffer grows
-  fbdev: fbmem: don't fail registration when fbcon cannot take over
-
- drivers/video/fbdev/core/fbmem.c |  8 +++++-
- drivers/video/fbdev/udlfb.c      | 44 ++++++++++++++++++++++++--------
- 2 files changed, 41 insertions(+), 11 deletions(-)
-
--- 
-2.34.1
-
+Signed-off-by: Johann Klammer <klammerj@a1.net>
+---
+diff '--color=auto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/hw.c linux-7.3.0-gentoo.work/drivers/video/fbdev/via/hw.c
+--- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/hw.c	2026-11-04 08:38:55.000000000 +0100
++++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/hw.c	2026-12-05 20:52:22.244316095 +0100
+@@ -1458,6 +1458,7 @@ struct via_display_timing var_to_timing(
+ 	struct via_display_timing timing;
+ 	u16 dx = (var->xres - cxres) / 2, dy = (var->yres - cyres) / 2;
+ 
++	timing.doublescan = !!(var->vmode & FB_VMODE_DOUBLE);
+ 	timing.hor_addr = cxres;
+ 	timing.hor_sync_start = timing.hor_addr + var->right_margin + dx;
+ 	timing.hor_sync_end = timing.hor_sync_start + var->hsync_len;
+@@ -1470,6 +1471,14 @@ struct via_display_timing var_to_timing(
+ 	timing.ver_total = timing.ver_sync_end + var->upper_margin + dy;
+ 	timing.ver_blank_start = timing.ver_addr + dy;
+ 	timing.ver_blank_end = timing.ver_total - dy;
++	if(timing.doublescan) {
++		timing.ver_addr *= 2;
++		timing.ver_sync_start *= 2;
++		timing.ver_sync_end *= 2;
++		timing.ver_total = timing.ver_total * 2 + 1;
++		timing.ver_blank_start *= 2;
++		timing.ver_blank_end = timing.ver_blank_end * 2 + 1;
++	}
+ 	return timing;
+ }
+ 
+@@ -2116,4 +2125,5 @@ void viafb_fill_var_timing_info(struct f
+ 	var->lower_margin = mode->lower_margin;
+ 	var->vsync_len = mode->vsync_len;
+ 	var->sync = mode->sync;
++	var->vmode = mode->vmode;
+ }
+diff '--color=auto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/via_modesetting.c linux-7.3.0-gentoo.work/drivers/video/fbdev/via/via_modesetting.c
+--- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/via_modesetting.c	2026-11-04 08:38:55.000000000 +0100
++++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/via_modesetting.c	2026-12-05 20:54:48.400320076 +0100
+@@ -50,8 +50,9 @@ void via_set_primary_timing(const struct
+ 		| (raw.ver_total >> (9 - 5) & 0x20)
+ 		| (raw.ver_addr >> (9 - 6) & 0x40)
+ 		| (raw.ver_sync_start >> (9 - 7) & 0x80), 0xEF);
+-	via_write_reg_mask(VIACR, 0x09, raw.ver_blank_start >> (9 - 5) & 0x20,
+-		0x20);
++	via_write_reg_mask(VIACR, 0x09, (timing->doublescan << 7 & 0x80)
++		| (raw.ver_blank_start >> (9 - 5) & 0x20),
++		0xA0);
+ 	via_write_reg(VIACR, 0x10, raw.ver_sync_start & 0xFF);
+ 	via_write_reg_mask(VIACR, 0x11, raw.ver_sync_end & 0x0F, 0x0F);
+ 	via_write_reg(VIACR, 0x12, raw.ver_addr & 0xFF);
+@@ -77,6 +78,9 @@ void via_set_secondary_timing(const stru
+ {
+ 	struct via_display_timing raw;
+ 
++        if(timing->doublescan)
++               printk(KERN_WARNING "via_set_secondary_timing: IGA2 does not support doublescan\n");
++
+ 	raw.hor_total = timing->hor_total - 1;
+ 	raw.hor_addr = timing->hor_addr - 1;
+ 	raw.hor_blank_start = timing->hor_blank_start - 1;
+diff '--color=auto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/via_modesetting.h linux-7.3.0-gentoo.work/drivers/video/fbdev/via/via_modesetting.h
+--- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/via_modesetting.h	2026-11-04 08:38:55.000000000 +0100
++++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/via_modesetting.h	2026-12-05 20:55:06.748320576 +0100
+@@ -31,6 +31,7 @@ struct via_display_timing {
+ 	u16 ver_blank_end;
+ 	u16 ver_sync_start;
+ 	u16 ver_sync_end;
++	bool doublescan;
+ };
+ 
+ 
+diff '--color=auto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viafbdev.c linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viafbdev.c
+--- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viafbdev.c	2026-11-04 08:38:55.000000000 +0100
++++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viafbdev.c	2026-12-05 20:59:32.472327813 +0100
+@@ -178,6 +178,7 @@ static inline int get_var_refresh(struct
+ 		+ var->hsync_len;
+ 	vtotal = var->upper_margin + var->yres + var->lower_margin
+ 		+ var->vsync_len;
++	if(var->vmode & FB_VMODE_DOUBLE) vtotal *= 2;
+ 	return PICOS2KHZ(var->pixclock) * 1000 / (htotal * vtotal);
+ }
+ 
+@@ -190,8 +191,8 @@ static int viafb_check_var(struct fb_var
+ 
+ 	DEBUG_MSG(KERN_INFO "viafb_check_var!\n");
+ 	/* Sanity check */
+-	/* HW neither support interlacte nor double-scaned mode */
+-	if (var->vmode & FB_VMODE_INTERLACED || var->vmode & FB_VMODE_DOUBLE)
++	/* HW does not suport interlace */
++	if (var->vmode & FB_VMODE_INTERLACED)
+ 		return -EINVAL;
+ 
+ 	/* the refresh rate is not important here, as we only want to know

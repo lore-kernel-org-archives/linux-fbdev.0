@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.75.33.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.75.33.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796509358;
-	b=HWbdBdV2ZYqkmCTlO3aJrJPgWRxDXbMMedOIpU8QSrsUB6Tz+Ml0NveV4caoaK1Vw2pC
-	 Mr+doHMXWpFgvBp5h2eH9hgfyL91Ff4kwVRPMwG4ZY8YHrr0husbID2dIJuRPDbRUu194
-	 tUdqYqT6D4QgEYD/LojmRx6IGC1uCtfRWs2FGGp0gqDcCJWWycdvwEjhZWcHjxhQ678h1
-	 TQyi6i63nyjFcnYlZvs3NxRHzqp3ndwiEDqhhKwt1NXZKeMe7gtNncZ2TFUWDGJ/XkG05
-	 g6wWn8yQoNeSuyQJ+lOkyL4wrMoDZt6/puIAovkRcj5tTKh53m1ctf6qva3BgR/4bqw==
+	t=1796509437;
+	b=GecrfFbWmFB+LelrYpM9grtfsXj8ulRTmkXJVvITSAlgKUplg2qQDZifd487eR9nwgoP
+	 A+U0lUDoyYtL4vxbNQRUtxIAl/qYzArm4Jr21p/8naXK4gl7BgQiS9P0VmHQJCx2OeEVg
+	 6ZAacBlmWp5Yv8ib6h1icLQ8WaaFEtqre2ogWIOG5TVkE4x6Vwh1nTLCrurIUcZmJaY7S
+	 s5tke6PkzQZxF23rMdfyVxscbWaOHRAxQ8/A2aXuov6N7+Yuzp7yUG7movT+IlcWYlA2P
+	 lnPUTpVuitsGFwg3vIGAT7NOnSn1pK+L037eoZhtYz4QCos6An2mS59gFxvCkuRhJqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796509358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796509437;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
 	 User-Agent:From:Subject:To:Content-Language:Content-Type:
 	 Content-Transfer-Encoding:X-Spam-Level;
-	bh=13EXopFi3w0XrrmJVkwuTSCadvk27+kUqA2MYlcO2tU=;
-	b=dCdDVwT8ird60aNqs96BSdbK6gJHF/ykzXzecDsUt9yeXxhHfapWAVb+rOsK17DBmxOB
-	 M/sGMnVBBIFIyyewJKS+3z1jBtfybYIhqck3FdIIp2k3oKf+3pXxfhd8wv1gyL44d9/UR
-	 88RD5UPQQAdd/4X5Vi7mWEr5rzU9dQkIpzJvc49WRdf41/YJEUOqwvlWxV2EWF7UOiTob
-	 xfNAug3J32ZlYhTcHU01OU8UBZ/R0gNNrzLjf7wnyT9wFwEPxK3V/vEbp6Xr+VYAHv2DD
-	 i3xJWvJPJ0gv7u9Gz0eln9ug974Eit2ZeySMu48S602uOReArnsmiuy1Cha/SRcjOiw==
+	bh=mcA9S9D4XiVnBAz7FbW8orWex2odwySTxl38SWcaRys=;
+	b=i2VnxmUHFuNStMV+DIMUdwAhjSHjUr5eyTBub/lCmBcYdBHNblU+dDH1FYKD5nVa7Fh2
+	 3W4oTWEurQ925TEhrZtXF/efwf5j8149Asyx7aHmzB1Ov25tOll1qDHbxEQmOv1NRsoNf
+	 aIk6Xk5N9bb+r4ZG+QoLKWvVsr0gZyP5xd+S6mW0kh4gF1HEwjao75AO8fuCg6ZIlzMNL
+	 eZfyUJka/UH+LfKlt2UHBthFDy5qjdRjTUpY9qJ2YvvSqpU8PGl5rX2GN84jbA1qtmClE
+	 tJ1Fupn/+PMtdYw4USSgAMg1RKBqtrMTveo+EY+6ai1swLf67d+E7I5OqMkC6uM10dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=a1.net;
 	spf=pass smtp.mailfrom=a1.net;
-	dkim=pass header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=d0UDhvhz;
-	arc=none smtp.remote-ip=80.75.33.7
-Received: from smtpout07.a1.net (smtpout07.a1.net [80.75.33.7])
+	dkim=pass header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b="ZX/SEk7L";
+	arc=none smtp.remote-ip=80.75.33.3
+Received: from smtpout03.a1.net (smtpout03.a1.net [80.75.33.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A72606A33A;
-	Sat,  5 Dec 2026 22:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A72606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0CC0606A31F;
+	Sat,  5 Dec 2026 22:23:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0CC0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=a1.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a1.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=d0UDhvhz
+	dkim=pass (4096-bit key) header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=ZX/SEk7L
 Received: from [192.168.0.2] (unknown [100.64.120.221])
-	by smtpout07.a1.net (Postfix) with ESMTPA id 4jhjXp56sdzGrqnr;
-	Sat,  5 Dec 2026 23:22:34 +0100 (CET)
+	by smtpout03.a1.net (Postfix) with ESMTPA id 4jhjZC0FsnzGrqns;
+	Sat,  5 Dec 2026 23:23:47 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a1.net; s=resmail1;
-	t=1796509354;
+	t=1796509427;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding;
-	bh=13EXopFi3w0XrrmJVkwuTSCadvk27+kUqA2MYlcO2tU=;
-	b=d0UDhvhzvDeaUUbWdobRzGCY0IRoOI+/h0CQ11HuD1uCEDAhn4y1vB/cJV9wNNMsTLz6Ec
-	p+JUUa15a7Gxj8Ir73Jt5cKO2RQVD0RVGWk8VD6aFKVfc4QD6J3jk9Ir6kd827SLI1XK0Q
-	RR+sB4ZACqauDPTB27yRVjDGYdyhOAJN1fjlk062cb3Avj746z49uHOR3k327WbnhEiEAS
-	3m5i9FoinwcIa3NFRkcQPTecIX6g/VRjHhYfxI1Bti/3VmCzi3vRBqNnVPTk46/mNlJxpB
-	peVCwluFUWQLfukWyAxeLlx3oEhzXBn7tp2ujBLqPT5XcXxHWhASLt+yfbOAiHSVR37UoA
-	SXWA5l3KIaU9yFBjJznkR/L/1TOQHhWyu/q0s5Xlt09QeHy0E1ouGsGIXdobkwSQwtuVfu
-	mAlpK8/zZ+pPqmDs1j5xCEku9CDHXhgHCjot4t0vK4jo2YcA/V2HxKnmVUP50oF9SS5Frl
-	safSOCFyeqf+no9/4lnev9lpreenIG1EaIBBZC4r9ck8EXXsN/mB+5TRg2Hb3eoJFjlYu2
-	/Zs6qO4hgR7QYEy5OOT+8tN/461MpYb3gOgMmMRA/rjiPsHdIob1c1t6+8SFbqUuHvH5XM
-	/Svrt4v0YBamC9hwfzCq3eb691bdoQOIMSbZhP7kqasstwUDZHNK8=
-Message-ID: <ee9fe3dd-623f-44ac-be13-4eebf811bf5a@a1.net>
-Date: Sat, 5 Dec 2026 23:22:18 +0100
+	bh=mcA9S9D4XiVnBAz7FbW8orWex2odwySTxl38SWcaRys=;
+	b=ZX/SEk7LJNUsLrA4O250hPAkrVkRCsicOSefECschCpRYxn7Ifihbp9sHAjXstxwHWD+MM
+	HXStDoypmVmJyDOFFjDKqSc+dE0nNdSKX89X22m/vgyBpMXTtcJjnmr1NIV59fcF/TYrQ4
+	3OMCyEPpNZS8ruBiJ2PO3HvC8ounY+9BlYuCzaVmWx0sN09CTY9YTGK9WBdCLKAQZVVuTz
+	f2uhC+mumxqkI/uNO7m4xu4qcRa9/S0p5nLZM+Pdcoh2+5aeAGCNkbMxCjwpreCvihgtGW
+	ImgeuDsKGlLIjN+Ydrigxe88RjwmKK+5pHvkxJoXp+BfQhWnb94awpexNDG7Rl1NwExjWO
+	Y6VRmXYn+hmxeGtK04AzQY99J+FTTPRpLnva71GDVGyh+nqsy61emumxdSLUAI8W7xpXA6
+	lZfjbobXw5F3E2IKOpr+lp7hQVgq0L5ofmYSI5xGv2tnk6Ezsc+G5RiqngDkZsHh93w9XN
+	tIUsu10hsO4NgsqVfBO9GTYd12l6V0VZejDyzC9unJEDuuhDJ6Vgq7An+pGxvRkNuREJcB
+	tBrSFAaedt/4wAp2lo/VoxUlxrc8DKUkwXiLrDPnk67IDlRluweogRrUwigK9g7z43h3yG
+	gwnaLTcFWBRVX1Zf7QH9HtIqglDsmHgv0BOU87Ru81ApNSJ2xHAgY=
+Message-ID: <25960a54-d148-4061-8ca7-1a70a2252fd2@a1.net>
+Date: Sat, 5 Dec 2026 23:23:30 +0100
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -65,86 +65,99 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Johann Klammer <klammerj@a1.net>
-Subject: [PATCH 04/08] viafb: fix broken depth selection
+Subject: [PATCH 05/08] viafb: fix cursor position and size
 To: FlorianSchandinat@gmx.de, linux-kernel@vger.kernel.org,
  linux-fbdev@vger.kernel.org
 Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Spam-Level: **
+X-Spam-Level: ***
 
-Motivation: get X/fbdev working
-BUG: x.org's fbdev won't switch modes successfully,
-due to a broken depth selection logic using fb_get_color_depth().
-This replaces it with a saner one.
+Motivation: get those low-res modes working.
+the hardware cursor is ignorant of doublescan.
+y coordinate and cursor height has to be doubled, so it displays correctly.
 
+From: [GPT-6]
 Signed-off-by: Johann Klammer <klammerj@a1.net>
 ---
 diff '--color=auto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viafbdev.c linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viafbdev.c
---- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viafbdev.c	2026-12-05 21:06:25.716339069 +0100
-+++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viafbdev.c	2026-12-05 21:23:05.684366305 +0100
-@@ -182,10 +182,17 @@ static inline int get_var_refresh(struct
- 	return PICOS2KHZ(var->pixclock) * 1000 / (htotal * vtotal);
- }
+--- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viafbdev.c	2026-12-05 21:25:49.332370762 +0100
++++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viafbdev.c	2026-12-05 21:29:38.968377017 +0100
+@@ -774,7 +774,7 @@ static int viafb_cursor(struct fb_info *
+ 	void __iomem *engine = viapar->shared->vdev->engine_mmio;
+ 	u32 temp, xx, yy, bg_color = 0, fg_color = 0,
+ 		chip_name = viapar->shared->chip_info.gfx_chip_name;
+-	int i, j = 0, cur_size = 64;
++	int i, cur_size = 64;
  
-+static int viafb_pixbits(struct fb_var_screeninfo *var)
-+{
-+	return var->red.length +
-+	var->green.length +
-+	var->blue.length;
-+}
+ 	if (info->flags & FBINFO_HWACCEL_DISABLED || info != viafbinfo)
+ 		return -ENODEV;
+@@ -793,6 +793,8 @@ static int viafb_cursor(struct fb_info *
+ 
+ 	if (cursor->set & FB_CUR_SETPOS) {
+ 		yy = cursor->image.dy - info->var.yoffset;
++		if(info->var.vmode & FB_VMODE_DOUBLE)
++			yy *= 2;
+ 		xx = cursor->image.dx - info->var.xoffset;
+ 		temp = yy & 0xFFFF;
+ 		temp |= (xx << 16);
+@@ -890,19 +892,46 @@ static int viafb_cursor(struct fb_info *
+ 			break;
+ 		}
+ 
+-		if (cur_size == 32) {
+-			for (i = 0; i < size; i++) {
+-				cr_data->bak[j] = (u32) cr_data->data[i];
+-				cr_data->bak[j + 1] = ~cr_data->bak[j];
+-				j += 2;
+-			}
+-		} else {
+-			for (i = 0; i < size; i++) {
+-				cr_data->bak[j] = (u32) cr_data->data[i];
+-				cr_data->bak[j + 1] = 0x0;
+-				cr_data->bak[j + 2] = ~cr_data->bak[j];
+-				cr_data->bak[j + 3] = ~cr_data->bak[j + 1];
+-				j += 4;
++		{
++			int stride = (cursor->image.width + 7) >> 3;
++			int dbl = (info->var.vmode & FB_VMODE_DOUBLE) &&
++				(cursor->image.height <= 32);
++			int row, col, dst = 0;
 +
- static int viafb_check_var(struct fb_var_screeninfo *var,
- 	struct fb_info *info)
- {
--	int depth, refresh;
-+	int depth, refresh, pixfmt;
- 	struct viafb_par *ppar = info->par;
- 	u32 line;
++			if (cur_size == 32) {
++				for (row = 0; row < cursor->image.height; row++) {
++					u32 row_bits = 0;
++					for (col = 0; col < stride; col++)
++						row_bits |= (u32)cr_data->data[row * stride + col] << (col * 8);
++					cr_data->bak[dst] = row_bits;
++					cr_data->bak[dst + 1] = ~row_bits;
++					dst += 2;
++					if (dbl) {
++						cr_data->bak[dst] = row_bits;
++						cr_data->bak[dst + 1] = ~row_bits;
++						dst += 2;
++					}
++				}
++			} else {
++				for (row = 0; row < cursor->image.height; row++) {
++					u32 row_lo = 0, row_hi = 0;
++					for (col = 0; col < stride && col < 4; col++)
++						row_lo |= (u32)cr_data->data[row * stride + col] << (col * 8);
++					for (col = 4; col < stride && col < 8; col++)
++						row_hi |= (u32)cr_data->data[row * stride + col] << ((col - 4) * 8);
++					cr_data->bak[dst] = row_lo;
++					cr_data->bak[dst + 1] = row_hi;
++					cr_data->bak[dst + 2] = ~row_lo;
++					cr_data->bak[dst + 3] = ~row_hi;
++					dst += 4;
++					if (dbl) {
++						cr_data->bak[dst] = row_lo;
++						cr_data->bak[dst + 1] = row_hi;
++						cr_data->bak[dst + 2] = ~row_lo;
++						cr_data->bak[dst + 3] = ~row_hi;
++						dst += 4;
++					}
++				}
+ 			}
+ 		}
  
-@@ -205,25 +212,31 @@ static int viafb_check_var(struct fb_var
- 		return -EINVAL;
- 	}
- 
--	depth = fb_get_color_depth(var, &info->fix);
--	if (!depth)
--		depth = var->bits_per_pixel;
-+	depth = var->bits_per_pixel;
- 
- 	if (depth < 0 || depth > 32)
- 		return -EINVAL;
--	else if (!depth)
--		depth = 24;
--	else if (depth == 15 && viafb_dual_fb && ppar->iga_path == IGA1)
--		depth = 15;
--	else if (depth == 30)
--		depth = 30;
--	else if (depth <= 8)
-+	else if(depth < 15)
- 		depth = 8;
--	else if (depth <= 16)
--		depth = 16;
--	else
-+	else if(depth < 24) {
-+		pixfmt = viafb_pixbits(var);
-+		if(depth <= 15) depth = 15;
-+		else
-+			if(pixfmt == 15)
-+				depth = 15;
-+			else
-+				depth = 16;
-+		if(depth == 15 && !(viafb_dual_fb && ppar->iga_path == IGA1))
-+			depth = 16;
-+	} else if(depth<30)
- 		depth = 24;
--
-+	else {
-+		pixfmt = viafb_pixbits(var);
-+		if(pixfmt >= 30)
-+			depth = 30;
-+		else
-+			depth = 24;
-+	}
- 	viafb_fill_var_color_info(var, depth);
- 	if (var->xres_virtual < var->xres)
- 		var->xres_virtual = var->xres;

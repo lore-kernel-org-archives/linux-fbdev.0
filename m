@@ -1,43 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796493024;
-	b=wYLhPqoQxx6a88RWJDg7ShMIfbG/rQylcjginu1RWC7RI5sGl6b6k71fquD5gXSLJrwv
-	 YyCgiaHjRf7vir1KufC4dGYdRiELTL7y/wGnCRd/KeUbJgcexGCKtGfaE21Gl4pYVW/dG
-	 1DQhF95PEn9wuIh8TfkCJnOE4BgDai5MhmuScTrhxKUO47jYjO6wR7aTOEMES0H7yOC6f
-	 67uNEQbRUs0MqiMCggRNKcUPWG2VN8tvIHH/RRurcQHXU8rylzzegw+Wb4B8bU/jk0TWd
-	 2wMjXX9lmgdm11jUJv1oWYq8Qv51+xO6CTBW8gPsOtbEl+wtjKY2y7/WbwjqUnf2DtQ==
+	b=BexI3MfUf3p7TdMKNCajwMo9z3mjkiPZqzkeBBoJER6pnxWO43yJZUwxAJTUqup9FWcU
+	 RBWZojvsaFqxMMo6L7Q7GX6Wskd90ItrE1Hwrj8p6II4keR7AE+G1VS3Q7sYIZLA5XMHW
+	 3f7sMsjydK0U/4Oj3KnjCx9s7ToecyJX8wOE3vcO9N10Pq3hc67zzqZyj2ksSWr/N4VPR
+	 7ESq6Js2Nx49Qk9BFy/AXVMGXAusSvYkmPdS4hxsMbZLKo4fDNfbXLkJyAx+y6I2CNZHc
+	 Mmx3s4NecFse1UeTj3MifxA542R5MX8GLzg7yXov5XV/ttIbPpkX8HnKpaYWzjazETA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796493024;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=FSqT1XyRMFosB6uvRzp3rUWpu306D50UXlBLg9qL9h0=;
-	b=0B7hjVDg6wELK987RbuRe8jR4K8ntGl5uvLt/UPkCtdGIYw0SbuX6xE9AJJ34CMVYKZB
-	 yBh/hzJt5H/9RllftRcN3zeaHCTRflzvHxEs/HpjtqeSLx1kj734yik4UpRnUoxVrMloO
-	 SgrS72bwmUsW2kJc98B3598ZqhcxMv5lOLgDzSX1Nuu8AY8NTXRwjxVITYA9MPdMClZZb
-	 Z0HleeQ9vQJr+TdOKXwGMbq3qbG5RtmkZxi4y3fwAZA2cY2YrJNPSDfcTgcDYFayfw/Ls
-	 uA7Ogdoh80RzdWMiDNyEev38niz2MOZSDQvxrSYxGvQ1PHbpp3QVNm8Ovm6XiZcgRyQ==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=kParabjp9XZit1ShLw2/PDl/qVMt5RTBDC6vss9TqGc=;
+	b=GXJHac3gk9Vbu+ljJv7Ot+4M/iVZ20oYsEdf8/JY1LkrQaKtWTwevlWQxp6NQIS1KpGY
+	 vVPqOFrBSGuBeNc5RLafUlVlZMi93RrJFMWDXaMYkfVkwyUvbCSs8oJ7xvdguGYRva3AQ
+	 XJsSr18Nshgk+aqK8b0iRsG/eMIsHrhE5xf59xVywMWV4IYHTgBWY+x0sWRYT41iZz6Ds
+	 /a+ZXYzILDEhjztseEYqiME0QjplCjY271A6Fkmr6fJtkNNGBZyeq3RlD4STX2W8fcOty
+	 t45AUVAzku0Up9l/SvxoC82E89yYZZFnkn31ou+kt2ov8+x7pEWbdqY+gZkqCXA4+CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.xidian.edu.cn;
 	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
 	arc=none smtp.remote-ip=162.243.164.118
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C486F606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4890606A322;
 	Sat,  5 Dec 2026 17:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C486F606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4890606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=FSqT1XyRMFosB6uvRzp3rUWpu306D50UXl
-	BLg9qL9h0=; b=gIqp6WstQamDLm4h2VBbXntAcD1tO19vKKRJudod/hHsA+HFGD
-	VqI8I/Dn5kUGyIIsHe7UtzGTp9LASoAlPOasN66c86kBR71Yzr4BdZaMQrMj0gcd
-	SyBPtOm0wXFzePpnHtxrpwlx7zbrcZbbDE3VwO5wbF7lolQIAKFqcFXVA=
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=kParabjp9X
+	Zit1ShLw2/PDl/qVMt5RTBDC6vss9TqGc=; b=vzIfsR5aksvGntu/xQyBSFv41G
+	yI+TLUqtTiqL6T3FA/xbqFpu1gVKvsLX7OKT0IohZswumU/3Tt6QHK6/JWdzRAqr
+	FDiMHC3nNhQiDqzYSvnyWy/kCJYakAb8m5mrE5DOici/1WhK29U2GLlKvovZV5G2
+	KmAhP7bzOeVJi2tbM=
 Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkAmSwHRThRrUUOVAg--.11045S3;
-	Sun, 06 Dec 2026 01:50:11 +0800 (CST)
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkAmSwHRThRrUUOVAg--.11045S2;
+	Sun, 06 Dec 2026 01:50:10 +0800 (CST)
 From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 To: Bernie Thompson <bernie@plugable.com>,
 	Simona Vetter <simona.vetter@ffwll.ch>
@@ -49,12 +48,10 @@ Cc: Helge Deller <deller@gmx.de>,
 	stable@vger.kernel.org,
 	Bin Yu <byu@xidian.edu.cn>,
 	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v4 1/2] fbdev: udlfb: fix shadow buffer handling when the framebuffer grows
-Date: Sun,  6 Dec 2026 01:50:08 +0800
-Message-Id: <20261205175009.9119-2-25031212351@stu.xidian.edu.cn>
+Subject: [PATCH v4 0/2] fbdev: fix udlfb shadow buffer and framebuffer registration
+Date: Sun,  6 Dec 2026 01:50:07 +0800
+Message-Id: <20261205175009.9119-1-25031212351@stu.xidian.edu.cn>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261205175009.9119-1-25031212351@stu.xidian.edu.cn>
-References: <20261205175009.9119-1-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -65,148 +62,69 @@ List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkAmSwHRThRrUUOVAg--.11045S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxAFW8GF1DCr45ZF4xWw4Uurg_yoWrtr1xpr
-	W5Kay5trs8JrWxWF4qka1rXF4Yya1kWFyfKrZrK34fC343XF1Y9ryxCry29r18ArZ7ZF1j
-	vrWY9F18C3W5J3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUQvb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280aVCY
-	1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2
-	xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2
-	jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YV
-	CY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GwCF04k20xvY
-	0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I
-	0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAI
-	cVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcV
-	CF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIE
-	c7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jSWlkUUUUU=
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUSD2sUKNsOQwABsZ
+X-CM-TRANSID:BrQMCkAmSwHRThRrUUOVAg--.11045S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZF4DAr4DCw1UJr18XF17GFg_yoW8Zr18pF
+	W5Kay5tr4DGr17uFsrCF4fJF9Ykan7GFWUKFWDtw15Xr15WF1F9r48KFyUWFyIyrn2yr1j
+	9r4Y9F18Ca1DA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4l42
+	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
+	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
+	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4U
+	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I
+	8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUk-eoUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUSD2sUKNsOQwAAsY
 
-dlfb_realloc_framebuffer() grows the virtual framebuffer when a larger
-video mode is set, but keeps the previous, smaller shadow buffer when
-shadowing is disabled at runtime or when the allocation of a new one
-fails. dlfb_render_hline() then compares lines of the larger
-framebuffer against that buffer and reads beyond its end.
+This series fixes two independent problems in the fbdev paths used by
+the udlfb driver. Both were found while analyzing failures observed on
+a DisplayLink USB adapter; the changes are compile-tested only and no
+hardware testing was performed.
 
-Replace the shadow buffer even when no new one could be allocated, and
-publish the framebuffers together with their line length under
-dlfb->render_mutex, which already serializes damage rendering. The
-replaced shadow buffer is only used by that rendering and can be freed
-directly afterwards.
+Patch 1 fixes an out-of-bounds read when the framebuffer is switched to
+a larger mode while the shadow buffer is disabled or its allocation
+fails. The driver kept the previous, smaller shadow buffer and
+dlfb_render_hline() used it to compare lines of the larger framebuffer.
 
-info->var can describe the new mode before dlfb_ops_set_par() installs
-the matching framebuffer, so also reject damage requests that do not fit
-the framebuffer that is installed right now.
+Patch 2 fixes framebuffer registration reporting a failure after the
+framebuffer has already been registered. A failed console takeover is
+not fatal for the framebuffer itself, but drivers treated the error as
+fatal, freed the live fb_info and left a dangling entry in
+registered_fb[]; the next open then dereferenced freed memory.
 
-Fixes: 7433914efd58 ("udlfb: allow reallocating the framebuffer")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
 Changes in v4:
-  - Publish the buffers and the line length under the existing
-    dlfb->render_mutex only; drop the local geometry snapshots.
+  - Patch 1: keep the change local to the driver and reuse
+    dlfb->render_mutex for publishing the buffers and the line length;
+    no local geometry snapshots.
+  - Patch 2: unchanged; the return-value cleanup of the fbcon hooks is
+    left for a separate patch.
 
 Changes in v3:
-  - Publish the new buffers under dlfb->render_mutex and free the
-    stale shadow buffer directly instead of deferring it.
-  - Validate damage requests against the installed framebuffer.
+  - Patch 1: capture line_length and smem_len under dlfb->render_mutex
+    and use the captured values for the bounds check and for rendering;
+    publish the new line length under the same lock.
+  - Patch 2: drop the now unused return value from fbcon_fb_registered()
+    and do_fb_registered().
 
- drivers/video/fbdev/udlfb.c | 44 ++++++++++++++++++++++++++++---------
- 1 file changed, 34 insertions(+), 10 deletions(-)
+Changes in v2:
+  - Patch 1: publish the new buffers under dlfb->render_mutex and free
+    the stale shadow buffer directly instead of deferring it.
 
-diff --git a/drivers/video/fbdev/udlfb.c b/drivers/video/fbdev/udlfb.c
-index 8b7b4bdac4fb..30d711884ce5 100644
---- a/drivers/video/fbdev/udlfb.c
-+++ b/drivers/video/fbdev/udlfb.c
-@@ -639,9 +639,17 @@ static int dlfb_handle_damage(struct dlfb_data *dlfb, int x, int y, int width, i
- 	width = DL_ALIGN_UP(width + (x-aligned_x), sizeof(unsigned long));
- 	x = aligned_x;
- 
-+	/*
-+	 * info->var can describe the new mode before dlfb_ops_set_par()
-+	 * installs the matching framebuffer; never render past the
-+	 * framebuffer that is installed right now.
-+	 */
- 	if ((width <= 0) ||
- 	    (x + width > dlfb->info->var.xres) ||
--	    (y + height > dlfb->info->var.yres)) {
-+	    (y + height > dlfb->info->var.yres) ||
-+	    (height > 0 &&
-+	     ((u64)y + height - 1) * dlfb->info->fix.line_length +
-+	     (u64)(x + width) * BPP > dlfb->info->fix.smem_len)) {
- 		ret = -EINVAL;
- 		goto unlock_ret;
- 	}
-@@ -1085,7 +1093,9 @@ static int dlfb_ops_set_par(struct fb_info *info)
- 		return result;
- 
- 	dlfb->current_mode = fvs;
-+	mutex_lock(&dlfb->render_mutex);
- 	info->fix.line_length = line_length;
-+	mutex_unlock(&dlfb->render_mutex);
- 
- 	if (dlfb->fb_count == 0) {
- 
-@@ -1209,6 +1219,7 @@ static int dlfb_realloc_framebuffer(struct dlfb_data *dlfb, struct fb_info *info
- 	const void *old_fb = info->screen_buffer;
- 	unsigned char *new_fb;
- 	unsigned char *new_back = NULL;
-+	char *old_back;
- 
- 	new_len = PAGE_ALIGN(new_len);
- 
-@@ -1235,11 +1246,6 @@ static int dlfb_realloc_framebuffer(struct dlfb_data *dlfb, struct fb_info *info
- 			dlfb_deferred_vfree(dlfb, info->screen_buffer);
- 		}
- 
--		info->screen_buffer = new_fb;
--		info->fix.smem_len = new_len;
--		info->fix.smem_start = (unsigned long) new_fb;
--		info->flags = udlfb_info_flags;
--
- 		/*
- 		 * Second framebuffer copy to mirror the framebuffer state
- 		 * on the physical USB device. We can function without this.
-@@ -1251,10 +1257,28 @@ static int dlfb_realloc_framebuffer(struct dlfb_data *dlfb, struct fb_info *info
- 		if (!new_back)
- 			dev_info(info->dev,
- 				 "No shadow/backing buffer allocated\n");
--		else {
--			dlfb_deferred_vfree(dlfb, dlfb->backing_buffer);
--			dlfb->backing_buffer = new_back;
--		}
-+
-+		/*
-+		 * dlfb_render_hline() reads these buffers under
-+		 * dlfb->render_mutex. Publish them under the same lock, so that
-+		 * rendering never pairs the new framebuffer with the old shadow
-+		 * buffer, and replace the shadow buffer even when no new one
-+		 * could be allocated.
-+		 */
-+		mutex_lock(&dlfb->render_mutex);
-+		old_back = dlfb->backing_buffer;
-+		dlfb->backing_buffer = new_back;
-+		info->screen_buffer = new_fb;
-+		info->fix.smem_len = new_len;
-+		info->fix.smem_start = (unsigned long) new_fb;
-+		info->flags = udlfb_info_flags;
-+		mutex_unlock(&dlfb->render_mutex);
-+
-+		/*
-+		 * Only damage rendering used the old shadow buffer, and it
-+		 * holds dlfb->render_mutex, so it can be freed directly.
-+		 */
-+		vfree(old_back);
- 	}
- 	return 0;
- }
+Based on v7.3.5.
+
+YuanZhe Liu (2):
+  fbdev: udlfb: fix shadow buffer handling when the framebuffer grows
+  fbdev: fbmem: don't fail registration when fbcon cannot take over
+
+ drivers/video/fbdev/core/fbmem.c |  8 +++++-
+ drivers/video/fbdev/udlfb.c      | 44 ++++++++++++++++++++++++--------
+ 2 files changed, 41 insertions(+), 11 deletions(-)
+
 -- 
 2.34.1
 

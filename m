@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464521;
-	b=1i3QxpJ+dRgCrk24PtKBgCKPPdbTJRAgUwxWxrW/FmVxIpW2a6T3357W6tdylvwOuVF4
-	 PXGK94Qq7WPdHiamTmftnFVJaKqNTQZaCm9rCXKWQWyvAJfP2Frb86oMaz/a0zNKRaB69
-	 /IN01YjZfsiKuLA/PWHKkCuzcsrhC6SUeT5Y9FJAjYdzx9SH9o6IWhCHZ2xk/y13LDXL0
-	 2gSsYE0BVCEKEaU9nKKCO4k7G2wImOBqHoW4z9XyKvq1ehaRvwukp+aIV743k6cg/H/lD
-	 OAIFQ4cjCU/upRPn13YKr2KcofqFzL+rXd0O4Rb7vdmEekJSTIw0J5R12Xp0gOp4tbQ==
+	t=1796464543;
+	b=KUFyyjPzI2d1wAzGTs2vhatXoQdZ8by/wRoEsQ9mPQ9C4607WZ4PCCigCyYIjsrthiQC
+	 GjNQ1EciSc+dkjZwc7GG8N4wku2EzuBWkdiqg92wUdEeniOBLOthHeNLBbcffJSNNQfPZ
+	 hwr+DTN8BnT0iXDHyePCRZe5RjvcOvt6FuOn+LEHTZttAb9bvQInTQu7Sabv82f8xvTPG
+	 PpJNLOW3RjizTU9FkxR7mcyEiHZ2W7IPwBtV7OTEdn6LAyOvuvXRBApCvJ1zFAZfSSzv3
+	 rGDwMX85l+DT61GA3Ri84vcJYkGASpWf9WsBSIRIMEqPiD40Fb2Kd5QJeW0yoPW4Ihg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464521;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=YE81rVaWzPCcxt8crYUI2wqvf/RnZvbBHuKTa92JQjo=;
-	b=m9+VI6JIFLAtOUDKVD/e2cwkcbuiZ+Ysy4PtrBLMmgQ4rsH7nE2PqWt1h4t1TETBYbEo
-	 qnLRw6o+wdj0TMPnXuAdA70v9rQnGTmT3JWIr41q+1B+WXwFwEmoepq3lI2fY0h2VOnm+
-	 4iNYuwRbRhsUPppyP9hmvibUHBAyIpu5mS3m8R01EY+B8lJZuIwyq2MRvE1F9mZYC6tcc
-	 tT989Irhc8k8jHiKi+tlwAM7X2YHgqOpSAQxsHVLca8J6ubV+YIbijFvqRie6a6TexWQj
-	 IfORGGyJZVhz5p7oOpGdbYEi0sfLLGnhBoI2EYqddRYhdb3vCrihmOIbNCF4KM7hfcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464543;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YJfj3zFV1NaKCMGtNUiTZ8iCjGrF3al7EAfLRKhSHdA=;
+	b=ayOEuaAAm+lAsW+qfNAvfwiDglpuJ/Q4pJdjLhWbqcq2hxr/1tJmWbTdLocNkvm7Qscz
+	 y3+NPUDwggANf3HpJCJG0CIaJHys1rDWlpSXztlK8v/sfq3+Mg0M/Ia/UvR0Uv7e9uVv8
+	 CzqsxpCjROhYnVsRMM/j1VNJSysU8zKsJR6n3+aoOdfYRODW1aoD/mLzH5JaOeRpD2uLp
+	 cZodiOtal1tNCEYFS/AnF71fVYCn/lCHyQXs1ARDp/JJ7gvktJ9zpbNq5XD6qCboD2iQd
+	 JTzoXuWqwJWIiPL7pZ0+xLWKPb+6tDEK0RRFAVKrBQBGltUFnQlse/eWNGf3QpxR9Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6F43606A336;
-	Sat,  5 Dec 2026 09:55:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F43606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=YE81rVaWzP
-	Ccxt8crYUI2wqvf/RnZvbBHuKTa92JQjo=; b=pCBadRmJbjxdc0XfiXJB4yl1fj
-	EVZIRJsRLF75WRE6rkqBNnLaPF9/GOjlty/F7NoYV3gpyFryhzaqrWVxhzPgCOs0
-	+g7X6tki37jYNu7uZ5xrl77orsG9i2s9UyudcRLFISnxSqsSAKPPhF1SMgcpZJ3D
-	Fj0KbNDDms/GrxzA4=
-Received: from q.localdomain (unknown [113.200.174.40])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkDWFPp_3xNrTheTAg--.19645S2;
-	Sat, 05 Dec 2026 17:55:17 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] fbdev: kyro: Release framebuffer state from the destroy callback
-Date: Sat,  5 Dec 2026 17:55:10 +0800
-Message-Id: <20261205095510.114307-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=nfj4q9N8;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C435F606A322;
+	Sat,  5 Dec 2026 09:55:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C435F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=nfj4q9N8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=YJfj3zFV1NaKCMGtNUiTZ8iCjGrF3al7EAfLRKhSHdA=; t=1796464542; x=1797674142; 
+	b=nfj4q9N8HAUllHqdqsosgLb5aDO5d4B3Y8K1numCep+tBOfRg282ScRGWyB809s0MMH5N1rKvxD
+	+mou+UmJP8gYtanVtTtAPQxcjuNah3+vwIeF9FaM2HeBbHtZTCjXZGGR7Zs9gWwE5TrWLWvmuySVY
+	hn96a7F/wEIHHutAcIzhoQgqiNlCdtCbumhPLDpzfls6UdxCp96jNrNLt6B3APoL17PyjVNLEPeJg
+	jZYQmo3K3s7f12iAXDr/8gFnrQ5uOVOEYBtpvxyOgD5pnoskAf9Wb9yJ9mEOlouCCZx2NQ6LlKgJg
+	xc2/e1eQh+A3hIF0yCFTiKBUgw2godR7X6IA==;
+Date: Sat, 5 Dec 2026 10:55:28 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Luka Panio <lukapanio@gmail.com>
+Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
+ pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
+ mitltlatltl@gmail.com, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/6] dt-bindings: leds: backlight: Add Awinic AW99703
+ backlight
+Message-ID: <20261205105528.33771db4@kemnade.info>
+In-Reply-To: <20261205005118.884885-3-lukapanio@gmail.com>
+References: <20261205005118.884885-1-lukapanio@gmail.com>
+	<20261205005118.884885-3-lukapanio@gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -58,65 +67,30 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkDWFPp_3xNrTheTAg--.19645S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJr15XF1fJF4fGw45Jw47urg_yoW8AFW5pF
-	s5KayYyFZrtr4UCa1DCa1xXF1Fyan3ZrW5CFW7Kw1S9r45ZrW09Fy8GFyj9Fn3ArWkZF42
-	qFWYyw1xWayUurJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r
-	17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4fMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8JfQtUUUUU==
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUSCWsS2c12oQABsn
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-An open framebuffer file keeps a reference to fb_info after the device
-is unregistered. kyrofb_remove() nevertheless calls framebuffer_release()
-immediately after unregister_framebuffer(). When a file is still open,
-framebuffer_release() warns and returns without freeing the allocation.
-The final put_fb_info() cannot free it either because fb_destroy is unset.
+On Sat,  5 Dec 2026 01:51:14 +0100
+Luka Panio <lukapanio@gmail.com> wrote:
 
-Set fb_destroy to framebuffer_release() and let the framebuffer core
-release the allocation after the final reference is dropped. Keep direct
-release in the probe error paths, before the framebuffer is registered.
+> The Awinic AW99703 is a 3-channel WLED driver with an integrated boost
+> converter and 11-bit brightness control over I2C, optionally combined
+> with a PWM input.
+> 
+> Signed-off-by: Luka Panio <lukapanio@gmail.com>
+> ---
+[...]
+> +
+> +  awinic,pwm-input:
+> +    description:
+> +      The PWM input pin is connected and its duty cycle is combined with the
+> +      brightness set over I2C.
+> +    type: boolean
+> +
+Hmm, shouln't this be a type object and a phandle for a pwm intput.
+But no idea what is a sane way to translate brightness input into pwm
+duty cycle and brightness register setting.
+The driver can just ignore that for now.
 
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
- drivers/video/fbdev/kyro/fbdev.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/video/fbdev/kyro/fbdev.c b/drivers/video/fbdev/kyro/fbdev.c
-index 94d6af54e6c461d7ca0183e0a22f37c17f0167ca..3729bdae2a6a5b74d7ce34e302793d2a4377c34d 100644
---- a/drivers/video/fbdev/kyro/fbdev.c
-+++ b/drivers/video/fbdev/kyro/fbdev.c
-@@ -687,6 +687,7 @@ static const struct fb_ops kyrofb_ops = {
- 	.fb_set_par	= kyrofb_set_par,
- 	.fb_setcolreg	= kyrofb_setcolreg,
- 	.fb_ioctl	= kyrofb_ioctl,
-+	.fb_destroy	= framebuffer_release,
- };
- 
- static int kyrofb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
-@@ -802,7 +803,6 @@ static void kyrofb_remove(struct pci_dev *pdev)
- 	arch_phys_wc_del(par->wc_cookie);
- 
- 	unregister_framebuffer(info);
--	framebuffer_release(info);
- }
- 
- static int __init kyrofb_init(void)
--- 
-2.34.1
-
+Regards,
+Andreas

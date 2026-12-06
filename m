@@ -1,60 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796573293;
-	b=PFbwm/ZS0eJrMxrq0UTpw9T5Bcf5DJj0y5bsVYbmvVTg+dc/Sy7eiulisQhUOxEtWYW9
-	 ymjFLEpwRVxGFSBxPF4I558A8Ij0s2roMs5MIWcDwSGBfoULA07AnVCURxW5ZH5EyB/aJ
-	 QViWu9gyzR4afzbXVbQpQnxVMgAPoKnhgRq6aMn+xYiwa01VX+j//qQ0ed+OEmJlOBBvM
-	 BZ2ov94C3n7PB3gO5vxtyIKBYo/wNdeEdX4Cl4FMoeQk3kukMJ7bUX5btSnf2E0UuQvvG
-	 Neuf/VPySVptstJfgA2yY0LBhZ0hiuA+LaIh48anMmi6eKwy66K+ZLPQRiSkD9nr14w==
+	t=1796592347;
+	b=ix6pHB8MLkEKIdmxtV/dg7EHXIH6+kdHnmwYvXzelPHL5DshnYkcDS2m+gvrmiu1GVz4
+	 1KH1HIm/5XxtILsrJ4xlPRJYcGWhuf5jjXn/7IH6VsVj2LR6iqx8alJDEj6uaSHza3ZzN
+	 zJ5yz//io+cBEKQlk/E8CcVhTq6uQMXxt5KK8MJMzSXiijhycJao+q2ExJ9c1wCr/rjpU
+	 wyLGBbvjyZcacJaWFATiJeI4np92jyGgjYqZEFmV/DJgkwsFgi2i6kYkVBiiS7xZ57vrp
+	 BfPQI1oGlA5pH6ObWXW0C4eTceaxGesgtLBx4HcIRBtwX8eXhEqrcmLbAvhVywoNfoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796573293;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=c5a9bQeksTAImqcKosSQJ3eLrJoJFJnGzgeyr5eWRjI=;
-	b=Exvl8D2m1s2Jst5ur3TACccydOOsUro5PX++khF8ECYLcs4L3ejKeUFXRgKPRAGaxuxY
-	 aHg+wHwzp5FwkiMkq/Pv9EqrwCe7MpO2mWgNpVtROAV6MAOrdvfiMEICGCTOMMPJB4yP7
-	 h5dUk+IABP2anQftfSpHdPAAxWP177Q32IT5iOl5TTtqua3icqdBVa3wySSyhyqwxAU/p
-	 bXLgiRuYHO4GN3KAprHCpDlYutXKlEyoqn3xiQAuODNVbfcGfMvqKU1hfk5yNv3lRw+K4
-	 5aYiJbcK62uk1wuvgT6k6Cp/pHmFda/Af0Gg/fNp+r308noY8tqMuWq1e1nwQrqc5JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592347;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VvzBHZ6NOkL9MPg16g0ZfzKSjEvw2jOB70ltWRgGHCQ=;
+	b=Yd8FdHSClQqlvX1GZ5Lw3zRxxR2Mbc/0qA9IAKtv2yUbo3F2PzwRIY+PQ2Zwslrh2j2F
+	 Vc03C2eMHFTM2wmaF5NPRNIc1COqabwf9xGcykV87o0suwBl9M3Ia8RbBhC+1p3pwLpJW
+	 uI6r9QhCGUfvGgDeMiPuLPT3mKCt6rJdX5LQyIDH5R1ObM0cmaQIFowEXF+9gEWSZ6wJ1
+	 lutAC3SHb1q8HbAVY87/mJn/vC1xvVgYb9Tp4u4O03MKd9g7btsf+ojf4Yt6YS9991Yy/
+	 7QpMfhYjHrzg3RZUeRzxJKblYbVZcxBBVvweE7ncTdEw9vtOP8quEJOU/IGN2xsfI9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08538606A31F;
-	Sun,  6 Dec 2026 16:08:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08538606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wPDCWus1;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B2F3606A31F
+	for <linux-fbdev@vger.kernel.org>; Sun,  6 Dec 2026 21:25:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B2F3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wPDCWus1
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-491971ac844so2357162f8f.2
+        for <linux-fbdev@vger.kernel.org>; Sun, 06 Dec 2026 13:25:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=c5a9bQeksTAImqcKosSQJ3eLrJoJFJnGzg
-	eyr5eWRjI=; b=TFYbmktIgwjDwB1WN18l6qn5AmLCubpk02VOgN+lKh0eDKc9xj
-	4ixbwhN2bbKZKe73ZlbelecX+OJz9HjJeMEx2JSqUjp0AmHXIMyQOzDPjPEJW4iw
-	dUnndibfHweLofe7zfSGJojoQktHMrhI20aJwwweeQnF4cBE1BQ38Fym4=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAW3ZNhiBVrZFEAAA--.323S2;
-	Mon, 07 Dec 2026 00:08:02 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Bernie Thompson <bernie@plugable.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Helge Deller <deller@gmx.de>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
+        d=gmail.com; s=20260707; t=1796592346; x=1797197146; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VvzBHZ6NOkL9MPg16g0ZfzKSjEvw2jOB70ltWRgGHCQ=;
+        b=wPDCWus1+4I6X3aAeCyZR1PDz6MkCZZ3Js5SVEAE8WU1lJBvLM9p+5r7SzoVLSPm1j
+         CoU0NcAOFBn7xbLlWueKl7rzUxi1XNs48Ul6pTwrpyU9eWlpdGLGpxNxc3UkChi6jhfQ
+         /FQVhVfEaefAJIus4uxx7jnrqXOjTg7Ltd/F+V3I5uVyuxmb13UTCYAPhnUOCcuqPtgn
+         D32CGQO/zxSm3VSNhtMUNWtfXLlOVnJpChxIl8YrbA1iSUUNmcKGQ1nFV/zkoiqDzo8e
+         TcjrRZTbrQuIfcw9zhTDymI9EETJbe5diYU3vL5mQRg1qYVl19cE8yZZB/x0trWHafpx
+         CPnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796592346; x=1797197146;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VvzBHZ6NOkL9MPg16g0ZfzKSjEvw2jOB70ltWRgGHCQ=;
+        b=FKhBRM9MEAKOKOyJ5h7/A3XQAFT4BkEPuLHj3XGB6JNOT9oK38Ca0U/BJuRnhVNS11
+         CSOIxcYWkWN76iA5J8hNNkw9GExwfHc/93QeBS6OoR+WwNRp/+g+r7kZjwJ/8Tp9M627
+         HXA75DARlPdo7BkdrZAsm29Oco92xmIOF1kTwGBp2blXaG96aeU5Mow7twvVDOCFtgU/
+         yqbHew/cpJO+JaASIPkxzy4VYtWFhNLJpVVMBJZvVhkb1XPsUKEiIZe9scbk7838gCvD
+         QxLBk7xpQsfyMs8YBDMJWtSzCWF0d9pK2i/ijPiOqC+enGQrpaVW3ajuolhoiHIngvtA
+         Jtcw==
+X-Forwarded-Encrypted: i=1; AL+hErF015g/IXlASY5e/AWM9IWcLQaHOYvQbNYr1yB86o8+lujrlLQHJgOFjyam/d9Z/PkYTAUMaL2K+J09hw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLXymoAUgm8tl0u3xr5Gmy3ELxbAyC6xTR+cItHrVItMgREsvg
+	c4aasdbHwaJqtzIGDK0xhZABcu1FPXdtLpAHkLop8Q9bb2ZaSpbS0/0N
+X-Gm-Gg: AZFdTZf3NXs0efyx/02Qm3pGWp/rjuLeK4FOmwtl2ATnj0iQWnsRowf/n6gJeuA/9ly
+	JwvbXLA9qdjT3gPDygqgiV/+TtKR5W6vBPRJxj4clNBMSVqf2xJZ2kDl8SkOVXjwcFncLdLWmmF
+	qaQSQSPG6PJ8PiZlJhxKs3jaUbhdOjmy9YNZ6msUSjLaeviqKOMOYIHFYz6LMfu1ZBkUigNstsC
+	G0gCNPGh5nm8FEWLQ67idd9rTRAvyBrBH9Uvnv/Oo+7hvokRn4bT7K16sl3c9zzfAHzHTp2yH0h
+	OjmSdXY4mMANjmsaKs68rpcc//TMZSmUsJQQtfMB1qjTE2Z2YW6MCdRbRd69nELIvEgOKV8X6St
+	WiPD9hXNH7BWGomnksl4Jk4VHT32MkjFGRIBc0pOR8UrVxjDr3Hen39ehC+NttpYzNAZVqOAOyu
+	qjmwO0xhILYSqjCX8AMPO8PL/drpOLd+vb6xScVD4c6E/uaTAEDghOZmtQzUdRA49w4oIcZ7gWo
+	ltm0qdoRnpX7keFnYxkwU8IyaS6ca1N2sP+PGVL/xZCIca6pnJR1tAw2oLj1a8Td9CQ3e7RED9E
+	ghTIYd97K/Y+dtxsAa51WRLXauixb7HsYbWOLrCuPtukYJVmdBjkPNCTUnmm43MMiA4PMALpwq6
+	ju3wYCCf3PGgQLaT/Y+nlhtup3w==
+X-Received: by 2002:a5d:5847:0:b0:48e:870:7791 with SMTP id ffacd0b85a97d-4d1ea1d5a56mr18855903f8f.26.1796592345480;
+        Sun, 06 Dec 2026 13:25:45 -0800 (PST)
+Received: from localhost.localdomain (55.red-83-35-21.dynamicip.rima-tde.net. [83.35.21.55])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174ef2372sm20031651f8f.59.2026.12.06.13.25.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 13:25:44 -0800 (PST)
+From: Antonio Arias <antonio.arias@gmail.com>
+To: Sudip Mukherjee <sudipm.mukherjee@gmail.com>,
+	Teddy Wang <teddy.wang@siliconmotion.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v4 2/2] fbdev: fbmem: don't fail registration when fbcon cannot take over
-Date: Mon,  7 Dec 2026 00:08:01 +0800
-Message-Id: <20261206160801.17630-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261205175009.9119-2-25031212351@stu.xidian.edu.cn>
-References: <20261205175009.9119-2-25031212351@stu.xidian.edu.cn>
+	linux-staging@lists.linux.dev
+Cc: Antonio Arias <antonio.arias@gmail.com>
+Subject: [PATCH] staging: sm750fb: remove unused v_cursor field
+Date: Sun,  6 Dec 2026 21:11:59 +0000
+Message-ID: <20261206211226.40162-1-antonio.arias@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -65,69 +99,35 @@ List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkAW3ZNhiBVrZFEAAA--.323S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7KFy8Xw1UXFWfXF4kGr45KFg_yoW8Cw1fpF
-	s8Ka45KrZ8tr4Uuw4Uua1I9F95C3Z7WrWF9FW7t3W5Zrs8XrW09rWUJa4UGa45Ar1xAry0
-	qF4UJw48uFW5ur7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r1l42
-	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
-	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
-	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4U
-	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I
-	8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUI-txUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUTD2sVdX8IHwAAs7
 
-do_register_framebuffer() installs the framebuffer in registered_fb[],
-sets its reference count and registers it with fbcon. It then returns
-the result of fbcon_fb_registered() to the caller, so a failed console
-takeover is reported as a registration failure even though the
-framebuffer itself is fully registered.
+The v_cursor field of struct lynxfb_crtc is never assigned or read.
 
-A driver can reject fbcon's internal fb_open() call, which makes the
-takeover fail. The driver then frees the fb_info because it was told
-that registration failed, leaving a dangling entry in registered_fb[]
-and triggering the reference-count warning in framebuffer_release().
+This is part of the "refine the code and remove unused code" item
+in drivers/staging/sm750fb/TODO.
 
-Console takeover is auxiliary. Report success once the framebuffer is
-registered and leave the console unbound if the takeover failed.
+No functional change.
 
-Fixes: 97b67986f145 ("fbcon: call fbcon_fb_(un)registered directly")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Signed-off-by: Antonio Arias <antonio.arias@gmail.com>
 ---
- drivers/video/fbdev/core/fbmem.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Compile-tested only; no SM750 hardware available.
 
-diff --git a/drivers/video/fbdev/core/fbmem.c b/drivers/video/fbdev/core/fbmem.c
-index c8aa163b0ecf..2f6d6be673b4 100644
---- a/drivers/video/fbdev/core/fbmem.c
-+++ b/drivers/video/fbdev/core/fbmem.c
-@@ -535,7 +535,13 @@ static int do_register_framebuffer(struct fb_info *fb_info)
- 	}
- #endif
+I am working on my first contribution, I appreciate any feedback, thanks!
+---
+ drivers/staging/sm750fb/sm750.h | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/drivers/staging/sm750fb/sm750.h b/drivers/staging/sm750fb/sm750.h
+index 32f58bd7b547..e6dbaa153120 100644
+--- a/drivers/staging/sm750fb/sm750.h
++++ b/drivers/staging/sm750fb/sm750.h
+@@ -110,7 +110,6 @@ struct lynx_cursor {
+ };
  
--	return fbcon_fb_registered(fb_info);
-+	/*
-+	 * The framebuffer is registered now. A failed console takeover
-+	 * is not a registration failure; reporting it would make drivers
-+	 * free a live fb_info and leave registered_fb[] dangling.
-+	 */
-+	fbcon_fb_registered(fb_info);
-+	return 0;
- }
- 
- static void unbind_console(struct fb_info *fb_info)
+ struct lynxfb_crtc {
+-	unsigned char __iomem *v_cursor; /* virtual address of cursor */
+ 	unsigned char __iomem *v_screen; /* virtual address of on_screen */
+ 	int o_screen; /* onscreen address offset in vidmem */
+ 	int channel;/* which channel this crtc stands for*/
 -- 
-2.34.1
+2.47.3
 

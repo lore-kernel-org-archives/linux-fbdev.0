@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796572157;
-	b=r4cqod+SjI3G23L6/0QyYLmAeFT8acy7EPuBqH1ed62NjsoOdbdSsikzFjKiwfmrEVEv
-	 7EHp2pRV4sk53FtmwB2jScP5VkRKYCBblfUBQCt05g2ZD8AVoMw3XJRU/sx2FASfqMKCa
-	 Wkr8Q6ROFDBrmvd5lbFEpTp9mzyDo5tzRtjUATHA/jr9cIwHnUMYkN3OIef+nJYYWJzg6
-	 CxI0SpnHEmRwwfffMo2AWSx4crKuzLCX6CL7sKJqur0vZq3a7jyPOBfsVhwUO1HPxTkuA
-	 HVdeOJz4AcTeFaNXVsYDjrsli+WTeDd3qLPkNYaB19FmUGR39CyQE0iMHv4usOTVw9Q==
+	t=1796573293;
+	b=PFbwm/ZS0eJrMxrq0UTpw9T5Bcf5DJj0y5bsVYbmvVTg+dc/Sy7eiulisQhUOxEtWYW9
+	 ymjFLEpwRVxGFSBxPF4I558A8Ij0s2roMs5MIWcDwSGBfoULA07AnVCURxW5ZH5EyB/aJ
+	 QViWu9gyzR4afzbXVbQpQnxVMgAPoKnhgRq6aMn+xYiwa01VX+j//qQ0ed+OEmJlOBBvM
+	 BZ2ov94C3n7PB3gO5vxtyIKBYo/wNdeEdX4Cl4FMoeQk3kukMJ7bUX5btSnf2E0UuQvvG
+	 Neuf/VPySVptstJfgA2yY0LBhZ0hiuA+LaIh48anMmi6eKwy66K+ZLPQRiSkD9nr14w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796572157;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QCScOkNxLLmxGdI6h0NYobSrkWfisE5mcF8BqMOZur8=;
-	b=ClwHOMHPANPsYiLmVKA/OjT4OqsfVgJ1gqwVVTSfdTeh8Qqga3U7gkCfCO5c3sNH6kHr
-	 Fi8sk0NxmRf4FbBHW/xvIbxCErJtLe0vF+0b/LAMGvwSqeNcmYZ+chNjLRlp2SlYQCcTp
-	 PXH55PAMizNWcvlVjx1vvozHrNsYrcuQRFdA+fQL2DATdJtKrulY0vO2DP/LPI3vSpFV3
-	 xlDdtP+s7v+lbkXmNzA3qCEkFYp1T/Fu50irNBv3RV5m+toVCNJsPAe8EdRjI4pd5lvhb
-	 wbDj/ZBpX6nmuI8W6VQXjeVU4vj0RFCRqV6kCBbC3I7vLz5ACNY9PenoHAnBqIOQRXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796573293;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=c5a9bQeksTAImqcKosSQJ3eLrJoJFJnGzgeyr5eWRjI=;
+	b=Exvl8D2m1s2Jst5ur3TACccydOOsUro5PX++khF8ECYLcs4L3ejKeUFXRgKPRAGaxuxY
+	 aHg+wHwzp5FwkiMkq/Pv9EqrwCe7MpO2mWgNpVtROAV6MAOrdvfiMEICGCTOMMPJB4yP7
+	 h5dUk+IABP2anQftfSpHdPAAxWP177Q32IT5iOl5TTtqua3icqdBVa3wySSyhyqwxAU/p
+	 bXLgiRuYHO4GN3KAprHCpDlYutXKlEyoqn3xiQAuODNVbfcGfMvqKU1hfk5yNv3lRw+K4
+	 5aYiJbcK62uk1wuvgT6k6Cp/pHmFda/Af0Gg/fNp+r308noY8tqMuWq1e1nwQrqc5JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y1Zy4zDs;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88A7606A321
-	for <linux-fbdev@vger.kernel.org>; Sun,  6 Dec 2026 15:49:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D88A7606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y1Zy4zDs
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1a3c08d6928so3763203c88.0
-        for <linux-fbdev@vger.kernel.org>; Sun, 06 Dec 2026 07:49:16 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08538606A31F;
+	Sun,  6 Dec 2026 16:08:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08538606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796572156; x=1797176956; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QCScOkNxLLmxGdI6h0NYobSrkWfisE5mcF8BqMOZur8=;
-        b=y1Zy4zDs/o/7LaGvy+advLs4QdWnsi2wXbhTrHQVp4GQ/FwjBcwz/qTXNqPYuPjKfV
-         031IwwO10VnsuBg0zuqANJdD+wt0ghmjrtE5u/Cm3w3eNABbNH846+1cTxBh6EtcPjho
-         q6R01BI6n+r+j8h2UW4ONrylaocJSd4+NMgvGb9RM+vqqXPNz5nySEjIPSHQMaGmhp7L
-         dqZ0c12+3IbTZsn3yBNzQirW1AyIxp5HXLISKPYYIs990ErK1/22TBgatqR8hqFuWqQQ
-         5ewKa38hQMIUguGfrOORsKDkDhlu03jfHpkoqCY8Vnfimhj+6YkzmXt00dJmRATJuPfd
-         tNyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796572156; x=1797176956;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QCScOkNxLLmxGdI6h0NYobSrkWfisE5mcF8BqMOZur8=;
-        b=STxbHAzy0jbjXVcGFJtfg+yj0a5N/uxlnU7MHQIG0tQ+i7Bs3KiIxp+kYGFsgD/QzK
-         mxdyvxyUJnbqlZYZCCIaD/cbmcPdI8TzXd0zhMAyG/pgzgeAOpAc2lbxVVwcm3oL+46D
-         K1SgPgODFZZHKUlJpZ+nMvP7Ux3wyirQ1rl+2BsoWGxjZggWp4TmZ02am5Si7YX4K/lP
-         /do398yHoEicRhg70W8lWFPoMbZD+omRwnx0nwmrCpEob/bAA/LyoboqO31rRx/z3glZ
-         EhSGJuSUFHRrF9afBNc9ygb6oqKxAl7R3bRyHUJyXZmYYlxjKqE1QuRujREgFHHbCtCV
-         mzpA==
-X-Forwarded-Encrypted: i=1; AL+hErGoM9whney/1yMC5PYi1mbZ+ffwrcJ5mVhLSqo8MY68NqoMFPZw3tgSDmAte63uCt0cYzy9GkaFpNm6Pw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/e8Shp6mhOMOOjQgULMbcttuAZ3vbmC9b3zJq0jldwlswGM4N8
-	N8yV5pE0z9l7SbCFp2X4pxgJvzfRuA2CUs/yUtuDcc00beYwqmuHRu3G
-X-Gm-Gg: AZFdTZcKpxoO0u/pXMM/gAFoXaCRSVTWCFB3M9rG4A4qoW/ECFMe4cnxEJNwa61TJwd
-	+1eWgva6ICkv1tToYwPwRXtQDvmlt/wECvpZZoIGxNpxrgAXBjzvRy2TjObgECeT27mf2839Eal
-	4S86jyjVev5wwui2EpYm3FPvCPpUXHfxvhLKdXCBNjRlHf/0YE6HR9v7i0D6kZ9uJsNiK1mthas
-	L1UD/crtEzqprXCrWGc8Lukqp+5mIbYigtPuvOo2USLt2DBIwbnk85ESOXGAFhTP7OmmSZtPGhj
-	VYP06tMoh4PrvNNMnHFKKakW9noZBuD9Gm/H5IbUu93rJxnD//P7kERTwqKrXlxv+dp1odYejbo
-	Pq1+Wp8xGxCy5tyGPkUTIPjQziWWWo1cj/rqFIyyBLfEMafeNSdlFLNkXvUQ5rCwvt+xxsXy1hH
-	eRGxN0HPFC0+lMBWi1T8NXCTEwH2hp3Y8RTeeLdk18eLsQ7pNdLYLZORvA14OSaosUPz5doA4S1
-	LQ+v6L7mGJRP5gWcp3E6lzwVrQv4+LFUAwa5CELHOQYMKcP8HXAZo1CdJsSKjMjE36RJlHF5KWr
-	N0YrTgqYl1ScZo1FTxzwOA9hq6DdQojFSX5U5Pemfavq23EiU9EMXQ==
-X-Received: by 2002:a05:701a:c9dd:10b0:1af:16c4:d06b with SMTP id a92af1059eb24-1b5d71035b9mr7310937c88.10.1796572155876;
-        Sun, 06 Dec 2026 07:49:15 -0800 (PST)
-Received: from localhost.localdomain ([106.213.86.251])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6487115sm25674480c88.15.2026.12.06.07.49.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 07:49:15 -0800 (PST)
-From: himanshu bakshi <himanshu.bakshi478@gmail.com>
-To: andy@kernel.org,
-	gregkh@linuxfoundation.org
-Cc: dennylin0707@gmail.com,
-	cenzhang@linux.microsoft.com,
-	dri-devel@lists.freedesktop.org,
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=c5a9bQeksTAImqcKosSQJ3eLrJoJFJnGzg
+	eyr5eWRjI=; b=TFYbmktIgwjDwB1WN18l6qn5AmLCubpk02VOgN+lKh0eDKc9xj
+	4ixbwhN2bbKZKe73ZlbelecX+OJz9HjJeMEx2JSqUjp0AmHXIMyQOzDPjPEJW4iw
+	dUnndibfHweLofe7zfSGJojoQktHMrhI20aJwwweeQnF4cBE1BQ38Fym4=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.72])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAW3ZNhiBVrZFEAAA--.323S2;
+	Mon, 07 Dec 2026 00:08:02 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Bernie Thompson <bernie@plugable.com>,
+	Simona Vetter <simona.vetter@ffwll.ch>
+Cc: Helge Deller <deller@gmx.de>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
 	linux-fbdev@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	Himanshu Bakshi <himanshu.bakshi478@gmail.com>
-Subject: [PATCH] staging: fbtft: remove macro trailing semicolon
-Date: Sun,  6 Dec 2026 21:18:59 +0530
-Message-ID: <20261206154859.87489-1-himanshu.bakshi478@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v4 2/2] fbdev: fbmem: don't fail registration when fbcon cannot take over
+Date: Mon,  7 Dec 2026 00:08:01 +0800
+Message-Id: <20261206160801.17630-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261205175009.9119-2-25031212351@stu.xidian.edu.cn>
+References: <20261205175009.9119-2-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -100,79 +65,69 @@ List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkAW3ZNhiBVrZFEAAA--.323S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7KFy8Xw1UXFWfXF4kGr45KFg_yoW8Cw1fpF
+	s8Ka45KrZ8tr4Uuw4Uua1I9F95C3Z7WrWF9FW7t3W5Zrs8XrW09rWUJa4UGa45Ar1xAry0
+	qF4UJw48uFW5ur7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r1l42
+	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
+	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
+	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4U
+	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I
+	8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUI-txUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUTD2sVdX8IHwAAs7
 
-From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+do_register_framebuffer() installs the framebuffer in registered_fb[],
+sets its reference count and registers it with fbcon. It then returns
+the result of fbcon_fb_registered() to the caller, so a failed console
+takeover is reported as a registration failure even though the
+framebuffer itself is fully registered.
 
-Remove trailing semicolons from macros and address checkpatch warning.
+A driver can reject fbcon's internal fb_open() call, which makes the
+takeover fail. The driver then frees the fb_info because it was told
+that registration failed, leaving a dangling entry in registered_fb[]
+and triggering the reference-count warning in framebuffer_release().
 
-Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+Console takeover is auxiliary. Report success once the framebuffer is
+registered and leave the console unbound if the takeover failed.
+
+Fixes: 97b67986f145 ("fbcon: call fbcon_fb_(un)registered directly")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
-Testing:
-- Compile tested only
----
- drivers/staging/fbtft/fbtft.h | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ drivers/video/fbdev/core/fbmem.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/staging/fbtft/fbtft.h b/drivers/staging/fbtft/fbtft.h
-index 40a7567df1eb..dceadf052d64 100644
---- a/drivers/staging/fbtft/fbtft.h
-+++ b/drivers/staging/fbtft/fbtft.h
-@@ -277,7 +277,7 @@ static const struct of_device_id dt_ids[] = {					\
- 	{ .compatible = _compatible },						\
- 	{},									\
- };										\
--MODULE_DEVICE_TABLE(of, dt_ids);
-+MODULE_DEVICE_TABLE(of, dt_ids)
+diff --git a/drivers/video/fbdev/core/fbmem.c b/drivers/video/fbdev/core/fbmem.c
+index c8aa163b0ecf..2f6d6be673b4 100644
+--- a/drivers/video/fbdev/core/fbmem.c
++++ b/drivers/video/fbdev/core/fbmem.c
+@@ -535,7 +535,13 @@ static int do_register_framebuffer(struct fb_info *fb_info)
+ 	}
+ #endif
  
- #define FBTFT_SPI_DRIVER(_name, _compatible, _display, _spi_ids)		\
- 										\
-@@ -301,7 +301,7 @@ static struct spi_driver fbtft_driver_spi_driver = {				\
- 	.id_table = _spi_ids,							\
- 	.probe = fbtft_driver_probe_spi,					\
- 	.remove = fbtft_driver_remove_spi,					\
--};
-+}
+-	return fbcon_fb_registered(fb_info);
++	/*
++	 * The framebuffer is registered now. A failed console takeover
++	 * is not a registration failure; reporting it would make drivers
++	 * free a live fb_info and leave registered_fb[] dangling.
++	 */
++	fbcon_fb_registered(fb_info);
++	return 0;
+ }
  
- #define FBTFT_REGISTER_DRIVER(_name, _compatible, _display)                \
- 									   \
-@@ -317,9 +317,9 @@ static void fbtft_driver_remove_pdev(struct platform_device *pdev)	   \
- 	fbtft_remove_common(&pdev->dev, info);                             \
- }                                                                          \
- 									   \
--FBTFT_DT_TABLE(_compatible)						   \
-+FBTFT_DT_TABLE(_compatible);						   \
- 									   \
--FBTFT_SPI_DRIVER(_name, _compatible, _display, NULL)			   \
-+FBTFT_SPI_DRIVER(_name, _compatible, _display, NULL);			   \
- 									   \
- static struct platform_driver fbtft_driver_platform_driver = {             \
- 	.driver = {                                                        \
-@@ -351,11 +351,11 @@ static void __exit fbtft_driver_module_exit(void)                          \
- }                                                                          \
- 									   \
- module_init(fbtft_driver_module_init);                                     \
--module_exit(fbtft_driver_module_exit);
-+module_exit(fbtft_driver_module_exit)
- 
- #define FBTFT_REGISTER_SPI_DRIVER(_name, _comp_vend, _comp_dev, _display)	\
- 										\
--FBTFT_DT_TABLE(_comp_vend "," _comp_dev)					\
-+FBTFT_DT_TABLE(_comp_vend "," _comp_dev);					\
- 										\
- static const struct spi_device_id spi_ids[] = {					\
- 	{ .name = _comp_dev },							\
-@@ -363,9 +363,9 @@ static const struct spi_device_id spi_ids[] = {					\
- };										\
- MODULE_DEVICE_TABLE(spi, spi_ids);						\
- 										\
--FBTFT_SPI_DRIVER(_name, _comp_vend "," _comp_dev, _display, spi_ids)		\
-+FBTFT_SPI_DRIVER(_name, _comp_vend "," _comp_dev, _display, spi_ids);		\
- 										\
--module_spi_driver(fbtft_driver_spi_driver);
-+module_spi_driver(fbtft_driver_spi_driver)
- 
- /* Debug macros */
- 
+ static void unbind_console(struct fb_info *fb_info)
 -- 
-2.56.1
+2.34.1
 

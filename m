@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.75.33.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.75.33.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793934;
-	b=zzkCQ8KjYbVY6hlOOE1RpiFgio/x+3CPiX05QaBxPsh/gxzPFLYq4VLIyRJVzoZtEUBe
-	 i+WM3g39sPvizE0mlJpKbBs0U6Xg/XSnKohrxm+hEnG33GD6IChDfYBfVtfwMlq0pHwD/
-	 ekNAVJe7IrXzAvJjjbDHXV6XtO8b0m4dtw3YOH0OxPkn0vDmS70FO6jUcLaOkWLwjEd2T
-	 LCMcX2hLmnjUhUo2UAtY9SmjrmYFXsMOkfeQyQopi+2EqaKAsB7dpYdHmnivdBs+0ZbNa
-	 Taoge45F7+ncZWrXdab0XNKzeScywwEU9UuD0TfcBC1dJ9X9HF8SNHRYeZJJzLRPppQ==
+	t=1796793951;
+	b=OxEyy07kf+DuUH5mopWavp8ml4zw+qW+oIhbtUxdzuj/OofylLHhYKAf/P3yd5EBmD7g
+	 hmScAlz5XbnvfqLMLyEhCSVRrXgA2wlZfMp5YkDYuc3145KtY4Rg95+nyowkjyj1/wTj/
+	 OxRXx2URpgsmzaX3eFW1se/iZoRtNyCIVN5lUe0y4K7eCDKbscoAky7oVwyLUau6rv0sH
+	 61XIJxhlmgbpr3fKGbpXy5nTo+7MdXlUe5jDJCRnkdhXkeUtdcEsrrAlitnaa2B1xrYlc
+	 wuZcuI4uz0C5gjaTWs8RB39lx/5RSezCJM6xC0XU/ghIEcYyx39M2nwYlHRRst6ngnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793951;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
 	 User-Agent:From:Subject:To:Content-Language:Content-Type:
 	 Content-Transfer-Encoding:X-Spam-Level;
 	bh=nLURDRMOStX2X6Np7WINU0udYNQsWLYpT3UM2WGLCGA=;
-	b=zmSHu5wkKYpUSGeKdXkHHnl5akADSgS4MFSTHlkeDINlTmVFWZK2zNW1zAQbY5m3r7sW
-	 tAjwAb2dORJelOOkAnCjtt6sTccKG5F8znGE1jyfvV/4FWw3Bkx/ZuS2QHMB+534KUcTe
-	 2/edv9frYq69R3m6/EcaGOepb9U5O19vp5hJzCwmYo/tZ8Zzc04S72pUXZsKTSIUkv2hZ
-	 Jlkyi4O5Ik3pU11k53x5NEE+2moIFMaJYk+oAm3qvhviDAWLWdbEMzOaJ0SdJNUCo4jR9
-	 zw7e+4S4fdHdUjRKLNIg5cTafsApPwtQr5jNBmDdi4dVb3Ttbexx6+DcVSbujbY71Eg==
+	b=jw/NLmn8SuX8DnIEk8LJhu4RJE8ws2GH8qI+eBQqZSuc5J227xZh7ToE77rD6KjRC8M5
+	 eQHWJXbPtx7tEF0yue8AhLUCri52cSsY1Szu1QyHA0yGrZbzAe0l5NCr8YpdYiZhls7Vs
+	 dIvuUDAkXZE3i5XE5a/aTcgRjkMiZRVNGTaTJgfGsOvkVHxed3mcCcmjx+Ns//PaJa1/8
+	 O+GuMBRKHGUNQOLZG+4f3j8PWHLtw2VzxubCzf0hxGvGsRScUbEkqixgT0ZoXROXBscNs
+	 UHuNFqewbgM5f1CPsO5yHvrW5o1Uz8zDzNcYPSK0JgT4U2r4F9/doeFTT9ZiQy+Ccqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=a1.net;
 	spf=pass smtp.mailfrom=a1.net;
-	dkim=pass header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=dY5ekPUj;
-	arc=none smtp.remote-ip=80.75.33.5
-Received: from smtpout05.a1.net (smtpout05.a1.net [80.75.33.5])
+	dkim=pass header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=YuEoSygj;
+	arc=none smtp.remote-ip=80.75.33.6
+Received: from smtpout06.a1.net (smtpout06.a1.net [80.75.33.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B900A606A31D;
-	Wed,  9 Dec 2026 05:25:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B900A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98D8606A31D;
+	Wed,  9 Dec 2026 05:25:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D98D8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=a1.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a1.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=dY5ekPUj
+	dkim=pass (4096-bit key) header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=YuEoSygj
 Received: from [192.168.0.2] (unknown [100.70.237.21])
-	by smtpout05.a1.net (Postfix) with ESMTPA id 4jkknQ1bnBzGrqnw;
-	Wed,  9 Dec 2026 06:25:30 +0100 (CET)
+	by smtpout06.a1.net (Postfix) with ESMTPA id 4jkknd5FcczGrqnr;
+	Wed,  9 Dec 2026 06:25:41 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a1.net; s=resmail1;
-	t=1796793930;
+	t=1796793941;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding;
 	bh=nLURDRMOStX2X6Np7WINU0udYNQsWLYpT3UM2WGLCGA=;
-	b=dY5ekPUjnflXbk9npI5iqgElRrFhGeGLu8SWSqj6NUprf5JhsYpaQaNOAwcllj4flqlrng
-	AI1jnfkMoXQIeI5l20wIB/z6QTzVfPhTquHW+LG4p6fsoy6szg/DQudQWW9Uh9WloHMS8S
-	aBL6SUVh4dJEekzkbbJmed6tnXVbyhh9QMOA/rAYzKPswcgJmgS/mWExqzjgKJQQQV0lQR
-	0M8I565XjY4IV96FOSAxGvWGidfDEcNr5a9vmp6b7Rsi28Owgao0ksLYsIZtgq/YM0Ybvq
-	OVho+Kyour9iYPddh1TkP3AlqMJtMK6a++9dx8lHLRXmw4NROLz3QMoCzsrJJpNKfn7+E6
-	HG0RXy9svb4TcsMZatYL+BhFUYo812YNw1BT8vmEfb5TELyQqpCb87K5nVPdbuPkMm+HvC
-	hpvprtyV29KKz3FjRyGrXYD5z23FzDyFRy34d3jcyWL3inoZbPY9AlNzFED48ew2GfcMvN
-	5R93ZqR9bpJE206yx0frOLE65eA2TkraSOD0TmrE7NHD8FWwMWTlVT9py0D2sKzrexZUD7
-	gVXdAxlwXRr+s4KHF6ONbkL+QjLmpXT6H4VpptobX4+wxJUGX3zwg3c9CfC/72b6hkGjd+
-	f00LtwfZIaf8iUk0ZRbU3w9IGHGn/UhTrsY9+MkHxyGrfQpvLiqss=
-Message-ID: <27bce341-b874-47e3-9988-c67e4259b303@a1.net>
-Date: Wed, 9 Dec 2026 06:25:11 +0100
+	b=YuEoSygjG5Pd/dtvotzjmu1HJcxC4rxlSrNrKtOvsenTEBF1rDAvzSAjAiOTz2j3QQi2sK
+	+0O/dgjx4TGf6e9KphdVqWHMfPvpIaMS4LSFtmrF3fBBKlMtBm9LmgakLdHaDIEjNy2MMU
+	D/RAxvRhZf+sorN/fAPnekzke87cLb20BwyMEEN7V2KmApj2e6LNFBuMPyG9HUv3JkulwX
+	Pt0OG+utfeDpN80CjJS1GRH88B/fXBXi0iYdWKTCqgl+JMXzZ5K0bDhqvBsiLcvuSo7Mlh
+	9K3h7F12lbtsaSlvi6BYyjKC/4uvuwFcJfI5S2hoJJKKtWftnfFLqa/IrWn6QQSznhNYYV
+	1PaMTtsUemelfOSBolZDri9GDXtL78HkfOt8MSpgb1abDPwISidSdNhheHZhN3Wu6c7okv
+	3iHOVT50NuxzcBTS6DB87fq7mDGNHOjIm7vytttVLA7EIfuKl5eKPNbB4GRjlW2xgdbayL
+	9jk74DX/jdU7E6cd8nbCHYBLZpJC7qREAY0cJKTKHghjlZ1Qxwhi5vyViIhilqDQ7br9bi
+	rC/N/wpr+eNFkv5ePgBKyO7tlNf1i66d6DP5kyVISBrfcsCfDaxINigyuTpF24UC0VTtWg
+	fx5F2LcqltH9OC0jzpvq49BlQeIPYRMjzlsdWuMahWHCDd/aTwGW8=
+Message-ID: <3b9c0a3d-8f0f-477b-96d5-07b22a65be33@a1.net>
+Date: Wed, 9 Dec 2026 06:25:23 +0100
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Johann Klammer <klammerj@a1.net>
-Subject: [PATCH 07/08] viafb: add mode line converter script
+Subject: [PATCH RESEND 07/08] viafb: add mode line converter script
 To: FlorianSchandinat@gmx.de, linux-kernel@vger.kernel.org,
  linux-fbdev@vger.kernel.org
 Content-Language: en-US

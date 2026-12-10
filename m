@@ -1,79 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796904747;
-	b=omCiozVd3lZlsGmHzQo5wdYaf0ae1cmn1ZSxyNeaxMU6PCs1RWSDpQ0RndzNhLv84vCj
-	 F7rDlORnc2agtgVcANNNPIcy250BE3m+z1wDidOEC0caXadsrA/NaUZUXUIYw8Jce0WCC
-	 PPLnK+T3l8wM1xVZw2q9T0KczAC1dfGH1XetlebYvxMIeIPboJG8OJ9hLeuPKXMe/Ukq5
-	 /wb8ocEVdUQrfwLEQEh8YYcaa88tbj4z2cyyE8tZk5CV5ANJpKy3hW0W6OZMpIQPANOAm
-	 hUYy2uErqhvhAo/t5+BgP64OnHfzeHNfbnD05gTbI+r1NZeszgD9RhAxIyhd96GSw2A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904747;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=p7zMu+QEJMupEPVzYWVEWe089H4tBHIdwYRtGyYT8Yo=;
-	b=yUoIzSVe1VFQ7RptpkM58SDVOV3HabRaBH6T4fsaniaw0ZCFoUUFfuKMxmy1HNaNljIP
-	 +zK5xfs6bUhgJVdWhtzAiWvSCiaEv9fm8kb6tiaN9jdhE16taRWZqcBWTW7w2FrM7HgDr
-	 utuuGiOlGDcoBGHOBcrTIjtXbbgUF7KK1RB7LvfK4mc+hU6cebOCMw7g0vex4OVUv+999
-	 wBvY63MgEO/Srz/U8qxulgUbc7m2ydnbteVMdT+i8h9R+YlRmnNh4PW8aBwvZnn0XV3/V
-	 nK3ggaR6soZik1On5hkegVUJOlmEAg4IOXXvJe5AKcWFkWlCoDxtW1Cb4RgD5r5gCjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lw4LVC3j;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 591F7606A31D;
-	Thu, 10 Dec 2026 12:12:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lw4LVC3j
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796904747;
-	b=mk5D1FroPjhrmTTs+cPaSwlu71Yr+CQxkFK3Ga8ziZa96gc/t69I8M9i4v7yYEM6guU3
-	 d8pUSELgP9+tsh42AC/6vZPCNEP7gUD8X68OMAG1XpVxcC4/rhsJ6cD1MsX0ZjMcpuL0M
-	 Ri+VH3qJJkVPZKFjmitN4Kdku419uIHmieMp2Zltit9fAlnTQHMpUV43gsnw8glhED7lP
-	 qYAUNvbd9+VH43375v99HPf2GTwBOSnoIr9a2pW8UQOWZEtS5Sx/7U9QPRJYHChHa0UxI
-	 B24KoEYvpfGYMw9Oh91cEZpZ+O106bA5mqeKduBP5rPaqojBpB9oJNuOLi/BLoUfbeA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796904747;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=p7zMu+QEJMupEPVzYWVEWe089H4tBHIdwYRtGyYT8Yo=;
-	b=dj0HCHBNU3iurUWbxR7GoLcxcUB0O7k9Dez/Y5LYShnMcCDzGVq8jpwLytpoLh6bITXL
-	 sbUVF1/AIUMJVBcJXKwEeHS7m05Py7rD5yl4psl4wT5Pc6V+epR0tr7ACHc3hw65yGbui
-	 B23wG+1MI6jTnldhFRmJH2RojoTadv977YeT8Y5cKtl9NDyIi0rftE/H5naD0eAgaBs83
-	 gwzvkDBlzjkauYaqI9xZnj43laKEZOsg2bwcgYHhFdlqsG3lxAx8lAmpq5YkZ5DKx0IwV
-	 tw4g+dllqBMoK4Xp8fK32UYgUpRQcNyiUXDMzEkpXeRBo6d/I0HC/H0ztK9TcsI6qMA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796907349;
+	b=igBlRlFgsu9/7i2kn3QtjOhgJLJ+x58b59N1Ok+jqlSWPgVrASm/omCAQxxFUD/+Ps9J
+	 WkZKswTyJntiQ87TU+5bMszskie9mvWE4OCexaJBCj3+Wyu/VEpWQo28nT8BeogUvAYle
+	 zPGGem2clzqlRFkimDcYnObhrj3vk3NC2iHBdUOJeRbY7GyWSMbJEP+bC6/5L3jdM/o7N
+	 9Rq+vqfMvJtN5KL+wrLzrn6gyvde1g45/Wwdrw6EQgC4t/G6XsbqWOFG1aFldWLu1X5di
+	 a1AWcchbSAScF5ZGhOEo3N/BL/r7xIS+Qd7ZzgujRZQ7QAgCZVQcf4WKTKOOFBzRaTg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907349;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=KRC4yzp1F+WbyqvpegOZc/ep8Mv2J35o9KMG0ki+QUM=;
+	b=XvqPT3xE4N7CfJ6l32kr/no2QRvo6jmMURjqYfmpcgtio7YqGn8PosJyKo9ZfKGhMO0T
+	 kcw7hXoNH6Ns9fdyDWd5dnWoQJwdGKHF7WJgR0tHLvTZfqTF/ZE+RSFUV0Yx+u38qNvnI
+	 eXvwoVj57gx2S3MKItXm/i9pNwdlVE48hZs3c58xeGUR6CYmKBjrvqF5wRuvvPAVkAI5+
+	 lX55Yu1U680bGaSoR84zNljRxKcJ+Ih+uewZv+I22S0EBAco1huje9+JlDdYXMdxUXMkf
+	 MFnCh3rf2OemnWaiyZflXI5Gt++noIwLZ9PKc9ZSIjNtlELmIR+UabGgMMivX+3pTug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="U5X6nA/h";
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 86F511F00A11;
-	Thu, 10 Dec 2026 12:12:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796904747;
-	bh=p7zMu+QEJMupEPVzYWVEWe089H4tBHIdwYRtGyYT8Yo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=lw4LVC3jzWuau7UirJfqkNnCGrCvP87z+Ic5RJ26fLCT8PlkOr6/sbkDcHeDhRGYU
-	 64ukCVLKbqIYw8z3YVPps3lij4kI8SV/ZnENeKaYXCG/8kfHqOrA5MW+AFZYgy5AMX
-	 JMV2GN23L0stU3eWBrliGkGg1cqwbhW+bvJxj2QrtBJ0SKJeGgI6tA5Gh/XeHiVyRO
-	 b7NnW1AuvFPpTjXZwDiU3FJPH4rWvoorBm+T1H4Nhd3oZ9kCacpakZRr7AQC/SqLqG
-	 cdG6SxlFGUOzreHD6Ugu3Lsxa08gKQ3VXhlArL674xEpq7szlveLE/FTqN1ypW7jma
-	 zgk+Ev1ALby5g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D7E8D51FFC;
-	Thu, 10 Dec 2026 12:12:25 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 12:12:25 +0000
-Subject: [PATCH] fbdev: omapfb: lcd_mipid: Fix leaks of md and the reset
- GPIO
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59DCA606A327;
+	Thu, 10 Dec 2026 12:55:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59DCA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=U5X6nA/h
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076da55a;
+	Thu, 10 Dec 2026 20:55:42 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Helge Deller <deller@gmx.de>
+Cc: linux-fbdev@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	Kees Cook <kees+treewide@kernel.org>,
+	Pan Chuang <panchuang@vivo.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] fbdev: pxa3xx-gcu: set resource_mem before misc_register()
+Date: Thu, 10 Dec 2026 20:55:39 +0800
+Message-ID: <20261210125541.1020579-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -83,99 +56,105 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lcd-mipid-v1-1-a4aab16c4280@gmail.com>
-X-B4-Tracking: v=1; b=H4sIACiXGmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0MD3ZzkFN3czILMFF0jY0sLEwNDo5QUi0QloPqCotS0zAqwWdGxEH5
- xaVJWanIJyACl2loA6iGlZW0AAAA=
-X-Change-ID: 20261210-lcd-mipid-23984012dd8a
-To: deller@gmx.de
-Cc: linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org, 
- linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796904744; l=2104;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=Mp96th30mjPncMwbZj8iI4n2pKaPzARNPFyI8z0Qsqs=;
- b=xzKq9tShTd9vATgEatq0gNNIGXoAXCa5Hn0eHkpuLN0Qi1LLKnyD/E+lOB3chQca6/TYEU5/x
- KgN43TuyQXwCr+BSsd0AOwv4YrWVPY5VYNkYcWQxJfPcsXM4L1OM5la
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa260061ad703a1kunm4021db7f93c8c
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTU0eVkpJH05NH0ofTUodSVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=U5X6nA/h1gUmXbbr2E+bGjqk1ce4Dk83G/TmcKZtRkdvML7VCdOtNBQzEHUK7p5ic9sP9DvENY02p9u6j3wqcg2L/XANM6+fmd8K3fPWJBqdjKq6J8Ng6I6Dxakas2QmJJWJRoNgp1p9EqraIkiceaKJWdGRj4bymrwIEuWkoKM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=KRC4yzp1F+WbyqvpegOZc/ep8Mv2J35o9KMG0ki+QUM=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+pxa3xx_gcu_probe() publishes /dev/pxa3xx-gcu with misc_register() and
+only afterwards stores the memory resource in priv->resource_mem.
+misc_register() registers the misc device and, with devtmpfs, creates
+the node before it returns, so from that point on a process that can
+open the node (root by default, as no mode is set) can call mmap().
+The .mmap callback pxa3xx_gcu_mmap() dereferences priv->resource_mem
+with no NULL check: resource_size(priv->resource_mem) reads
+resource->end of a NULL pointer, which is a kernel oops (NULL pointer
+dereference at address 8 on a 64-bit resource_size_t kernel, as in the
+test below).  The pgoff==0 branch of the same callback likewise
+dereferences priv->dev, which is also still NULL at that point.
 
-mipid_spi_probe() allocates md and then gets the reset GPIO. If
-gpiod_get() fails, for example with -EPROBE_DEFER, the function returns
-without freeing md.
+Move both assignments (priv->resource_mem = r; priv->dev = dev;) in
+front of misc_register().  Both values are already available there
+(r from devm_platform_get_and_ioremap_resource(), dev is the probe
+parameter) and neither assignment has a failure path, so the existing
+error handling is unchanged.  The priv->resource_mem ordering dates
+back to the initial commit; priv->dev = dev was added after
+misc_register() by commit 02c486f48343 ("pxa3xx-gcu: pass struct device to
+dma_mmap_coherent") and is moved for the same reason.
 
-The reset GPIO itself is also never released. It is not put when
-mipid_detect() fails, and mipid_spi_remove() frees md without putting
-it.
+Trace from a v7.3 KASAN test kernel with an unmodified pxa3xx_gcu
+module: a test module held the probe thread for 1 s right after
+misc_register() with a kretprobe, and a process that opened the node in
+that window called mmap() with the MMIO pgoff:
 
-Free md when gpiod_get() fails, and put the reset GPIO on the
-mipid_detect() error path and in remove.
+ BUG: KASAN: null-ptr-deref in pxa3xx_gcu_mmap+0x87/0x1d0 [pxa3xx_gcu]
+ Read of size 8 at addr 0000000000000008 by task trigger/83
+ Call Trace:
+  <TASK>
+  pxa3xx_gcu_mmap+0x87/0x1d0 [pxa3xx_gcu]
+  __mmap_region+0xe43/0x1880
+  mmap_region+0x322/0x360
+  do_mmap+0x779/0xd30
+  ...
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000008
+ Oops: 0000 [#1] SMP KASAN NOPTI
+ RIP: 0010:pxa3xx_gcu_mmap+0x87/0x1d0 [pxa3xx_gcu]
+ CR2: 0000000000000008
 
-Found with a static analysis tool and checked by hand.
+0x8 is the offset of end in struct resource on this 64-bit kernel.  On
+a kernel without KASAN the same load faults and the mmapping process
+dies on the Oops.
 
-Fixes: 767d83361aaa ("Input: ads7846 - Convert to use software nodes")
+Fixes: 364dbdf3b6c3 ("video: add driver for PXA3xx 2D graphics accelerator")
 Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Compile tested on arm (W=1). I don't have the hardware.
----
- drivers/video/fbdev/omap/lcd_mipid.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ drivers/video/fbdev/pxa3xx-gcu.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/video/fbdev/omap/lcd_mipid.c b/drivers/video/fbdev/omap/lcd_mipid.c
-index 72c2a56943c2..cd130a333f66 100644
---- a/drivers/video/fbdev/omap/lcd_mipid.c
-+++ b/drivers/video/fbdev/omap/lcd_mipid.c
-@@ -560,9 +560,11 @@ static int mipid_spi_probe(struct spi_device *spi)
- 
- 	/* This will de-assert RESET if active */
- 	md->reset = gpiod_get(&spi->dev, "reset", GPIOD_OUT_LOW);
--	if (IS_ERR(md->reset))
--		return dev_err_probe(&spi->dev, PTR_ERR(md->reset),
--				     "no reset GPIO line\n");
-+	if (IS_ERR(md->reset)) {
-+		r = dev_err_probe(&spi->dev, PTR_ERR(md->reset),
-+				  "no reset GPIO line\n");
-+		goto free_md;
-+	}
- 
- 	spi->mode = SPI_MODE_0;
- 	md->spi = spi;
-@@ -571,12 +573,14 @@ static int mipid_spi_probe(struct spi_device *spi)
- 
- 	r = mipid_detect(md);
- 	if (r < 0)
--		goto free_md;
-+		goto put_reset;
- 
- 	omapfb_register_panel(&md->panel);
- 
- 	return 0;
- 
-+put_reset:
-+	gpiod_put(md->reset);
- free_md:
- 	kfree(md);
- 	return r;
-@@ -589,6 +593,7 @@ static void mipid_spi_remove(struct spi_device *spi)
- 	/* Asserts RESET */
- 	gpiod_set_value(md->reset, 1);
- 	mipid_disable(&md->panel);
-+	gpiod_put(md->reset);
- 	kfree(md);
- }
- 
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+the pxa3xx-gcu module built from an unmodified v7.3 source: with the
+probe window held open with a kretprobe, a userspace mmap() of
+/dev/pxa3xx-gcu hit the NULL deref above in 3/3 runs; with this patch
+applied the same mmap succeeded and the guest shut down cleanly in 1/1
+run.  The probe order is unchanged on master b83b037f934ea2bc; there
+the patch was only applied and checkpatch --strict-checked, not run.
+The same mmap() of a fully probed device is not affected: the size
+check and the remap still run exactly as before.
 
+A reproducer is available privately on request.
 
-
+diff --git a/drivers/video/fbdev/pxa3xx-gcu.c b/drivers/video/fbdev/pxa3xx-gcu.c
+index 052a6535cdb2..540e9ad73d74 100644
+--- a/drivers/video/fbdev/pxa3xx-gcu.c
++++ b/drivers/video/fbdev/pxa3xx-gcu.c
+@@ -626,6 +626,9 @@ static int pxa3xx_gcu_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 	}
+ 
++	priv->resource_mem = r;
++	priv->dev = dev;
++
+ 	/* register misc device */
+ 	ret = misc_register(&priv->misc_dev);
+ 	if (ret < 0) {
+@@ -650,8 +653,6 @@ static int pxa3xx_gcu_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	platform_set_drvdata(pdev, priv);
+-	priv->resource_mem = r;
+-	priv->dev = dev;
+ 	pxa3xx_gcu_reset(priv);
+ 	pxa3xx_gcu_init_debug_timer(priv);
+ 
+-- 
+2.43.0
 

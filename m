@@ -1,51 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.205.8.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937287;
-	b=3ynG4fCF8jM+NrxTMT65KOlYD3nTsauNs7dSV3NZmtQw/+1kxEQxoCpcQq4uR4vQ3nz4
-	 8c4EB/pF8gKxMgjvhbb7JBmhNUxyxT/c3vQnbsbRdJY0kkqcRTRd+i0YOdkOKdIeBDWvr
-	 E07JtYc70iV+lNntwZEe6ULaD1n2InyLzr5d2kCdMkhg0/MtPqJEONhbpkYqqouh1VMht
-	 cBoIjCvUFibzgAq4fYdPmLI6/Wt4xFA7vRfKm1ZSf6JYd8gh0+1kJFPGlbEMndOAfbZ0J
-	 Fc2fMy4zBTdwzEUiD76/wnK3ziZYNk6SQPDxHvVavAka3nyfwNNxGUzYU75UYA7tiHg==
+	t=1796939767;
+	b=ojEHog9tLR8YMtdZCT6lQwK2/8JHwmcu+UPlhNtWlNg/CuE1MsH6Rx9nblOV63X0wckn
+	 XRgGDkNys73LBjOOtmio/9jmUvW6Lp/wa9sUlpAer4wEhYSK9hwb0DgZEH/ojZCaOxv1q
+	 XepOVRIUxnAYHWsnw4ujyl9Nc7kiKklwEOL+yZk3oKT5gDiS41+0kRutSK5fNDllgez55
+	 deQaaJLAaOFH8oDW+h3EO3FBLksBEuPn4xsTuBjYYAta3yOgcm/y7aWI7VK601Qm79yj7
+	 TwsRy4kVxhcyUx5W09BLAIzBMTs7NKrcxRDVLaArJNI4iALVrJbVoNC0CesAf8DITpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937287;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=xuUhw/oegsNWUlM2Dut8hiyNqdgQ17KolgJnDs89TV4=;
-	b=nsj7iAjErWlrrMuyIg8CVfusNEzT4KpyLQU653SKmgSK5689D4URJv/tl1b0y6Y2Z3PL
-	 k+UGdTDOf/JgJMsDk8PuzteaCYFpTaY6NE5ID93iVyJi10AglB6AV/tcOokF75W+9nGLV
-	 6a2wSuzeJsxDntamfoJY9RUmzPGgheMqOffxdhkgXTJgIHUk2os1pbYcbLJnbMO1mQF02
-	 8YJcuB9vhTgy3FrHXQ4WwBk6c3RICCK4RH9LE94tkr0KoPwBBZqc5KC6aqxmoVGI7xTDL
-	 x9LhSCkRcPEPXkjGqojU5EWFZ9vo4jQIckl5Vs3Ssb4NeQroZ/SuwoWiwkSgJLiGELQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939767;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:
+	 References:User-agent:From:To:Cc:Subject:Date:In-reply-to:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=GD/IkjnXNXL4NFy+OzLT6zAiCrZNWwsipss0vdMwrEk=;
+	b=Ewvx8GgMxj6lcYc0LwxkCLZt+/LvfoFG1g2YGvfFn3XJ6qkaEVfcxAtX7Nzv8WUEFBkY
+	 xXQ/XVnB10XGkSJGREloGh2FedB2tklxeuSUI6xy65yVttFoaNM+Pgc0ehvXGmUgimjyb
+	 5/EQNQNRDf0EBOVXjtmEXcpVCfB9/RuQz12YMmq2ksci0WPzs+VZeUa1TgsC/id0ogzdC
+	 7+P+lIUBz2unoOkkBlY+fFh25jDpIGXzP7dBC2uF68cHBB184CDgGmR4wPfhToT2KdYsG
+	 mIoD9ioqIUvrNk05dW0SwK5QcYw+ATDe/QMOhAE5SXRvf5PfDX1w7ksriB+JfhFgDeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dujemihanovic.xyz;
-	spf=pass smtp.mailfrom=dujemihanovic.xyz;
-	dkim=pass header.d=dujemihanovic.xyz header.i=@dujemihanovic.xyz header.a=rsa-sha256 header.s=default header.b=o3yY8CEB;
-	arc=none smtp.remote-ip=37.205.8.231
-Received: from vinatta.cz (vinatta.cz [37.205.8.231])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=yandex-team.ru;
+	spf=pass smtp.mailfrom=yandex-team.ru;
+	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=AmU5f1Nx;
+	arc=none smtp.remote-ip=178.154.239.200
+Received: from forwardcorp1d.mail.yandex.net (forwardcorp1d.mail.yandex.net [178.154.239.200])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C34606A31D
-	for <linux-fbdev@vger.kernel.org>; Thu, 10 Dec 2026 21:14:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C34606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dujemihanovic.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dujemihanovic.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2021606A31D;
+	Thu, 10 Dec 2026 21:56:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2021606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dujemihanovic.xyz header.i=@dujemihanovic.xyz header.a=rsa-sha256 header.s=default header.b=o3yY8CEB
-DKIM-Signature: a=rsa-sha256; bh=xuUhw/oegsNWUlM2Dut8hiyNqdgQ17KolgJnDs89TV4=;
- c=relaxed/relaxed; d=dujemihanovic.xyz;
- h=Subject:Subject:To:To:Cc:Cc:From:From:Date:Date:MIME-Version:MIME-Version:Content-Type:Content-Type:Content-Transfer-Encoding:Content-Transfer-Encoding:Reply-To:In-Reply-To:In-Reply-To:Message-Id:Message-Id:References:References:Autocrypt:Openpgp;
- i=@dujemihanovic.xyz; s=default; t=1796937259; v=1; x=1797369259;
- b=o3yY8CEBfJyLtlyLlARyoBla+8Kw3Fn3gaqh5M5KIi1C4reePAD+OWEUSg/ulkBN0bzmbVc9
- Q8YXrKNjZc1i5UabxpwKNoBUxUcL5a32l5NwLQg2YEHVw1rEC79O/h/mgomKxvcaoPHsKqsaNzN
- JQAnQccXugCA4xyXCJGgmx6tH18GHAMiFsfo2vIJcDCmaM9Yfb3qa/xU8EFCIZEK1GrJ5hujbgj
- WshZW7cGf3opXXmzlxxznecKI1DAXIIDa8rZ98LzkYg/hEuDP7J3x2yWcJvQZktpKQjgm8YeU3a
- Xl/uPYwwpRIPwXD9hdgTwvAfjwxHQ7hhPsC+9UucEzz3A==
-Received: by vinatta.cz (envelope-sender <duje@dujemihanovic.xyz>) with
- ESMTPS id f84db745; Thu, 10 Dec 2026 22:14:19 +0100
-Message-ID: <a46bae3f-4b03-4940-9e4b-e637804c399c@dujemihanovic.xyz>
-Date: Thu, 10 Dec 2026 22:13:57 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=AmU5f1Nx
+Received: from mail-nwsmtp-smtp-corp-main-57 (mail-nwsmtp-smtp-corp-main-57.yp-c.yandex.net)
+	by forwardcorp1d.mail.yandex.net (postfix) with ESMTPS id 1159380E74;
+	Fri, 11 Dec 2026 00:56:02 +0300 (MSK)
+Received: from i115078296
+	by mail-nwsmtp-smtp-corp-main-57 with ESMTPSA id wtbkXX1ZQ0U0-0wG99PIP;
+	Fri, 11 Dec 2026 00:56:01 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
+	s=default; t=1796939761;
+	bh=GD/IkjnXNXL4NFy+OzLT6zAiCrZNWwsipss0vdMwrEk=;
+	h=Message-ID:Date:Subject:In-reply-to:Cc:References:To:From;
+	b=AmU5f1Nx+tMd2A6vfc98cK2/HfOpbN+oMazhrY+O9Jz3fmt1OxC05smnVqpO7JzZe
+	 hPEAwaz0MkRG2g3pSRL9p8BuYLUw96Xj8k0cqAoOhy76tWcwGtXh6att8xTk0UFp/Z
+	 Cf2gB9TTet8F3tQqUgikrp4tHfOKNkU6Oe2dGACA=
+Authentication-Results: mail-nwsmtp-smtp-corp-main-57; dkim=pass header.i=@yandex-team.ru
+References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
+ <20261210-efi-earlycon-v3-3-126a3425417c@yandex-team.ru>
+ <306859a9-e548-4939-9130-7f1d0adc8251@app.fastmail.com>
+User-agent: mu4e 1.10.9; emacs 31.1
+From: Mikhail Rudenko <xyzzy@yandex-team.ru>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>, Thomas Zimmermann
+ <tzimmermann@suse.de>, Javier Martinez Canillas <javierm@redhat.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, David Airlie <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Peter Jones <pjones@redhat.com>, Helge Deller
+ <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-efi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-fbdev@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v3 3/3] video: aperture: hand off EFI earlycon on
+ aperture ackquisition
+Date: Fri, 11 Dec 2026 00:26:48 +0300
+In-reply-to: <306859a9-e548-4939-9130-7f1d0adc8251@app.fastmail.com>
+Message-ID: <868q1wvlzm.fsf@yandex-team.ru>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -55,38 +78,53 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] backlight: ktd2801: Initialize properties before
- device registration
-To: Thorsten Blum <blum@kernel.org>, Lee Jones <lee@kernel.org>,
- Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
- Helge Deller <deller@gmx.de>, Linus Walleij <linusw@kernel.org>,
- Jin Park <jinyoungp@nvidia.com>, Samuel Ortiz <sameo@linux.intel.com>
-Cc: dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
- Karel Balej <balejk@matfyz.cz>
-References: <20261119230733.790573-4-blum@kernel.org>
- <20261119230733.790573-5-blum@kernel.org>
-Content-Language: en-US
-From: =?UTF-8?Q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>
-In-Reply-To: <20261119230733.790573-5-blum@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-On 11/20/2026 12:07 AM, Thorsten Blum wrote:
-> The backlight API requires max_brightness to be supplied at device
-> registration and not to be modified afterwards. KTD2801 currently sets
-> it after registering the device, allowing userspace to read a maximum
-> brightness of 0 before the configured value is applied.
-> 
-> Pass the initial brightness and the maximum brightness to
-> devm_backlight_device_register() to set them before the sysfs attributes
-> become visible to userspace.
-> 
-> Fixes: a5554f1b5bc3 ("backlight: Add Kinetic KTD2801 Backlight support")
-> Signed-off-by: Thorsten Blum <blum@kernel.org>
 
-Acked-by: Duje Mihanović <duje@dujemihanovic.xyz>
+Hi Ard,
 
-Regards,
+On 2026-12-10 at 18:48 +01, "Ard Biesheuvel" <ardb@kernel.org> wrote:
+
+> On Thu, 10 Dec 2026, at 18:41, Mikhail Rudenko wrote:
+>> With keep_bootcon, EFI earlycon can keep writing to the firmware
+>> framebuffer while a graphics driver takes over. Add a handoff option
+>> that unregisters it after framebuffer/drm device successfully acquires
+>> its aperture or when a conflicting-device removal helper is
+>> called. The option opt-in, default behavior is preserved.
+>>
+>> When handoff option is effective, unregister the EFI earlycon when a
+>> graphics device driver ackquires aperture (unless it was unregistered
+>> earlier).
+>>
+>
+> Why would we ever want non-handoff behavior? Shouldn't we just do this
+> by default?
+
+This series tries to be backward compatible and require explicit opt-in
+for the new feature. This way we don't break existing users' workflow,
+but at the same time we can be quite liberal in what we implement:
+i.e. prefer simplicity and do the easiest thing (nothing) in cases like
+failed FB/DRM probes and multiple GPUs.
+
+On the other hand, if we could drop compatibility (this is a debugging
+feature after all, and compatibility guarantee is not that strong, I
+guess), I would've done it like this:
+
+1. "earlycon=efifb" does handoff like this series implements
+(specifically, handoff at real FB/DRM probe, not dummycon).
+2. "earlycon=efifb keep_bootcon" disables handoff.
+
+One drawback here is that we'll porbably need to teach generic
+register_console() to exempt EFI earlycon from conventional boot console
+unregistration rules.
+
+As you can see, there both pro and contra arguments for changing the
+default. I don't have a strong opinion at this point. What do you think?
+
+> (note that this is a question, not an invitation to respin the series
+> with that change without any discussion whatsoever)
+
+
 --
-Duje
+Best regards,
+Mikhail Rudenko

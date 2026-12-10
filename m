@@ -1,52 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907349;
-	b=igBlRlFgsu9/7i2kn3QtjOhgJLJ+x58b59N1Ok+jqlSWPgVrASm/omCAQxxFUD/+Ps9J
-	 WkZKswTyJntiQ87TU+5bMszskie9mvWE4OCexaJBCj3+Wyu/VEpWQo28nT8BeogUvAYle
-	 zPGGem2clzqlRFkimDcYnObhrj3vk3NC2iHBdUOJeRbY7GyWSMbJEP+bC6/5L3jdM/o7N
-	 9Rq+vqfMvJtN5KL+wrLzrn6gyvde1g45/Wwdrw6EQgC4t/G6XsbqWOFG1aFldWLu1X5di
-	 a1AWcchbSAScF5ZGhOEo3N/BL/r7xIS+Qd7ZzgujRZQ7QAgCZVQcf4WKTKOOFBzRaTg==
+	t=1796919736;
+	b=qDZ0vJxS6i+iCIgKasTzmuRPfbwBO6v8/vd16K6U7pjJfjqH+nwvmd7JcnpUN2+IZrgp
+	 GIcS+Nycb85YLBdK47ZCQfBd5Ccw5rxbEY3ntlpUaFKuvFy8hfqXzZJwwJI3WDN3x1A0n
+	 Bp3wqq0nD8SxaP6fPR6GjZRHScy+OZpkiRu1VOQnM8mj/i9EuDZy6MMqJNVnXcB94VM6I
+	 JxpHMjwrWm4v2WL33FxG/Z6N5HHDj6IksqbDvfxKwH1pQV24i4myGgvNc9f1TKnTyJcwO
+	 FTwCyQ+nLMuhqlMjAqDFGeJrWgg/bPW8LH7L2RhlXaLSKaNdx2FEMPrV7SJPoDILI4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907349;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=KRC4yzp1F+WbyqvpegOZc/ep8Mv2J35o9KMG0ki+QUM=;
-	b=XvqPT3xE4N7CfJ6l32kr/no2QRvo6jmMURjqYfmpcgtio7YqGn8PosJyKo9ZfKGhMO0T
-	 kcw7hXoNH6Ns9fdyDWd5dnWoQJwdGKHF7WJgR0tHLvTZfqTF/ZE+RSFUV0Yx+u38qNvnI
-	 eXvwoVj57gx2S3MKItXm/i9pNwdlVE48hZs3c58xeGUR6CYmKBjrvqF5wRuvvPAVkAI5+
-	 lX55Yu1U680bGaSoR84zNljRxKcJ+Ih+uewZv+I22S0EBAco1huje9+JlDdYXMdxUXMkf
-	 MFnCh3rf2OemnWaiyZflXI5Gt++noIwLZ9PKc9ZSIjNtlELmIR+UabGgMMivX+3pTug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919736;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=V+vp+w1xJN3AkG8QrKmQAT+o7HbBwZ3o5+DGFrvZieU=;
+	b=T48Z7lkPCAJfL6xhjyb/tswEyP5tfZjIZAm49j/X846o1YcuxIdaq6M3sdFFo57665la
+	 rAhpr3srTQwrWjx+3i+9u5M7GJJ0j5OfPuLezFIbKTaTj7NvCQlkBNz2Mo4XQznvbZtV5
+	 vBQ3jqu7vvCkyOdOAfWpnMJ3BQLflP8anItoiUpzXpfAN6kMJRcIVhAYDRJmPGF5WCjGN
+	 KQduTWU3GTVGfZkCHBgE+mnlZuV6VB8G3PTY0lqn4J5YswmfKCpEIwB5k69YWMKbiTtNN
+	 M99hM/u5e9rgByNZaM1dAyXZaWMt2Q9UDka6K+LlOTfWpwaLw9XYlU/Pc+520QlWyrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="U5X6nA/h";
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=MANZJoPD;
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59DCA606A327;
-	Thu, 10 Dec 2026 12:55:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59DCA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914E5606A31D
+	for <linux-fbdev@vger.kernel.org>; Thu, 10 Dec 2026 16:22:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 914E5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=U5X6nA/h
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076da55a;
-	Thu, 10 Dec 2026 20:55:42 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	Kees Cook <kees+treewide@kernel.org>,
-	Pan Chuang <panchuang@vivo.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] fbdev: pxa3xx-gcu: set resource_mem before misc_register()
-Date: Thu, 10 Dec 2026 20:55:39 +0800
-Message-ID: <20261210125541.1020579-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=MANZJoPD
+DKIM2-Signature:  i=1; m=1; t=1796919733;
+ mf=PGRlbGxlckBnbXguZGU+;
+ rt=PGxpbnV4LWZiZGV2QHZnZXIua2VybmVsLm9yZz4=;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:lghoWxyGA9L9wAVQQzOTiX9QJFep
+   jfwsVZ2VS5Wt/G0j4n/L/ydECLZHqTYo3esHaAbSTflUKjLV8A6F1CrrHB7EYM8O7Mmcg62zDlv
+   JTXwDtr5HA3t4WBy4VPC8gjONqXv644KhfELndIimjNQPAo3YR+Zhbq/bt6VjcbcN5LIpuW/4TD
+   BV3IbQeGyYK6XtGseKknjL2IBoR2dn1APkU6R/xcjUsK/V4+EnO/YzCKxSZ02UoA5pv5Xkze/Wm
+   Mk8UgP5nDoNnPycINg5fzTvXkh3PTlcnCnEQNEdCfX4kuGNWwAHCQKdJf1djo6B5SlVe5Yb3FkG
+   p767xgSl0h3EAQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   FChD22KveeLBWSRXgKOWj7WOG8/NmQLQIeKLe6XuZNo=:
+   ZcRgGE7bB8VX2RC58AhiO6gkcfVGlCkcvCne0sWBn7c=,
+  sha512:
+   SaTjQ8GXcSEaKkX40hz6phXRJiJDMbL7gPmFXsM4Xdf7StuPpenUsq4l0WchWw0Ogwp4tKwoLMT3rRdAHfWIRA==:
+   e7kpIcVxRJNw+fTmjPCFzS95AoLeML+TdR75pOfnMwyzZW+rhTzhhJ6/9KMBlv7pM0VUTLJ3kPuLVCVUgUiJMA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1796919733; x=1797524533; i=deller@gmx.de;
+	bh=V+vp+w1xJN3AkG8QrKmQAT+o7HbBwZ3o5+DGFrvZieU=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=MANZJoPDpxxNcPaEMhjJPeqBop6/grRmGN35SdgDB3KAGCd5jYFKrq/K4Rt1jMS1
+	 U0E9gqLSAyBPfO+pIYvkYCD4mHA//wgvtnKXNQiEWUIpEdxTWlURgidUUqxcI2v0T
+	 TnBxvp0wRtemAsKRQqtYxYGuKifRe5JVdLPJm27Pehoi4l4/2d37RYBbPadgv+qvG
+	 3uPa40XYgXWIIZRKD+kuNEmiS5YPAsHK+WlLQ2xvh9BmuEmmJYKGoSCHWb2yxjMpz
+	 cxxc3hQ8czXZ8o6SZQHfDAc/0a+d3HDyw94qjZquqAIF4fYfMfoJN1gJvWMKfZHyw
+	 g14VxDfgDZVLY6Yz+g==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MKsj7-1xsPNY1Dfp-00NWd2; Thu, 10
+ Dec 2026 17:22:13 +0100
+Message-ID: <0da7f8e6-0d9a-4c45-93ca-7e506273bb9e@gmx.de>
+Date: Thu, 10 Dec 2026 17:22:10 +0100
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -56,105 +81,187 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa260061ad703a1kunm4021db7f93c8c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTU0eVkpJH05NH0ofTUodSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=U5X6nA/h1gUmXbbr2E+bGjqk1ce4Dk83G/TmcKZtRkdvML7VCdOtNBQzEHUK7p5ic9sP9DvENY02p9u6j3wqcg2L/XANM6+fmd8K3fPWJBqdjKq6J8Ng6I6Dxakas2QmJJWJRoNgp1p9EqraIkiceaKJWdGRj4bymrwIEuWkoKM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=KRC4yzp1F+WbyqvpegOZc/ep8Mv2J35o9KMG0ki+QUM=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] fbdev: aty128fb: Fix the pcim_request_region() checks
+To: Stian Halseth <stian@itx.no>
+Cc: Shixiong Ou <oushixiong@kylinos.cn>, linux-fbdev@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261209215507.988368-1-stian@itx.no>
+From: Helge Deller <deller@gmx.de>
+Content-Language: en-US
+Autocrypt: addr=deller@gmx.de; keydata=
+ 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
+In-Reply-To: <20261209215507.988368-1-stian@itx.no>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:BtfjdNmKLgWtBmg1xJLMiXoxqTDHjlJS2Bcq2ZiHnzRZLkQZh4I
+ EqYSC8Ll59ULc41Gv5AHAsyCczKvx2ruHXVl5KrI8EAx7raIbpkEH1EdyOnDwVkgOtUmwcH
+ +0rumxILNRSRU+aZvuUqzniLZDuYWBoKqYZCSqB/cvX8aKHEDX1mv6i01An5/oJ44JSaPdi
+ 67YUJ95JxbdWU0wuloLeQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:Tp943uOg5Q4=;vZRDmWF8jfFKKbkiPCvv+TKav0+
+ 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
 
-pxa3xx_gcu_probe() publishes /dev/pxa3xx-gcu with misc_register() and
-only afterwards stores the memory resource in priv->resource_mem.
-misc_register() registers the misc device and, with devtmpfs, creates
-the node before it returns, so from that point on a process that can
-open the node (root by default, as no mode is set) can call mmap().
-The .mmap callback pxa3xx_gcu_mmap() dereferences priv->resource_mem
-with no NULL check: resource_size(priv->resource_mem) reads
-resource->end of a NULL pointer, which is a kernel oops (NULL pointer
-dereference at address 8 on a 64-bit resource_size_t kernel, as in the
-test below).  The pgoff==0 branch of the same callback likewise
-dereferences priv->dev, which is also still NULL at that point.
-
-Move both assignments (priv->resource_mem = r; priv->dev = dev;) in
-front of misc_register().  Both values are already available there
-(r from devm_platform_get_and_ioremap_resource(), dev is the probe
-parameter) and neither assignment has a failure path, so the existing
-error handling is unchanged.  The priv->resource_mem ordering dates
-back to the initial commit; priv->dev = dev was added after
-misc_register() by commit 02c486f48343 ("pxa3xx-gcu: pass struct device to
-dma_mmap_coherent") and is moved for the same reason.
-
-Trace from a v7.3 KASAN test kernel with an unmodified pxa3xx_gcu
-module: a test module held the probe thread for 1 s right after
-misc_register() with a kretprobe, and a process that opened the node in
-that window called mmap() with the MMIO pgoff:
-
- BUG: KASAN: null-ptr-deref in pxa3xx_gcu_mmap+0x87/0x1d0 [pxa3xx_gcu]
- Read of size 8 at addr 0000000000000008 by task trigger/83
- Call Trace:
-  <TASK>
-  pxa3xx_gcu_mmap+0x87/0x1d0 [pxa3xx_gcu]
-  __mmap_region+0xe43/0x1880
-  mmap_region+0x322/0x360
-  do_mmap+0x779/0xd30
-  ...
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000008
- Oops: 0000 [#1] SMP KASAN NOPTI
- RIP: 0010:pxa3xx_gcu_mmap+0x87/0x1d0 [pxa3xx_gcu]
- CR2: 0000000000000008
-
-0x8 is the offset of end in struct resource on this 64-bit kernel.  On
-a kernel without KASAN the same load faults and the mmapping process
-dies on the Oops.
-
-Fixes: 364dbdf3b6c3 ("video: add driver for PXA3xx 2D graphics accelerator")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/video/fbdev/pxa3xx-gcu.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-the pxa3xx-gcu module built from an unmodified v7.3 source: with the
-probe window held open with a kretprobe, a userspace mmap() of
-/dev/pxa3xx-gcu hit the NULL deref above in 3/3 runs; with this patch
-applied the same mmap succeeded and the guest shut down cleanly in 1/1
-run.  The probe order is unchanged on master b83b037f934ea2bc; there
-the patch was only applied and checkpatch --strict-checked, not run.
-The same mmap() of a fully probed device is not affected: the size
-check and the remap still run exactly as before.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/video/fbdev/pxa3xx-gcu.c b/drivers/video/fbdev/pxa3xx-gcu.c
-index 052a6535cdb2..540e9ad73d74 100644
---- a/drivers/video/fbdev/pxa3xx-gcu.c
-+++ b/drivers/video/fbdev/pxa3xx-gcu.c
-@@ -626,6 +626,9 @@ static int pxa3xx_gcu_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 	}
- 
-+	priv->resource_mem = r;
-+	priv->dev = dev;
-+
- 	/* register misc device */
- 	ret = misc_register(&priv->misc_dev);
- 	if (ret < 0) {
-@@ -650,8 +653,6 @@ static int pxa3xx_gcu_probe(struct platform_device *pdev)
- 	}
- 
- 	platform_set_drvdata(pdev, priv);
--	priv->resource_mem = r;
--	priv->dev = dev;
- 	pxa3xx_gcu_reset(priv);
- 	pxa3xx_gcu_init_debug_timer(priv);
- 
--- 
-2.43.0
-
+On 12/9/26 22:55, Stian Halseth wrote:
+> pcim_request_region() returns 0 on success and a negative error code
+> on failure. aty128_probe() tests both calls with "!". That was right
+> for the request_mem_region() calls they replaced. Those returned a
+> pointer. Now every probe that gets its regions fails:
+>=20
+>    aty128fb: cannot reserve frame buffer memory
+>=20
+> Test the return values for non-zero.
+>=20
+> Fixes: e36aa3669e0f ("fbdev: aty128fb: Convert to managed PCI and iorema=
+p API")
+> Cc: stable@vger.kernel.org # 7.3
+> Signed-off-by: Stian Halseth <stian@itx.no>
+> ---
+> Compile-tested only. I have no Rage 128 to test it on.
+>=20
+>   drivers/video/fbdev/aty/aty128fb.c | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+applied.
+Thanks!
+Helge

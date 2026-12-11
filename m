@@ -1,79 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796971953;
-	b=Fxdwp2RfLk0oNINLGhmYcnomEhB7pldOSVFPlwIhIvatXQ7/xr5ziw4xCM/FUtacovJw
-	 Lg1/oHuF9sv1yvxE6EOCWI/0L8Aaok+IjWI5ww+JZ6rNH0aVcGe+cBJ4VqLMWyuCfzjlB
-	 ftAeE3aS0vbucQxmR2qKSuYpSZM5ILROmQ4Mmpc3Vg+B3RKZvkV2KrP+Hr6rBOxnX7Yqh
-	 WMNMo1CrPwvnqKPTkPuZcsJ3/AXtr07kwWv95nv3OUl+KYGEZZRIx75Odfem728LELuc7
-	 XEGLGlF2D66uPJwkj7fDWKrtOdsxwyqBDb5b4uyzFA7HCnu/gku+AHRSRIZ6VD6mcQg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971953;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=CbtL8/g8roubCJ+quylrMGxADj6u4JGWuSJuLohMbRs=;
-	b=ADqvgv5KQqqGJimX0NECgIr/34ExCaEUJR1blE6ZPD+RoBYlGIWHdNLHbgph4pYV2qX4
-	 8eE+tQyXr/rWj5kN+v++x3qXk+seWPJdos2ilcAloDI7iOlsdJ1hvOD22gPJO8SKTRbhW
-	 6OAgj4D4iczaC9w66zqB0oxqOp4MeXbVwPkO8OMeARM/DphWojW2ZZSaE6LCA++HcJoBr
-	 YpSYpHmCyqHlxFhrKrjPOsunq5IbtiP8+SclSIfwrM3bYw/NBLwVJKP/hDeE1gwRVggdV
-	 7O/E6U9q0YS38NmSxxoSqUUI2/+GNtQUBIUjTj8aAF0qsyX6LRBcRwHQPIlGsWhKKBg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSNDcyWY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48DBD606A331;
-	Fri, 11 Dec 2026 06:52:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSNDcyWY
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796971953;
-	b=GjsbMa2VZPIryc3OXdUanaX1JpHE986KVcYmWW3uV5zfC+IaPl/sKi2kmIID4Zl27AAu
-	 MkcGo2RIaelg1aukn7Ln9h0CjcU+uaU+UHr08Q4wxW9YG7u71m8ge/hzbmuovvMvS3Pex
-	 U9VNS2Kt+sfF5VIv0UzHb40ZCZOsTMaR508Z4OqwHfPGTr4Q9hrnTEzZ59lVQAz855Dyj
-	 x0T2Aw7ENzS97eEvpr2mLSHFscaKwXGeItSRwcWQdC50NNwzpJLoW57KKo5dkoeJOrKDo
-	 q3t4p4EW4IOC0ahLPB74R1yVJ+902vkAn95JdEfQKg3ssukH1EQ1zdbnDsJ7hLG9ltA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796971953;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=CbtL8/g8roubCJ+quylrMGxADj6u4JGWuSJuLohMbRs=;
-	b=hemA4NizD5xi0gNH2+s1sgb3YDa6T+/YdeB6VDTWSG36hK98DZ6aHXO0TRGuM56Te0cL
-	 3huHplf/eTyX+oRP+KFAReALGDNGqxha4ymxKlHPK3d2/8yI+HZPbDe8h7ls1kwPHOxYY
-	 LF6PXw3b5flsxriBet8xUtWgL9+u4Ph2SAxpaCvrqGe5+nFcmkYcD5Azu4qJprCpskTRT
-	 syVGE8mLI2Prir9VlKfn0ZHyr5PW8++6PHsK1vSBIvHpME35+mpVJ9pHPsgl18qxdUUq+
-	 IyqtVu5cjDrC+uJn3woz1rvxhvo8xXDIfpFpIWtCA3Ht4/SWqv7/N5GX9TZ4jZiYgTQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796980690;
+	b=hI4dWxKJCf8P5ee1Uo5VXRxV/hxzoiLC/oJveS+MRVciO46oQI7uVuvJ0SQPd/OIw6Wh
+	 lpbsgl8VdC+3xHsnWSmNfF13adbeGv9Hyl6tzYe3zJyo6SyQy8ur8CEop6ucohuAHM4b/
+	 f3zYwk5t1yljlPJvF03FCRz0OqejchOa/UKqG1ROMpAnyLVOv39juuvQMmYLhKoHrPeCh
+	 TMFRqsWrfmBL/vZ301LwxSCac+Exh4/m7l0KY5uYFDFe1bMhgpw2FCMz2L+y7+FDlzA0R
+	 552ApCkVRMoRuN9RgindSwsW2x6GS6hGsOXqVv8VU3oU/7C6XUBUslsxArINK/2VT9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980690;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=HGWvpOzdgIGkHPudLE1WPgPTdpKUvalEXFtig3oTYb8=;
+	b=S9SA4BJHShl2DLjzdg9QW5NOxzl2K7q3VpL/Wf8OLHQmZfSziAZ6sAjqLVrC183Xkg2Q
+	 A76inqsCr9JBZfN3hQMaPEAjZRzX3XUZOcOJsCQPO0XeNZMshj6E0VcEdrSpdXJWSaXcs
+	 qnVPCUnSVcQTkQHKrttAViTuTj2xJaMuqMTOYm3ZfEludBKbNvfYn0oV4+ypBlIhE5Eeo
+	 4mea30+i/NYwBOZ683+TxpgkmYub10DwVfwDi/idXQuIeG77UaoSy8NykdEAgMIscC/VE
+	 028FDcDMcJpRiZw7a5aAvu0unG8qBw08Crg9pIzMEh/QyVxy1kZ9ZwbRFEutP3Hn6Kg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="ZN/QxNEP";
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 79F041F00A07;
-	Fri, 11 Dec 2026 06:52:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796971952;
-	bh=CbtL8/g8roubCJ+quylrMGxADj6u4JGWuSJuLohMbRs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jSNDcyWYsoEp5H9B0OIOQ1w+0xIeNc+p/pMsBNmcLenw+zdvbi59UoX/tUqPZIizJ
-	 pGAhEg/Tamn6zhJkbWQZC7OnEkrZOg3wN2+aoS45oCPMkeUYo87zKUZnryZkH9TwI/
-	 EBezvstkM7mwSLtGP/QkHoN0oVKrvqMq3bX44G6LXSEqktCwpRNBR3BMmP1oJkYMdx
-	 OOdXF1COcyxStmUpStnsmw8s9ce3cYB/AMWXZcedjT2keiyk3xun680xw5lgSpoapf
-	 k2pXeJPP88sb2/Nw7xH82GSrTlnQg1eR39+joRNicUeQeZMegGC+uogrA77QDC+GuG
-	 peZij6/W4Ij9w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 099A5525B1;
-	Fri, 11 Dec 2026 06:52:32 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 06:49:05 +0000
-Subject: [PATCH 6.12.y 2/3] fbdev: clear fb_info->mode before deleting a
- videomode
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA177606A329;
+	Fri, 11 Dec 2026 09:18:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA177606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ZN/QxNEP
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709643306;
+	Fri, 11 Dec 2026 17:18:05 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: linux-fbdev@vger.kernel.org,
+	Jingoo Han <jingoohan1@gmail.com>
+Cc: Helge Deller <deller@gmx.de>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] fbdev: s3c-fb: initialize the vsync waitqueue before requesting the IRQ
+Date: Fri, 11 Dec 2026 17:18:03 +0800
+Message-ID: <20261211091804.555038-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -83,78 +56,87 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-fbdev-612-v1-2-b2142570a17f@certik.com>
-References: <20261211-fbdev-612-v1-0-b2142570a17f@certik.com>
-In-Reply-To: <20261211-fbdev-612-v1-0-b2142570a17f@certik.com>
-To: stable@vger.kernel.org
-Cc: Helge Deller <deller@gmx.de>, Melbin K Mathew <mlbnkm1@gmail.com>, 
- linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796971743; l=1757;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=08BrUQQFWKEt2riXZC7m5PthXp4dRIBC9vn+UZtEco8=;
- b=wugMtM3YpUtbdqIFSb8sv4EOvF+3p4NQbWY7OWcYg3HKYyH4OAy8zcbK1kIvnOVFjyMrSsK0G
- 0qYPUGe0o/pBErMH4WlhjVdOoD28ACZLntj0LiXemVXPNCbThFC0hnD
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa264653bb203a1kunm92e5fca3cf78a
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHhlPVk0ZS0NCHkMZGB0YSFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=ZN/QxNEPzZAJ5sGeU1XDeILL8XL6zc9jyYJxtDd5pRH/YQsA9EubsiAJcn7+i71sILWkNB3gWjC+7wCDC4URw58GFc2gBjOpEFkka0olcC93pmNYfjmM2XLj22cGu4mc6TiWq0U8MJxEhL6L3gTSoLZVzjX5n7Ma/yCE9rEnXik=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=HGWvpOzdgIGkHPudLE1WPgPTdpKUvalEXFtig3oTYb8=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Melbin K Mathew <mlbnkm1@gmail.com>
+s3c_fb_probe() requests the frame interrupt and only later, from
+s3c_fb_probe_win(), initializes sfb->vsync_info.wait.  sfb is
+kzalloc'ed, so a VSYNC interrupt that arrives between
+devm_request_irq() and the first s3c_fb_probe_win() reaches
+s3c_fb_irq() with an all-zero waitqueue and wake_up_interruptible()
+walks a zeroed list head in __wake_up_common.
 
-commit 95e647d2a5304a8fd11f1ba3c8502de700650131 upstream.
+A display controller left running by the bootloader splash or a warm
+reboot makes the interrupt pending when the IRQ is enabled.
 
-fb_set_var() can delete a mode from info->modelist when userspace
-passes FB_ACTIVATE_INV_MODE through FBIOPUT_VSCREENINFO. The code
-checks that the mode being deleted is not the current info->var and
-that fbcon is not using it, but it does not check fb_info->mode.
+Move init_waitqueue_head() to s3c_fb_probe() before the request and
+drop the copy in s3c_fb_probe_win(); the waitqueue is per device, not
+per window.
 
-fb_info->mode may still point into the modelist entry being deleted.
-If the entry is freed, later mode sysfs reads through show_mode() can
-dereference a stale pointer.
+The crash seen when a pending interrupt is delivered during the window:
 
-Clear fb_info->mode before calling fb_delete_videomode() when it
-matches the mode being removed.
+ BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
+ Read of size 8 at addr 0000000000000000 by task swapper/1/0
+ Call Trace:
+  <IRQ>
+  __wake_up_common+0x62/0x110
+  __wake_up+0x36/0x60
+  s3c_fb_irq+0xbe/0xd0 [s3c_fb]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
+  </IRQ>
 
-Cc: stable@vger.kernel.org # v7.1+
-Signed-off-by: Melbin K Mathew <mlbnkm1@gmail.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Fixes: efdc846d2f71 ("s3c-fb: add wait for VSYNC ioctl")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Clean cherry-pick.
+ drivers/video/fbdev/s3c-fb.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Tested on v6.12.121 together with patch 3, see there.
+Tested on Linux 7.3.0 (x86_64, KASAN + LOCKDEP).  That kernel is
+built with CONFIG_FB=n, so the run also loads a small module that
+provides the fbdev core symbols used by the driver; the driver itself
+is unmodified.  A platform stub with one window and a virtual VSYNC
+IRQ plus kprobe_widen on devm_request_threaded_irq was used.  Before
+the patch three runs reported "trying to register non-static key" and
+then KASAN null-ptr-deref in __wake_up_common (stack s3c_fb_irq);
+with the patch the same run delivered 143 interrupts in the window and
+the probe registered window 0 with no splat.  Compile-tested before
+and after with W=1 and default options, no new warnings; checkpatch
+--strict clean.
 
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
-
- drivers/video/fbdev/core/fbmem.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/video/fbdev/core/fbmem.c b/drivers/video/fbdev/core/fbmem.c
-index 044a8f327cc2..d7e197fc120e 100644
---- a/drivers/video/fbdev/core/fbmem.c
-+++ b/drivers/video/fbdev/core/fbmem.c
-@@ -239,8 +239,11 @@ fb_set_var(struct fb_info *info, struct fb_var_screeninfo *var)
- 		ret = fb_mode_is_equal(&mode1, &mode2);
- 		if (!ret) {
- 			ret = fbcon_mode_deleted(info, &mode1);
--			if (!ret)
-+			if (!ret) {
-+				if (info->mode && fb_mode_is_equal(info->mode, &mode1))
-+					info->mode = NULL;
- 				fb_delete_videomode(&mode1, &info->modelist);
-+			}
- 		}
+diff --git a/drivers/video/fbdev/s3c-fb.c b/drivers/video/fbdev/s3c-fb.c
+index fde78707d313..45958ee47c67 100644
+--- a/drivers/video/fbdev/s3c-fb.c
++++ b/drivers/video/fbdev/s3c-fb.c
+@@ -1180,8 +1180,6 @@ static int s3c_fb_probe_win(struct s3c_fb *sfb, unsigned int win_no,
  
- 		return ret ? -EINVAL : 0;
-
+ 	dev_dbg(sfb->dev, "probing window %d, variant %p\n", win_no, variant);
+ 
+-	init_waitqueue_head(&sfb->vsync_info.wait);
+-
+ 	palette_size = variant->palette_sz * 4;
+ 
+ 	fbinfo = framebuffer_alloc(sizeof(struct s3c_fb_win) +
+@@ -1419,6 +1417,8 @@ static int s3c_fb_probe(struct platform_device *pdev)
+ 		goto err_lcd_clk;
+ 	}
+ 
++	init_waitqueue_head(&sfb->vsync_info.wait);
++
+ 	ret = devm_request_irq(dev, sfb->irq_no, s3c_fb_irq,
+ 			  0, "s3c_fb", sfb);
+ 	if (ret)
 -- 
 2.43.0
-
 

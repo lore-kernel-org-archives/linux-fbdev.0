@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796971953;
-	b=GPgfqs3abQtbRA6Rp0qWXg666Vf0BPZVXJfB8oZ2Zgt/Dw0qRM9YXH1qYStjJ8xOmuFe
-	 PahjID1IkyiMuYOctyj1Vi4Dp3KNA9HkXDP7HLiuKqMG8lfXA11UGaTvL17I5qWXyUxAH
-	 u2kf/n7R+w2oRSikIuEMJ7K5Y5rT6CvfFrT0PwzyOOZTQU//wGXgUF4ygirtjK3T0V40R
-	 G+x9x3ASAQrfV097UqAuLGL1H5jrLZ3s8T/YKOF/KgB2nn3OvARX6ely5CDRJEbgAwEnv
-	 fFyO2kn57MSZgCsyIbHVLfKMevVpCUoOjmWm/zQSA1VJwMqYzNqKH0/4p05YKZVusfQ==
+	b=dwpuLM9Eo/xAMAnVPFR6BYLjRFKv8mfeGTOOnp+TTIuptEDasXajplbtqwdMOSGdxi3B
+	 euertJ8JEwTjApMdx05DR6jOwHraSHXrzeUPOPJVrg2Fn5gozwl22GbCtxSJMxxfM1ick
+	 RIfAtGgDLmuRj6bpcR/LmRTOp8DmUtUIXnA/c0yfvSm853HTvOWlZ2RkdgDgntYq5zcli
+	 u82YzayAybJOZOaM0ERfQ6UG1agXlBulxJ3EKnc8dtuBMpSYu32C7qrGN/j6daglNjNOY
+	 cPtrMaVxj6FrnXLV+iha2jTJcrKu7Aocfx5xWGYtnp4hY9qUQuelsp1cm8axUdtB/xg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796971953;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=FfKECkCSTUUxNbIAzk1o50uXKHY1US3H06ibyUJmKjk=;
-	b=YXC6hW/bwFJymt+MFAxbk537ZOlvm4yt6kBCnA8mnLlr5bytIWCJIrMMCU77135k++sA
-	 xi+hzctlbYRg0WseGG7bZLokDNSUKQYFJTR/hfA0hoqqi3MeSVmWmKZGMw6S4lpfzLMpE
-	 B6nQGIzmMyHHdsHjBOkjUQhCkicREKG/pY4lkrDJINPXVBNCpEg5gLd+aR8A+Vd72hiWo
-	 aferr0lekwxEKE3C1dvqra9/2hW6KKuzIbE+UeKLHAhqrg3y7/WiR2BHlXsSv4aE5uJfB
-	 1nWYF2jci0bL24yDWwrE0tbdLjcuSE99QFMXdXjdSnNM81P47o7UQ11xwvJYcB5dUaw==
+	bh=8jJiLgvVduqLXu/NmKyiVWbD8oUbW5jqdOzuITLdswc=;
+	b=Xw3IVpk3MVXFQxvEAyLqwXulPjdz5EeNmB238TkuPjp2Iyk7/9Xi43GSb2zdaJByXYxo
+	 LvOa576Az0ElkNToCFoS/j2hm9hCV6AoXeMj060kWgpLqzrJ0gw+iuyp9036+OGWp2BtM
+	 dltjFHpanfL8+PBI6MMFGz5kz84mTXgTrKt1juWMpfRq++w5AtlEXv4SILgHNZX5XnTqQ
+	 2ayyN3HeY4jIyq4fqOzGmKMmaNxYZw09UpTmHrb3rlRzkAWC42e4HvC+tjFKGCZ5yEJ2T
+	 yNApe0T9aNkQJ+/mfYpY9ptZd06QAIC8tBSpgTvvGUzrgKuHKDWlFWJwKAVlKlipRWw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLTNne6o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K08FISd8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B80606A31A;
-	Fri, 11 Dec 2026 06:52:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7083D606A335;
+	Fri, 11 Dec 2026 06:52:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLTNne6o
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K08FISd8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796971952;
-	b=hukPLtJvs6P7TEgzk6VCLWUvp99DfOCHqeRh5ki5/nEAx6YtEMmDSdLbzwByk0q/MSrS
-	 gB8G/GAFaHgH/dTF9s3nCShBkAkKbs6FRL13yLPeh+777q5umJSX3bzYIwOCJ108wJdVi
-	 XLHATpksgeaO31nFJWPiGYGkPTl4JPKlTbgX3AGPb3O6JyyPmXLS2rPPiwbxccjUmEwEH
-	 Uc2n28DFTcMdgeE5BFw+50+w44iEC4ZQv+pwQ7ArkTun54cxJMMSEQv87Ywk4ame/wczv
-	 DAOTVWXFPZpybxVyWiCSMw1I/BOWsmxxqJKixT2FavlSVzLLZb/51IQXnh/5sFn5Znw==
+	t=1796971953;
+	b=KOdvEzmJVD3XAJMY4qjF9fWJGk/y+eJAdKarJXcrbpmFJiCWwORLvYliDOM6+3DKqDL+
+	 KK4oCRW/KTZ2v5fFbFK3GmuYEMHjMzhNB8waUoAKPA9NJgplHNvDys0vKC0iGBhaZLAK3
+	 HXZJXkwb2L6S/O+yzP/Ev/CuS78TMS5PsABGAWAG3LbHQEFdqFnHi6WExoMxM4lUOr/g6
+	 1cs2wGkPUPv6s4VoI/6CsE803kBn8Qm5bBW752XhZB7tC9PM9hZ4UI2Iu5pqEe5ag1bn5
+	 lIB1DfddVyt1extVCxlDjeSOoG0pY0yfx/LdHpiNhUtuRQ49cI0pDUVYxd6/wKbYshw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796971952;
+	c=relaxed/relaxed; t=1796971953;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=FfKECkCSTUUxNbIAzk1o50uXKHY1US3H06ibyUJmKjk=;
-	b=I9yVMxHwKQSLurmgep269C1qWEprvJx7XDGhG9mt1rY4RIUcyE9rgDY46+l0175qc35S
-	 8FEKmL5dai5OcXf5DjNFEsFKMbEkjdydUKdUW75zUv+oueDLDaWwaDo96Vpi84PvLifM7
-	 JR1yDMWIF44Y7bxxKURWPf6ILrVXz0EL259Z6tjvpib7/um1d24J7a4wag+tHA6pbIOTi
-	 a7SOLMKj8h9lgfeny2oZZKr6fHwEMkqOstt/5mCx2sf9xQNaXso0S/WWGRQd00MXEaWr2
-	 4KGdepVaCSIXa8/bD+ApzDfwvce+/m15lnmFegdGTv7jzpc5n5DUT8WkkExwuTh2jng==
+	bh=8jJiLgvVduqLXu/NmKyiVWbD8oUbW5jqdOzuITLdswc=;
+	b=yrHO0lVEAfSFplbsGmb5y5KZ9WAh/Gka0ch6NyT5WhjXnkoCgV0HlYpkQzjmx6xwiJl+
+	 rgu8zQmq4enOLoOap0qh0wr3sIKqwmGPIoi4lix03st1KIMBxstItirpyztrJjUOdjPLC
+	 XOFh97WDfhEaD0Dyu7frwVk3nN2JpXjE1l+PpkHZuSK1X5Ul2ptwqdFPeq1mGFpX8OvWc
+	 auq2D/esqVfUZ1zflwM1yRi0NC+Fyt5BwN0B9IeS/EKutTEZbDCAJSIY1UsFJuIBycd5a
+	 MMc1r+Wi/XI2I4lTQi+qTqvdkVBFt8b9qUmRg1grkrzZnbSBjhA4Ihj9XO8XS/R5Z+A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 49F011F00A06;
+	by smtp.kernel.org (Postfix) with ESMTPS id A6A571F00A10;
 	Fri, 11 Dec 2026 06:52:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796971952;
-	bh=FfKECkCSTUUxNbIAzk1o50uXKHY1US3H06ibyUJmKjk=;
+	s=k20260515; t=1796971953;
+	bh=8jJiLgvVduqLXu/NmKyiVWbD8oUbW5jqdOzuITLdswc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JLTNne6ohwSIOdJ1qiqrndi75fbARVCG/NgmCwjD9BhsRO8cHqvmybd1FOjGoaIk3
-	 ihMbh4wpXog3nunRwYkNPSejGT5ZltpL99yTAjMfejTMLrE7/8YGRFMW2q1SUBD9Ld
-	 ANaSjD10ianpWJJ6A2tYpOq0kDYoM24yJDGRZNddMX9qQyZAqldSVK0fFEyc08hnbO
-	 UIN3WmTDFRz5IxHy47Wgof1sae5GxzslEfS71QtXaMjRA1jyHOhFZrFL0wdjoxIoJA
-	 XNuNQWo0jPkDIrdRDjzkpkbFCGCBoFCTG8nH4m2Y0CAF29O7vWS95NsMC4wcYrFjRv
-	 9trzXsR+NH01w==
+	b=K08FISd8ksG6hSM7n3JI7bvKTcQx11lBWtiuDvDz8dzYw0ILcEDpqgdM8QiQgLFvw
+	 gjlJROymfqbVvsl2q0NPtDNINotO1fAtR6WOim91XtWiEBZAa4r+7gbPbJowwXK4/P
+	 DYOFHkouyrYEU0QVvjZsMgy2dYIqRhHUoTSDihncwiZFiJiWALBwFfrNh3jf/x8pwk
+	 OrV3k6NbkOJCWDsk6CroWyRasONd5fK+lRElKVJKO0cC1l3agYhwq56pw0qIEscJHB
+	 ZroZ/mCCv4M5jKhFM3yiFIQHmi/pxDGyO6YqBfdnqP/rOXbJmxnG4s3BosBl19AL+j
+	 K5uJPXeX5V3uQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D0600525B0;
-	Fri, 11 Dec 2026 06:52:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 38915525B5;
+	Fri, 11 Dec 2026 06:52:32 +0000 (UTC)
 From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 06:49:04 +0000
-Subject: [PATCH 6.12.y 1/3] fbdev: bound mode sysfs output to the sysfs
- buffer
+Date: Fri, 11 Dec 2026 06:49:06 +0000
+Subject: [PATCH 6.12.y 3/3] fbdev: serialize mode sysfs access with
+ lock_fb_info()
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -85,18 +85,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-fbdev-612-v1-1-b2142570a17f@certik.com>
+Message-Id: <20261211-fbdev-612-v1-3-b2142570a17f@certik.com>
 References: <20261211-fbdev-612-v1-0-b2142570a17f@certik.com>
 In-Reply-To: <20261211-fbdev-612-v1-0-b2142570a17f@certik.com>
 To: stable@vger.kernel.org
 Cc: Helge Deller <deller@gmx.de>, Melbin K Mathew <mlbnkm1@gmail.com>, 
  linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796971743; l=3314;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796971743; l=4577;
  i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=2ENeh6meLno+uxamJ4kkawdsqQJpj2lCxK91pDiG+QU=;
- b=0KpAB7//iDdYAZEBjPX6TqLr+e1bLLxVidVbgIkb+HySuj6dbCHMQmn+1VOKoeOV5BgMQ3T29
- 6y451LYuri+C2/aBp2tHBDlgIZIuLPganqu0pWNkYPuy4IQK/eLtgC0
+ bh=f05h1RaX4wek90K6QNo5O2a8TZbrcHG/2Ze7qUmArEk=;
+ b=pXPa2owhLdyf+PwNN2xOvTiBNWkv5QhMZpShRdXBP1/Jva8aT/bmFsZVcLk3lDiH6aitPVW3I
+ LWBuZrGPwZ6A1xcrbg8dvHOImNXbG6/C+IqDEFTO74iNWjVWI1qBeOa
 X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
  pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
 X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
@@ -106,96 +106,152 @@ Reply-To: dickson.wu@certik.com
 
 From: Melbin K Mathew <mlbnkm1@gmail.com>
 
-commit d15d51fb26e830af58f3f21964f1c09c239077ea upstream.
+commit 061db6b7a910b8378f3b2df64f8c0a3ddc6e85f2 upstream.
 
-mode_string() uses snprintf() which can return a value larger than the
-remaining buffer space. show_modes() accumulates the return value into i
-without checking whether i has reached PAGE_SIZE, causing the offset to
-advance past the sysfs buffer if the modelist is long enough.
+show_mode(), show_modes(), and store_mode() access fb_info->modelist
+and fb_info->mode without holding lock_fb_info(). store_modes() takes
+lock_fb_info() while replacing the modelist and freeing the old one.
 
-Add a size parameter to mode_string() and use scnprintf() to return
-only the bytes actually written. Add an early return when offset
-already exceeds the buffer. In show_modes(), stop accumulating once
-the buffer is full.
+A concurrent reader or writer can load a pointer to an old modelist
+entry before store_modes() frees it, then dereference freed memory or
+store a stale freed pointer in fb_info->mode.
+
+Take lock_fb_info() in show_mode(), show_modes(), and store_mode() to
+serialize with store_modes(). In show_mode(), copy the mode to the
+stack and format after dropping the lock. In store_mode(), split
+activate() into a _locked variant to avoid double-locking, and hold
+the locks for the modelist walk, mode conversion, activation, and
+fb_info->mode assignment together.
 
 Cc: stable@vger.kernel.org # v7.1+
 Signed-off-by: Melbin K Mathew <mlbnkm1@gmail.com>
 Signed-off-by: Helge Deller <deller@gmx.de>
+[ adapted to 6.12.y: keep FB_SYSFS_FLAG_ATTR context ]
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
-Clean cherry-pick.
+Only context differs: 6.12.y still has the FB_SYSFS_FLAG_ATTR code
+next to the changed lines. Uses the formatter from patch 1.
 
-Tested on v6.12.121: x86_64 W=1 build of the touched object, base vs
-patched, no new warnings; under QEMU/KVM both kernels return the same
-mode list from sysfs. The buffer boundary case was checked in the
+Tested on v6.12.121: x86_64 W=1 build of
+drivers/video/fbdev/core/fbsysfs.o, base vs patched, no new warnings;
+under QEMU/KVM both kernels select and read back the same VESA mode
+through sysfs. Concurrent mode invalidation was checked in the
 source, not exercised.
 
 The backport and the test runs were prepared with AI coding tools
 (OpenAI Codex agents, with review by Claude). I went over the result
 before signing off.
 
- drivers/video/fbdev/core/fbsysfs.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/video/fbdev/core/fbsysfs.c | 46 +++++++++++++++++++++++++++++++-------
+ 1 file changed, 38 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/video/fbdev/core/fbsysfs.c b/drivers/video/fbdev/core/fbsysfs.c
-index 572bf45d9d98..0387f448918d 100644
+index 0387f448918d..b5c8424c5082 100644
 --- a/drivers/video/fbdev/core/fbsysfs.c
 +++ b/drivers/video/fbdev/core/fbsysfs.c
-@@ -30,12 +30,15 @@ static int activate(struct fb_info *fb_info, struct fb_var_screeninfo *var)
- 	return 0;
- }
+@@ -15,19 +15,24 @@
  
--static int mode_string(char *buf, unsigned int offset,
-+static int mode_string(char *buf, size_t size, unsigned int offset,
- 		       const struct fb_videomode *mode)
- {
- 	char m = 'U';
- 	char v = 'p';
+ #define FB_SYSFS_FLAG_ATTR 1
  
-+	if (offset >= size)
-+		return 0;
++static int activate_locked(struct fb_info *fb_info,
++			    struct fb_var_screeninfo *var)
++{
++	var->activate |= FB_ACTIVATE_FORCE;
++	return fb_set_var_from_user(fb_info, var);
++}
 +
- 	if (mode->flag & FB_MODE_IS_DETAILED)
- 		m = 'D';
- 	if (mode->flag & FB_MODE_IS_VESA)
-@@ -48,7 +51,7 @@ static int mode_string(char *buf, unsigned int offset,
- 	if (mode->vmode & FB_VMODE_DOUBLE)
- 		v = 'd';
+ static int activate(struct fb_info *fb_info, struct fb_var_screeninfo *var)
+ {
+ 	int err;
  
--	return snprintf(&buf[offset], PAGE_SIZE - offset, "%c:%dx%d%c-%d\n",
-+	return scnprintf(&buf[offset], size - offset, "%c:%dx%d%c-%d\n",
- 	                m, mode->xres, mode->yres, v, mode->refresh);
+-	var->activate |= FB_ACTIVATE_FORCE;
+ 	console_lock();
+ 	lock_fb_info(fb_info);
+-	err = fb_set_var_from_user(fb_info, var);
++	err = activate_locked(fb_info, var);
+ 	unlock_fb_info(fb_info);
+ 	console_unlock();
+-	if (err)
+-		return err;
+-	return 0;
++
++	return err;
  }
  
-@@ -67,7 +70,7 @@ static ssize_t store_mode(struct device *device, struct device_attribute *attr,
+ static int mode_string(char *buf, size_t size, unsigned int offset,
+@@ -68,6 +73,9 @@ static ssize_t store_mode(struct device *device, struct device_attribute *attr,
  
+ 	memset(&var, 0, sizeof(var));
+ 
++	console_lock();
++	lock_fb_info(fb_info);
++
  	list_for_each_entry(modelist, &fb_info->modelist, list) {
  		mode = &modelist->mode;
--		i = mode_string(mstr, 0, mode);
-+		i = mode_string(mstr, sizeof(mstr), 0, mode);
- 		if (strncmp(mstr, buf, max(count, i)) == 0) {
+ 		i = mode_string(mstr, sizeof(mstr), 0, mode);
+@@ -75,12 +83,22 @@ static ssize_t store_mode(struct device *device, struct device_attribute *attr,
  
  			var = fb_info->var;
-@@ -89,7 +92,7 @@ static ssize_t show_mode(struct device *device, struct device_attribute *attr,
- 	if (!fb_info->mode)
+ 			fb_videomode_to_var(&var, mode);
+-			if ((err = activate(fb_info, &var)))
++			err = activate_locked(fb_info, &var);
++			if (err) {
++				unlock_fb_info(fb_info);
++				console_unlock();
+ 				return err;
++			}
+ 			fb_info->mode = mode;
++			unlock_fb_info(fb_info);
++			console_unlock();
+ 			return count;
+ 		}
+ 	}
++
++	unlock_fb_info(fb_info);
++	console_unlock();
++
+ 	return -EINVAL;
+ }
+ 
+@@ -88,11 +106,20 @@ static ssize_t show_mode(struct device *device, struct device_attribute *attr,
+ 			 char *buf)
+ {
+ 	struct fb_info *fb_info = dev_get_drvdata(device);
++	struct fb_videomode mode;
++	bool have_mode = false;
+ 
+-	if (!fb_info->mode)
++	lock_fb_info(fb_info);
++	if (fb_info->mode) {
++		mode = *fb_info->mode;
++		have_mode = true;
++	}
++	unlock_fb_info(fb_info);
++
++	if (!have_mode)
  		return 0;
  
--	return mode_string(buf, 0, fb_info->mode);
-+	return mode_string(buf, PAGE_SIZE, 0, fb_info->mode);
+-	return mode_string(buf, PAGE_SIZE, 0, fb_info->mode);
++	return mode_string(buf, PAGE_SIZE, 0, &mode);
  }
  
  static ssize_t store_modes(struct device *device,
-@@ -139,7 +142,9 @@ static ssize_t show_modes(struct device *device, struct device_attribute *attr,
+@@ -140,12 +167,15 @@ static ssize_t show_modes(struct device *device, struct device_attribute *attr,
+ 	const struct fb_videomode *mode;
+ 
  	i = 0;
++	lock_fb_info(fb_info);
  	list_for_each_entry(modelist, &fb_info->modelist, list) {
  		mode = &modelist->mode;
--		i += mode_string(buf, i, mode);
-+		i += mode_string(buf, PAGE_SIZE, i, mode);
-+		if (i >= PAGE_SIZE - 1)
-+			break;
+ 		i += mode_string(buf, PAGE_SIZE, i, mode);
+ 		if (i >= PAGE_SIZE - 1)
+ 			break;
  	}
++	unlock_fb_info(fb_info);
++
  	return i;
  }
+ 
 
 -- 
 2.43.0

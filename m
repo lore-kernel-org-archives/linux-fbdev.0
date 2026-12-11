@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944874;
-	b=t8fEGtBKh/tnn0trB10siW4EXdGe33Hwx854rn6W3DRf6axVwJMqWGwHrRsZ04vw7JPW
-	 ZwkjRsM6q2Zbef2RbDTKwIUNZFSmsVGBF6WsQYzsyaD6RcAyKFGJ6sEwOaObzybwpL1k4
-	 oc3sodpJFWXXDHrVnWUg62KtL7lHOd02WAuDr3NPOYLx2Tp27FKNdRRTED2lzHitz3vSW
-	 z/ZUPTY4D04pk/i+giRHYDaboR7qTFhXKfThUh//rgOSqieQ0fcMb10+tw6Aq6tehJPPF
-	 ZieGapmxCxZtRaQ7P76puQUXdWbRZXhJb37hIeW6a7dtOIaioEGgdmpXcayAxwMZSZw==
+	t=1796959480;
+	b=HSousQFT+RqJ/Qd9QtJyi/v21cqdIsNgVynABMoMv2jgVp1WEl7tkivvEB2o04FAjAqQ
+	 w/AxTjzfaz6X+7x+WhmfnLF3P2A95VVbtJlbm90a01zA1hYyeI6UI6q9KwWBRkS7zduNP
+	 Aa9R/NlsPSa1pu98wIWH3sdRogBlHrVIjxEeQogqQjp7Bwg1/kcRnzt2Nj9STofowam1b
+	 +XNf9qtXi024BhIbEilRXCGkB2ooQW0dXp4Curd6dMbPkSoHbmWHhJ3tmn9AHmcbybCO+
+	 cSRSR3ozwVMTbX0Gs+mS5AHWrYws+fxRECbYQYBkz2J2tlFWVEJEnJQ7RNV3X7V2S/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944874;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=hzPu6z5eJz5pD9c6zWYyTd5c5UF5lOZIuVSXmTtUkcI=;
-	b=lMAAwylGDUXy002qvbn9/PJVX8d49IsD/XKCeyypaig9rQxtGMsT3HX1V2j1ftMuIjRu
-	 fguLpazeVVESy43JmZiHBDIFaI91nc0kR8qrOjUOZ6vAdDPqPrwNVbU3qqMZCFGLb8bzj
-	 aEmAvDQywmlxjYnQEdvbc63SmZv9lDAj8XKi/wImTpCE/hL7wCtINa6L8+Ge8PNjc2Ev0
-	 /FGSTP+b1CdYgUQBI5RHGb5ARq/Ad99kzujiOD5Bz0KTaYmpjc/UT0RMmoarUWNmryItX
-	 JfgnO2cKBXfbQj1GcdCuzt9jOQptxZlasjUNAdADq9544/TDrrIaVCb7oA9XRxvdwyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959480;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AVOBLBWOm8XgxcgpGBvblMVihz8JLIg9u1yvw93bglc=;
+	b=Bn+oRMsUrk9F21s6F0W9VO9Q6Lk3pcpRxFDZV51iAx0QWAeCsI1NbaQfE/qqCjiQAKaa
+	 eYI/ycDNX1dm/GLBXEoSugyYjBOJKS3x0dl2XJhP7FNypLU8cxRg3oKHSZuM7vSCAo/Pq
+	 AZiStbzNdQfwqPgxU6Xj82pgKBds5BGY48NzPFoytL/CKzUkkn0chrYwi+iPJV9QfN21a
+	 V/HKtM41SM+1V12rLieEH9gzgRtaJdMWYplkDNQp9XEJqBFgLgEpjP1To1WHUzz40y99J
+	 q/Om1VKg+zoF7dxHlccAxO9+86LojS3XA0OneWKX95mSKOcQ9feTHq5ErcCZ/HyxNYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJIFdw6S;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=UB9qCG+c;
+	arc=none smtp.remote-ip=203.205.221.245
+Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8360F606A325
-	for <linux-fbdev@vger.kernel.org>; Thu, 10 Dec 2026 23:21:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B34606A32E;
+	Fri, 11 Dec 2026 03:24:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B34606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJIFdw6S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711C11F0092B;
-	Thu, 10 Dec 2026 23:21:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944874;
-	bh=hzPu6z5eJz5pD9c6zWYyTd5c5UF5lOZIuVSXmTtUkcI=;
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=UB9qCG+c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796959469; bh=AVOBLBWOm8XgxcgpGBvblMVihz8JLIg9u1yvw93bglc=;
 	h=From:To:Cc:Subject:Date;
-	b=SJIFdw6SE6FWSn5k1fCX0cvWgT7tYJgytKM/xaobTfOaeE+/ypzZhIDvL7EcStyE2
-	 aglrnSSQBFc7FnQApnCReD9dQ6KOJ32gJOkbGkmMeLbX46JtqUhy2doH6p74vNRHiq
-	 ZfdsuKZ9UmJSb8hCJ3674MHEWrIe1xs4hL7Ji7txBkHnQK9beKMhEPDrtzopqQ7fYu
-	 NcRlrSLOSE9J+KrxYoP5N9uyHU8acJzDbDhBSjngy+MUSr6eTD0zdLb43n4wbFQGl6
-	 8G3ROxibUnQz9ZmS5JLMItOUHwdXo6svNbNd1nZg3nMlCENChvt6WrzQhmjrAfdCfV
-	 E6/9DEcMpQkXg==
-From: Thorsten Blum <blum@kernel.org>
-To: Lee Jones <lee@kernel.org>,
-	Daniel Thompson <danielt@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Helge Deller <deller@gmx.de>,
-	Pavel Machek <pavel@suse.cz>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Richard Purdie <rpurdie@linux.intel.com>
-Cc: Daniel Dadap <ddadap@nvidia.com>,
-	Thorsten Blum <blum@kernel.org>,
-	dri-devel@lists.freedesktop.org,
+	b=UB9qCG+cRHp+29zPmWjTO+UmJXQRCu6QwQzmOxiEKj36JjqGG6A8QlwgWJxhzOsSw
+	 gnmAwAfgJv9VcPwR1Tq/xTIEucfwk7fz2oAKg0pUgTPMjsqpDw53HXvTnYK/pAsrI9
+	 93T/pR+0+tDYv/H3n+60PhbS8NjYnMmQwAcw0w/U=
+Received: from HF ([183.15.201.1])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 61881808; Fri, 11 Dec 2026 11:24:24 +0800
+X-QQ-mid: xmsmtpt1796959464tzsykyc8k
+Message-ID: <tencent_79CEAC82BF4708EF9E927FC55007C6773E09@qq.com>
+X-QQ-XMAILINFO: OZMlMiGBv3y9S/SRlkh+bjghK/5AxBnpTwvVDe5k5X/Lmd9R8QAFE9xfhuvyNk
+	 jRaG3DhCNiat9V2e3ms6t8W7NEQHuQkm565RKSPIqKDBPgvb5KhLCAerMtDd+d5l+5Sv4nRg6uJ+
+	 5QITFDKbwq+kmkXAJ964oOlbotIIupfk2XjmZoBRuvD67Hk8OqsPollg7/q3sIPX8HQQC9UDJSHK
+	 E1xTn+O2TGzoFF6aTl0b7FcUTSr54rARvICCku8vBOfGeRSoYX6Rke3HoA19sqnyG25+YQjdPstl
+	 lu1fOFocs9Ny9Tew75wTTDvSzU/jkk1tQh5gaobWvg2G9pHVkdPdXXqGj/KxRp6zFtemXQPlS3dR
+	 NXE4ii7oUE+tnEWz78NP8EFcyn6rEIVRVO6hl9Qstm4QDgkpw0jci0uo+muLQnG+pruYU+2+vUvF
+	 KEvTweErdUrK1RAUrgSLwQPbBD0mwNNNPwgib6Pms3ShrvNlVMH4J5obaIPSH9k43ptkxnIPrJhJ
+	 GUtN5wyJm5IMvxPTf3pk507RUGmeDlYLuMvwEmMaP9+3hFpXf3+skUA2FW2xwGzfDvHEVmRVgAdM
+	 9n243N2gVXlU+A2vYzxJQB1t+lnrQiSGkg8vEbqxd4NuI6OEBZZ9i4sXRJX/9A6TLbIdlrQKjJSO
+	 OLsaLzbbj/7RUEIl7MzNN8d1Ry34d3rpdfe3Ax6FrYiKfYnomSWNbcSE3VQM7mE8VR0GXikHLGfg
+	 xw+UwcGr5PnIynUKjYbvJBGTWI/1zD6mmF27XQ3WyTgIbEH3jMusrlc0G3sB89ZLT2U02mtEWPBY
+	 Fn7PS6UNlpU541RZNK5cV2rQCSJRMaTFpt1/aGGQmJahsw4KxIQc8cR4KS3r5JEpfkhI6ia9DTVk
+	 EeolUd3M7xzp7aOyNlGrmd9uEcU2Ystgnmb7TaLsxMk4KWe5YI97UYSpx2+RuI1FHH4C+I+r49cK
+	 zZ0qb/CGIBAjpMluiGvbKrGQnMOKzxfEMy+x9y9Bmcvt9DljAA2lEd3cGFbiHCGw1M8uUd5YOoLg
+	 Snq/CfTttMZWkPF8hYToNXWCZNbiNfyend+0s5uA==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Hefei <3066883572@qq.com>
+To: dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-leds@vger.kernel.org,
 	linux-fbdev@vger.kernel.org
-Subject: [PATCH] backlight: Reject negative max_brightness in backlight_device_register()
-Date: Fri, 11 Dec 2026 00:20:22 +0100
-Message-ID: <20261210232022.88014-2-blum@kernel.org>
-X-Mailer: git-send-email 2.56.1
+Cc: neil.armstrong@linaro.org,
+	jesszhan0024@gmail.com,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	dmitry.torokhov@gmail.com,
+	lee@kernel.org,
+	danielt@kernel.org,
+	jingoohan1@gmail.com,
+	pavel@kernel.org,
+	griffin@kroah.com,
+	rydberg@bitmath.org,
+	deller@gmx.de,
+	3066883572@qq.com
+Subject: [PATCH v7 0/6] Add VIEWE 7" JD9365TX MIPI-DSI panel support
+Date: Fri, 11 Dec 2026 11:24:24 +0800
+X-OQ-MSGID: <20261211032424.1848-1-3066883572@qq.com>
+X-Mailer: git-send-email 2.55.0.windows.5
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -65,67 +98,67 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2513; i=blum@kernel.org; h=from:subject; bh=xwPeVc+dXj0WmXMBz2kOKkr5QaYWRrhmSu38wSRsQpY=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNnSxtukT78Vll4lP1Gy127+As1JD5jiWJxf8Cn6RLQuC LE411PTUcrCIMbFICumyPJg1o8ZvqU1lZtMInbCzGFlAhnCwMUpABM5z8/IsF1nm/fh9Sr6T5ld L3+I2XFu6o32bVnbPusdsTi8tmHZYj5Ghv/qh/uma9lOuD9Juur2gh9KF8+JfNRUvxjiXnJJ+J/ /Qz4A
-X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
 Content-Transfer-Encoding: 8bit
 
-backlight_device_set_brightness() compares an unsigned long brightness
-against the signed max_brightness. A negative max_brightness value would
-be converted to a large unsigned value, allowing invalid brightness
-values to pass the range check.
+Hi,
 
-Reject negative max_brightness values in backlight_device_register()
-before allocating the backlight device and log the invalid value. Also
-document that the value must be non-negative.
+This series adds support for the VIEWE 7KF82 7" 720x1280 in-cell
+MIPI-DSI panel based on Jadard JD9365TX (2-lane video mode), plus the
+I2C touchscreen and I2C backlight MCU on the same FPC.
 
-Fixes: 9a2c61a921a8 ("backlight: Catch invalid input in sysfs attributes")
-Signed-off-by: Thorsten Blum <blum@kernel.org>
----
- drivers/video/backlight/backlight.c | 9 ++++++++-
- include/linux/backlight.h           | 6 +++---
- 2 files changed, 11 insertions(+), 4 deletions(-)
+The programming model is not the same as panel-jadard-jd9365da-h3.c:
+page select is 0xDE, unlock is 0xDF, and the lane setting is 0xCC.
 
-diff --git a/drivers/video/backlight/backlight.c b/drivers/video/backlight/backlight.c
-index fc9bb303e8c5..db3a4a0ce119 100644
---- a/drivers/video/backlight/backlight.c
-+++ b/drivers/video/backlight/backlight.c
-@@ -371,6 +371,12 @@ struct backlight_device *backlight_device_register(const char *name,
- 
- 	pr_debug("backlight_device_register: name=%s\n", name);
- 
-+	if (props && props->max_brightness < 0) {
-+		dev_err(parent, "%s: invalid negative max_brightness: %d\n",
-+			name, props->max_brightness);
-+		return ERR_PTR(-EINVAL);
-+	}
-+
- 	new_bd = kzalloc_obj(struct backlight_device);
- 	if (!new_bd)
- 		return ERR_PTR(-ENOMEM);
-@@ -522,7 +528,8 @@ static int devm_backlight_device_match(struct device *dev, void *res,
-  *
-  * RETURNS:
-  *
-- * struct backlight on success, or an ERR_PTR on error
-+ * A backlight device on success, or an ERR_PTR on error.
-+ * Returns ERR_PTR(-EINVAL) if @props has a negative max_brightness.
-  */
- struct backlight_device *devm_backlight_device_register(struct device *dev,
- 	const char *name, struct device *parent, void *devdata,
-diff --git a/include/linux/backlight.h b/include/linux/backlight.h
-index f29a9ef1052e..1e5b89a7d360 100644
---- a/include/linux/backlight.h
-+++ b/include/linux/backlight.h
-@@ -176,9 +176,9 @@ struct backlight_properties {
- 	/**
- 	 * @max_brightness: The maximum brightness value.
- 	 *
--	 * This value must be set in the backlight_properties passed to
--	 * devm_backlight_device_register() and shall not be modified by the
--	 * driver after registration.
-+	 * This value must be non-negative and must be set in the
-+	 * backlight_properties passed to devm_backlight_device_register().
-+	 * It shall not be modified by the driver after registration.
- 	 */
- 	int max_brightness;
- 
+Tested on Raspberry Pi 4 and Raspberry Pi 5. The dtoverlay is not part
+of this series:
+  https://github.com/raspberrypi/linux/pull/7633
+
+Changes in v7:
+- Rebase onto v7.4-rc6
+- 20ms delays use usleep_range()
+- v3 did not build on drm-misc-next (of_drm_get_panel_orientation).
+  v6 and this version call drm_of_get_panel_orientation()
+  https://lore.kernel.org/oe-kbuild-all/20261125220244.8Pj15HWb-lkp@intel.com/
+  https://lore.kernel.org/oe-kbuild-all/20261125235231.H9Nhpv9l-lkp@intel.com/
+- Recipients taken from scripts/get_maintainer.pl --no-git-fallback
+
+v6: https://lore.kernel.org/all/20261125102130.256-1-3066883572@qq.com/
+
+Thanks,
+Hefei
+
+Hefei (6):
+  dt-bindings: display: add VIEWE 7KF82 JD9365TX panel
+  dt-bindings: input: add Jadard JD9365TX touchscreen
+  dt-bindings: backlight: add VIEWE 7KF82 I2C backlight
+  drm/panel: add VIEWE JD9365TX 7 inch DSI panel
+  Input: add Jadard JD9365TX in-cell touchscreen driver
+  backlight: add VIEWE 7KF82 I2C backlight driver
+
+ .../bindings/display/panel/viewe,7kf82.yaml   |  67 ++++
+ .../input/touchscreen/jadard,jd9365tx.yaml    |  63 +++
+ .../leds/backlight/viewe,7kf82-backlight.yaml |  46 +++
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |  21 +
+ drivers/gpu/drm/panel/Kconfig                 |  11 +
+ drivers/gpu/drm/panel/Makefile                |   1 +
+ drivers/gpu/drm/panel/panel-viewe-jd9365tx.c  | 359 ++++++++++++++++++
+ drivers/input/touchscreen/Kconfig             |  12 +
+ drivers/input/touchscreen/Makefile            |   1 +
+ drivers/input/touchscreen/jadard_jd9365tx.c   | 352 +++++++++++++++++
+ drivers/video/backlight/Kconfig               |  11 +
+ drivers/video/backlight/Makefile              |   1 +
+ drivers/video/backlight/viewe_bl_i2c.c        |  83 ++++
+ 14 files changed, 1030 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml
+ create mode 100644 Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
+ create mode 100644 Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
+ create mode 100644 drivers/gpu/drm/panel/panel-viewe-jd9365tx.c
+ create mode 100644 drivers/input/touchscreen/jadard_jd9365tx.c
+ create mode 100644 drivers/video/backlight/viewe_bl_i2c.c
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.55.0.windows.5
+

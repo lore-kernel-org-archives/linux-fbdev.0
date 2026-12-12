@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015412;
-	b=bwcohaJ1l36S13srHFk2ghNCA+sta8cxqcS8O7Lj9mUitJO4SdLX67wrG+eYB9O46Kao
-	 ZCiOX22OIk5V+PaloHK3AnBZGiRxZAxzJbBtulZwkHo8XXFdM8GbOcsz4FBhAy2kHe00D
-	 MdH2DH2PwipvkBsDqkjCKjOKaoo8P27k8RWvHCgT4CFaHJktS9/bBOHJuM5wGqre+/E6n
-	 apj5i8oWPG1n2kNXNUKCCiedLKGCytwPxhIFcWm+J8DE1wwnbQAUNJr0WNTMqPLfIb6lz
-	 jsDvF0Ff0qc5UhxSHDJaJyM+pGAnKwoPolD0J74+wd9geS6LUtww8YGXix4xbQf2ZnA==
+	t=1797044275;
+	b=msKeVXJSQCIEO1SWnJisuzI6ksPH68IINNs+UnByJ3aWTs+kSUrfzKkaQYT0gKEbtoEU
+	 PtBsTTK98CSleC/qMzot4/Mr30owgOIIw9OkdQ5hRVA6wNbAWstXkoSwM0lQ5RtRXqmGQ
+	 nlQ9L1KbIltFmxyWnoahUFh5iP3zl5QhMhdLO6797KtxE3yxy7qabLmR64E2BrjGTheTM
+	 L9wujac8ZHJlIxP9mVx8UCuGmBF3ajzLAvTqGTyatWVblToEGrHBRjThqm/3VQzeWnbd/
+	 xyrx4IPPwlRH+eCvHyehDfDf6jQgqHXpuWgCyotD/NMACJKVvIenGKj8l+dud1PrV7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015412;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SY4i6s01+avk3KAf3rc0S5aSMJ3aW1JWXbB2Oi8Ptpg=;
-	b=up9UxxL0ElDyMnqiJmgCZ0m+rykH2qnUd1TnqDEaYu/i+bmyhqodYH9m+OXe26i1B+Pg
-	 QLicXYbLjdcyUogi8EyIfrn2eFNM+g5db3HLaJnOV4UjDXW4qPj8VLuB6t3pSwSvjOTaq
-	 7sLs+muAbfUZjJBhT83z2gfvrirLwaABjRpKUNk3yE38ZMnOv8aEbMuCosXieEhrxGryH
-	 Q536eL6Vs8QzfMYfJ+qiXKKFG4h+fJodxzCnHln/xWkci6QLWjU27G7Ju8mo2nQ0PrN7M
-	 vLgQwIXEwxu/3u6qqT+Ur3YFdIsMj8HCzsFmwP7MGrIHt0/3ni0fIrFzS1Gu7h6rD8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797044275;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=EeHPCDm0eJnvdOC8N2VG2iVCqGkZlWXxsSonn4R3r00=;
+	b=H6GjorYXWpas1smPe7BKWufdiQaoMv3KGySuTCriawq+3bkpkKjlNMBP8p/de7LccRlN
+	 3lsE0JlTKjdJnikIEQ7kAPQCkHTzbzkeuNUDqmBJhCJC56JyjaK3StenQYLalbzTnPZE+
+	 83033eYlfn96wkMNknrSKjAXKkMtNeRNSCSlnyMJYaTpd/VChl+t1YCL2pXpnD12wptEX
+	 pjeuzqbyAQ7TDhrfaNoKZqvakui56BGan8TEpetgi3SbgkBZniHpscQQ8LoN3YMKg4dU0
+	 f7O3GlH0HemC4GYZRO/Javkam3Y8ZOI9jy734OJL92+jN5p7+a1gzvIm9Ad7O8cmGvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwFKSCkL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MfBN1jsl;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C03FE606A68C;
-	Fri, 11 Dec 2026 18:56:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A45D606A31D;
+	Sat, 12 Dec 2026 02:57:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A45D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwFKSCkL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B8951F01579;
-	Fri, 11 Dec 2026 18:56:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015412;
-	bh=SY4i6s01+avk3KAf3rc0S5aSMJ3aW1JWXbB2Oi8Ptpg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XwFKSCkL/b+SqGi5Aj6y0OLkizERJ2ucucU/EARIIJHH8PY9Ulp01VYQ40jP+ubPf
-	 NTtUpEDggaKlOqMBUpiPTH+43VOhr1TJtgAZ7rD+UWQI/AH1cqvh042Lx56tlpvlUJ
-	 TZFXmIsuQcwFRS71zs1PvT21s0Kw5A8pOoJVr9WE4pAvh9dwhipEMpiePS+lyJoFSG
-	 2mi1RCA8bF/Cq0lOOgCVnhMbyXvUgkL5ohfThXKALLdjtwJf+QLnPJb9CCKb6BUOCW
-	 NKHAUEz0cu5p2gAUBOxDDh8XF48CtGNITxZUUvqmoSjwr/a9/zJQUAjK8s/wduK1AR
-	 zRaXu/6R+HFHQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	Helge Deller <deller@gmx.de>,
-	Melbin K Mathew <mlbnkm1@gmail.com>,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MfBN1jsl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ee
+	HPCDm0eJnvdOC8N2VG2iVCqGkZlWXxsSonn4R3r00=; b=MfBN1jsld+bnrwozUN
+	HjTtfQF7aXZgur4djsHwtWfCUUX9YXGmPO972HYIcV9YKjv0jhrsdTWc3PCFFHbg
+	NtW2HnnFh2gSAwrXN0Feht/Sq/yfDis0au1yzvrabS6X2+foB/hwD9kLZmeNqvNi
+	hCPressS4Yf+iSYFMzLN5Lq/c=
+Received: from 151-fedora (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3t0wPuBxrE1LbPA--.59700S2;
+	Sat, 12 Dec 2026 10:57:20 +0800 (CST)
+From: Zongqi Liu <13343032355@163.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Andy Shevchenko <andy@kernel.org>,
+	linux-staging@lists.linux.dev,
 	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.12.y 0/3] fbdev mode sysfs fixes for 6.12.y
-Date: Fri, 11 Dec 2026 13:56:23 -0500
-Message-ID: <2026-12-11-1-daily-reply-0009@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211-fbdev-612-v1-0-b2142570a17f@certik.com>
-References: <20261211-fbdev-612-v1-0-b2142570a17f@certik.com>
+	linux-kernel@vger.kernel.org,
+	Zongqi Liu <13343032355@163.com>
+Subject: [PATCH v3] staging: fbtft: fix unaligned access in define_fbtft_write_reg
+Date: Sat, 12 Dec 2026 10:57:00 +0800
+Message-ID: <20261212025700.229039-1-13343032355@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -64,12 +63,65 @@ List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3t0wPuBxrE1LbPA--.59700S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ArW7Gr4UuF4Dtw4DuF4kZwb_yoW8CFW7pF
+	WqkryqgrZ5Ga1jkw4j9F47ZFy3u39rJFyUGrWft34Yvr9FgFs5XrWkKFykKw1Fk397ur43
+	CF1aqr1UG3ykAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0p_zVbUUUUUU=
+X-CM-SenderInfo: jprtjkqtqtjjivv6il2tof0z/xtbC8RAUKWscuBCPHwAA3T
 
-> Three fbdev fixes for CVE-2026-80580 and CVE-2026-80579, in upstream
-> order.
+When 'startbyte' is enabled, the buffer pointer is advanced by one byte
+(buf = par->buf + 1). For 16-bit data types (e.g., u16), this results in
+an unaligned memory access when dereferencing the pointer.
 
-Queued the series for 6.12, thanks.
+On architectures with strict alignment requirements (such as ARM),
+this causes an alignment fault and a kernel panic.
 
+Use put_unaligned() to safely write the data regardless of the pointer's
+alignment. The pointer arithmetic itself is left unchanged.
+
+Signed-off-by: Zongqi Liu <13343032355@163.com>
+---
+Changes in v3:
+  - Fix the commit message to match the actual fbtft code changes.
+  - Fix duplicate Signed-off-by and changelog placement.
+---
+ drivers/staging/fbtft/fbtft-bus.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/staging/fbtft/fbtft-bus.c b/drivers/staging/fbtft/fbtft-bus.c
+index 30e436ff19e4..4e1d7ba58d01 100644
+--- a/drivers/staging/fbtft/fbtft-bus.c
++++ b/drivers/staging/fbtft/fbtft-bus.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include <linux/export.h>
+ #include <linux/errno.h>
++#include <linux/unaligned.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/spi/spi.h>
+ #include "fbtft.h"
+@@ -39,7 +40,7 @@ void func(struct fbtft_par *par, int len, ...)                                \
+ 		offset = 1;                                                   \
+ 	}                                                                     \
+ 									      \
+-	*buf = modifier((data_type)va_arg(args, unsigned int));               \
++	put_unaligned(modifier((data_type)va_arg(args, unsigned int)), buf);  \
+ 	ret = fbtft_write_buf_dc(par, par->buf, sizeof(data_type) + offset,   \
+ 				 0);                                          \
+ 	if (ret < 0)							      \
+@@ -52,8 +53,9 @@ void func(struct fbtft_par *par, int len, ...)                                \
+ 	if (len) {                                                            \
+ 		i = len;                                                      \
+ 		while (i--)						      \
+-			*buf++ = modifier((data_type)va_arg(args,             \
+-							    unsigned int));   \
++			put_unaligned(modifier((data_type)va_arg(args,        \
++						unsigned int)), buf);         \
++			buf++;						      \
+ 		fbtft_write_buf_dc(par, par->buf,			      \
+ 				   len * (sizeof(data_type) + offset), 1);    \
+ 	}                                                                     \
 -- 
-Thanks,
-Sasha
+2.56.1
+

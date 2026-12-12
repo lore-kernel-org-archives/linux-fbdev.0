@@ -1,99 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797095064;
-	b=4DI56mBRsE7TtnNVPJ6ky9Xo6ZDPDdo+TGWQ/feefPXbf9sMHOr7MZJ79t8qWb11tvRY
-	 aYGAjAAIHHc01QZQqCfFwk4ZLs/qS3oM8+UH1LOEkFJqCuQtFgJ+EH3md24HalxvbvMm8
-	 uXqfgzIb4ZzkYaqQnTCTdlljWuMEczq9vIp4ETQ9Xy+x0jEs4r5C8kWlBgqXl8a0pqCF3
-	 XBBia9aAE0KpEzPViaB1J5QJhy+fZGrbiSkdfOO4fBQoLq1PHnZfrjaB2RKo34B0SNm1m
-	 Tc4T5dHvYWm3GUpZqvM0X9osyyIT5nn/Y+nEetFEcYY7YwaJ9fQOxGgRJwwEnr0aPPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797095064;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=AZcphyINtzZfibbWudiMtCwhjRnPiz8+DiOAOUpPoKg=;
-	b=LINzIuJydKeMk43qGlfveGCiv8RkmqZ4fbe3GseHd6FQAPq8vJZ7Dx3JITPIKsp6IG47
-	 dGidZwXTJRejslFpGkepl6dxTDHZvIfBfyl8UKM3EtcFHhxCkkWYIVxo4a5fg7hcR2OQm
-	 mnIQA3VD+eDJ3I5CXLxzGUi5+aXS/MLt0nlY/AecM2oVQNVq7pFEbxJAc845Y9sZuqnEN
-	 5ylj/izkIgtpR48Mz+ZccP0yr1xYkxE4vc9DergxBhN8nA7mRGrT0MKwAhWZzFDFLyB74
-	 aVKKy1cTBtfR8zhdwpqAlB4JLLhOPSA0EO/IWa0mvpsgloVKMjz0dRegejHPutETIkg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K3COmBcr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797106711;
+	b=YcGVjjxAKLN2VI1WDk1ewfh1LltQcDI/5b9T0EBl42Btha/8Hm6lyexF5jQ2BavtTvJu
+	 9k1FdQxD9BCSCIN7QC2Fv8fOYhdecUoIEd0Xts4sw1qxxqcXanu5w33Fk2wyx5QW4VFfq
+	 ZdKFiPtr7NkgsJkA19F5gsm65hbrJfhCaEtkogUA7L45IplUtCDqd4DLrXKIWZ3wh+BB+
+	 IWtt/kMzD6uBUM5dU7hDqrKq/WNtSNa5Ch1qNewjgfB6bxCs6f8PaSwD9+GQPBfIJx8KI
+	 aDhaFwdWywqL31mXGFsm5x5vQBjjAVpgm4HF00h6FKtZE/2EEKXdVi+u4yMFaviWBvQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797106711;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
+	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
+	 X-Spam-Level:X-Spam-Score;
+	bh=k4xKdZVYw/GwA5joYbBB0sb8xOSzsfzMfMptcOMbBWA=;
+	b=tCVppQ5GynZRCrG4myvEDh1azRYvFMk0Zo07O3YXW66ZKxoMaGEnAXLkItsyY/NVYY9t
+	 LKMro9maaXA5c249O/QihrYn4Qt3zRNTcQ6kHDte14ikxYhtlBuM74T/jmwlfgzvOMPCW
+	 1AXQZnxNV0C9BSmKYdfrFU5hJZ8lSgkDBYJN7DLPVn+coVozkKHnE6iC+HfK9+jAwqUs0
+	 6PcIxGOw7FnBq/HAq62+x1gzAirZK80OXhaRNstEJ1rWRiG0Ng8aikfsb9WpwCPOZG7kp
+	 0gx2cvE9j82ZGrY2ROgT1Jaddy8rVea1qggd3Z3baLeCGJtdIpYlbNFNUeB6zwAaDqw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="hs3Q+/KE";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q6LnxV6V;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="hs3Q+/KE";
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q6LnxV6V;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746D8606A31A
-	for <linux-fbdev@vger.kernel.org>; Sat, 12 Dec 2026 17:04:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 746D8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2215F606A31A;
+	Sat, 12 Dec 2026 20:18:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2215F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K3COmBcr
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b76a7ecf59so9965287b3.2
-        for <linux-fbdev@vger.kernel.org>; Sat, 12 Dec 2026 09:04:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797095063; cv=none;
-        d=google.com; s=arc-20260327;
-        b=X/dD0SREM0SL5w9+dHaxz5PvoZzbZ8AQbkoX03RRejg+QV4G/qxf/y2QOLnTZV7/r+
-         zIYBTdE30NHO0xmfW8ADRHzQdk8kM3LodKWYh4eTNR3vlIkyWXM9R9UWK06ViQh+iZet
-         EWPfy7aKsLQWnAtDpQ4G4C7wAPBNd/kxoGJASnd+8XAqx6in76HAP+Wiv9bCVNSdkxQU
-         Y5+w4FJCSY0RNBWTkiCIHEsNcpm+9lT2WwUOFwB4B74NNSNjMVZgEJ/rPEKfF+FEW7Wr
-         7C6rsJo65QOF9oWonJBnQjc1/Z+MP4tbVI2e3CXWTCt2RJRcA8eqeSS6TggIrSyNyXLm
-         bwNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=AZcphyINtzZfibbWudiMtCwhjRnPiz8+DiOAOUpPoKg=;
-        fh=G1OyUXCfTPMik32NhWQcbIy0tQfdFB3M2c142IZfrVA=;
-        b=Y9sRYxjuUhYkP9YaA7fAX2yVDKQpWGKhkvJRqF0nILy4xwdobewlIE9waEl5dOt0SI
-         xepOvxEQxTVsP85288EfZtUs43LLrZEiCnbn7uqTEYOPiwIMZDynoU6lNJFzPrT2+teY
-         Z/6ti8DqCYCegFOrBHnlP14LBv+RIYNaPCXBF0c8m9Gu6KWr11LUc5/PtPncMpL3V15n
-         LYtSu6m+NvF5wcr8xK6jCsCBYOS+/aKPRaf8/k2GWcGGUYwAJ1EBe1MajKdpzbYA7zT/
-         57YPaAP/QUHc6M6CGivtZZJy/78CRDtjLrbq1uMhBMFwEMEIZ9r6girYulxcT1EDjc08
-         gypQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797095063; x=1797699863; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AZcphyINtzZfibbWudiMtCwhjRnPiz8+DiOAOUpPoKg=;
-        b=K3COmBcrxOsj1bTxF095ciWEJdmQxc/A4AQjtT4pwl3dQkm2PrCTKAg+aGUV83u+em
-         38Z4pEpUVNC/bC/89Xp9ENzKuZM9Is9ICBKXSHwiPBA9bC5v/uA+tPCSB8i+QpzpJowb
-         h7KhXQv2Xgq2aMJzPs/Xu6TECJsTmgCG/9dH29FiZnr9LmANjWFVIQlhPdPEyvIwGMv6
-         NolDbcHEbUIGIZ65ieQC/KVLunX+mmZjprq8943mLDGFKSMS2m8QGlbNEsFq7sQPxu+E
-         8XWhPQ6NHWd4MU9HrUEPMXBR9/uOonvDL2S/CE7WqA1ELhCPBLCUI2SXXwEvK85DqWDi
-         aeHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797095063; x=1797699863;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=AZcphyINtzZfibbWudiMtCwhjRnPiz8+DiOAOUpPoKg=;
-        b=Rp3SxbAZglUmKhb+CleAocHw15xfhC4HWFVoK934g/JueEG21sk0QrDnZkWRXAr/d6
-         Y8DKk8TR8vvK/pSZJ7j507SC4sFx+b8YicAPJbILDyJUBw3EluLZNAlUOIVwIWVjcijy
-         M0hqNbSzvxXi/uC3+WcTnqgvK9PbqyZLxmorlJwrL2rZATqr7NW0aBLhGfnY+t6cBcho
-         R/JvS1CFj+is7rSB5TXm8pYkI1yjvuz73uvJReVEt/6PmNQ9crbOL0Vgybxs4FZNont+
-         hHWV2iaJIuikY5sTkUWvpIB8bjzsU2mBoqJ+PHHUlqCZdKOVlV2PV+FfhdOExFXduRlO
-         +1oQ==
-X-Forwarded-Encrypted: i=1; AL+hErEbZ0C7ioUbd7iXRuhcjat9rUT5eLnZ03O/5nNAXz7Y8uI0rnCVxyvfQCc2CgjeMJqbSWXDxzLLhCUAww==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEB2jXtFShUc1wozrk8k9zzFolk2vjnNi6HOV7ggzr0ZJzUiazz
-	aLVRPyyyS1bb8XJvCv8tywxeJ0DN8VW85zmxyMBKCBJSI5vr/OREeQPJQ07N0OaTeKAajMPYrKl
-	XIjs9yvfSENv1CAfsJFONObMNiv9p9vs=
-X-Gm-Gg: AZFdTZeeDG8oyJQsn33jpbWVu1QlwbeMt9DNAdT9rI0CrQI2HjxJ82WHeuzk0X63PK2
-	v7RdjjDwNr8CxRJuf3RHnDJIF7rH5i5fcEyYC7xoOEuGrNn2ugTmhw1S+UchkBL6TtOZ35MAcwj
-	RX8OvOTpfULPj/QHZzqTyvWUJhGLbpthCHyS0M5GiC8rO/X+uFqqhbHDfvZ3eI02ogzZaooevmA
-	ot7V/MaWBvSYpvaTx4fTofhsprwgeNHK4L8YpjM6etOAempjQ8bNyBBS7slkCaUAEID5zs0A/KG
-	AAMDUjLfqLa5yysse5AQAQjv4idhrZGLSCBAObmPJVXPOBMzHkSCkKkuE64AiKYpdhcqKbQvtZ5
-	gbpOZeCKFjv72BYzYNPuLpO+iThAgHj3WN7agY86hHJh+htd9UMpZB61gTG3oJbZfFup7dg==
-X-Received: by 2002:a05:690e:4791:10b0:67b:e78c:43da with SMTP id
- 956f58d0204a3-68067e1f8a1mr180030d50.122.1797095063286; Sat, 12 Dec 2026
- 09:04:23 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hs3Q+/KE;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q6LnxV6V;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hs3Q+/KE;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q6LnxV6V
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 01FDA224E1;
+	Sat, 12 Dec 2026 20:18:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797106703; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=k4xKdZVYw/GwA5joYbBB0sb8xOSzsfzMfMptcOMbBWA=;
+	b=hs3Q+/KE0bEWI/YpR62pLy6eNTTVC2EUhlqvctaw0Iag9NJe3WauPbBeajwanoONcXRmKr
+	kJTGQzvb07jXSAYiLi+PT2Xuvd9luEwWHLVff9xVY+W/lac2qhhKupHw5xHei6DGUtF/Qk
+	Q1jo5QHPz65wbMVGpcB3DYHuKmf71i4=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797106703;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=k4xKdZVYw/GwA5joYbBB0sb8xOSzsfzMfMptcOMbBWA=;
+	b=q6LnxV6Vt2TlMpqYmGoBG+ma0cFUxS2/hiOAwixyqevaooCmQVv8hbPXil88D4OEbjTZ4h
+	F8D+RorYGc57uoAQ==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b="hs3Q+/KE";
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=q6LnxV6V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797106703; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=k4xKdZVYw/GwA5joYbBB0sb8xOSzsfzMfMptcOMbBWA=;
+	b=hs3Q+/KE0bEWI/YpR62pLy6eNTTVC2EUhlqvctaw0Iag9NJe3WauPbBeajwanoONcXRmKr
+	kJTGQzvb07jXSAYiLi+PT2Xuvd9luEwWHLVff9xVY+W/lac2qhhKupHw5xHei6DGUtF/Qk
+	Q1jo5QHPz65wbMVGpcB3DYHuKmf71i4=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797106703;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=k4xKdZVYw/GwA5joYbBB0sb8xOSzsfzMfMptcOMbBWA=;
+	b=q6LnxV6Vt2TlMpqYmGoBG+ma0cFUxS2/hiOAwixyqevaooCmQVv8hbPXil88D4OEbjTZ4h
+	F8D+RorYGc57uoAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 98321134B1;
+	Sat, 12 Dec 2026 20:18:22 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id fTspHQ6sHWssIQAAD6G6ig
+	(envelope-from <tzimmermann@suse.de>); Sat, 12 Dec 2026 20:18:22 +0000
+From: Thomas Zimmermann <tzimmermann@suse.de>
+To: deller@gmx.de,
+	javierm@redhat.com,
+	bhelgaas@google.com,
+	gregkh@linuxfoundation.org
+Cc: linux-fbdev@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-pci@vger.kernel.org,
+	Thomas Zimmermann <tzimmermann@suse.de>
+Subject: [PATCH] vgacon, PCI/VGA: Remove vgacon with dedicated helper function
+Date: Sat, 12 Dec 2026 21:17:13 +0100
+Message-ID: <20261212201817.35330-1-tzimmermann@suse.de>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -103,40 +110,286 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212140701.156692-1-kanishkasolanki456s@gmail.com> <2026121252-corned-deluxe-21ab@gregkh>
-In-Reply-To: <2026121252-corned-deluxe-21ab@gregkh>
-From: Kanishka Solanki <kanishkasolanki456s@gmail.com>
-Date: Sat, 12 Dec 2026 22:34:12 +0530
-X-Gm-Features: Aa3M54pxRRYJTTc0PS6CB0ZqVeV5Jz02SsJNBxyt5wO7gr8P0oAaxWFjrYvIrg0
-Message-ID: <CA+khhQu88sRDYQa1W4o2_KtvMDJdY3Fy3B-gqLtwoRa-4pKk_A@mail.gmail.com>
-Subject: Re: [PATCH] staging: sm750fb: remove redundant assignment to info->screen_size
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Sudip Mukherjee <sudipm.mukherjee@gmail.com>, Teddy Wang <teddy.wang@siliconmotion.com>, 
-	linux-staging@lists.linux.dev, linux-fbdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 01FDA224E1
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-12.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_TO(0.00)[gmx.de,redhat.com,google.com,linuxfoundation.org];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmx.de]
+X-Spam-Level: 
+X-Spam-Score: -12.01
 
-On Sat, 12 Dec, 2026, 21:40 Greg Kroah-Hartman,
-<gregkh@linuxfoundation.org> wrote:
->
-> On Sat, Dec 12, 2026 at 07:37:01PM +0530, Kanishka Solanki wrote:
-> > In lynxfb_set_fbinfo(), info->screen_size is assigned
-> > line_length * var->yres_virtual and then unconditionally overwritten
-> > with fix->smem_len a few lines later without being read in between.
-> >
-> > Remove the redundant initial assignment.
-> >
-> > Signed-off-by: Kanishka Solanki <kanishkasolanki456s@gmail.com>
-> > ---
-> >  drivers/staging/sm750fb/sm750.c | 1 -
-> >  1 file changed, 1 deletion(-)
->
-> How was this found and tested?
+Add vgacon_remove() to vgacon. The new helper unbinds vgacon from all
+virtual consoles. Remove identical functionality in vga_remove_vgacon()
+from vgaarb. Managing the VGA console is unrelated to VGA arbitration.
+Adapt vga_remove_vgacon()'s only caller in aperture helpers to the new
+interface.
 
-It was found by manual code inspection while reading through
-lynxfb_set_fbinfo().
+Keep the removal logic as before: if dummycon is available, rebind the
+console to dummycon. Without dummycon, fail the removal. If vgacon has
+been disabled, do nothing and return success.
 
-It was compile-tested only on x86_64 with CONFIG_FB_SM750=m;
-I do not have the hardware to test it on a device.
+The old code used to test if the given PCI device is the legacy VGA
+device. Now perform this test in the aperture helpers before removing
+any VGA drivers.
 
-Thanks,
-Kanishka
+Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+---
+ drivers/pci/vgaarb.c           | 47 ----------------------------------
+ drivers/video/aperture.c       | 27 +++++++++----------
+ drivers/video/console/vgacon.c | 35 +++++++++++++++++++++++++
+ include/linux/console.h        |  6 +++++
+ include/linux/vgaarb.h         |  5 ----
+ 5 files changed, 55 insertions(+), 65 deletions(-)
+
+diff --git a/drivers/pci/vgaarb.c b/drivers/pci/vgaarb.c
+index 3e58b2c05c85..73243f2d0915 100644
+--- a/drivers/pci/vgaarb.c
++++ b/drivers/pci/vgaarb.c
+@@ -28,7 +28,6 @@
+ #include <linux/slab.h>
+ #include <linux/sysfb.h>
+ #include <linux/vt.h>
+-#include <linux/console.h>
+ #include <linux/acpi.h>
+ #include <linux/uaccess.h>
+ #include <linux/vgaarb.h>
+@@ -145,52 +144,6 @@ void vga_set_default_device(struct pci_dev *pdev)
+ 	vga_default = pci_dev_get(pdev);
+ }
+ 
+-/**
+- * vga_remove_vgacon - deactivate VGA console
+- *
+- * Unbind and unregister vgacon in case pdev is the default VGA device.
+- * Can be called by GPU drivers on initialization to make sure VGA register
+- * access done by vgacon will not disturb the device.
+- *
+- * @pdev: PCI device.
+- */
+-#if !defined(CONFIG_VGA_CONSOLE)
+-int vga_remove_vgacon(struct pci_dev *pdev)
+-{
+-	return 0;
+-}
+-#elif !defined(CONFIG_DUMMY_CONSOLE)
+-int vga_remove_vgacon(struct pci_dev *pdev)
+-{
+-	return -ENODEV;
+-}
+-#else
+-int vga_remove_vgacon(struct pci_dev *pdev)
+-{
+-	int ret = 0;
+-
+-	if (pdev != vga_default)
+-		return 0;
+-	vgaarb_info(&pdev->dev, "deactivate vga console\n");
+-
+-	console_lock();
+-	if (con_is_bound(&vga_con))
+-		ret = do_take_over_console(&dummy_con, 0,
+-					   MAX_NR_CONSOLES - 1, 1);
+-	if (ret == 0) {
+-		ret = do_unregister_con_driver(&vga_con);
+-
+-		/* Ignore "already unregistered". */
+-		if (ret == -ENODEV)
+-			ret = 0;
+-	}
+-	console_unlock();
+-
+-	return ret;
+-}
+-#endif
+-EXPORT_SYMBOL(vga_remove_vgacon);
+-
+ /*
+  * If we don't ever use VGA arbitration, we should avoid turning off
+  * anything anywhere due to old X servers getting confused about the boot
+diff --git a/drivers/video/aperture.c b/drivers/video/aperture.c
+index 4530e22ed7f0..b3b35af2de99 100644
+--- a/drivers/video/aperture.c
++++ b/drivers/video/aperture.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: MIT
+ 
+ #include <linux/aperture.h>
++#include <linux/console.h>
+ #include <linux/device.h>
+ #include <linux/list.h>
+ #include <linux/mutex.h>
+@@ -309,7 +310,8 @@ EXPORT_SYMBOL(aperture_remove_conflicting_devices);
+  * framebuffer or a console. This is useful if you have a VGA-compatible
+  * PCI graphics device with framebuffers in non-BAR locations. Drivers
+  * should acquire ownership of those memory areas and afterwards call
+- * this helper to release remaining VGA devices.
++ * this helper to release remaining VGA devices. If @pdev is NULL, the
++ * helper releases the VGA resources unconditionally.
+  *
+  * If your hardware has its framebuffers accessible via PCI BARS, use
+  * aperture_remove_conflicting_pci_devices() instead. The function will
+@@ -324,11 +326,19 @@ EXPORT_SYMBOL(aperture_remove_conflicting_devices);
+  */
+ int __aperture_remove_legacy_vga_devices(struct pci_dev *pdev)
+ {
++	/*
++	 * If this is the primary adapter, there could be a VGA device
++	 * that consumes the VGA framebuffer I/O range. Remove this
++	 * device as well.
++	 */
++	if (pdev && pdev != vga_default_device())
++		return 0;
++
+ 	/* VGA framebuffer */
+ 	aperture_detach_devices(VGA_FB_PHYS_BASE, VGA_FB_PHYS_SIZE);
+ 
+ 	/* VGA textmode console */
+-	return vga_remove_vgacon(pdev);
++	return vgacon_remove();
+ }
+ EXPORT_SYMBOL(__aperture_remove_legacy_vga_devices);
+ 
+@@ -347,7 +357,7 @@ EXPORT_SYMBOL(__aperture_remove_legacy_vga_devices);
+ int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *name)
+ {
+ 	resource_size_t base, size;
+-	int bar, ret = 0;
++	int bar;
+ 
+ 	sysfb_disable(&pdev->dev);
+ 
+@@ -360,15 +370,6 @@ int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *na
+ 		aperture_detach_devices(base, size);
+ 	}
+ 
+-	/*
+-	 * If this is the primary adapter, there could be a VGA device
+-	 * that consumes the VGA framebuffer I/O range. Remove this
+-	 * device as well.
+-	 */
+-	if (pdev == vga_default_device())
+-		ret = __aperture_remove_legacy_vga_devices(pdev);
+-
+-	return ret;
+-
++	return __aperture_remove_legacy_vga_devices(pdev);
+ }
+ EXPORT_SYMBOL(aperture_remove_conflicting_pci_devices);
+diff --git a/drivers/video/console/vgacon.c b/drivers/video/console/vgacon.c
+index 09f7c376b468..21f766f014b7 100644
+--- a/drivers/video/console/vgacon.c
++++ b/drivers/video/console/vgacon.c
+@@ -1207,5 +1207,40 @@ void vgacon_register_screen(struct screen_info *si)
+ 	vga_si = si;
+ }
+ 
++/**
++ * vgacon_remove - deactivate VGA console
++ *
++ * Unbind and unregister vgacon. Can be called by GPU drivers
++ * on initialization to make sure VGA register access done by
++ * vgacon will not disturb the device.
++ *
++ * Returns:
++ * 0 on success, or a negative errno code otherwise
++ */
++int vgacon_remove(void)
++{
++#if defined(CONFIG_DUMMY_CONSOLE)
++	int ret = 0;
++
++	scoped_guard(console_lock) {
++		if (con_is_bound(&vga_con))
++			ret = do_take_over_console(&dummy_con, 0,
++						   MAX_NR_CONSOLES - 1, 1);
++		if (!ret) {
++			ret = do_unregister_con_driver(&vga_con);
++
++			/* Ignore "already unregistered". */
++			if (ret == -ENODEV)
++				ret = 0;
++		}
++	}
++
++	return ret;
++#else
++	return -ENODEV;
++#endif
++}
++EXPORT_SYMBOL(vgacon_remove);
++
+ MODULE_DESCRIPTION("VGA based console driver");
+ MODULE_LICENSE("GPL");
+diff --git a/include/linux/console.h b/include/linux/console.h
+index cb8be9ea4a76..b5f42844f1a4 100644
+--- a/include/linux/console.h
++++ b/include/linux/console.h
+@@ -132,8 +132,14 @@ extern const struct consw newport_con;	/* SGI Newport console  */
+ struct screen_info;
+ #ifdef CONFIG_VGA_CONSOLE
+ void vgacon_register_screen(struct screen_info *si);
++int vgacon_remove(void);
+ #else
+ static inline void vgacon_register_screen(struct screen_info *si) { }
++
++static inline int vgacon_remove(void)
++{
++	return 0;
++}
+ #endif
+ 
+ int con_is_bound(const struct consw *csw);
+diff --git a/include/linux/vgaarb.h b/include/linux/vgaarb.h
+index 71a364669eaf..a0181cb1b6c9 100644
+--- a/include/linux/vgaarb.h
++++ b/include/linux/vgaarb.h
+@@ -31,7 +31,6 @@ int vga_get(struct pci_dev *pdev, unsigned int rsrc, int interruptible);
+ void vga_put(struct pci_dev *pdev, unsigned int rsrc);
+ struct pci_dev *vga_default_device(void);
+ void vga_set_default_device(struct pci_dev *pdev);
+-int vga_remove_vgacon(struct pci_dev *pdev);
+ int vga_client_register(struct pci_dev *pdev,
+ 		unsigned int (*set_decode)(void *data, bool state),
+ 		void *data);
+@@ -55,10 +54,6 @@ static inline struct pci_dev *vga_default_device(void)
+ static inline void vga_set_default_device(struct pci_dev *pdev)
+ {
+ }
+-static inline int vga_remove_vgacon(struct pci_dev *pdev)
+-{
+-	return 0;
+-}
+ static inline int vga_client_register(struct pci_dev *pdev,
+ 		unsigned int (*set_decode)(void *data, bool state),
+ 		void *data)
+-- 
+2.56.1
+

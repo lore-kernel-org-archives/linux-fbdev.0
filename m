@@ -1,51 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797049029;
-	b=2lsRS60EK7Xrib5llxH+WYAii4XxCoEacCZpn2NDEojhs4/kpLqbfyRKLYmo+PcaknS7
-	 EdeS/i/9uc1my/j2aK+eXfh4zevhITDdaoMkL4+Z5Y+tDKeaioL61fMGJw06v3c4cW6e0
-	 EQ3HGhGoYovBi0ctBsvPvdHSq/cb4m9kLG4BSgnGgrY4Q7ooRYOgWVNIDkfSNE8mbl4BZ
-	 MWx5VQMYMPKD7qy3LkJ8ObmT97J+rXoQrnCCfDsP32s9kZ4gJvYnkPeE/WJ6S606dmWUO
-	 5sZqWeW825JIzTqlYDxVHjtmCyGJBnuCkurni11VHCihypOUbZvcQox5HxvBuXYdBrQ==
+	t=1797063952;
+	b=WzSthDlaxz+VUumELtRNjR+M5H+6NlL8tRX0uWEvpu2xG6Xk+3pp7zM5Fu+hSBJ76BVw
+	 83+SOl38214smqccHMd4PthKZSOFfDiC84ZcEkR9FojAvb0bwWYgAczdnbgOAw4NT4IJ4
+	 pcvwr8mmlccqJ6bWpFR4dcKwyJagmlbFNN6hS0/p2EG9xGhlD8kxYOvFU8rOOjtxyKni7
+	 +00yLwK8PmbOqmqVioTO3ONRBQ0IZYSDBFXCtvjJs88mwrBvPopKCUL5S9vxDiXSHob2E
+	 1R4qWBm2h4VOuyF+B2Z8AG9JKqUTZXI9yzU06pIw0cSHnjlUS1778EYruBMaprJ3kmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049029;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=HiXcDYf/yUWDjbQy0ozRZ2DJ98FjkCR6VirtEIxLbNc=;
-	b=yIFvwBgpP3+qQK4m8bA9dTpDK00CTHbXhVdcd3qDK8MelmtXGUWP456equwo8RLjQLjT
-	 DHgTkM/M78eutBFY+bhka5bEi1znLMiYEJfUEthOjma9Wlwa+MwMUY/qx/Rpo2Ii4uR0F
-	 8ZUMdn5VCZCzFZzLpOeksQ5cZc4/fEHYwOzg565gqdy/5O+EX8G8CluacGjdspTthh0aK
-	 Ysa4GuXStAPlAg2NWz1g/VyL3C2zgqbm5BVj2hsZndnbMaL2ADR63rTY9YgAW6GM6apWl
-	 m6hNIKgjNHf5Ck37qYUVg1g4Ls529c0Xs5cUlAJTS9Dk3x3oCqBovBhaRACcuJtHROw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797063952;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=ehyovCCFKSFzmzHugzPDT0ixBgAqi/jk2EiYcvphNkM=;
+	b=LN5QW2iGPhnKAuTQMJAxvJMgnPD/RmyJT2oXa/B4pmVy1R8XXDgEKWbVgKmr6RyEsut9
+	 f/kQJzQVPpKvOpSibnyFDqmXUsy7G+kLUHCHOrInvK2s7CWV/c+U8/s1C07pM0l9yEmwM
+	 5cvGc2hX1ajE2vfvuD9eNdINRpFP/Qe44msFBWkpUJDw+vBlQa2cUeVAaVK8okpejrMhu
+	 2g5DS93xJEKEIHhVTd2xnk+Ic3W8QXVpeZxiLLALKRJK235Gelt3MAUqXVbq8ORgglzee
+	 YFrWHrz3ac59NWu897DEQvcd2VwH6rZ9CHqdT/Ci7JN6BjllRNV4aXg3SAcTl5yObBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=X7iHFWqY;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PYUytbd1;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCBB606A31A;
-	Sat, 12 Dec 2026 04:17:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FCBB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27444606A31A;
+	Sat, 12 Dec 2026 08:25:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27444606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=X7iHFWqY
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9d6dda;
-	Sat, 12 Dec 2026 12:17:05 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: benh@kernel.crashing.org,
-	deller@gmx.de,
-	linux-fbdev@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org,
-	stable@vger.kernel.org
-Subject: [PATCH] fbdev: radeonfb: set pdata->rinfo before registering backlight
-Date: Sat, 12 Dec 2026 12:17:02 +0800
-Message-ID: <20261212041703.2912182-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PYUytbd1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797063952; x=1828599952;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ehyovCCFKSFzmzHugzPDT0ixBgAqi/jk2EiYcvphNkM=;
+  b=PYUytbd1hSjJp0jsV/WXHJxu504RdUc5YTSi3Sdqnt+pKKl6wDbOaNJn
+   /3qx1bhHMN+D5zPnCbKL7eklX7UeW7soFTEqqJDd3ww83HBRIdxwpIuGb
+   QywXEl/Yf+Rp1kvjDjoP9BbteYmNe2WWe5yKhnMtrpGCwAtYaxx2/fGN2
+   VxGdGVqSHjemTnjbv/D79NzlS8lWCNddDiwal56y1l7UvlWq+v8/tuwhp
+   aXCxZeOHPMPvmFlRzPUOHjlwn4jmsUNXYmsOx2ydLlcEGZkGJuOKpkmj1
+   495DeXu+bR1ZqLH/YP+4IBTnH5vYg5aWJH9sj5p36tsB+2SmgqJUnJQaz
+   Q==;
+X-CSE-ConnectionGUID: aylJxjlrRxiWCru3QuLsgg==
+X-CSE-MsgGUID: djiWt7mDRy2+YeEYDSWKtA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6084534"
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="6084534"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 00:25:51 -0800
+X-CSE-ConnectionGUID: 6sp42VP6THSq0I3OXCshiA==
+X-CSE-MsgGUID: 0fjiwnHJRyqkFucySYJ9Sw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="16042499"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 00:25:49 -0800
+Date: Sat, 12 Dec 2026 10:25:46 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Zongqi Liu <13343032355@163.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Andy Shevchenko <andy@kernel.org>, linux-staging@lists.linux.dev,
+	linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] staging: fbtft: fix unaligned access in
+ define_fbtft_write_reg
+Message-ID: <ax0E8UhBC7YHx3ii@ashevche-desk.local>
+References: <20261212025700.229039-1-13343032355@163.com>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -55,115 +80,43 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26878028a03a1kunm755f1f651021c7
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUgfVkMZHkxMSEpOT0lMTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=X7iHFWqYCmefqoXL3IdoetCCEJM1TfabE8BolsHxMDpHmNSRMReq8nfIdtslu/HvlsRd3VwtjqBWrHsHkwgE8Vefn618aF1uyTydv+IGHbjouTh6trHgsuvDGWwzB6GvEMFf2o6VOpZqnSYv9+vHGmlfi2Dvmcybc1fWuZWZOBA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=HiXcDYf/yUWDjbQy0ozRZ2DJ98FjkCR6VirtEIxLbNc=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212025700.229039-1-13343032355@163.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-radeonfb_bl_init() publishes the backlight device with
-backlight_device_register() before it fills in pdata->rinfo.  The
-private data is allocated with kmalloc_obj(), which does not zero
-memory, and the /sys/class/backlight/radeonblN/ node only accepts
-brightness writes once backlight_device_register() returns (bd->ops
-is set just before that).  Any write that lands between the
-registration call returning and pdata->rinfo = rinfo executing runs
-radeon_bl_update_status(), which dereferences the still-uninitialized
-pdata->rinfo pointer and reads rinfo->mon1_type.
+On Sat, Dec 12, 2026 at 10:57:00AM +0800, Zongqi Liu wrote:
+> When 'startbyte' is enabled, the buffer pointer is advanced by one byte
+> (buf = par->buf + 1). For 16-bit data types (e.g., u16), this results in
+> an unaligned memory access when dereferencing the pointer.
+> 
+> On architectures with strict alignment requirements (such as ARM),
+> this causes an alignment fault and a kernel panic.
+> 
+> Use put_unaligned() to safely write the data regardless of the pointer's
+> alignment. The pointer arithmetic itself is left unchanged.
 
-On a KASAN kernel this surfaces as a slab-use-after-free read; on a
-non-KASAN kernel the same read mostly returns silently with garbage
-(the pointer almost always still points at mapped memory), and faults
-only if the leftover value is NULL or unmapped.  Observed on 7.3.0
-(x86_64, RV100 under QEMU, reprobe while a writer was polling the new
-sysfs node), KASAN build:
+...
 
-  BUG: KASAN: slab-use-after-free in radeon_bl_update_status+0x45/0x4a0
-  Read of size 4 at addr ffff88800a30b7b0 by task sh/81
-  CPU: 1 UID: 0 PID: 81 Comm: sh
-  Call Trace:
-   <TASK>
-   radeon_bl_update_status+0x45/0x4a0
-   backlight_device_set_brightness+0xf9/0x1b0
-   brightness_store+0xb6/0xd0
-   kernfs_fop_write_iter+0x1d7/0x280
-   vfs_write+0x602/0x7d0
-   ksys_write+0xc9/0x160
-   do_syscall_64+0x116/0x5f0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+>  #include <linux/export.h>
+>  #include <linux/errno.h>
+> +#include <linux/unaligned.h>
 
-Move the pdata->rinfo assignment, together with the pdata->negative
-computation (which depends only on the function argument and fields
-that probe already initialized), ahead of the registration.  The
-registration-failure path is unchanged; it only frees pdata.
+Preserve reverse xmas tree order.
 
-Fixes: 5474c120aafe78ca54bf272f7a01107c42da2b21 ("[PATCH] Rewritten backlight infrastructure for portable Apple computers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/video/fbdev/aty/radeon_backlight.c | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+>  #include <linux/gpio/consumer.h>
+>  #include <linux/spi/spi.h>
+>  #include "fbtft.h"
 
-Tested on a 7.3.0 x86_64 QEMU guest with KASAN + LOCKDEP, the driver built
-from the upstream sources with include paths adjusted (out-of-tree, with
-the backlight gate compiled on).  The natural window is only a few
-instructions, so each run widened it by delaying the return of
-backlight_device_register() with a kretprobe (2000 ms).  Without the
-patch, writing brightness during the widened window hit the
-use-after-free read in 3 of 4 runs; with the patch, 3 of 3 runs
-completed with no report.  The patch applies cleanly to
-torvalds/master b83b037f934e; on master it was verified with git am
-and checkpatch --strict (no build).
+...
 
-A reproducer package is available privately on request.
+Still there is no explanation how this was found and no confirmation there is
+an issue IRL. Please, provide a backtrace or other type of the description of
+failure and describe the HW you are using.
 
-diff --git a/drivers/video/fbdev/aty/radeon_backlight.c b/drivers/video/fbdev/aty/radeon_backlight.c
-index 32d7f32db46a..c0b34f6a1f70 100644
---- a/drivers/video/fbdev/aty/radeon_backlight.c
-+++ b/drivers/video/fbdev/aty/radeon_backlight.c
-@@ -142,6 +142,17 @@ void radeonfb_bl_init(struct radeonfb_info *rinfo)
- 		goto error;
- 	}
- 
-+	pdata->rinfo = rinfo;
-+
-+	/* Pardon me for that hack... maybe some day we can figure out in what
-+	 * direction backlight should work on a given panel?
-+	 */
-+	pdata->negative =
-+		(rinfo->family != CHIP_FAMILY_RV200 &&
-+		 rinfo->family != CHIP_FAMILY_RV250 &&
-+		 rinfo->family != CHIP_FAMILY_RV280 &&
-+		 rinfo->family != CHIP_FAMILY_RV350);
-+
- 	snprintf(name, sizeof(name), "radeonbl%d", rinfo->info->node);
- 
- 	memset(&props, 0, sizeof(struct backlight_properties));
-@@ -155,17 +166,6 @@ void radeonfb_bl_init(struct radeonfb_info *rinfo)
- 		goto error;
- 	}
- 
--	pdata->rinfo = rinfo;
--
--	/* Pardon me for that hack... maybe some day we can figure out in what
--	 * direction backlight should work on a given panel?
--	 */
--	pdata->negative =
--		(rinfo->family != CHIP_FAMILY_RV200 &&
--		 rinfo->family != CHIP_FAMILY_RV250 &&
--		 rinfo->family != CHIP_FAMILY_RV280 &&
--		 rinfo->family != CHIP_FAMILY_RV350);
--
- #ifdef CONFIG_PMAC_BACKLIGHT
- 	pdata->negative = pdata->negative ||
- 		of_machine_is_compatible("PowerBook4,3") ||
 -- 
-2.43.0
+With Best Regards,
+Andy Shevchenko
+
 

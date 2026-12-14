@@ -1,67 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797228093;
-	b=0B5SC+evdsXDoK+cHeJXVYOsg47R7nTXzqjEm+WiCn8kUHM5rFPbAPFEs1lGkgMLWZiK
-	 hEKnjHbJwbkcFtDnlXBKrc5OA94ZpWHHcYZA5EK8YGsYDzhXCxtj4qtL9nDT69T37RLI1
-	 TkUe9nlsuOVoYlv6QWeL7wXySZXKHmj3u1QvS9hQrmt48IUbtdtmNHJXuYXMEoQw2C0W6
-	 SLBU5Yvl+qkrLbAqre7P0fSBdhK0b0JyU3RHmFJiV+6ow0xR1/iqWDM8mddXJPsZO6Kk3
-	 TPIAsxApBNQl20uVLs46lhaXPoSh1fx6OOl1MZX09jOtkDbfS7arUCOZlHyqabisvnQ==
+	t=1797231725;
+	b=dJuK/7JdAcJCROn7WNZotGIyNFkyuHfX+vk0hbDvABSqbUsVovwZ+M4galNHqUmH9n+P
+	 YvM4HbEgT18Gfjh+Ok8Z4FlWXETUrDdW+cxw4nhFoaXX8ILWvGxu7lxbDx6ymrbSo2jJr
+	 C0FPy8jp/HBo7PxR+OPL18TUjHt3yYKzuGMWLzDW5p8N6Yefg7zUWXwuJfH4WQVEdY2Ko
+	 rNXa5AmFKG6yaHTMupTp6NxDT8liVEGLqO0lLlJxoABGSosqBTZAQPr35ZNqRkuJYG0yq
+	 PkhvHPmVL/asEhxezi+wj2/QXUKhqW/2BZ5T1GspTK6e+3a9QNu27HSoIlf5DPLRI9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228093;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UHcIgMO92NXw+DaGpqX/GSDt7arllBnM1v2kng4jaQI=;
-	b=Lk+/pO8eoaxnON6hUnj3+TpWX1yq43AjEQBCAcVv6IXqZxqVrSf/Bt1wa1uIDmh3vXGc
-	 6r3y8oFT+SMcpOxtw++HLB3RSW1vDXemIi6H7Z9G51mKaKhRnTF5F+Qk+Vb/XlvBCI0du
-	 cs6Q2Ku2grlMQwnvphBia3N1fAHCaJ6063bORj2IoLT6nKhjOGe9OLDcIdJZ6ceH5czSn
-	 Lc0MlFDPP2IxrDAfpTHmb7iTeVWJSGMkHsSl2owOGVnyNDm23UFBuVLjQoKXNYC1+Hq/k
-	 n9/aIG9Wt8OcToULY9Y+K4t6c7WVfn61gJkqPmwvdiildl/eQ6A4ZboO3ODZhOtmSxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231725;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=x+H4QM0Pg1Ymy3F4f41l8oZYnQY+BJint6pcHrcwOL8=;
+	b=oliNMWQsOQ5VH2E/NVyE3oEus6dP+CYk9Px1Oc3qU9ju3JPYq+MmrHr+bxxim4/O9QzM
+	 BUdv5abtf3W0q6B6bUPAl9NVc4NWQff6WJvlriV0Oyhl2AVaK35eRJARr5DlIg2rtqEsd
+	 SYj7OWdt6UKkqt6qDC5VJVdjX0EYnOnLzl8creJNjaiiNlVZVeDUAwjxLVfk1d5xp1iBn
+	 Zbj376yrhM4gQniVROqn7zu6mqxj/oJwAcpy4/xY5TRCmu31qHuSlNL9tqNkRPvJlufc+
+	 VvoQ6RiQFj0+FrwRkUIRXNR/y+K4ZaL4zRiljfMsumDqpgJU2xmcEXgeYHalSBgQihA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9274606A31D;
-	Mon, 14 Dec 2026 06:01:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9274606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: cb0310c6f78311f19a56ed5b684f684d-20261214
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:463cd296-582a-42e7-aa14-4ce9911f59b3,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:c199c59098955788fa493d1d8358b22a,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:5,IP:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
-	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: cb0310c6f78311f19a56ed5b684f684d-20261214
-X-User: yanglinlin@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <yanglinlin@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 699254732; Mon, 14 Dec 2026 14:01:24 +0800
-From: Linlin Yang <yanglinlin@kylinos.cn>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E18D7606A329;
+	Mon, 14 Dec 2026 07:02:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E18D7606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=x+H4QM0Pg1
+	Ymy3F4f41l8oZYnQY+BJint6pcHrcwOL8=; b=zF8i3alTOdP2u/dMMQzLRxXW1L
+	sDyhsKxTFarBm6r3xf13IUS3/UOSpVw/jFIn0ZoIW+fQk1hgMe+0g+OHPhH+tV/k
+	biXKeBtFNLZBw5DmKz6/Q84pCr0wmZlmimK0/WBX9sgyG7s/wBK+6S1zoms05wgM
+	/sczgP3KdOjOqKTyA=
+Received: from q.localdomain (unknown [113.200.174.117])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkDmCZBDlB9rrUA+AA--.47837S4;
+	Mon, 14 Dec 2026 15:01:53 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
 To: Helge Deller <deller@gmx.de>
 Cc: linux-fbdev@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	Linlin Yang <yanglinlin@kylinos.cn>
-Subject: [PATCH v2] fbdev: fbmon: prevent division by zero in EDID parsing
-Date: Mon, 14 Dec 2026 14:01:19 +0800
-Message-Id: <20261214060119.433449-1-yanglinlin@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261214024240.172973-1-yanglinlin@kylinos.cn>
-References: <20261214024240.172973-1-yanglinlin@kylinos.cn>
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] fbdev: cirrusfb: Release resources on the last framebuffer reference
+Date: Mon, 14 Dec 2026 15:01:20 +0800
+Message-Id: <20261214070122.51492-3-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -72,102 +59,173 @@ List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkDmCZBDlB9rrUA+AA--.47837S4
+X-Coremail-Antispam: 1UD129KBjvJXoWxXFyDuF15Jw47ZrWkKrWrAFb_yoW7Jry5pF
+	45Cay5trZ8tF12gr4DC3W5ZFnYkFs7tryrCr47Ja9ayr13JrWFgFy8GFy0vFWrA393AF17
+	XrW5tw1UC3WqkaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmC14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
+	x26xkF7I0E14v26r4j6ryUM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
+	Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
+	ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
+	M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
+	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
+	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
+	C7MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8CwCF04k20xvY0x0EwIxGrwCFx2Iq
+	xVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r
+	106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AK
+	xVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7
+	xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_
+	Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JU8EfOUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUFCWsdXoAAiAAEss
 
-get_detailed_timing() divides the pixel clock from a detailed timing
-descriptor by the product of the horizontal and vertical totals.
-fb_get_monitor_limits() divides by htotal and vtotal computed from
-the same EDID fields, halved for interlaced modes. A malformed EDID
-can have all-zero horizontal or vertical fields (H_ACTIVE and
-H_BLANKING, or V_ACTIVE and V_BLANKING), so the totals can be zero
-and the kernel oopses while parsing the EDID data.
+An open file can keep fb_info alive past unregister_framebuffer().
+Releasing it in cirrusfb_cleanup() triggers the reference count warning
+and drops resources that the remaining users can still access.
 
-Drop detailed timing descriptors with a zero total from the mode
-database, like fb_videomode_from_videomode() rejects invalid totals,
-and guard the estimation loop in fb_get_monitor_limits(). Degenerate
-modes would otherwise stay in specs->modedb, where later consumers
-divide by the same totals, e.g. uvesafb's use of fb_validate_mode().
+Move the colormap, mappings and framebuffer cleanup to fb_destroy and
+keep the parent device alive until then. Track the VGA port reservation
+per device so a delayed cleanup only releases its own ports. Unmap the
+Laguna register window when present and balance PCI enablement on both
+failure and final cleanup.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: 3007683144b2 ("[PATCH] fbdev: More accurate sync range extrapolation")
-Link: https://lore.kernel.org/all/20261214024240.172973-1-yanglinlin@kylinos.cn/
-Signed-off-by: Linlin Yang <yanglinlin@kylinos.cn>
-
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
-Changes in v2:
-- Drop invalid detailed timings from the mode database instead of
-  keeping them with a refresh rate of zero, as suggested by review.
-  Degenerate modes left in specs->modedb could still trip divisions
-  by zero in later consumers, such as uvesafb's fb_validate_mode().
----
- drivers/video/fbdev/core/fbmon.c | 26 ++++++++++++++++++++------
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ drivers/video/fbdev/cirrusfb.c | 35 +++++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/video/fbdev/core/fbmon.c b/drivers/video/fbdev/core/fbmon.c
-index f96b4e7b7f21..eaa0f50a7078 100644
---- a/drivers/video/fbdev/core/fbmon.c
-+++ b/drivers/video/fbdev/core/fbmon.c
-@@ -566,9 +566,17 @@ static int get_dst_timing(unsigned char *block, struct fb_videomode *mode,
- 	return num;
+diff --git a/drivers/video/fbdev/cirrusfb.c b/drivers/video/fbdev/cirrusfb.c
+index 2693b5cc053f3e5bb65bc462cdee276e823de5a2..d9fcd04f69f5c2551ff11fd06cf7610efadc57ce 100644
+--- a/drivers/video/fbdev/cirrusfb.c
++++ b/drivers/video/fbdev/cirrusfb.c
+@@ -355,6 +355,7 @@ enum cirrusfb_dbg_reg_class {
+ struct cirrusfb_info {
+ 	u8 __iomem *regbase;
+ 	u8 __iomem *laguna_mmio;
++	bool ports_reserved;
+ 	enum cirrus_board btype;
+ 	unsigned char SFR;	/* Shadow of special function register */
+ 
+@@ -1855,8 +1856,6 @@ static void cirrusfb_imageblit(struct fb_info *info,
  }
  
--static void get_detailed_timing(unsigned char *block,
--				struct fb_videomode *mode)
-+static int get_detailed_timing(unsigned char *block,
-+			       struct fb_videomode *mode)
- {
-+	int htotal, vtotal;
+ #ifdef CONFIG_PCI
+-static int release_io_ports;
+-
+ /* Pulled the logic from XFree86 Cirrus driver to get the memory size,
+  * based on the DRAM bandwidth bit and DRAM bank switching bit.  This
+  * works with 1MB, 2MB and 4MB configurations (which the Motorola boards
+@@ -1929,15 +1928,16 @@ static void cirrusfb_pci_unmap(struct fb_info *info)
+ 	struct pci_dev *pdev = to_pci_dev(info->device);
+ 	struct cirrusfb_info *cinfo = info->par;
+ 
+-	if (cinfo->laguna_mmio == NULL)
++	if (cinfo->laguna_mmio)
+ 		iounmap(cinfo->laguna_mmio);
+ 	iounmap(info->screen_base);
+ #if 0 /* if system didn't claim this region, we would... */
+ 	release_mem_region(0xA0000, 65535);
+ #endif
+-	if (release_io_ports)
++	if (cinfo->ports_reserved)
+ 		release_region(0x3C0, 32);
+ 	pci_release_regions(pdev);
++	pci_disable_device(pdev);
+ }
+ #endif /* CONFIG_PCI */
+ 
+@@ -1956,11 +1956,23 @@ static void cirrusfb_zorro_unmap(struct fb_info *info)
+ }
+ #endif /* CONFIG_ZORRO */
+ 
++static void cirrusfb_destroy(struct fb_info *info)
++{
++	struct cirrusfb_info *cinfo = info->par;
++	struct device *dev = info->device;
 +
-+	/* a mode must have htotal and vtotal != 0 or it is invalid */
-+	htotal = H_ACTIVE + H_BLANKING;
-+	vtotal = V_ACTIVE + V_BLANKING;
-+	if (!htotal || !vtotal)
-+		return -EINVAL;
++	fb_dealloc_cmap(&info->cmap);
++	cinfo->unmap(info);
++	framebuffer_release(info);
++	put_device(dev);
++}
 +
- 	mode->xres = H_ACTIVE;
- 	mode->yres = V_ACTIVE;
- 	mode->pixclock = PIXEL_CLOCK;
-@@ -586,8 +594,7 @@ static void get_detailed_timing(unsigned char *block,
- 		mode->sync |= FB_SYNC_HOR_HIGH_ACT;
- 	if (VSYNC_POSITIVE)
- 		mode->sync |= FB_SYNC_VERT_HIGH_ACT;
--	mode->refresh = PIXEL_CLOCK/((H_ACTIVE + H_BLANKING) *
--				     (V_ACTIVE + V_BLANKING));
-+	mode->refresh = PIXEL_CLOCK / (htotal * vtotal);
- 	if (INTERLACED) {
- 		mode->yres *= 2;
- 		mode->upper_margin *= 2;
-@@ -603,7 +610,9 @@ static void get_detailed_timing(unsigned char *block,
- 	DPRINTK("%d %d %d %d ", V_ACTIVE, V_ACTIVE + V_SYNC_OFFSET,
- 	       V_ACTIVE + V_SYNC_OFFSET + V_SYNC_WIDTH, V_ACTIVE + V_BLANKING);
- 	DPRINTK("%sHSync %sVSync\n\n", (HSYNC_POSITIVE) ? "+" : "-",
--	       (VSYNC_POSITIVE) ? "+" : "-");
-+		(VSYNC_POSITIVE) ? "+" : "-");
+ /* function table of the above functions */
+ static const struct fb_ops cirrusfb_ops = {
+ 	.owner		= THIS_MODULE,
+ 	.fb_open	= cirrusfb_open,
+ 	.fb_release	= cirrusfb_release,
++	.fb_destroy	= cirrusfb_destroy,
+ 	__FB_DEFAULT_IOMEM_OPS_RDWR,
+ 	.fb_setcolreg	= cirrusfb_setcolreg,
+ 	.fb_check_var	= cirrusfb_check_var,
+@@ -2030,6 +2042,8 @@ static int cirrusfb_register(struct fb_info *info)
+ 	/* sanity checks */
+ 	assert(cinfo->btype != BT_NONE);
+ 
++	get_device(info->device);
 +
-+	return 0;
+ 	/* set all the vital stuff */
+ 	cirrusfb_set_fbinfo(info);
+ 
+@@ -2063,6 +2077,7 @@ static int cirrusfb_register(struct fb_info *info)
+ 
+ err_dealloc_cmap:
+ 	fb_dealloc_cmap(&info->cmap);
++	put_device(info->device);
+ 	return err;
  }
  
- /**
-@@ -645,7 +654,8 @@ static struct fb_videomode *fb_create_modedb(unsigned char *edid, int *dbsize,
- 	block = edid + DETAILED_TIMING_DESCRIPTIONS_START;
- 	for (i = 0; i < 4; i++, block+= DETAILED_TIMING_DESCRIPTION_SIZE) {
- 		if (!(block[0] == 0x00 && block[1] == 0x00)) {
--			get_detailed_timing(block, &mode[num]);
-+			if (get_detailed_timing(block, &mode[num]))
-+				continue;
- 			if (first) {
- 			        mode[num].flag |= FB_MODE_IS_FIRST;
- 				first = 0;
-@@ -747,6 +757,10 @@ static int fb_get_monitor_limits(unsigned char *edid, struct fb_monspecs *specs)
- 			if (mode->vmode & FB_VMODE_DOUBLE)
- 				vtotal *= 2;
+@@ -2072,10 +2087,6 @@ static void cirrusfb_cleanup(struct fb_info *info)
  
-+			/* a mode with a zero total is invalid */
-+			if (!htotal || !vtotal)
-+				continue;
-+
- 			hscan = (pixclock + htotal / 2) / htotal;
- 			hscan = (hscan + 500) / 1000 * 1000;
- 			hz = (hscan + vtotal / 2) / vtotal;
+ 	switch_monitor(cinfo, 0);
+ 	unregister_framebuffer(info);
+-	fb_dealloc_cmap(&info->cmap);
+-	dev_dbg(info->device, "Framebuffer unregistered\n");
+-	cinfo->unmap(info);
+-	framebuffer_release(info);
+ }
+ 
+ #ifdef CONFIG_PCI
+@@ -2100,7 +2111,7 @@ static int cirrusfb_pci_register(struct pci_dev *pdev,
+ 	info = framebuffer_alloc(sizeof(struct cirrusfb_info), &pdev->dev);
+ 	if (!info) {
+ 		ret = -ENOMEM;
+-		goto err_out;
++		goto err_disable;
+ 	}
+ 
+ 	cinfo = info->par;
+@@ -2140,7 +2151,7 @@ static int cirrusfb_pci_register(struct pci_dev *pdev,
+ 	}
+ #endif
+ 	if (request_region(0x3C0, 32, "cirrusfb"))
+-		release_io_ports = 1;
++		cinfo->ports_reserved = true;
+ 
+ 	info->screen_base = ioremap(board_addr, board_size);
+ 	if (!info->screen_base) {
+@@ -2163,7 +2174,7 @@ static int cirrusfb_pci_register(struct pci_dev *pdev,
+ 
+ 	iounmap(info->screen_base);
+ err_release_legacy:
+-	if (release_io_ports)
++	if (cinfo->ports_reserved)
+ 		release_region(0x3C0, 32);
+ #if 0
+ 	release_mem_region(0xA0000, 65535);
+@@ -2174,6 +2185,8 @@ static int cirrusfb_pci_register(struct pci_dev *pdev,
+ 	if (cinfo->laguna_mmio != NULL)
+ 		iounmap(cinfo->laguna_mmio);
+ 	framebuffer_release(info);
++err_disable:
++	pci_disable_device(pdev);
+ err_out:
+ 	return ret;
+ }
 -- 
-2.25.1
+2.34.1
 

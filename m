@@ -1,94 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289985;
-	b=vNA6dtFRzdfg/D8rlqblPSrpRsCARbnXYQzUifT+36tpyxd/AsF+GyqK15RG4A9WSVKm
-	 t+vvER3pRxajtBzfrVul4YePgzzgCIwOLV2Y3SjD2LokHN9cpLKxULHLc3um0F+5eOiZ8
-	 tl/La6daQNLX7rozhwL/KC1cJyQWfFUZlXEJUWpzoy5xEijPPEuZlsz8QdF8fXGyErVX/
-	 CmAw6KIJBjqwyN4wGlhO0eLyNY5CUzeXxJm91IRFVse5moE3fcsmO6QcB8ma3tyulY7sJ
-	 q+/dY04ub2w6yjsvEw57S0VZln0EJwupNTSN0o+hVY2tpJ8Az1wmrL3ANNVM5wMwkCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289985;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=AuG3+WEXILIohm0ExIY50lgDE1FmWHeZ23T99jy+S50=;
-	b=FC7H6RzE89+FYqEWNZIqPWZTTdZz5tMvAMQDYK4qFiu+8v4LygY2zeFLzeL621zNl/iP
-	 2gJya5pFV2/cO7OgIdY9h4kG6nhLtqLMOby9dTfFY8krVYiAcmoMmX5ChRKyUdQYQMSoE
-	 GuDiqXHHg2gXYUGaixXKFxA3Ezti6n2Xmp7gVvEfYLdO96n1CprlwTxISVHkozwWROtKf
-	 1vBGu/dKxI5GD/0FaVeNMLDJUCrkgZ/fva2gCV1GMNYZadf63nTKzkN3bOpXelA2jNy6w
-	 q/liJKlgGWJd1Ic1bWv6U2ZfCzpM5Dk8HGcOcmOX3Z7jJ9bfY2U5QDS1CR3CzT+VXFA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XxKAqwWd;
-	arc=none smtp.remote-ip=74.125.227.131
-Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797291331;
+	b=IZEq797elvcIwdMAhuC8I9pZyU/r2jRG6+y+PXKk0NSa70lEfbFhMU1Lvld9cmcE3G1r
+	 hF6+0abQxlqd2fR6ShKRFFj+zAANh+fxfFrtKWPnQ/Y6Z2eM7zxzCeIxwqFDDRzgNkMW9
+	 6veN4zmRuUMgUapsEyiSvmT3f9YDIHreN8/gV5cdGTK3BvGXeuqqH/FT+YidaQhdPZmTU
+	 tEOY40Ft6aHY9zH6+LnvXLObhLVJqhSSjlgCNH0RTe8ztyrIKwpnSJqp7rdaulYtEK9mD
+	 khOnsf2YImIKoArNleFnJcAWj+ulpkA4x25pBruoTz8VXLNWpMUHDy6iZB8cHpLLXpA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291331;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Jz8kFnKwatGdeBQPqLkiiJtDrlKnQOMa8NWLxEVJJiQ=;
+	b=DMy/hjYTg+u+c1/eGHqZTJfFGoI0gfcghI8qzk7at3k0aLHvdyH9Q8JMoZgvCWZpksZ3
+	 ZRaEHU3AlP0IshCmOx8K4IKjZQnLOugF/+Id4AgvJdXW9LaEKzgviSXJBCTx5kY6QtiPz
+	 /eq5lLAktI25kz0MSwXWepF34DxrpuhIlYm8N9tZJZWFMXQJRAW5aXH52Km1whWFUBijH
+	 9kiG/PtbNIpZ7aBb1MD/2yDSxxIjaW4xBglJst8GDLBR3aqhQxteeXyTKAEmiN+ORtYBU
+	 taEb+HoYuP2qsDPKjx2oou1t+7GUpCGZRMpdIsZxhIBSrWC8WqKkGRCMWQT2IYhMPRw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=An9Pxxok;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6886D606A68F
+	for <linux-fbdev@vger.kernel.org>; Mon, 14 Dec 2026 23:35:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=An9Pxxok
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797291331;
+	b=umqylJwzQC/ANq9B200znNtOzVoJkFXZIBYV0o/qP0/bHvpOs0rd/YtN+wOBDDdODaXb
+	 o0GceE0REfn78AXMT2n1Giy9+CkghjFq3GA8oWt1ZAq0RWHXOUSu9A49a3lUBfn9Sgj+D
+	 aiMhLblfqwH4MSEXI+eILVoARBbCWktR4xWAYwXUmyW0jLpZOGljleXCBgHylOVVyrJ6N
+	 L8B0TpEa3pK0SB1UHA8/prkr+U88u4+2CxrU6tS2VlJwaqUGWsUcyBfGRKUTDrqfDSTq2
+	 boQrwR3khzu6kZo1TJ1/CtNFQ35pGCWbIXLTySdQSdEd/yHSFHRrXYBcHZX5Yceo8pA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797291331;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Jz8kFnKwatGdeBQPqLkiiJtDrlKnQOMa8NWLxEVJJiQ=;
+	b=CgJP0Q3v8d8mGYemjfT0Lj+ukD001lM7YSX5OaXF64rg7KheeOVsk5nxQCL9ZGtnrVOH
+	 hMT5yo0zmc/fiBut6VE4uZ+HfpKw9voiPzr12ypZB4CaV0ownUencS7g4RPmIUpqJ0xqQ
+	 I8URUVSpsuGrhhKZ1sOAJyDvphXVevEfWicf8TklaS/JpHlXkgUuIuDLMeDEHkkmnFi+A
+	 7ocLUa3jo0TCujTw/s3zcEbEQ+9oxtkAL5G+kRUsyy4uWWBS41ZLyDCLo2ibCiJVgxVtz
+	 PpRfTQmNzaR/ssQO+66Mt4AJtCrXz/xsXGTnLJEGQMBeiiFl7/Iy+nA39iaouOoz61A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D806606A31F
-	for <linux-fbdev@vger.kernel.org>; Mon, 14 Dec 2026 23:13:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D806606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XxKAqwWd
-Received: by mail-pj2-f3.google.com with SMTP id d9443c01a7336-2f45440bab6so1006105ad.0
-        for <linux-fbdev@vger.kernel.org>; Mon, 14 Dec 2026 15:13:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797289984; x=1797894784; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AuG3+WEXILIohm0ExIY50lgDE1FmWHeZ23T99jy+S50=;
-        b=XxKAqwWdpJFYsN3hnAflzWomv16mTGAtagRvE3o1axogwmzJnoOysKhXNQvdmDrSoS
-         +ptIpIQdl+uciMC+K7gvVdVT/t4M9ISWOyBMFAFRFtZigpvx7yHOjlqpXR7ZUJDKTFnO
-         4EhJcfev2qqinQsehQu+/TnQe5Rl0iOhUYxXVHsfFFCYri1c3FYuP0hUqRl+GQyG+gxg
-         UQwknMYO1qmFU+JaqJofMIW2+eF5XINbKZ+Z/EL+b1+D220o4Mbq76Vzp6oNUwqztFPf
-         PPwYo/lc56QkLx8QHrunFyD5x2UovZtWuuUb5w4VHW2qTWN4m6EQnNML00LWzW8pYrsr
-         Jn1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797289984; x=1797894784;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AuG3+WEXILIohm0ExIY50lgDE1FmWHeZ23T99jy+S50=;
-        b=wpAIJ8+pSikurSJ4z/ZR5zJTTCxrHmGybDQqqYFxNiTrTbePP/yc2nhDcKm/3bCbyY
-         TR6gdd7vhw3z43mT8iMI5jMveBIyHR7v865bErkZggooJfGEvSjEvTI+0+5uIz3Kjqt+
-         1IzVFks0M5J2xZOn0pGWltl6I6R+AsEi5O4tXL0yENUi8DTRP/g7cs4wMibjRRw8dME4
-         A8xYKX+u6PUDmgpzy+7CHCH1Zi3bDqYjLdNmXyg4ktAAUnLgGmkA5+O5C/AXhgiWwEKR
-         D6njEH7LTqTIBbL735Pp/cygH4WY2O35XV/zuU/QOUsHGIAUlc41WmpCsHQl6QarjCaX
-         P4aw==
-X-Forwarded-Encrypted: i=1; AL+hErHHQYuIeiq3yWM4G9tf8MCY8FpcKrQSEmeHexIyRCxOMQDWFrrVQmN5LIFKqIodYMTal2xjfmayYdBbWg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDGePAhwY1Sp/2zTHtZP832GhEC6eLeRNBgPHF1cRw0W0sVw4d
-	Y6RblFi92nRGOHZAr6OYG5ounQaQuEENd5oDxjFSCpVkCRRPrOYH4gPU
-X-Gm-Gg: AZFdTZfg1lBYfe/cAiW+FhkmJnVGBT1W8vC4y61/iixy2B1EYHw8Xryn+JyVcHcUMH6
-	LzeNWUIbZGaDSOtydX2Spad2Z/F34shMoMJi/PwQLrCC6CTOYkar8Ftt6lm0HazFhMGf2Jzdag+
-	lVhgsJvelZSAmyLyYuikcUbbl8pROjW4hmH5sQHz30mF+WyxRJQ7Enbe3cl9Imh/rsZ7BKQYY0T
-	NR9PJQeFDJJ8NAdNomjYgbphjduZmZ3PeWIfPUdOOVShqgxf5jp1txoBKmgv6h7v8sIgJ4D4Q1G
-	/l41gTtL3kfLjVFRn72h4yx/+IEK0uS21ZHaEr8+X03KrSJY2kBlCMY7y2uEIXg0CgV7Tywru1t
-	KcpS20HNdCOyAn4VMTVM/JGl/CaX3XGaMdmRx9Jv3q5pe2mKOJHD1/E80UeODh1Ha8GdNZaHj/2
-	QWo0aVszrZ7arFX7ZCv/Mtp5/dBsPldvLdIe13EYYojCEe1IJEFW0DBbd7NYeg3mrChiUR1XGjk
-	YRPHXXHfPViJPbmmaE+fs5nup+oVV3FcVH4BWoYcwvpFfHmUBFK+JCO1lVS4wf+XU4IgF9UuHNF
-	K1JOmAUKaYRoM4bxTv2tQH5VpLnY8Zo1DdEpagvn2tWEY4Qf8lkn5DfkbAEZiJe7tOXXdnQIH5f
-	eqHwgJRt/3Ve3hqIdZvWcdC/dfth+Yg9F
-X-Received: by 2002:a17:902:d4ce:b0:2e6:5ef:abe9 with SMTP id d9443c01a7336-2f5046b4e40mr2906725ad.37.1797289984408;
-        Mon, 14 Dec 2026 15:13:04 -0800 (PST)
-Received: from archlinux.taildb3d7b.ts.net ([188.75.207.222])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f508588829sm886685ad.59.2026.12.14.15.13.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 15:13:04 -0800 (PST)
-From: Matvey Poloskov <matvey.poloskov.dev@gmail.com>
-To: Sudip Mukherjee <sudipm.mukherjee@gmail.com>,
-	Teddy Wang <teddy.wang@siliconmotion.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Matvey Poloskov <matvey.poloskov.dev@gmail.com>,
-	linux-fbdev@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: [PATCH] staging: sm750fb: replace busy-wait loop with udelay() in sw_i2c_wait()
-Date: Tue, 15 Dec 2026 08:12:53 +0900
-Message-ID: <20261214231256.58043-1-matvey.poloskov.dev@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id C492A1F0156A;
+	Mon, 14 Dec 2026 23:35:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797291331;
+	bh=Jz8kFnKwatGdeBQPqLkiiJtDrlKnQOMa8NWLxEVJJiQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=An9PxxokXEMsQx1cbyUdprFlyuCoFhUmEGrA1YMl9KASjiwhqgDxQyC8RhvLaOLzt
+	 dMDmTrbeAGh/eQO4aKU7o1CZM6/Y57MFeahchjYPWr7WHsIzirySqEjFI7kDV24tsN
+	 xSYBfd9Vf5pQf2nsziGlCDTPYnm/egQq2/b1C3PQPMvj/ey0q8G7z/QOwgpJnpTl9v
+	 D6TVZF/m8GG2D54Kxw77z8h2GqRM10Y8gNaZa54sXDuwvT8L6UvCWgIXlPRHxGpMHw
+	 jGoTAiJWTFNdW6Ax+YqDDLcvMkntUThYWV0+clrd3L5Dzil3nrRarbmeoZTJMXTee9
+	 14eLEqYtD56tA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5626953DB7;
+	Mon, 14 Dec 2026 23:35:30 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Mon, 14 Dec 2026 17:35:31 -0600
+Subject: [PATCH] fbdev: xen-fbfront: Fix off-by-one in xenfb_setcolreg()
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -98,61 +82,73 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-kbug-l2905-v1-1-5166383f0037@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAEJ9IGsC/yXMQQ5AMBBA0avIrDXRiUq4ilhoDQZBWhVJ4+6K5
+ Vv8H8CRZXJQJQEsnex4WyNkmoAZ23UgwV00YIaFRJmLWftBLFhmSpRGS42qQJO3EIPdUs/XN6u
+ b387riczxHuC+H7606wBuAAAA
+X-Change-ID: 20261214-kbug-l2905-9cb1b2562c4a
+To: Helge Deller <deller@gmx.de>
+Cc: Markus Armbruster <armbru@redhat.com>, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797291330; l=1545;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=SdLUTAOyNaqmMTn1TzAuP41yPn/kUvItI/0vg6LJKgE=;
+ b=YRlNGTefDrxXOaueg9s981SedoUqTVm0p72v2DiGyfiT79AN3WYFWzQzBrfxtwjhDSGJHl7tW
+ V5zYHlJ1ooVCePKh4AIdYkSh/K2i5oiQq9hpUPDvNEfugkHNJ6dkhcR
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-sw_i2c_wait() currently implements a delay using a loop with dummy
-arithmetic on an unused variable 'tmp', which triggers a
--Wunused-but-set-variable warning and can be optimized away by the
-compiler.
+From: Weidong Wang <weidongw@illinois.edu>
 
-Replace the loop and obsolete comments with udelay(5) to ensure a
-reliable delay for bit-banged I2C operations and fix the compiler
-warning.
+xenfb_setcolreg() rejects regno only when it is greater than
+info->cmap.len (256), so regno 256 is accepted and written to
+pseudo_palette[256], one entry past the 256-entry array at the end of
+the fb_info allocation. FBIOPUTCMAP with start 256 reaches this
+out-of-bounds write. Reject regno >= info->cmap.len.
 
-Signed-off-by: Matvey Poloskov <matvey.poloskov.dev@gmail.com>
+Found by a static analysis tool.
+
+Fixes: 4ee36dc08e5c ("xen pvfb: Para-virtual framebuffer, keyboard and pointer driver")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
- drivers/staging/sm750fb/ddk750_swi2c.c | 21 +++------------------
- 1 file changed, 3 insertions(+), 18 deletions(-)
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-diff --git a/drivers/staging/sm750fb/ddk750_swi2c.c b/drivers/staging/sm750fb/ddk750_swi2c.c
-index e63f3b00ec4c..6de475304803 100644
---- a/drivers/staging/sm750fb/ddk750_swi2c.c
-+++ b/drivers/staging/sm750fb/ddk750_swi2c.c
-@@ -7,6 +7,8 @@
-  *  implementation.
-  */
- 
-+#include <linux/delay.h>
-+
- #include "ddk750_chip.h"
- #include "ddk750_reg.h"
- #include "ddk750_swi2c.h"
-@@ -80,24 +82,7 @@ static unsigned long sw_i2c_data_gpio_data_dir_reg = GPIO_DATA_DIRECTION;
-  */
- static void sw_i2c_wait(void)
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/video/fbdev/xen-fbfront.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/video/fbdev/xen-fbfront.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/video/fbdev/xen-fbfront.c b/drivers/video/fbdev/xen-fbfront.c
+index 7ef909d4242d..c6160f80e0b1 100644
+--- a/drivers/video/fbdev/xen-fbfront.c
++++ b/drivers/video/fbdev/xen-fbfront.c
+@@ -216,7 +216,7 @@ static int xenfb_setcolreg(unsigned regno, unsigned red, unsigned green,
  {
--	/* find a bug:
--	 * peekIO method works well before suspend/resume
--	 * but after suspend, peekIO(0x3ce,0x61) & 0x10
--	 * always be non-zero,which makes the while loop
--	 * never finish.
--	 * use non-ultimate for loop below is safe
--	 */
--
--    /* Change wait algorithm to use PCI bus clock,
--     * it's more reliable than counter loop ..
--     * write 0x61 to 0x3ce and read from 0x3cf
--     */
--	int i, tmp;
--
--	for (i = 0; i < 600; i++) {
--		tmp = i;
--		tmp += i;
--	}
-+	udelay(5);
- }
+ 	u32 v;
  
- /*
--- 
-2.56.1
+-	if (regno > info->cmap.len)
++	if (regno >= info->cmap.len)
+ 		return 1;
+ 
+ #define CNVT_TOHW(val, width) ((((val)<<(width))+0x7FFF-(val))>>16)
+
+---
+base-commit: 058c75486a8d17fb17ab6a6cdd99189690adddd6
+change-id: 20261214-kbug-l2905-9cb1b2562c4a
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 

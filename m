@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239277;
-	b=Pet2Qx1BL9oeeKhlLe9JwtLiF0jNY3LKpiuK+HxWv6/3VuhTOicbh5ffUEF+FJi/pFHb
-	 tckEEwae2BmVxFH2gqa/hU0pR9XX7cCZgsvcRptVaJVhIheGWv3IYIrx2DFoqwE6fI6sk
-	 +8u2mbueUf1NZuZAE1eGS94gSz0IUr0eC1XDmF3B8mi0bmAAgW8rxw6rPFVJ4jtMIcGbK
-	 nfB6SSRbeM0IYJnlpePeTZr8sOUZUybJhhqF4s2pGnJaI5gPjKCVdoMR04nYqszcdVPUo
-	 vo5N+vuV/p9zfnjT3BoVibObLTwzuF4rKqARB2bAQf3jYc6xX4QvtX8/Zeumnwl6fQQ==
+	t=1797239285;
+	b=ORV34XYL0wppsnnAHyTzGXueMIMEgChxfIHHUAG3St8YodjL+xfOihW15wDK4S+S0VSB
+	 lricGA1aU6cNpGWSEVvzMOIZCn0xjsen+gTJucnR7n3pp9eluKGVgLFhVkyLVURLlSeKQ
+	 fNDeDgNzmd/oEnmF7azaFfacNBkr/wMRYg8Ls92jyqkwc9fuLqSrDzVfR1n3MGcZGmgz/
+	 l8yTq0JZ/FXPf2BgVCh/q/iFVmngPJMv7ef5kJqN2grUOcTtCKZMgdCw8jR37L1fSXhoB
+	 KgEU4UUZpv2uLU/QnG4bYo8hz2j+dYL0CAKR42WCQ1bV7c4K+v6N0F8m9q3Tu0I7j3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=K3Bjd20+M8ErvdxHbiR4iTxNN+tP0/r9x6XthyJo9bs=;
-	b=0h0BeUTSexfNbB9m4eILdp4W3rsM20ESWQt7k35DQfYlJoL4CyC/X4QKKwQPKodyNc6Q
-	 2tkhPzqebMBdqfBu5jvMoMt1Eo1OJYlf8QN3BrwaeU6Mls7M7DG6Y/G+r5Z5bV454b4fG
-	 ZjAMvqMNEtd9KZ5PZozFBFv+/Qwd34LyVb7YJSDQ5PYlMoEPN5yOdTGPsXYLjUy40MvdU
-	 hXj1oZTBESHUoSC6fVJCr9GgPWt3YRLYhUVwryV2UWaSoPfA2qhjibW6b5oSZqyBb5KAI
-	 pPpOr8q1/ERaS1SAy/q1H1pDnaZIPWT2f3J2hhZlMTFk86U8Y853/KLAW/ytdqYU1Ww==
+	bh=zINehFRTrpN9K0tKj+gNcb5LCBWCwUgLo3AhBrRp3z0=;
+	b=IZitg/XkcxsJd+WbV2PKpOWcb96zCj5h6CaLRDmW/MxhH83/XsQFXwcr3tq6C0xznTdz
+	 eFvLUxjxYT69T15bzVDRjeTdQBchJBhoaqXse7hBnUPdURhJn5Q8Tpz3KlDgF9Lfkax2O
+	 KA3x0Ljeqv0GOY0MOjI+G1OCt6dkFoP7snAUhVx7S3uGEaHPjkv2T6wpNeWOWMy8V557z
+	 mPrKLo61D2GLoD0k+lXuwVMDkXP+CdbH7qfqwkxAktUYO8d/D58Mis2Scfwhjnl8LxLjj
+	 ++sB9gnRMLVUI2cNbqYFr+W/i/eO9lQbQJQ70WGjsHfUk+7jgJG1FnVg+spCE3unU3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQrSNFNd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zd7oQLbd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4661A606C812;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD95E607407D;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQrSNFNd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6181F01565;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zd7oQLbd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0D671F02809;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239277;
-	bh=K3Bjd20+M8ErvdxHbiR4iTxNN+tP0/r9x6XthyJo9bs=;
+	s=k20260515; t=1797239285;
+	bh=zINehFRTrpN9K0tKj+gNcb5LCBWCwUgLo3AhBrRp3z0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kQrSNFNdmVPoUp+3EJnwHKXA1fg/35vpjaiPfocXcrwyLYPF5JG00BVClSt1uNZjW
-	 EDULX2Kgd2b0i6/4fkhvRHNFnMW5FPQS5W8PEfH1qw5sIAvmnmkQm8L/pQ2lM8g6fA
-	 La344RbqOqpXG1mjPLRg6foK2UYVn38792HTHGtTyOT5dXlzE5S7bqI80vrW7nTz6G
-	 jBIVIkLxM6plv4fiXqKyRnJFTU/rtCb5RERle7GBXZ+xosRXJgzcpzwCxPPzFM2RFx
-	 t/98u2Xb5giJX8SAlGrouxCwokvg8MLqEg+2+APy74qybmBQo39a+Zml8jfc9ewc3M
-	 Kq7Pa6ZGbXr6A==
-Date: Mon, 14 Dec 2026 10:07:54 +0100
+	b=Zd7oQLbdH55+3cPfLjwDvLoZMsrJeejsDr48yKifyUhpK3pfSevnPpB0ScrSIXytd
+	 HEU55DG+f5SnCumiqeWFebE7eZrVlGQakbeK0GqXapzDcSwaLRYOCoprViWZH4LVg+
+	 XTKrTrkXdkPO5oUA1rzB/j15+wFF0oJgJrYefKT1j6KCQv7dDcCZCh6hVSegECR8+Z
+	 0ivuw7jhpodXggbjb6bF0TiM3x+RAdWTZYjCI+9JeauYYw2Ym1Nqyw2cP/iLkF9bXa
+	 jw9OQc2aTgUwuH6wo03F+tqi/qyjyJkFnsoQZ4q9UNn6vdB1KSdYkihgRZQjKSrwZ3
+	 4Hvc8MMje1+iQ==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: dri-devel@lists.freedesktop.org, stable@vger.kernel.org, 
-	benh@kernel.crashing.org, deller@gmx.de, linux-fbdev@vger.kernel.org
-Subject: Re: [PATCH] fbdev: radeonfb: set pdata->rinfo before registering
- backlight
-Message-ID: <20261214-handsome-bronze-toucanet-efbfc6@quoll>
-References: <20261212041703.2912182-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Helge Deller <deller@gmx.de>, dri-devel@lists.freedesktop.org, 
+	linux-fbdev@vger.kernel.org, Jingoo Han <jingoohan1@gmail.com>, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] fbdev: s3c-fb: initialize the vsync waitqueue before
+ requesting the IRQ
+Message-ID: <20261214-mottled-influential-gorilla-dec4ca@quoll>
+References: <20261211091804.555038-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -59,66 +60,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212041703.2912182-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211091804.555038-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:17:02 +0800, Yuanfu Xie wrote:
-> radeonfb_bl_init() publishes the backlight device with
-> backlight_device_register() before it fills in pdata->rinfo.  The
-> private data is allocated with kmalloc_obj(), which does not zero
-> memory, and the /sys/class/backlight/radeonblN/ node only accepts
-> brightness writes once backlight_device_register() returns (bd->ops
-> is set just before that).  Any write that lands between the
-> registration call returning and pdata->rinfo = rinfo executing runs
-> radeon_bl_update_status(), which dereferences the still-uninitialized
-> pdata->rinfo pointer and reads rinfo->mon1_type.
+On Fri, 11 Dec 2026 17:18:03 +0800, Yuanfu Xie wrote:
+> s3c_fb_probe() requests the frame interrupt and only later, from
+> s3c_fb_probe_win(), initializes sfb->vsync_info.wait.  sfb is
+> kzalloc'ed, so a VSYNC interrupt that arrives between
+> devm_request_irq() and the first s3c_fb_probe_win() reaches
+> s3c_fb_irq() with an all-zero waitqueue and wake_up_interruptible()
+> walks a zeroed list head in __wake_up_common.
 > 
-> On a KASAN kernel this surfaces as a slab-use-after-free read; on a
-> non-KASAN kernel the same read mostly returns silently with garbage
-> (the pointer almost always still points at mapped memory), and faults
-> only if the leftover value is NULL or unmapped.  Observed on 7.3.0
-> (x86_64, RV100 under QEMU, reprobe while a writer was polling the new
-> sysfs node), KASAN build:
+> A display controller left running by the bootloader splash or a warm
+> reboot makes the interrupt pending when the IRQ is enabled.
 > 
->   BUG: KASAN: slab-use-after-free in radeon_bl_update_status+0x45/0x4a0
->   Read of size 4 at addr ffff88800a30b7b0 by task sh/81
->   CPU: 1 UID: 0 PID: 81 Comm: sh
->   Call Trace:
->    <TASK>
->    radeon_bl_update_status+0x45/0x4a0
->    backlight_device_set_brightness+0xf9/0x1b0
->    brightness_store+0xb6/0xd0
->    kernfs_fop_write_iter+0x1d7/0x280
->    vfs_write+0x602/0x7d0
->    ksys_write+0xc9/0x160
->    do_syscall_64+0x116/0x5f0
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->    </TASK>
+> Move init_waitqueue_head() to s3c_fb_probe() before the request and
+> drop the copy in s3c_fb_probe_win(); the waitqueue is per device, not
+> per window.
 > 
-> Move the pdata->rinfo assignment, together with the pdata->negative
-> computation (which depends only on the function argument and fields
-> that probe already initialized), ahead of the registration.  The
-> registration-failure path is unchanged; it only frees pdata.
+> The crash seen when a pending interrupt is delivered during the window:
 > 
-> Fixes: 5474c120aafe78ca54bf272f7a01107c42da2b21 ("[PATCH] Rewritten backlight infrastructure for portable Apple computers")
+>  BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
+>  Read of size 8 at addr 0000000000000000 by task swapper/1/0
+>  Call Trace:
+>   <IRQ>
+>   __wake_up_common+0x62/0x110
+>   __wake_up+0x36/0x60
+>   s3c_fb_irq+0xbe/0xd0 [s3c_fb]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
+>   </IRQ>
+> 
+> Fixes: efdc846d2f71 ("s3c-fb: add wait for VSYNC ioctl")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/video/fbdev/aty/radeon_backlight.c | 22 +++++++++++-----------
->  1 file changed, 11 insertions(+), 11 deletions(-)
+>  drivers/video/fbdev/s3c-fb.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
-> Tested on a 7.3.0 x86_64 QEMU guest with KASAN + LOCKDEP, the driver built
-> from the upstream sources with include paths adjusted (out-of-tree, with
-> the backlight gate compiled on).  The natural window is only a few
-> instructions, so each run widened it by delaying the return of
-> backlight_device_register() with a kretprobe (2000 ms).  Without the
-> patch, writing brightness during the widened window hit the
-> use-after-free read in 3 of 4 runs; with the patch, 3 of 3 runs
-> completed with no report.  The patch applies cleanly to
-> torvalds/master b83b037f934e; on master it was verified with git am
-> and checkpatch --strict (no build).
-> 
-> A reproducer package is available privately on request.
+> Tested on Linux 7.3.0 (x86_64, KASAN + LOCKDEP).  That kernel is
+> built with CONFIG_FB=n, so the run also loads a small module that
+> provides the fbdev core symbols used by the driver; the driver itself
+> is unmodified.  A platform stub with one window and a virtual VSYNC
+> IRQ plus kprobe_widen on devm_request_threaded_irq was used.  Before
+> the patch three runs reported "trying to register non-static key" and
+> then KASAN null-ptr-deref in __wake_up_common (stack s3c_fb_irq);
+> with the patch the same run delivered 143 interrupts in the window and
+> the probe registered window 0 with no splat.  Compile-tested before
+> and after with W=1 and default options, no new warnings; checkpatch
+> --strict clean.
 > 
 
 You sent multiple independent patches, to multiple independent

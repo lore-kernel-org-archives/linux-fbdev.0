@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239272;
-	b=I0+E+yIY+VKkdVRKYiQGkH2kUbnmllXgQyCefUYa9J74pn41+2PfWn8YL0PD74FNAzTM
-	 RLQBqyWBmYcp7sb86the6JqDb5mh9REzdfEgjYUyNgH8Q3302u/SDJwpqQDkr/dLmQmTW
-	 ptZXrbAdL1JAPwEHkq/tkl3wvUx8lGescHKAEXNT8Dr/v4YCGMgb399b4lUu9VspR6K1w
-	 dFkW8EU7r3seAtQgyTfYbVI24b/w1XQAk+39dS2sCIyYhygyfYYUwhZfwwn2w0NI1KG05
-	 QLxXh+hwcPt5QbZ7tFfq9n4JawbZiMF7gIqcRO9mFWvP0ZKVf6b0qZtwfaUN1kZqDgQ==
+	t=1797239277;
+	b=Pet2Qx1BL9oeeKhlLe9JwtLiF0jNY3LKpiuK+HxWv6/3VuhTOicbh5ffUEF+FJi/pFHb
+	 tckEEwae2BmVxFH2gqa/hU0pR9XX7cCZgsvcRptVaJVhIheGWv3IYIrx2DFoqwE6fI6sk
+	 +8u2mbueUf1NZuZAE1eGS94gSz0IUr0eC1XDmF3B8mi0bmAAgW8rxw6rPFVJ4jtMIcGbK
+	 nfB6SSRbeM0IYJnlpePeTZr8sOUZUybJhhqF4s2pGnJaI5gPjKCVdoMR04nYqszcdVPUo
+	 vo5N+vuV/p9zfnjT3BoVibObLTwzuF4rKqARB2bAQf3jYc6xX4QvtX8/Zeumnwl6fQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IjWOPvPGV3GSVw1jN52Y13IFbxPG4YWRcvE22ioUa1Y=;
-	b=DGhD7RbGEi2MrRO1vKQ0QgecrSLkvJLCzHuLjzkXLdSZosZ12Oq3Jw2fVUOKiT8li3+N
-	 BIyGCvq1fd8wP5DgnxVCteaFvSeoM8xpDtOFTVMt5x8jV68xd6stzAZ+LcEfY8hFr8hiX
-	 QEiLYDYD8ruP55/HjLWr2ikwktXDIcLaF7ceqmD5mQ3Uswes+eb2VL5pTmcC2+uDYNshe
-	 2fDkPhGHXwtRTfjYvrZ4nAwAv35Z+TdcHxhn+7D9yAtSNDuXh/l/nyylP2dD3QJP00Z2e
-	 lpEt3WQ/gsmcpwjEa8THq2DJuQcN8LEys8qFEF75TmfAvqfxdlx+T8gfBOK8HhEhkQQ==
+	bh=K3Bjd20+M8ErvdxHbiR4iTxNN+tP0/r9x6XthyJo9bs=;
+	b=0h0BeUTSexfNbB9m4eILdp4W3rsM20ESWQt7k35DQfYlJoL4CyC/X4QKKwQPKodyNc6Q
+	 2tkhPzqebMBdqfBu5jvMoMt1Eo1OJYlf8QN3BrwaeU6Mls7M7DG6Y/G+r5Z5bV454b4fG
+	 ZjAMvqMNEtd9KZ5PZozFBFv+/Qwd34LyVb7YJSDQ5PYlMoEPN5yOdTGPsXYLjUy40MvdU
+	 hXj1oZTBESHUoSC6fVJCr9GgPWt3YRLYhUVwryV2UWaSoPfA2qhjibW6b5oSZqyBb5KAI
+	 pPpOr8q1/ERaS1SAy/q1H1pDnaZIPWT2f3J2hhZlMTFk86U8Y853/KLAW/ytdqYU1Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhHqTZ0G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQrSNFNd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A5160A261C;
-	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4661A606C812;
+	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhHqTZ0G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23B431F01566;
-	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQrSNFNd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6181F01565;
+	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239272;
-	bh=IjWOPvPGV3GSVw1jN52Y13IFbxPG4YWRcvE22ioUa1Y=;
+	s=k20260515; t=1797239277;
+	bh=K3Bjd20+M8ErvdxHbiR4iTxNN+tP0/r9x6XthyJo9bs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dhHqTZ0GXIvpcUJvrhSIQrxr9lsAoZD9IwsA+/9d2d3fNw3CAFsT758Px92Y+hcLL
-	 sEEBO2TKXlAUYDb/vU7Wv6ltRxsPIwrMjwKKlhZ17dsmvK9eig//0lCkjZkd1+sr/Z
-	 73414ON4DexaH9CVhUW0EGe236Xc+h7YEm0TTtMXS95jf24kXftdoZT1ks75BLc8xs
-	 tM1OTkL4qB9kUZMrBNHSjWc75QnBKqFpI03xjGcPSJ0c+wpbm1mOciLTzaDDIOOHfT
-	 fO06rkDZTWFUwxOq396Lre4cGVyD09mwmIkN2Vm9lzO4Uod+gDINeI9kZE6pvHYi93
-	 4moqnqpp6hCpQ==
-Date: Mon, 14 Dec 2026 10:07:50 +0100
+	b=kQrSNFNdmVPoUp+3EJnwHKXA1fg/35vpjaiPfocXcrwyLYPF5JG00BVClSt1uNZjW
+	 EDULX2Kgd2b0i6/4fkhvRHNFnMW5FPQS5W8PEfH1qw5sIAvmnmkQm8L/pQ2lM8g6fA
+	 La344RbqOqpXG1mjPLRg6foK2UYVn38792HTHGtTyOT5dXlzE5S7bqI80vrW7nTz6G
+	 jBIVIkLxM6plv4fiXqKyRnJFTU/rtCb5RERle7GBXZ+xosRXJgzcpzwCxPPzFM2RFx
+	 t/98u2Xb5giJX8SAlGrouxCwokvg8MLqEg+2+APy74qybmBQo39a+Zml8jfc9ewc3M
+	 Kq7Pa6ZGbXr6A==
+Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Alexey Charkov <alchark@gmail.com>, Thomas Fourier <fourier.thomas@gmail.com>, 
-	stable@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
-	Helge Deller <deller@gmx.de>
-Subject: Re: [PATCH] fbdev: vt8500lcdfb: init waitqueue before requesting the
- IRQ
-Message-ID: <20261214-bold-flawless-ibis-29dbcb@quoll>
-References: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
+Cc: dri-devel@lists.freedesktop.org, stable@vger.kernel.org, 
+	benh@kernel.crashing.org, deller@gmx.de, linux-fbdev@vger.kernel.org
+Subject: Re: [PATCH] fbdev: radeonfb: set pdata->rinfo before registering
+ backlight
+Message-ID: <20261214-handsome-bronze-toucanet-efbfc6@quoll>
+References: <20261212041703.2912182-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -61,34 +59,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212041703.2912182-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Mon, 14 Dec 2026 16:28:56 +0800, Yuanfu Xie wrote:
-> vt8500lcd_probe() requests the LCD interrupt with request_irq() before
-> init_waitqueue_head() initializes fbi->wait, and probe never masks or
-> clears the LCDC interrupt status, so an interrupt left pending by the
-> bootloader reaches vt8500lcd_handle_irq() while the wait queue is
-> still zeroed.  wake_up_interruptible() then treats head.next == NULL
-> as a list entry and crashes in hard IRQ context even when no task is
-> waiting.
+On Sat, 12 Dec 2026 12:17:02 +0800, Yuanfu Xie wrote:
+> radeonfb_bl_init() publishes the backlight device with
+> backlight_device_register() before it fills in pdata->rinfo.  The
+> private data is allocated with kmalloc_obj(), which does not zero
+> memory, and the /sys/class/backlight/radeonblN/ node only accepts
+> brightness writes once backlight_device_register() returns (bd->ops
+> is set just before that).  Any write that lands between the
+> registration call returning and pdata->rinfo = rinfo executing runs
+> radeon_bl_update_status(), which dereferences the still-uninitialized
+> pdata->rinfo pointer and reads rinfo->mon1_type.
 > 
-> Initialize the wait queue before the IRQ is requested; it is embedded
-> and has nothing to release, so the later error paths need no changes.
+> On a KASAN kernel this surfaces as a slab-use-after-free read; on a
+> non-KASAN kernel the same read mostly returns silently with garbage
+> (the pointer almost always still points at mapped memory), and faults
+> only if the leftover value is NULL or unmapped.  Observed on 7.3.0
+> (x86_64, RV100 under QEMU, reprobe while a writer was polling the new
+> sysfs node), KASAN build:
 > 
-> Fixes: d6ff7d0fe22c ("ARM: Add support for the display controllers in VT8500 and WM8505")
+>   BUG: KASAN: slab-use-after-free in radeon_bl_update_status+0x45/0x4a0
+>   Read of size 4 at addr ffff88800a30b7b0 by task sh/81
+>   CPU: 1 UID: 0 PID: 81 Comm: sh
+>   Call Trace:
+>    <TASK>
+>    radeon_bl_update_status+0x45/0x4a0
+>    backlight_device_set_brightness+0xf9/0x1b0
+>    brightness_store+0xb6/0xd0
+>    kernfs_fop_write_iter+0x1d7/0x280
+>    vfs_write+0x602/0x7d0
+>    ksys_write+0xc9/0x160
+>    do_syscall_64+0x116/0x5f0
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>    </TASK>
+> 
+> Move the pdata->rinfo assignment, together with the pdata->negative
+> computation (which depends only on the function argument and fields
+> that probe already initialized), ahead of the registration.  The
+> registration-failure path is unchanged; it only frees pdata.
+> 
+> Fixes: 5474c120aafe78ca54bf272f7a01107c42da2b21 ("[PATCH] Rewritten backlight infrastructure for portable Apple computers")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+>  drivers/video/fbdev/aty/radeon_backlight.c | 22 +++++++++++-----------
+>  1 file changed, 11 insertions(+), 11 deletions(-)
 > 
-> Compile-tested with the ARM cross toolchain (gcc 13,
-> vt8500_v6_v7_defconfig with fbdev enabled) in default and W=1
-> configurations; the patched object builds without warnings, and the
-> patch applies cleanly to v7.4-rc6 (292ac9b693fa).  Runtime testing on
-> VT8500 hardware was not possible.  checkpatch --strict is clean.
+> Tested on a 7.3.0 x86_64 QEMU guest with KASAN + LOCKDEP, the driver built
+> from the upstream sources with include paths adjusted (out-of-tree, with
+> the backlight gate compiled on).  The natural window is only a few
+> instructions, so each run widened it by delaying the return of
+> backlight_device_register() with a kretprobe (2000 ms).  Without the
+> patch, writing brightness during the widened window hit the
+> use-after-free read in 3 of 4 runs; with the patch, 3 of 3 runs
+> completed with no report.  The patch applies cleanly to
+> torvalds/master b83b037f934e; on master it was verified with git am
+> and checkpatch --strict (no build).
 > 
->  drivers/video/fbdev/vt8500lcdfb.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+> A reproducer package is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent

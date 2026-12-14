@@ -1,93 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797202780;
-	b=0/tVA1pZ3pZWSfpI4B1T/TZ4bNA9ycMAQjH6qwsVvghWdHuPU28Zg3sO1fCsJ0pRVTI6
-	 eu0VOEryRTgxM/LKfxJypzh6C0w84XijQBV2TrC1o8JmlsA20ZrKztp+aF4N9+iFeBu+i
-	 SD7O8NJ/m5v2UMTvbhj8bgE3+/hnvYEGG2lh+CSK9UoAfSwtghXTYu1dzYPua+IaHAoRE
-	 UxZg9uZhXQcQomWTtw2TENPPRpyy2lJt7ACYT7BuF1mgrbX9JuhF9Lgap1y4jUCZi02gQ
-	 s6ew/fhKptN31iKZP0lKSNrHoVlfq8EdlpicWWlhkV47sHpMM1XcR/HhO4lY4/03kaQ==
+	t=1797216178;
+	b=woaf7lPE+/uSezxDaWHf0I/674LmzmOtIkBIGfr4M3kZu6ZRJDTMvtrD79RAdRZAkx9L
+	 DnU6So/DGgy6h0Wor40pvO6Pb4GrtFYyytloiH+pXolPKNJCa64Y8MiQLNE7Rbuzs+lxD
+	 Oq3ZB6RR3t8Cy8F7ZtFin8103PJNHBHLQF6hhis1MvWa122eGsvNrBxGCZ1KEWcXyiKHn
+	 F12zHCXPBsfJJLGY7zv9ZfffLZiPrAlxz74EdE1GBCjpxKT5Qm3lqu8bTljRMEb4QElzW
+	 MQzm86RSe12Unqkf5X5GxSoqKuoHGs6c4DGC+dl1yhFL6QaOFKTtRfezjxQs9G5vjew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797202780;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216178;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=w/ndok+YYuSR/tTsWGVCqpodKo6530qBG09XH+KfFdc=;
-	b=xLlvnlcskaaDV6//+1HUtknbQtnmjpf8+NK3Wwgc+hpULfiUdASvXwmT+xxjPeFd5I7P
-	 AN61Ni2CtKT8vX+xzbFJW6LS3BazeTSa9ZinX62z9mkMKlqtp/j1e2kpjOrMC5NHydVxb
-	 v7+RDxNGI5zllFrc1X8WiLACN/qTwl2euR6P1g1vXAh5QRBlVi01oVorvc0cT6nqvmcpF
-	 GjfxKSTVO4wSqgejMRSR3DSBRMhehzab9uH31I0mAyclEb37OvC2YiL+EysfkhseWtjJ2
-	 igLYBMc7S/1j47S5IJJz8lorV/5/XGYOpspNp2IGDAfO+UkggpE6nNuvrEnRWi/XavQ==
+	bh=nE/LWzI3wwsLR15xxH3cebuYsD3P6CZWUzrGVHDIqnU=;
+	b=JW9eh/0P64z7ieK+OL/v6/wMlagZz3L0jSXztwVu5P1vT7sd8H26Fifx6NULKiEBR5DC
+	 2373jY4xjFoBXf7KNPgn/fTMW95xk1y4r2Da7XdjwOdm8tj9NNyPs76SgxweFqo0ssN4T
+	 kCR2qu83I0SztMAMrjbcpVuyRjDa6WkCOtHIJz8cVo1kPOVMRPzMJrPFeuHa7GtEQSoCQ
+	 AJqlprUysVQbfevrX8rJLOQSkNw5fxUOESDwXt/8B3JKpbuSXjuq1X+RxJYID500QnZ5I
+	 teePgSvOHvdBpWpRcubAyge9iHa5XMWD27xv6Rf7ae/QNUbWkvb/dRK91sbT3mvI3QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zm4qAzZj;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3824660A2600
-	for <linux-fbdev@vger.kernel.org>; Sun, 13 Dec 2026 22:59:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3824660A2600
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zm4qAzZj
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0621eec70so25644295ad.2
-        for <linux-fbdev@vger.kernel.org>; Sun, 13 Dec 2026 14:59:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797202779; x=1797807579; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w/ndok+YYuSR/tTsWGVCqpodKo6530qBG09XH+KfFdc=;
-        b=Zm4qAzZjHv/sJoJ+fGH0LEE0J4WRjHR64dsLMOUjoyq2y50I1jr3J3IjUwnPw9NNKo
-         X7+Ltg7Y9hCRRAgdHtBufJ11UZ/6XqaQeZt98Px88uX2Eomw5TaQJxNTaa7qIyerwq1G
-         dyWb3kdOK/8D4ozKgJbXLI4OgQ4S+jgG8m3N3XFywV7vvVXwzGrEiGDzNptx+btSMrL+
-         RCC8FROpfsakzSn+7D/A/XophDkJjEbyVB/yjm3qRXIxt445rfzS87iuQTN3BaH2C31B
-         hM3uNbdZ4c79AgNHBJ5fgFoNTp7KarKvZ9B0BHV2LQf2HTLz6XZZgPsLup0YB7OdJcD9
-         0wJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797202779; x=1797807579;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w/ndok+YYuSR/tTsWGVCqpodKo6530qBG09XH+KfFdc=;
-        b=OUTTwL9XQqkF0cGYNTp/sCSqVGOAyag8KgAeNh3FzuZjCxdpbWrWLr1Ej7TFLmRCmb
-         wj6zmOwN2jQaIDEklfAEUu+GIMINUCIGkwNioGPrKaGlG9JG6wGflsfVrS77U0JeXgHP
-         7CL7rTSUIHYpbfuEdHebO19nSMaBKbtvgXvVvkFd2H9UjXBbli91uU4h7agzX/JQskoW
-         DCipn2B6Wer4d+JhqhDvWVI/8wmn9b8/QzXwQVktxba2Y42NgAzrasf1CRZe6fYtZUYW
-         lqyXIkhX38oNMTWVZPHyAIXzQt4EBQYRJXnPwFzWL3zQqBysSpjpIKoaubEZIob1hgbq
-         Lmig==
-X-Forwarded-Encrypted: i=1; AL+hErG92hlckeIcXNmxfpm0oV18Rao3fo7tRJxT6GyeTGQfQ8c1HnsTL4ds8pGVXagx0dd4kNwcbySXvecgjA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOalG8/ngp5fH14Ekn4yHK0z15nDZjDqDoov3rhGxEN9uMN1cS
-	EJgu+nsMyD/m9xzXC2nuo86Z23IiAqVlC+OHqJ4tPyDXNxi85tsHNgUc
-X-Gm-Gg: AZFdTZcYNSjuFJK0oor2uBOttlL1Y1v9z7qJFSNt52GkeGyFyNa4TpgEDxtoLWyMizm
-	Mk7ys4+/jo88bPgLuDroGcO71FNCSwVqF9SecsZh2aaJTH+b5Ou67P31VcC+LnTX+/QIUGhzbiM
-	Zp+eQK3ukqUr2nf+0AndMwwRD+g4q3wxIbrluALDcE1v/V1RUxW6DvHNyVtomDz2ttQmftAWHj0
-	WcDO+3R+nQ/j/61HR3wNWD5AP5bQZe4PzCeIfT5bGLloNMOFh9vsQIyCw7odKsAffjW4XG9QngZ
-	DH4It5d3CVySIkicsTkRvOPIAfB7j02XtXG96mG2b2REIUSnEBRMVWWhexWR5eK4w2dWGtw38UY
-	PS6Fo/miRFiDzFUUMFTEpW5QA/dczm+x51K6MfHc/AlcWGrDQss67wfC5BAfw6fCWiq955YXjbQ
-	v9CfHKFeQpeGbQA1bBSbeR5NN+6J1+bzsdKVlldYUl0fbKjji6UQUiIbpy9VFhzoyDAtYuaQr4L
-	R23Z+PDwIjGaVq6c3Y/5O7uDx7KKLt5oKC8ZhbIb20Hk7pDlGdP5FMqc5lkhiyE8/uyIERR0RQG
-	pB5SzkmAdpU356IGQa/wqbBZQbFrmARXXkpHylSe/XqqMFmEDqiI5LYr1Oxsl4eZpwFIZgYw
-X-Received: by 2002:a17:902:e552:b0:2e9:8ef0:cf6c with SMTP id d9443c01a7336-2f49f544ca4mr44152765ad.26.1797202779478;
-        Sun, 13 Dec 2026 14:59:39 -0800 (PST)
-Received: from LAPTOP-D7M84332.localdomain ([104.28.223.142])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b2d6137esm24506875ad.1.2026.12.13.14.59.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 14:59:38 -0800 (PST)
-From: Prapti Patra <prpatra1782@gmail.com>
-To: gregkh@linuxfoundation.org,
-	sudipm.mukherjee@gmail.com,
-	teddy.wang@siliconmotion.com
-Cc: linux-staging@lists.linux.dev,
-	linux-fbdev@vger.kernel.org,
-	Prapti Patra <prpatra1782@gmail.com>
-Subject: [PATCH] staging: sm750fb: remove unused info field from struct lynxfb_par
-Date: Sun, 13 Dec 2026 22:59:17 +0000
-Message-ID: <20261213225918.14744-1-prpatra1782@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD89606A31D;
+	Mon, 14 Dec 2026 02:42:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBD89606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 0ba985f4f76811f19a56ed5b684f684d-20261214
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:774537e8-97a1-4dfe-bfde-47a996d7388e,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:03e97f02221c80286d823ed2add85de0,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:5,IP
+	:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,
+	LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 0ba985f4f76811f19a56ed5b684f684d-20261214
+X-User: yanglinlin@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <yanglinlin@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 129453724; Mon, 14 Dec 2026 10:42:46 +0800
+From: Linlin Yang <yanglinlin@kylinos.cn>
+To: Helge Deller <deller@gmx.de>
+Cc: linux-fbdev@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Linlin Yang <yanglinlin@kylinos.cn>
+Subject: [PATCH] fbdev: fbmon: prevent division by zero in EDID parsing
+Date: Mon, 14 Dec 2026 10:42:40 +0800
+Message-Id: <20261214024240.172973-1-yanglinlin@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -99,46 +71,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The info member of struct lynxfb_par is assigned once in
-lynxfb_set_fbinfo() but never read anywhere in the driver. The
-fb_info is always reached through the function arguments instead.
+get_detailed_timing() divides the pixel clock from a detailed timing
+descriptor by the product of the horizontal and vertical totals.
+fb_get_monitor_limits() divides by htotal and vtotal computed from
+the same EDID fields, halved for interlaced modes. A malformed EDID
+can have all-zero horizontal or vertical fields (H_ACTIVE and
+H_BLANKING, or V_ACTIVE and V_BLANKING), so the totals can be zero
+and the kernel oopses while parsing the EDID data.
 
-Remove the field and its only assignment.
+Guard both divisions like fb_videomode_from_videomode() already does.
+A degenerate mode gets a refresh rate of zero instead.
 
-No functional change.
-
-Signed-off-by: Prapti Patra <prpatra1782@gmail.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 3007683144b2 ("[PATCH] fbdev: More accurate sync range extrapolation")
+Signed-off-by: Linlin Yang <yanglinlin@kylinos.cn>
 ---
- drivers/staging/sm750fb/sm750.c | 3 ---
- drivers/staging/sm750fb/sm750.h | 1 -
- 2 files changed, 4 deletions(-)
+ drivers/video/fbdev/core/fbmon.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/staging/sm750fb/sm750.c b/drivers/staging/sm750fb/sm750.c
-index 8a00804b3d13..5fee8e3ada9f 100644
---- a/drivers/staging/sm750fb/sm750.c
-+++ b/drivers/staging/sm750fb/sm750.c
-@@ -770,9 +770,6 @@ static int lynxfb_set_fbinfo(struct fb_info *info, int index)
- 			break;
- 	}
+diff --git a/drivers/video/fbdev/core/fbmon.c b/drivers/video/fbdev/core/fbmon.c
+index f96b4e7b7f21..7f163c990d4a 100644
+--- a/drivers/video/fbdev/core/fbmon.c
++++ b/drivers/video/fbdev/core/fbmon.c
+@@ -569,6 +569,8 @@ static int get_dst_timing(unsigned char *block, struct fb_videomode *mode,
+ static void get_detailed_timing(unsigned char *block,
+ 				struct fb_videomode *mode)
+ {
++	int htotal, vtotal;
++
+ 	mode->xres = H_ACTIVE;
+ 	mode->yres = V_ACTIVE;
+ 	mode->pixclock = PIXEL_CLOCK;
+@@ -586,8 +588,13 @@ static void get_detailed_timing(unsigned char *block,
+ 		mode->sync |= FB_SYNC_HOR_HIGH_ACT;
+ 	if (VSYNC_POSITIVE)
+ 		mode->sync |= FB_SYNC_VERT_HIGH_ACT;
+-	mode->refresh = PIXEL_CLOCK/((H_ACTIVE + H_BLANKING) *
+-				     (V_ACTIVE + V_BLANKING));
++	htotal = H_ACTIVE + H_BLANKING;
++	vtotal = V_ACTIVE + V_BLANKING;
++	/* a mode must have htotal and vtotal != 0 or it is invalid */
++	if (htotal && vtotal)
++		mode->refresh = PIXEL_CLOCK / (htotal * vtotal);
++	else
++		mode->refresh = 0;
+ 	if (INTERLACED) {
+ 		mode->yres *= 2;
+ 		mode->upper_margin *= 2;
+@@ -747,6 +754,10 @@ static int fb_get_monitor_limits(unsigned char *edid, struct fb_monspecs *specs)
+ 			if (mode->vmode & FB_VMODE_DOUBLE)
+ 				vtotal *= 2;
  
--	/* set par */
--	par->info = info;
--
- 	/* set info */
- 	line_length = ALIGN((var->xres_virtual * var->bits_per_pixel / 8),
- 			    crtc->line_pad);
-diff --git a/drivers/staging/sm750fb/sm750.h b/drivers/staging/sm750fb/sm750.h
-index 32f58bd7b547..05aca64534f0 100644
---- a/drivers/staging/sm750fb/sm750.h
-+++ b/drivers/staging/sm750fb/sm750.h
-@@ -150,7 +150,6 @@ struct lynxfb_par {
- 	unsigned int pseudo_palette[256];
- 	struct lynxfb_crtc crtc;
- 	struct lynxfb_output output;
--	struct fb_info *info;
- 	struct sm750_dev *dev;
- };
- 
++			/* a mode with a zero total is invalid */
++			if (!htotal || !vtotal)
++				continue;
++
+ 			hscan = (pixclock + htotal / 2) / htotal;
+ 			hscan = (hscan + 500) / 1000 * 1000;
+ 			hz = (hscan + vtotal / 2) / vtotal;
 -- 
-2.43.0
+2.25.1
 

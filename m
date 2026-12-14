@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236941;
-	b=whBA7KjpB5Ye71R7QzRgvQxvjcEjXN1ZY7zRA71qa2RARIn0VBA17Tyk65uUvOGAFa2c
-	 KR1X9VXDTFs6z4yekIqfv9IErug5/pqQZHQWKXRgsT4T/dRNM2O74J+gzD0kEcuaNIgZu
-	 gtk0Jh1JnlN/27uNgHNnPMBXkUFAkRG9K0znvT2yt5R7N2e2AF9Kfe330KK7rqP3ruPO4
-	 cieyCHqWOawOT85K0U6433i+Yo0iDT93yY/QT3OGFoGzj2x3g68gZianQPz4ZeAB+Px9H
-	 J6ZO+sxQiaATZM2yOPn85ObhjpASQZkPrzJ49YI+fncOVh7+urdkq3X9e7VTwnG5vQg==
+	t=1797239272;
+	b=I0+E+yIY+VKkdVRKYiQGkH2kUbnmllXgQyCefUYa9J74pn41+2PfWn8YL0PD74FNAzTM
+	 RLQBqyWBmYcp7sb86the6JqDb5mh9REzdfEgjYUyNgH8Q3302u/SDJwpqQDkr/dLmQmTW
+	 ptZXrbAdL1JAPwEHkq/tkl3wvUx8lGescHKAEXNT8Dr/v4YCGMgb399b4lUu9VspR6K1w
+	 dFkW8EU7r3seAtQgyTfYbVI24b/w1XQAk+39dS2sCIyYhygyfYYUwhZfwwn2w0NI1KG05
+	 QLxXh+hwcPt5QbZ7tFfq9n4JawbZiMF7gIqcRO9mFWvP0ZKVf6b0qZtwfaUN1kZqDgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236941;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=u0dL3RBnxVayc0f5pj7Tvvuvg+4z/FiqMq5RtvaBhkA=;
-	b=bFlFFVTcxetFKBRV/UEoSH44WlpTUHOh41M0rXw3AXW2ydLvCh7f7K/AT8LukaL4OU1E
-	 X7FVB1XI4IlaFTjdsH602os/tMjggD0831RmAJVoE5lE8YFBMT4RjWf+YjaD2rz9xKGxI
-	 pk0pFjXs7kvx96mAD3Z5/gDMAK/xs8snKqzwFS6+HR2wv3kTMJ5oOWTUF2pbgzqjLldea
-	 5Bqpxl73Hu1IC6QgD9nczgoQwpFLiMygl0bo77CTAWR4ZXxvGhVMjwJAwT1vy2yWEgKrU
-	 ++Lxl9aOySQklifNIOvTCroUHKZ8CbJgsr7s4SB04U156Z7pTOFfUrb+9nAb5UrQEKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239272;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=IjWOPvPGV3GSVw1jN52Y13IFbxPG4YWRcvE22ioUa1Y=;
+	b=DGhD7RbGEi2MrRO1vKQ0QgecrSLkvJLCzHuLjzkXLdSZosZ12Oq3Jw2fVUOKiT8li3+N
+	 BIyGCvq1fd8wP5DgnxVCteaFvSeoM8xpDtOFTVMt5x8jV68xd6stzAZ+LcEfY8hFr8hiX
+	 QEiLYDYD8ruP55/HjLWr2ikwktXDIcLaF7ceqmD5mQ3Uswes+eb2VL5pTmcC2+uDYNshe
+	 2fDkPhGHXwtRTfjYvrZ4nAwAv35Z+TdcHxhn+7D9yAtSNDuXh/l/nyylP2dD3QJP00Z2e
+	 lpEt3WQ/gsmcpwjEa8THq2DJuQcN8LEys8qFEF75TmfAvqfxdlx+T8gfBOK8HhEhkQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=VgEBqYWL;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhHqTZ0G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6AA8606A32D;
-	Mon, 14 Dec 2026 08:28:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6AA8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A5160A261C;
+	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=VgEBqYWL
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d3818ba;
-	Mon, 14 Dec 2026 16:28:56 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Alexey Charkov <alchark@gmail.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Helge Deller <deller@gmx.de>,
-	linux-fbdev@vger.kernel.org
-Cc: Thomas Fourier <fourier.thomas@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] fbdev: vt8500lcdfb: init waitqueue before requesting the IRQ
-Date: Mon, 14 Dec 2026 16:28:56 +0800
-Message-ID: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhHqTZ0G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23B431F01566;
+	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239272;
+	bh=IjWOPvPGV3GSVw1jN52Y13IFbxPG4YWRcvE22ioUa1Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dhHqTZ0GXIvpcUJvrhSIQrxr9lsAoZD9IwsA+/9d2d3fNw3CAFsT758Px92Y+hcLL
+	 sEEBO2TKXlAUYDb/vU7Wv6ltRxsPIwrMjwKKlhZ17dsmvK9eig//0lCkjZkd1+sr/Z
+	 73414ON4DexaH9CVhUW0EGe236Xc+h7YEm0TTtMXS95jf24kXftdoZT1ks75BLc8xs
+	 tM1OTkL4qB9kUZMrBNHSjWc75QnBKqFpI03xjGcPSJ0c+wpbm1mOciLTzaDDIOOHfT
+	 fO06rkDZTWFUwxOq396Lre4cGVyD09mwmIkN2Vm9lzO4Uod+gDINeI9kZE6pvHYi93
+	 4moqnqpp6hCpQ==
+Date: Mon, 14 Dec 2026 10:07:50 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Alexey Charkov <alchark@gmail.com>, Thomas Fourier <fourier.thomas@gmail.com>, 
+	stable@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
+	Helge Deller <deller@gmx.de>
+Subject: Re: [PATCH] fbdev: vt8500lcdfb: init waitqueue before requesting the
+ IRQ
+Message-ID: <20261214-bold-flawless-ibis-29dbcb@quoll>
+References: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -59,65 +59,65 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273ab50e303a1kunm8d6f18641901f4
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGBoeVhhOTU5CGB5OQkMdTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=VgEBqYWLpLTulG9jM2X7DaHWUGFHSmBczkvn1dnJIUW3oOjHPIIO5jLAbSPKMSGMONVVKacP6NYqWEa8o3OmyTEb3V+1E4xJMxpWWbN1jO9Hwxxk6rQ+XFxJ9wgnMr9Kp9ZtneowhkE2Lg8rhbcY55GSkAEZ6zEAueX5lUTZ1O0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=u0dL3RBnxVayc0f5pj7Tvvuvg+4z/FiqMq5RtvaBhkA=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
 
-vt8500lcd_probe() requests the LCD interrupt with request_irq() before
-init_waitqueue_head() initializes fbi->wait, and probe never masks or
-clears the LCDC interrupt status, so an interrupt left pending by the
-bootloader reaches vt8500lcd_handle_irq() while the wait queue is
-still zeroed.  wake_up_interruptible() then treats head.next == NULL
-as a list entry and crashes in hard IRQ context even when no task is
-waiting.
 
-Initialize the wait queue before the IRQ is requested; it is embedded
-and has nothing to release, so the later error paths need no changes.
+On Mon, 14 Dec 2026 16:28:56 +0800, Yuanfu Xie wrote:
+> vt8500lcd_probe() requests the LCD interrupt with request_irq() before
+> init_waitqueue_head() initializes fbi->wait, and probe never masks or
+> clears the LCDC interrupt status, so an interrupt left pending by the
+> bootloader reaches vt8500lcd_handle_irq() while the wait queue is
+> still zeroed.  wake_up_interruptible() then treats head.next == NULL
+> as a list entry and crashes in hard IRQ context even when no task is
+> waiting.
+> 
+> Initialize the wait queue before the IRQ is requested; it is embedded
+> and has nothing to release, so the later error paths need no changes.
+> 
+> Fixes: d6ff7d0fe22c ("ARM: Add support for the display controllers in VT8500 and WM8505")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> 
+> Compile-tested with the ARM cross toolchain (gcc 13,
+> vt8500_v6_v7_defconfig with fbdev enabled) in default and W=1
+> configurations; the patched object builds without warnings, and the
+> patch applies cleanly to v7.4-rc6 (292ac9b693fa).  Runtime testing on
+> VT8500 hardware was not possible.  checkpatch --strict is clean.
+> 
+>  drivers/video/fbdev/vt8500lcdfb.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
 
-Fixes: d6ff7d0fe22c ("ARM: Add support for the display controllers in VT8500 and WM8505")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
-Compile-tested with the ARM cross toolchain (gcc 13,
-vt8500_v6_v7_defconfig with fbdev enabled) in default and W=1
-configurations; the patched object builds without warnings, and the
-patch applies cleanly to v7.4-rc6 (292ac9b693fa).  Runtime testing on
-VT8500 hardware was not possible.  checkpatch --strict is clean.
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
 
- drivers/video/fbdev/vt8500lcdfb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
 
-diff --git a/drivers/video/fbdev/vt8500lcdfb.c b/drivers/video/fbdev/vt8500lcdfb.c
-index 85c7a99a7d64..d83f85504ef8 100644
---- a/drivers/video/fbdev/vt8500lcdfb.c
-+++ b/drivers/video/fbdev/vt8500lcdfb.c
-@@ -378,6 +378,8 @@ static int vt8500lcd_probe(struct platform_device *pdev)
- 		goto failed_free_palette;
- 	}
- 
-+	init_waitqueue_head(&fbi->wait);
-+
- 	ret = request_irq(irq, vt8500lcd_handle_irq, 0, "LCD", fbi);
- 	if (ret) {
- 		dev_err(&pdev->dev, "request_irq failed: %d\n", ret);
-@@ -385,8 +387,6 @@ static int vt8500lcd_probe(struct platform_device *pdev)
- 		goto failed_free_palette;
- 	}
- 
--	init_waitqueue_head(&fbi->wait);
--
- 	if (fb_alloc_cmap(&fbi->fb.cmap, 256, 0) < 0) {
- 		dev_err(&pdev->dev, "Failed to allocate color map\n");
- 		ret = -ENOMEM;
--- 
-2.43.0
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
+
+Best regards,
+Krzysztof
+
+
+
 

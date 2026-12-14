@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797258952;
-	b=AqNt+rQU/2/YMK0rsfyCtY+CRLLLGg1aJV6/5QPJH3wE3n8fE8rYsAU/aM7gAgtl4UnE
-	 a/I121bJnM3en3vGPNboad4B0LyS0bfCyqy4+6NZGDaROYweUZWVTjckbMQUei5Bw7U86
-	 iqNU2TCdgVvkMn09P477u7OgyRxbPHG02uAli3Q/5iFNfH1PwAAP+KJv/RrJToXitYHih
-	 nhAc+Y0XW16vFBlDw3zTR5XKwwR1XyZSXSLerlxH+CwjGKn1ePSDmneEChWCPdd3JgsTl
-	 ZYaSdvzpV3Q81Klukg1r2dWr/cyC8tdWzqwDixPlEJqG2oQBgOk80HMzYMtewDEdTig==
+	b=qvO0rKSZi7fcDOY6melHUk1PeU7LENQkIo+OfjEVhZ3yjEcRCDKCZ5qewx+n0kgHMHeS
+	 pzcjgLF1G2lCkruJvRWpDDqOidjetMqC3ENZ3wdNWYxRT5KIeLTCEe8+hN5JjmkfPCfT7
+	 87KFwnmUGt3C1Q0ZpRsf6Z+4srp0teB3yMkSsjsTCisbfX+swTtPb2lQs/rYKKmrQPRnC
+	 ZKmKvQgznM5JsjnCZ3J9nT5TcQlGh5TMeT1sQs5aGdl+a5VyfTzFY/l3DEnwM4a5HXTPG
+	 fMYwmd+mXyHgr4bmoHRaHq448K6vb+gCNqX1H1fgw0QQ678TviatjzbVWE/qbQDbVQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797258952;
 	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=X9k24CQRvn3BopdZS2o3rNTZqZW02QxJPjC6uxZqHto=;
-	b=XO52+ZS7eLEJyxyzTJaZMxP1Zai5IBpw/yeFfAj2qK0LtE6NxgPoXsamdeRcALhB2GdH
-	 n6uTtMFp9JU2vcxVrrwaaXRwviD7ZlMo520Lwp5RFR0Op4U5vfvA+mOchyl8uLFvxlNXn
-	 HyPLNFh2TkAn6ix1vuuD5mvgoWzQcdZ3Zow97JL8sMb+MDkiuMrl3rHxd4M+KPz7ESXWY
-	 /gIAP8z3NNTUuhEqjeB7BdfFYhtJLkTgwTmf23IfJLKvvl9Ind+TuIX6xuHDaYbuDTFun
-	 YsqSuWRH7wz2M1RRjreDQNbU34U2LmDSb/DeZsLS6DRYn++M85KH8kA/ltFJh/4ElQw==
+	bh=5wE7+BCla0A0dONhiMKQJudKykHrsfF+6n9GMnIOlsU=;
+	b=L8DbhqBVsdCMY7LGG2jgpwApn62ipYTxHLk82rro/v4lmpckvYpT21XFp0nSomV/clkz
+	 4XtK+Ciu8G7nftoVGjVtR2J4VuGRoHfYjDBFFhg89mtW7v44XqjwdRljGSGNQw/Ae9rUJ
+	 cpRRjwjtOskbGYEGAEWiY6HUVhh+dF2sUxPiWPOS9zKay5lRRpHLT1SyVNWqf762IKbZk
+	 feyUO7SG2tDs8HcpitAEbMOYJIxX3c2UIj7EaQNljt1HrKlTTHx6QrJUYwfn2tEoaN1s9
+	 QJ5c8ZY3RHb3gNAwhKAdiSNc9vmugoT9fuhQSW4Vtptr76W/zAkykBXwcsGKLJNlVPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yandex-team.ru;
 	spf=pass smtp.mailfrom=yandex-team.ru;
-	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=Z3Wtehcz;
-	arc=none smtp.remote-ip=178.154.239.200
-Received: from forwardcorp1d.mail.yandex.net (forwardcorp1d.mail.yandex.net [178.154.239.200])
+	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=LO6PRLhZ;
+	arc=none smtp.remote-ip=178.154.239.207
+Received: from forwardcorp2d.mail.yandex.net (forwardcorp2d.mail.yandex.net [178.154.239.207])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842D5606A327;
-	Mon, 14 Dec 2026 14:35:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 842D5606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6428606A32F;
+	Mon, 14 Dec 2026 14:35:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6428606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=Z3Wtehcz
+	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=LO6PRLhZ
 Received: from mail-nwsmtp-smtp-corp-main-68 (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
-	by forwardcorp1d.mail.yandex.net (postfix) with ESMTPS id 23B33805EB;
-	Mon, 14 Dec 2026 17:35:48 +0300 (MSK)
+	by forwardcorp2d.mail.yandex.net (postfix) with ESMTPS id 32D0A80726;
+	Mon, 14 Dec 2026 17:35:50 +0300 (MSK)
 Received: from [127.0.1.1]
-	by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id hZYi4M1aca60-5NkWY6xy;
-	Mon, 14 Dec 2026 17:35:47 +0300
+	by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id hZYi4M1aca60-zfm99UZJ;
+	Mon, 14 Dec 2026 17:35:49 +0300
 X-Yandex-Fwd: 1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
-	s=default; t=1797258947;
-	bh=X9k24CQRvn3BopdZS2o3rNTZqZW02QxJPjC6uxZqHto=;
+	s=default; t=1797258949;
+	bh=5wE7+BCla0A0dONhiMKQJudKykHrsfF+6n9GMnIOlsU=;
 	h=Cc:In-Reply-To:Message-Id:To:Date:References:From:Subject;
-	b=Z3WtehczAMQP/d/qOYkVGy8bWAZgCKQu5DxIUabC6Qk9cXC90qv2jDDdDk+bPUCUL
-	 sk7KTBY/bVUZOx2tlcmfkOZ/O6jen2Q30YRtHCAs34u/jyElJ7e5UxqLoaXtUaUlNf
-	 QJyvtRKCavheGx2q5HqqeccfLS5NyotId3fuug/U=
+	b=LO6PRLhZRo5cc42QpqmBo/yLKXj9KPhfpTOlli4l6O3Y4JkmDM7ehHFFHft/t2oxj
+	 dXFik5//JT1zRhFL39GTSVI0BuIisYo+UMOG0cogOg7VmaHfLOiI04ws/GFEJnzOW9
+	 yyEu/CWKhFz8/56ZoBPxxHfQ/U8vm7y2p/Kj0DK0=
 Authentication-Results: mail-nwsmtp-smtp-corp-main-68; dkim=pass header.i=@yandex-team.ru
 From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Date: Mon, 14 Dec 2026 17:34:12 +0300
-Subject: [PATCH v4 1/4] efi: earlycon: unmap framebuffer when the console
- is unregistered
+Date: Mon, 14 Dec 2026 17:34:14 +0300
+Subject: [PATCH v4 3/4] drm/simpledrm: validate framebuffer size before
+ acquiring aperture
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -63,7 +63,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-efi-earlycon-v4-1-b4b2bb62a6e4@yandex-team.ru>
+Message-Id: <20261214-efi-earlycon-v4-3-b4b2bb62a6e4@yandex-team.ru>
 References: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
 In-Reply-To: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
 To: Ard Biesheuvel <ardb@kernel.org>, 
@@ -81,51 +81,75 @@ Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
 X-Mailer: b4 0.15.2
 
-EFI earlycon currently unmaps its framebuffer at a late initcall only if
-the boot console has already been unregistered. With keep_bootcon, the
-console is still registered at that point, so the mapping is retained.
-
-Move the unmap to the console exit callback. This ties the mapping's
-lifetime to the console's lifetime and releases it after console writers
-have stopped.
+Check the framebuffer size against the memory resource before
+simpledrm acquires the aperture.
 
 Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
 ---
- drivers/firmware/efi/earlycon.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/sysfb/simpledrm.c | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/firmware/efi/earlycon.c b/drivers/firmware/efi/earlycon.c
-index 997f69ce46cbf..4ff21ee4a0526 100644
---- a/drivers/firmware/efi/earlycon.c
-+++ b/drivers/firmware/efi/earlycon.c
-@@ -44,14 +44,14 @@ static int __init efi_earlycon_remap_fb(void)
- }
- early_initcall(efi_earlycon_remap_fb);
+diff --git a/drivers/gpu/drm/sysfb/simpledrm.c b/drivers/gpu/drm/sysfb/simpledrm.c
+index 21ddf4502ecc8..af4ce286fd6c8 100644
+--- a/drivers/gpu/drm/sysfb/simpledrm.c
++++ b/drivers/gpu/drm/sysfb/simpledrm.c
+@@ -747,6 +747,13 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
+ 	if (mem) {
+ 		void *screen_base;
  
--static int __init efi_earlycon_unmap_fb(void)
-+static int efi_earlycon_exit(struct console *con)
- {
--	/* unmap the bootconsole fb unless keep_bootcon left it registered */
--	if (efi_fb && !console_is_registered(earlycon_console))
-+	if (efi_fb) {
- 		memunmap(efi_fb);
-+		efi_fb = NULL;
-+	}
- 	return 0;
- }
--late_initcall(efi_earlycon_unmap_fb);
++		if (size > resource_size(mem)) {
++			drm_err(dev,
++				"framebuffer size of %llu exceeds memory range %pr\n",
++				size, mem);
++			return ERR_PTR(-EINVAL);
++		}
++
+ 		ret = devm_aperture_acquire_for_platform_device(pdev, mem->start,
+ 								resource_size(mem));
+ 		if (ret) {
+@@ -756,13 +763,6 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
  
- static __ref void *efi_earlycon_map(unsigned long start, unsigned long len)
- {
-@@ -259,6 +259,7 @@ static int __init efi_earlycon_setup(struct earlycon_device *device,
- 		efi_earlycon_scroll_up(si);
+ 		drm_dbg(dev, "using system memory framebuffer at %pr\n", mem);
  
- 	device->con->write = efi_earlycon_write;
-+	device->con->exit = efi_earlycon_exit;
- 	earlycon_console = device->con;
- 	return 0;
- }
+-		if (size > resource_size(mem)) {
+-			drm_err(dev,
+-				"framebuffer size of %llu exceeds memory range %pr\n",
+-				size, mem);
+-			return ERR_PTR(-EINVAL);
+-		}
+-
+ 		screen_base = devm_memremap(dev->dev, mem->start, resource_size(mem), MEMREMAP_WC);
+ 		if (IS_ERR(screen_base))
+ 			return screen_base;
+@@ -775,6 +775,13 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
+ 		if (!res)
+ 			return ERR_PTR(-EINVAL);
+ 
++		if (size > resource_size(res)) {
++			drm_err(dev,
++				"framebuffer size of %llu exceeds memory range %pr\n",
++				size, res);
++			return ERR_PTR(-EINVAL);
++		}
++
+ 		ret = devm_aperture_acquire_for_platform_device(pdev, res->start,
+ 								resource_size(res));
+ 		if (ret) {
+@@ -796,13 +803,6 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
+ 			mem = res;
+ 		}
+ 
+-		if (size > resource_size(mem)) {
+-			drm_err(dev,
+-				"framebuffer size of %llu exceeds memory range %pr\n",
+-				size, mem);
+-			return ERR_PTR(-EINVAL);
+-		}
+-
+ 		screen_base = devm_ioremap_wc(&pdev->dev, mem->start, resource_size(mem));
+ 		if (!screen_base)
+ 			return ERR_PTR(-ENOMEM);
 
 -- 
 2.56.1

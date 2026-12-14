@@ -1,77 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263593;
-	b=uW0/rYFZuUJtqA1WgPo+cOTQ6tp81842zU6ajYUbh0onRDiKmBH4g8Ky3uWzWz4FNsSt
-	 383WpAXbSXtGKT/AhOtRawOpA850p9Nu6CoQRTH2B6FCffYTvoC+2t7q/vdtPNBxWYaCI
-	 9ZtCTF1npTEvBRy7VylzDfqHI3FHpPnxz2ZZFOScVWP2t091ZCw/wisAZp8TxGWp8nJhf
-	 dArJ1+XFgLDWBob7HezdLNRiLIkwUa8yMXWvvbFFxD+JXQ0SQ/xSof52MzmsD45Aj5n0i
-	 ANdjEcqJ5n4R1dgj3rVVIKkkYO7hv6r1WiF5gVue5m6q41XYv4+orG+8OB28+XlLF+w==
+	t=1797267159;
+	b=ZJoQzaO1fjCYErY8h0ZsZXOZny+BetY6OugoZBvNc61go5kHq6upCaGj7yUbZM49tOow
+	 71JiByWY4lHlbvfKIs03szXBNWF+uQN6JtUEvcwkV8kNOhCum5Imv+frq6zPKhXffVr2w
+	 c8wDaL8o7KuuwTeRZ25wuXQTZpbXpaGt/QOsfcaQwO9mnEIUgcNnt8FYF4dRsx4avDVQ9
+	 Qqt8LwA/Hik+mq15bFbF3v25hcmEEwZJlFOtuvT8i6E+Tw9o4QbZypPm4gDdfSMNGQB+t
+	 As6Q/wUWJnzEdSBcFgfuR9YDVFKTYLmEtyDKb35hUwUs128GfI0eMi3SR9m6fJ7hLaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263593;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=2z68tP7lnRzO6bEs10N2LPC3ryhW9fEh7tPh7uCSLq0=;
-	b=T0PDmA8cJPJUJcl/YX8VZVKOl4OYb/zII+LOi2YvumUepNdGDlFfOX6cvieAriYJRs+Y
-	 LZKJ5efqo7NSsDYsYEzMc3piaJ/FMKx6Q5VXQ1FcRo06vXxHwbieOvkv0H/GjvB8AX6ZI
-	 NjuGCiL0wGy+tRCmJ6s40XgQz0pvMdCmyWS8yb/Gt3Xe09kDieqUaQtStwjetIEseqLQ0
-	 bvb9YMW4PiK+M1wQ7zrylMdiyg5e4R78HPbXFXeiKL9wI95DvJKxXY9BnGmDvEgDxtz59
-	 Q06WWkxTOfwOeVteEnMI2Rt279J5RSJVoJEEWKeutC//CRifx/TxT7/wIk4z1qRC+EQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267159;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Lx5tKC5RvBZKhySlVqGcadY2AjF/U6AXkFeF+7jsyb0=;
+	b=rOkCo7PG1qgaLZ9FVn8ZnDeU/WpBBo66lWP78VE0d7PsAt6qH+k+Cxppx25NdVOiKz3f
+	 YTDkWCLe97lBaTeyB8nP1rH43H53pHRCqLCakGxlNM5aQRh/HbeMcotKOdnG5bLjPIMuL
+	 EsWvC+ghDP6QC28rrJpkeDshZ/YX8eneMzJaiV1H2i2eMRV7AhhOGG4+TyECs8vtEtTUj
+	 1+DdaALthKB4MvJ065YWTrYBlza8fxtVOyz7a50vDCkmiAjqE+DttaLHXbOgtxSm2kuxa
+	 xMNFAUivHYBbgFM6itfjWObc5mVC4coQsban67mFeGPcpIuKwQPb3pkvQ5Jrdrgig1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=juj12P+I;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUFrzU1Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CFF606A31D
-	for <linux-fbdev@vger.kernel.org>; Mon, 14 Dec 2026 15:53:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61CFF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C79606A32F;
+	Mon, 14 Dec 2026 16:52:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=juj12P+I
-DKIM2-Signature:  i=1; m=1; t=1797263590;
- mf=PGRlbGxlckBnbXguZGU+;
- rt=PGxpbnV4LWZiZGV2QHZnZXIua2VybmVsLm9yZz4=;
- d=gmx.de;
- s=s31663417:rsa-sha256:n4X/ek1ZqWvanUsrzGHniiC/8tNB
-   HsYRTrm7rPxInHgRLt5A/UkF0tCJXBFMyA8p9wlU5GBEJC56Uew+XKp3SAri1DAzobJ9lJpICNj
-   f+9Fx6H61oCQTmsR5L0G4auLTixnw0XoIrXGP8pDSlxLTIv+anw7aEn6DgVDp2aZcBWBVpgIe1t
-   OfuEM1FsbU3+H9WxQDJM2TMq2iLpQ8pYWfaC0Fm1dpk/tlT12+i6NeDFfCgEQmblcP5WKJ/meD/
-   HLCxWDoH3LgMBU0uB85z6SLGYD4PYzvDNe1SEMcDwE9iPnmVeCI5PO45Uuv/vYnYAPkQNd94mfp
-   B+hkWx/yiGm+ZQ==;
-Message-Instance:  m=1;
- h=sha256:
-   V0m7nSnqwFVElB6+dtNvSHHp+ABRmf+0HeNuVFAxgCg=:
-   6JbhAP/5ZIpADsaZ6onz00aaGaiL4kdGiw7Tn+0LBys=,
-  sha512:
-   uKOva23hch++HfqPzlSbKesqhIz6vNMKbHA1mSQLEuZddkLgxkOvkxn3si5FZj+NKtH7A+WFLSjTlHzKMItABw==:
-   2JNgINnHrfAbb8ubgGjlbv1cjLeXkW76r9Dxjobc7WkWbNim2lpU3Rw7DcsLhuf34/wGusX2VPBQveWfbQHP4A==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1797263546; x=1797868346; i=deller@gmx.de;
-	bh=2z68tP7lnRzO6bEs10N2LPC3ryhW9fEh7tPh7uCSLq0=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=juj12P+I6shY72w0bBKHxubJS6D3W2BqfFS4OR4V8N8IRnldrccLJVcO55lnxYba
-	 /CUDJYHcG7HUC0Eh6glosUnE/OG1X0UOk5LrB6TtRVkibVCnB9Mb98+6oxeBByOyo
-	 plw36IutwwwEk4z6rxMQfJ/ybVP+psQB6ohyJzHbZoGDtj42AWpN8Inq6NqYuXhEC
-	 hLdpLi1oEc0YahCG/EIKMGlIrnJeDSpd6HjmzX8vb+rHV8kFLV4Dem0WQWkdMxj1S
-	 MNLYftZ1xrWkz7x+BYpsShG5pZhQ/V2irWkmEKXemCTK45DMuZVg2HDx7ZOrrGmB1
-	 nycHw0xJczAiWfSlfQ==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MoO6M-1yAIID3Mxk-00omq4; Mon, 14
- Dec 2026 16:52:26 +0100
-Message-ID: <9d61060d-6ef9-40de-aa82-28f8a5b9e8fa@gmx.de>
-Date: Mon, 14 Dec 2026 16:52:19 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUFrzU1Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FFCF1F01565;
+	Mon, 14 Dec 2026 16:52:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797267158;
+	bh=Lx5tKC5RvBZKhySlVqGcadY2AjF/U6AXkFeF+7jsyb0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=eUFrzU1ZmKCwPE9k7pr5WRyEgYRObY+zNa+iIrK58BWt9gdWrqAOLCCNRaUdRT/4n
+	 7LyNWEK1hefvWquOe6sa+lwGyYuAtLVsOi40NAbrZjAUoLgLyxTHvNnrFJgxQeWVHB
+	 fG3kvj7JFm5t7P18DqSjO1exPMzyGM2+fuPgxl5Xx47WIpPM6GemZyvCvVN/OeN1R4
+	 tF3bR50WCVXjQSSSSQangm9O28xW2HWdznDM6jSRP9JvdKiAcJUaGWdBEfbkQNpCbl
+	 OgcTqih8RixQUnMaCozWUSGCRQNILSZt4NK+2BhfD+A2cPoIIi+/T+ME15NCvn7SJX
+	 o7JL1TwvXFdQA==
+Date: Mon, 14 Dec 2026 10:52:37 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: deller@gmx.de, javierm@redhat.com, bhelgaas@google.com,
+	gregkh@linuxfoundation.org, linux-fbdev@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org
+Subject: Re: [PATCH v2] vgacon, PCI/VGA: Remove vgacon with dedicated helper
+ function
+Message-ID: <20261214165237.GA2462189@bhelgaas>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -81,202 +57,262 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] fbdev: matrox: Keep mappings alive until deferred removal
- completes
-To: Shuo Qin <23159100078@stu.xidian.edu.cn>
-Cc: Shixiong Ou <oushixiong@kylinos.cn>, linux-fbdev@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>,
- XinCheng Wang <26031212453@stu.xidian.edu.cn>
-References: <20261214070122.51492-5-23159100078@stu.xidian.edu.cn>
-From: Helge Deller <deller@gmx.de>
-Content-Language: en-US
-Autocrypt: addr=deller@gmx.de; keydata=
- xsFNBF3Ia3MBEAD3nmWzMgQByYAWnb9cNqspnkb2GLVKzhoH2QD4eRpyDLA/3smlClbeKkWT
- HLnjgkbPFDmcmCz5V0Wv1mKYRClAHPCIBIJgyICqqUZo2qGmKstUx3pFAiztlXBANpRECgwJ
- r+8w6mkccOM9GhoPU0vMaD/UVJcJQzvrxVHO8EHS36aUkjKd6cOpdVbCt3qx8cEhCmaFEO6u
- CL+k5AZQoABbFQEBocZE1/lSYzaHkcHrjn4cQjc3CffXnUVYwlo8EYOtAHgMDC39s9a7S90L
- 69l6G73lYBD/Br5lnDPlG6dKfGFZZpQ1h8/x+Qz366Ojfq9MuuRJg7ZQpe6foiOtqwKym/zV
- dVvSdOOc5sHSpfwu5+BVAAyBd6hw4NddlAQUjHSRs3zJ9OfrEx2d3mIfXZ7+pMhZ7qX0Axlq
- Lq+B5cfLpzkPAgKn11tfXFxP+hcPHIts0bnDz4EEp+HraW+oRCH2m57Y9zhcJTOJaLw4YpTY
- GRUlF076vZ2Hz/xMEvIJddRGId7UXZgH9a32NDf+BUjWEZvFt1wFSW1r7zb7oGCwZMy2LI/G
- aHQv/N0NeFMd28z+deyxd0k1CGefHJuJcOJDVtcE1rGQ43aDhWSpXvXKDj42vFD2We6uIo9D
- 1VNre2+uAxFzqqf026H6cH8hin9Vnx7p3uq3Dka/Y/qmRFnKVQARAQABzRxIZWxnZSBEZWxs
- ZXIgPGRlbGxlckBnbXguZGU+wsGRBBMBCAA7AhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheA
- FiEERUSCKCzZENvvPSX4Pl89BKeiRgMFAl3J1zsCGQEACgkQPl89BKeiRgNK7xAAg6kJTPje
- uBm9PJTUxXaoaLJFXbYdSPfXhqX/BI9Xi2VzhwC2nSmizdFbeobQBTtRIz5LPhjk95t11q0s
- uP5htzNISPpwxiYZGKrNnXfcPlziI2bUtlz4ke34cLK6MIl1kbS0/kJBxhiXyvyTWk2JmkMi
- REjR84lCMAoJd1OM9XGFOg94BT5aLlEKFcld9qj7B4UFpma8RbRUpUWdo0omAEgrnhaKJwV8
- qt0ULaF/kyP5qbI8iA2PAvIjq73dA4LNKdMFPG7Rw8yITQ1Vi0DlDgDT2RLvKxEQC0o3C6O4
- iQq7qamsThLK0JSDRdLDnq6Phv+Yahd7sDMYuk3gIdoyczRkXzncWAYq7XTWl7nZYBVXG1D8
- gkdclsnHzEKpTQIzn/rGyZshsjL4pxVUIpw/vdfx8oNRLKj7iduf11g2kFP71e9v2PP94ik3
- Xi9oszP+fP770J0B8QM8w745BrcQm41SsILjArK+5mMHrYhM4ZFN7aipK3UXDNs3vjN+t0zi
- qErzlrxXtsX4J6nqjs/mF9frVkpv7OTAzj7pjFHv0Bu8pRm4AyW6Y5/H6jOup6nkJdP/AFDu
- 5ImdlA0jhr3iLk9s9WnjBUHyMYu+HD7qR3yhX6uWxg2oB2FWVMRLXbPEt2hRGq09rVQS7DBy
- dbZgPwou7pD8MTfQhGmDJFKm2jvOwU0EXchrcwEQAOsDQjdtPeaRt8EP2pc8tG+g9eiiX9Sh
- rX87SLSeKF6uHpEJ3VbhafIU6A7hy7RcIJnQz0hEUdXjH774B8YD3JKnAtfAyuIU2/rOGa/v
- UN4BY6U6TVIOv9piVQByBthGQh4YHhePSKtPzK9Pv/6rd8H3IWnJK/dXiUDQllkedrENXrZp
- eLUjhyp94ooo9XqRl44YqlsrSUh+BzW7wqwfmu26UjmAzIZYVCPCq5IjD96QrhLf6naY6En3
- ++tqCAWPkqKvWfRdXPOz4GK08uhcBp3jZHTVkcbo5qahVpv8Y8mzOvSIAxnIjb+cklVxjyY9
- dVlrhfKiK5L+zA2fWUreVBqLs1SjfHm5OGuQ2qqzVcMYJGH/uisJn22VXB1c48yYyGv2HUN5
- lC1JHQUV9734I5cczA2Gfo27nTHy3zANj4hy+s/q1adzvn7hMokU7OehwKrNXafFfwWVK3OG
- 1dSjWtgIv5KJi1XZk5TV6JlPZSqj4D8pUwIx3KSp0cD7xTEZATRfc47Yc+cyKcXG034tNEAc
- xZNTR1kMi9njdxc1wzM9T6pspTtA0vuD3ee94Dg+nDrH1As24uwfFLguiILPzpl0kLaPYYgB
- wumlL2nGcB6RVRRFMiAS5uOTEk+sJ/tRiQwO3K8vmaECaNJRfJC7weH+jww1Dzo0f1TP6rUa
- fTBRABEBAAHCwXYEGAEIACAWIQRFRIIoLNkQ2+89Jfg+Xz0Ep6JGAwUCXchrcwIbDAAKCRA+
- Xz0Ep6JGAxtdEAC54NQMBwjUNqBNCMsh6WrwQwbg9tkJw718QHPw43gKFSxFIYzdBzD/YMPH
- l+2fFiefvmI4uNDjlyCITGSM+T6b8cA7YAKvZhzJyJSS7pRzsIKGjhk7zADL1+PJei9p9idy
- RbmFKo0dAL+ac0t/EZULHGPuIiavWLgwYLVoUEBwz86ZtEtVmDmEsj8ryWw75ZIarNDhV74s
- BdM2ffUJk3+vWe25BPcJiaZkTuFt+xt2CdbvpZv3IPrEkp9GAKof2hHdFCRKMtgxBo8Kao6p
- Ws/Vv68FusAi94ySuZT3fp1xGWWf5+1jX4ylC//w0Rj85QihTpA2MylORUNFvH0MRJx4mlFk
- XN6G+5jIIJhG46LUucQ28+VyEDNcGL3tarnkw8ngEhAbnvMJ2RTx8vGh7PssKaGzAUmNNZiG
- MB4mPKqvDZ02j1wp7vthQcOEg08z1+XHXb8ZZKST7yTVa5P89JymGE8CBGdQaAXnqYK3/yWf
- FwRDcGV6nxanxZGKEkSHHOm8jHwvQWvPP73pvuPBEPtKGLzbgd7OOcGZWtq2hNC6cRtsRdDx
- 4TAGMCz4j238m+2mdbdhRh3iBnWT5yPFfnv/2IjFAk+sdix1Mrr+LIDF++kiekeq0yUpDdc4
- ExBy2xf6dd+tuFFBp3/VDN4U0UfG4QJ2fg19zE5Z8dS4jGIbLg==
-In-Reply-To: <20261214070122.51492-5-23159100078@stu.xidian.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:3f5e7ez3j6Lp//AFuJp0IMT5dViKUP7Od7rI7Ib+NRgu7Qy1fDt
- 22CbRzobfO3aBC+xlDtBM2Q8WvcVaYHWw/XbwjgQecCKDVcGVet9ZpuD1B/S+pTTbZfB14a
- S8XKar56AinNqAyPdGxU5juIjvKnR8HQ0SRox1eyxcxcyYx7ebbwBjHLOFs3h8xRO0AfoBx
- JnDaJL3SQAVLl85I+4VDw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:8t6vrbT1sMg=;vzo04Zi3yt9zoptt+P3ZlagVwHa
- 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
- lps=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214132504.27275-1-tzimmermann@suse.de>
 
-On 12/14/26 08:01, Shuo Qin wrote:
-> matroxfb_remove() marks the device dead and returns while the
-> framebuffer is in use. The last close finishes removal. With managed
-> resources, the driver core unmaps the registers and video memory as
-> soon as the PCI remove callback returns. The console can still access
-> the framebuffer in the meantime.
->=20
-> Restore explicit mapping and region management so that the existing
-> deferred cleanup releases them. Hold a PCI device reference across
-> deferred removal and balance pci_enable_device() on probe failure
-> and final cleanup.
->=20
-> Fixes: b2c3a91e2ba88 ("fbdev: matrox: Convert to managed PCI and ioremap=
- API")
-> Cc: stable@vger.kernel.org
-> Link: https://lore.kernel.org/r/20260813130207.C1F8E1F000E9@smtp.kernel.=
-org
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+On Mon, Dec 14, 2026 at 02:24:50PM +0100, Thomas Zimmermann wrote:
+> Add vgacon_remove() to vgacon. The new helper unbinds vgacon from all
+> virtual consoles. Remove identical functionality in vga_remove_vgacon()
+> from vgaarb. Managing the VGA console is unrelated to VGA arbitration.
+> Adapt vga_remove_vgacon()'s only caller in aperture helpers to the new
+> interface.
+> 
+> Keep the removal logic as before: if dummycon is available, rebind the
+> console to dummycon. Without dummycon, fail the removal. If vgacon has
+> been disabled, do nothing and return success.
+> 
+> The old code used to test if the given PCI device is the legacy VGA
+> device. Now perform this test in the aperture helpers before removing
+> any VGA drivers.
+> 
+> v2:
+> - vgaarb: no longer include <linux/vt.h> (Sashiko)
+> 
+> Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+
+Acked-by: Bjorn Helgaas <bhelgaas@google.com>
+
 > ---
->   drivers/video/fbdev/matrox/matroxfb_base.c | 40 +++++++++++++++-------
->   1 file changed, 27 insertions(+), 13 deletions(-)Thanks for your patch=
-!
-
-But, can you make this two patches and resend?
-The first patch should be a "git revert b2c3a91e2ba88" and a reasoning why=
- it needs
-to be reverted, and then a second patch which fixes the rest?
-
-Helge
+>  drivers/pci/vgaarb.c           | 48 ----------------------------------
+>  drivers/video/aperture.c       | 27 ++++++++++---------
+>  drivers/video/console/vgacon.c | 35 +++++++++++++++++++++++++
+>  include/linux/console.h        |  6 +++++
+>  include/linux/vgaarb.h         |  5 ----
+>  5 files changed, 55 insertions(+), 66 deletions(-)
+> 
+> diff --git a/drivers/pci/vgaarb.c b/drivers/pci/vgaarb.c
+> index 3e58b2c05c85..3e22535a43eb 100644
+> --- a/drivers/pci/vgaarb.c
+> +++ b/drivers/pci/vgaarb.c
+> @@ -27,8 +27,6 @@
+>  #include <linux/miscdevice.h>
+>  #include <linux/slab.h>
+>  #include <linux/sysfb.h>
+> -#include <linux/vt.h>
+> -#include <linux/console.h>
+>  #include <linux/acpi.h>
+>  #include <linux/uaccess.h>
+>  #include <linux/vgaarb.h>
+> @@ -145,52 +143,6 @@ void vga_set_default_device(struct pci_dev *pdev)
+>  	vga_default = pci_dev_get(pdev);
+>  }
+>  
+> -/**
+> - * vga_remove_vgacon - deactivate VGA console
+> - *
+> - * Unbind and unregister vgacon in case pdev is the default VGA device.
+> - * Can be called by GPU drivers on initialization to make sure VGA register
+> - * access done by vgacon will not disturb the device.
+> - *
+> - * @pdev: PCI device.
+> - */
+> -#if !defined(CONFIG_VGA_CONSOLE)
+> -int vga_remove_vgacon(struct pci_dev *pdev)
+> -{
+> -	return 0;
+> -}
+> -#elif !defined(CONFIG_DUMMY_CONSOLE)
+> -int vga_remove_vgacon(struct pci_dev *pdev)
+> -{
+> -	return -ENODEV;
+> -}
+> -#else
+> -int vga_remove_vgacon(struct pci_dev *pdev)
+> -{
+> -	int ret = 0;
+> -
+> -	if (pdev != vga_default)
+> -		return 0;
+> -	vgaarb_info(&pdev->dev, "deactivate vga console\n");
+> -
+> -	console_lock();
+> -	if (con_is_bound(&vga_con))
+> -		ret = do_take_over_console(&dummy_con, 0,
+> -					   MAX_NR_CONSOLES - 1, 1);
+> -	if (ret == 0) {
+> -		ret = do_unregister_con_driver(&vga_con);
+> -
+> -		/* Ignore "already unregistered". */
+> -		if (ret == -ENODEV)
+> -			ret = 0;
+> -	}
+> -	console_unlock();
+> -
+> -	return ret;
+> -}
+> -#endif
+> -EXPORT_SYMBOL(vga_remove_vgacon);
+> -
+>  /*
+>   * If we don't ever use VGA arbitration, we should avoid turning off
+>   * anything anywhere due to old X servers getting confused about the boot
+> diff --git a/drivers/video/aperture.c b/drivers/video/aperture.c
+> index 4530e22ed7f0..b3b35af2de99 100644
+> --- a/drivers/video/aperture.c
+> +++ b/drivers/video/aperture.c
+> @@ -1,6 +1,7 @@
+>  // SPDX-License-Identifier: MIT
+>  
+>  #include <linux/aperture.h>
+> +#include <linux/console.h>
+>  #include <linux/device.h>
+>  #include <linux/list.h>
+>  #include <linux/mutex.h>
+> @@ -309,7 +310,8 @@ EXPORT_SYMBOL(aperture_remove_conflicting_devices);
+>   * framebuffer or a console. This is useful if you have a VGA-compatible
+>   * PCI graphics device with framebuffers in non-BAR locations. Drivers
+>   * should acquire ownership of those memory areas and afterwards call
+> - * this helper to release remaining VGA devices.
+> + * this helper to release remaining VGA devices. If @pdev is NULL, the
+> + * helper releases the VGA resources unconditionally.
+>   *
+>   * If your hardware has its framebuffers accessible via PCI BARS, use
+>   * aperture_remove_conflicting_pci_devices() instead. The function will
+> @@ -324,11 +326,19 @@ EXPORT_SYMBOL(aperture_remove_conflicting_devices);
+>   */
+>  int __aperture_remove_legacy_vga_devices(struct pci_dev *pdev)
+>  {
+> +	/*
+> +	 * If this is the primary adapter, there could be a VGA device
+> +	 * that consumes the VGA framebuffer I/O range. Remove this
+> +	 * device as well.
+> +	 */
+> +	if (pdev && pdev != vga_default_device())
+> +		return 0;
+> +
+>  	/* VGA framebuffer */
+>  	aperture_detach_devices(VGA_FB_PHYS_BASE, VGA_FB_PHYS_SIZE);
+>  
+>  	/* VGA textmode console */
+> -	return vga_remove_vgacon(pdev);
+> +	return vgacon_remove();
+>  }
+>  EXPORT_SYMBOL(__aperture_remove_legacy_vga_devices);
+>  
+> @@ -347,7 +357,7 @@ EXPORT_SYMBOL(__aperture_remove_legacy_vga_devices);
+>  int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *name)
+>  {
+>  	resource_size_t base, size;
+> -	int bar, ret = 0;
+> +	int bar;
+>  
+>  	sysfb_disable(&pdev->dev);
+>  
+> @@ -360,15 +370,6 @@ int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *na
+>  		aperture_detach_devices(base, size);
+>  	}
+>  
+> -	/*
+> -	 * If this is the primary adapter, there could be a VGA device
+> -	 * that consumes the VGA framebuffer I/O range. Remove this
+> -	 * device as well.
+> -	 */
+> -	if (pdev == vga_default_device())
+> -		ret = __aperture_remove_legacy_vga_devices(pdev);
+> -
+> -	return ret;
+> -
+> +	return __aperture_remove_legacy_vga_devices(pdev);
+>  }
+>  EXPORT_SYMBOL(aperture_remove_conflicting_pci_devices);
+> diff --git a/drivers/video/console/vgacon.c b/drivers/video/console/vgacon.c
+> index 09f7c376b468..21f766f014b7 100644
+> --- a/drivers/video/console/vgacon.c
+> +++ b/drivers/video/console/vgacon.c
+> @@ -1207,5 +1207,40 @@ void vgacon_register_screen(struct screen_info *si)
+>  	vga_si = si;
+>  }
+>  
+> +/**
+> + * vgacon_remove - deactivate VGA console
+> + *
+> + * Unbind and unregister vgacon. Can be called by GPU drivers
+> + * on initialization to make sure VGA register access done by
+> + * vgacon will not disturb the device.
+> + *
+> + * Returns:
+> + * 0 on success, or a negative errno code otherwise
+> + */
+> +int vgacon_remove(void)
+> +{
+> +#if defined(CONFIG_DUMMY_CONSOLE)
+> +	int ret = 0;
+> +
+> +	scoped_guard(console_lock) {
+> +		if (con_is_bound(&vga_con))
+> +			ret = do_take_over_console(&dummy_con, 0,
+> +						   MAX_NR_CONSOLES - 1, 1);
+> +		if (!ret) {
+> +			ret = do_unregister_con_driver(&vga_con);
+> +
+> +			/* Ignore "already unregistered". */
+> +			if (ret == -ENODEV)
+> +				ret = 0;
+> +		}
+> +	}
+> +
+> +	return ret;
+> +#else
+> +	return -ENODEV;
+> +#endif
+> +}
+> +EXPORT_SYMBOL(vgacon_remove);
+> +
+>  MODULE_DESCRIPTION("VGA based console driver");
+>  MODULE_LICENSE("GPL");
+> diff --git a/include/linux/console.h b/include/linux/console.h
+> index cb8be9ea4a76..b5f42844f1a4 100644
+> --- a/include/linux/console.h
+> +++ b/include/linux/console.h
+> @@ -132,8 +132,14 @@ extern const struct consw newport_con;	/* SGI Newport console  */
+>  struct screen_info;
+>  #ifdef CONFIG_VGA_CONSOLE
+>  void vgacon_register_screen(struct screen_info *si);
+> +int vgacon_remove(void);
+>  #else
+>  static inline void vgacon_register_screen(struct screen_info *si) { }
+> +
+> +static inline int vgacon_remove(void)
+> +{
+> +	return 0;
+> +}
+>  #endif
+>  
+>  int con_is_bound(const struct consw *csw);
+> diff --git a/include/linux/vgaarb.h b/include/linux/vgaarb.h
+> index 71a364669eaf..a0181cb1b6c9 100644
+> --- a/include/linux/vgaarb.h
+> +++ b/include/linux/vgaarb.h
+> @@ -31,7 +31,6 @@ int vga_get(struct pci_dev *pdev, unsigned int rsrc, int interruptible);
+>  void vga_put(struct pci_dev *pdev, unsigned int rsrc);
+>  struct pci_dev *vga_default_device(void);
+>  void vga_set_default_device(struct pci_dev *pdev);
+> -int vga_remove_vgacon(struct pci_dev *pdev);
+>  int vga_client_register(struct pci_dev *pdev,
+>  		unsigned int (*set_decode)(void *data, bool state),
+>  		void *data);
+> @@ -55,10 +54,6 @@ static inline struct pci_dev *vga_default_device(void)
+>  static inline void vga_set_default_device(struct pci_dev *pdev)
+>  {
+>  }
+> -static inline int vga_remove_vgacon(struct pci_dev *pdev)
+> -{
+> -	return 0;
+> -}
+>  static inline int vga_client_register(struct pci_dev *pdev,
+>  		unsigned int (*set_decode)(void *data, bool state),
+>  		void *data)
+> -- 
+> 2.56.1
+> 

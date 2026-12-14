@@ -1,53 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267159;
-	b=ZJoQzaO1fjCYErY8h0ZsZXOZny+BetY6OugoZBvNc61go5kHq6upCaGj7yUbZM49tOow
-	 71JiByWY4lHlbvfKIs03szXBNWF+uQN6JtUEvcwkV8kNOhCum5Imv+frq6zPKhXffVr2w
-	 c8wDaL8o7KuuwTeRZ25wuXQTZpbXpaGt/QOsfcaQwO9mnEIUgcNnt8FYF4dRsx4avDVQ9
-	 Qqt8LwA/Hik+mq15bFbF3v25hcmEEwZJlFOtuvT8i6E+Tw9o4QbZypPm4gDdfSMNGQB+t
-	 As6Q/wUWJnzEdSBcFgfuR9YDVFKTYLmEtyDKb35hUwUs128GfI0eMi3SR9m6fJ7hLaQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267159;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Lx5tKC5RvBZKhySlVqGcadY2AjF/U6AXkFeF+7jsyb0=;
-	b=rOkCo7PG1qgaLZ9FVn8ZnDeU/WpBBo66lWP78VE0d7PsAt6qH+k+Cxppx25NdVOiKz3f
-	 YTDkWCLe97lBaTeyB8nP1rH43H53pHRCqLCakGxlNM5aQRh/HbeMcotKOdnG5bLjPIMuL
-	 EsWvC+ghDP6QC28rrJpkeDshZ/YX8eneMzJaiV1H2i2eMRV7AhhOGG4+TyECs8vtEtTUj
-	 1+DdaALthKB4MvJ065YWTrYBlza8fxtVOyz7a50vDCkmiAjqE+DttaLHXbOgtxSm2kuxa
-	 xMNFAUivHYBbgFM6itfjWObc5mVC4coQsban67mFeGPcpIuKwQPb3pkvQ5Jrdrgig1A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUFrzU1Z;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797268690;
+	b=WLLnqhaupR3jS/zYZjI1vCPKsJkd9YI6RIezXbPtLaJ/9NmSStPS5MofD2W2aHbKiJ/a
+	 s9YJZWDNfmzMwGnK1ngj8Gr/dcmDQa+lm6jF1AXrvzTRvkfy1PlkRA7K7uPazzPk8BFit
+	 yF/sea0i6bUpodzplnO3GTrpye+lI+SHSEzxzJF64vc4xqbPQPcJ18O3jn8mfUWSRTqLo
+	 AJFmJVRC7t1otrY7YHDxYRFS6OOh3Lz3JUUb+iRgsLXIiedo55GxT49hqDt6rq7/yYDUH
+	 HbE9zsy7MT3dSe1gbLxhMmgIcnYj/hrtr+ywDKlSdW+MOQlpJi2mtvFG+22II2In6OA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268690;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pIB7vyRVuqgu42R5TKvKu3IK20bRnc5ukdbxmleW5XA=;
+	b=x82U26DFrYr/WQCCsyz8JGG5deD/oJMzqcNjK6G5KEC+3Opg8L/cNyYkn5B6O4xjadfM
+	 zeQYHOjzjm84rLk4JvTA6LXvcsuS5YrJq52YJLWx9O15m9pjZmGmRRCAGxOujZP+Zy/bl
+	 e4kZ0lFCFYMMD/iXmRq6C0EbqsSC6wL8kOJLvp56ReB2w1k006oKQv9qkdnuDVxSDG80Q
+	 E6nC1cghPBBwEuoFr5yqAOmSjkIp6QBm7xbMzZQSll6IK+wfIFqdGx1aRGytCVigiJi5P
+	 Pa1zmVRAWm/ETcgarKkC6xcTWZW9D2qs4E8FmWDLX2fn8QS6XSxN1FDKYk2HMO/6ohg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHUn0PAQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C79606A32F;
-	Mon, 14 Dec 2026 16:52:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5099D606A32D;
+	Mon, 14 Dec 2026 17:18:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUFrzU1Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FFCF1F01565;
-	Mon, 14 Dec 2026 16:52:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHUn0PAQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797268690;
+	b=MyW2WUAKZ4WsD4ILbZLsfG6NeCC+4xrKGBxh29+UqsW9XO1n7mTcMavoAcrF2IBPFFKy
+	 wOni3hgjlNeVk/RnT7GFyFRGkbohavinzjhCPXHj6/MvkBgXpyoOjygQdKtiUS27l+e3X
+	 /RcwLXG77t3zrRY0kfZNAwLaj30rL1S5ZFf9T/KRa0ATTJVQgs4dMt+oARb8MAiN1ks43
+	 sCeI32vTvzQKOk4xPtmqB+Mb7qJdd/RYXeT5XOkO7c1iu3hY73CFDZ5RehvuxPzvmViik
+	 +v+bk2iNaXV2DAzj4ohPlK56PvQd0HPL1iVjCFg536tTm+0HWlqidrb/EwkOqxC7n7g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797268690;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pIB7vyRVuqgu42R5TKvKu3IK20bRnc5ukdbxmleW5XA=;
+	b=3epptexjikBta5EGx0rPPz/1zwUPVRI8VC5rFsSWmE7p2stPfUDeSC2qVl/FUy/a7l9j
+	 fqP1aEOR9bDbxY6EHcyOGmAiMLtHVxXa3aTjCXHyPe/we/3w3SXWAxgEEKqxcJHKNhTG9
+	 urTHC2i0MPoA1EhyZXcCLz1KDU16WAL8NIHdF5xr/nX5dPc37KQ0TzcvkkddSed33J01w
+	 vdFOiVhn7KkOFNDxxA+RThYDazs4PVMzsFHkXsmjHlDZc8vwvInGp197/tAO7rfKRUPTn
+	 D1IAfPXJGCs+JWKbBwif7GH2h+CaNDvSUX0GblzFp6Dqky/+onxV3reXNYl30n0IjFw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6AD6C1F01565;
+	Mon, 14 Dec 2026 17:18:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267158;
-	bh=Lx5tKC5RvBZKhySlVqGcadY2AjF/U6AXkFeF+7jsyb0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=eUFrzU1ZmKCwPE9k7pr5WRyEgYRObY+zNa+iIrK58BWt9gdWrqAOLCCNRaUdRT/4n
-	 7LyNWEK1hefvWquOe6sa+lwGyYuAtLVsOi40NAbrZjAUoLgLyxTHvNnrFJgxQeWVHB
-	 fG3kvj7JFm5t7P18DqSjO1exPMzyGM2+fuPgxl5Xx47WIpPM6GemZyvCvVN/OeN1R4
-	 tF3bR50WCVXjQSSSSQangm9O28xW2HWdznDM6jSRP9JvdKiAcJUaGWdBEfbkQNpCbl
-	 OgcTqih8RixQUnMaCozWUSGCRQNILSZt4NK+2BhfD+A2cPoIIi+/T+ME15NCvn7SJX
-	 o7JL1TwvXFdQA==
-Date: Mon, 14 Dec 2026 10:52:37 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: deller@gmx.de, javierm@redhat.com, bhelgaas@google.com,
-	gregkh@linuxfoundation.org, linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org
-Subject: Re: [PATCH v2] vgacon, PCI/VGA: Remove vgacon with dedicated helper
- function
-Message-ID: <20261214165237.GA2462189@bhelgaas>
+	s=k20260515; t=1797268690;
+	bh=pIB7vyRVuqgu42R5TKvKu3IK20bRnc5ukdbxmleW5XA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=AHUn0PAQon3XZNyIB0d+/07Qu9BFEikAvPs7U0Dl3ro8QEE9M02Zwm9Vp9Gm2fCsa
+	 4coYjpw2nxzkCugNWqjGpjesS2vkJm6w30tJfQw9o1Z7pXuZTyOyrkhY8uWnVm1bCG
+	 Jn9UXw0og5MZ4awtSi6t/4kXwBAQaVY+kXk/vVMaEhuVINio3xFFJrB3gzkpDcgxJ+
+	 a+oYr1m6vC+Nt6emInKF0B2CzB5iVm9GjA4xFRl0xsA+wWcEvpNnDaEZiGS3Z8c787
+	 YVsKofJysPWTH8eUA6QztwT0uKFN6RZa+bzM5zw09HiwfpkBPX51/Qrowc6MZUJcZH
+	 3Q/YbdLImzhHg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C0E4453C7E;
+	Mon, 14 Dec 2026 17:18:08 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Mon, 14 Dec 2026 18:18:08 +0100
+Subject: [PATCH] backlight: qcom-wled: apply CABC config when strings match
+ bootloader
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -57,262 +83,73 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214132504.27275-1-tzimmermann@suse.de>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-b4-wled4-cabc-fix-v1-1-5ba88a2fd006@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ7CMAwEv1L5jBEJIRF8peLguC4NQgHFUJCq/
+ p0EjjPanQVUShKFU7dAkTlpuucKZtMBT5QvgmmoDHZnvbHGYXT4vsngkCkyjumDx0D70XsndDB
+ Qf48iVf+a/fnP+opX4WcLtUUkFYyFMk9NzWHrsHDA5mFdv5hgn8WVAAAA
+X-Change-ID: 20261214-b4-wled4-cabc-fix-97a3f664ea51
+To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
+ Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-fbdev@vger.kernel.org, Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797268687; l=1295;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=Bk2U9bL/vIOaYIBGFt/oRforyId2NMaM2RhOsYXju78=;
+ b=XBoVoSNyxql5WVCSCXl8aRpoZQWmqDhYEwHmkrfe+7KKK9rEGFjB9ca9rjhhp5EmHSv+zmFHK
+ MeBZPnzFzLpC+cY6RvEnqZKntw8CEEoank2OA9LgtTMXuOFPvmojawM
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 02:24:50PM +0100, Thomas Zimmermann wrote:
-> Add vgacon_remove() to vgacon. The new helper unbinds vgacon from all
-> virtual consoles. Remove identical functionality in vga_remove_vgacon()
-> from vgaarb. Managing the VGA console is unrelated to VGA arbitration.
-> Adapt vga_remove_vgacon()'s only caller in aperture helpers to the new
-> interface.
-> 
-> Keep the removal logic as before: if dummycon is available, rebind the
-> console to dummycon. Without dummycon, fail the removal. If vgacon has
-> been disabled, do nothing and return success.
-> 
-> The old code used to test if the given PCI device is the legacy VGA
-> device. Now perform this test in the aperture helpers before removing
-> any VGA drivers.
-> 
-> v2:
-> - vgaarb: no longer include <linux/vt.h> (Sashiko)
-> 
-> Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+From: Devon Openheim <devopenm@proton.me>
 
-Acked-by: Bjorn Helgaas <bhelgaas@google.com>
+In wled4_setup(), when sink_cfg == sink_en (because the bootloader
+already enabled the same LED strings), the function returns early after
+wled_auto_detection_at_init() without calling wled4_cabc_config() or
+toggling the sync bit.
 
-> ---
->  drivers/pci/vgaarb.c           | 48 ----------------------------------
->  drivers/video/aperture.c       | 27 ++++++++++---------
->  drivers/video/console/vgacon.c | 35 +++++++++++++++++++++++++
->  include/linux/console.h        |  6 +++++
->  include/linux/vgaarb.h         |  5 ----
->  5 files changed, 55 insertions(+), 66 deletions(-)
-> 
-> diff --git a/drivers/pci/vgaarb.c b/drivers/pci/vgaarb.c
-> index 3e58b2c05c85..3e22535a43eb 100644
-> --- a/drivers/pci/vgaarb.c
-> +++ b/drivers/pci/vgaarb.c
-> @@ -27,8 +27,6 @@
->  #include <linux/miscdevice.h>
->  #include <linux/slab.h>
->  #include <linux/sysfb.h>
-> -#include <linux/vt.h>
-> -#include <linux/console.h>
->  #include <linux/acpi.h>
->  #include <linux/uaccess.h>
->  #include <linux/vgaarb.h>
-> @@ -145,52 +143,6 @@ void vga_set_default_device(struct pci_dev *pdev)
->  	vga_default = pci_dev_get(pdev);
->  }
->  
-> -/**
-> - * vga_remove_vgacon - deactivate VGA console
-> - *
-> - * Unbind and unregister vgacon in case pdev is the default VGA device.
-> - * Can be called by GPU drivers on initialization to make sure VGA register
-> - * access done by vgacon will not disturb the device.
-> - *
-> - * @pdev: PCI device.
-> - */
-> -#if !defined(CONFIG_VGA_CONSOLE)
-> -int vga_remove_vgacon(struct pci_dev *pdev)
-> -{
-> -	return 0;
-> -}
-> -#elif !defined(CONFIG_DUMMY_CONSOLE)
-> -int vga_remove_vgacon(struct pci_dev *pdev)
-> -{
-> -	return -ENODEV;
-> -}
-> -#else
-> -int vga_remove_vgacon(struct pci_dev *pdev)
-> -{
-> -	int ret = 0;
-> -
-> -	if (pdev != vga_default)
-> -		return 0;
-> -	vgaarb_info(&pdev->dev, "deactivate vga console\n");
-> -
-> -	console_lock();
-> -	if (con_is_bound(&vga_con))
-> -		ret = do_take_over_console(&dummy_con, 0,
-> -					   MAX_NR_CONSOLES - 1, 1);
-> -	if (ret == 0) {
-> -		ret = do_unregister_con_driver(&vga_con);
-> -
-> -		/* Ignore "already unregistered". */
-> -		if (ret == -ENODEV)
-> -			ret = 0;
-> -	}
-> -	console_unlock();
-> -
-> -	return ret;
-> -}
-> -#endif
-> -EXPORT_SYMBOL(vga_remove_vgacon);
-> -
->  /*
->   * If we don't ever use VGA arbitration, we should avoid turning off
->   * anything anywhere due to old X servers getting confused about the boot
-> diff --git a/drivers/video/aperture.c b/drivers/video/aperture.c
-> index 4530e22ed7f0..b3b35af2de99 100644
-> --- a/drivers/video/aperture.c
-> +++ b/drivers/video/aperture.c
-> @@ -1,6 +1,7 @@
->  // SPDX-License-Identifier: MIT
->  
->  #include <linux/aperture.h>
-> +#include <linux/console.h>
->  #include <linux/device.h>
->  #include <linux/list.h>
->  #include <linux/mutex.h>
-> @@ -309,7 +310,8 @@ EXPORT_SYMBOL(aperture_remove_conflicting_devices);
->   * framebuffer or a console. This is useful if you have a VGA-compatible
->   * PCI graphics device with framebuffers in non-BAR locations. Drivers
->   * should acquire ownership of those memory areas and afterwards call
-> - * this helper to release remaining VGA devices.
-> + * this helper to release remaining VGA devices. If @pdev is NULL, the
-> + * helper releases the VGA resources unconditionally.
->   *
->   * If your hardware has its framebuffers accessible via PCI BARS, use
->   * aperture_remove_conflicting_pci_devices() instead. The function will
-> @@ -324,11 +326,19 @@ EXPORT_SYMBOL(aperture_remove_conflicting_devices);
->   */
->  int __aperture_remove_legacy_vga_devices(struct pci_dev *pdev)
->  {
-> +	/*
-> +	 * If this is the primary adapter, there could be a VGA device
-> +	 * that consumes the VGA framebuffer I/O range. Remove this
-> +	 * device as well.
-> +	 */
-> +	if (pdev && pdev != vga_default_device())
-> +		return 0;
-> +
->  	/* VGA framebuffer */
->  	aperture_detach_devices(VGA_FB_PHYS_BASE, VGA_FB_PHYS_SIZE);
->  
->  	/* VGA textmode console */
-> -	return vga_remove_vgacon(pdev);
-> +	return vgacon_remove();
->  }
->  EXPORT_SYMBOL(__aperture_remove_legacy_vga_devices);
->  
-> @@ -347,7 +357,7 @@ EXPORT_SYMBOL(__aperture_remove_legacy_vga_devices);
->  int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *name)
->  {
->  	resource_size_t base, size;
-> -	int bar, ret = 0;
-> +	int bar;
->  
->  	sysfb_disable(&pdev->dev);
->  
-> @@ -360,15 +370,6 @@ int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *na
->  		aperture_detach_devices(base, size);
->  	}
->  
-> -	/*
-> -	 * If this is the primary adapter, there could be a VGA device
-> -	 * that consumes the VGA framebuffer I/O range. Remove this
-> -	 * device as well.
-> -	 */
-> -	if (pdev == vga_default_device())
-> -		ret = __aperture_remove_legacy_vga_devices(pdev);
-> -
-> -	return ret;
-> -
-> +	return __aperture_remove_legacy_vga_devices(pdev);
->  }
->  EXPORT_SYMBOL(aperture_remove_conflicting_pci_devices);
-> diff --git a/drivers/video/console/vgacon.c b/drivers/video/console/vgacon.c
-> index 09f7c376b468..21f766f014b7 100644
-> --- a/drivers/video/console/vgacon.c
-> +++ b/drivers/video/console/vgacon.c
-> @@ -1207,5 +1207,40 @@ void vgacon_register_screen(struct screen_info *si)
->  	vga_si = si;
->  }
->  
-> +/**
-> + * vgacon_remove - deactivate VGA console
-> + *
-> + * Unbind and unregister vgacon. Can be called by GPU drivers
-> + * on initialization to make sure VGA register access done by
-> + * vgacon will not disturb the device.
-> + *
-> + * Returns:
-> + * 0 on success, or a negative errno code otherwise
-> + */
-> +int vgacon_remove(void)
-> +{
-> +#if defined(CONFIG_DUMMY_CONSOLE)
-> +	int ret = 0;
-> +
-> +	scoped_guard(console_lock) {
-> +		if (con_is_bound(&vga_con))
-> +			ret = do_take_over_console(&dummy_con, 0,
-> +						   MAX_NR_CONSOLES - 1, 1);
-> +		if (!ret) {
-> +			ret = do_unregister_con_driver(&vga_con);
-> +
-> +			/* Ignore "already unregistered". */
-> +			if (ret == -ENODEV)
-> +				ret = 0;
-> +		}
-> +	}
-> +
-> +	return ret;
-> +#else
-> +	return -ENODEV;
-> +#endif
-> +}
-> +EXPORT_SYMBOL(vgacon_remove);
-> +
->  MODULE_DESCRIPTION("VGA based console driver");
->  MODULE_LICENSE("GPL");
-> diff --git a/include/linux/console.h b/include/linux/console.h
-> index cb8be9ea4a76..b5f42844f1a4 100644
-> --- a/include/linux/console.h
-> +++ b/include/linux/console.h
-> @@ -132,8 +132,14 @@ extern const struct consw newport_con;	/* SGI Newport console  */
->  struct screen_info;
->  #ifdef CONFIG_VGA_CONSOLE
->  void vgacon_register_screen(struct screen_info *si);
-> +int vgacon_remove(void);
->  #else
->  static inline void vgacon_register_screen(struct screen_info *si) { }
-> +
-> +static inline int vgacon_remove(void)
-> +{
-> +	return 0;
-> +}
->  #endif
->  
->  int con_is_bound(const struct consw *csw);
-> diff --git a/include/linux/vgaarb.h b/include/linux/vgaarb.h
-> index 71a364669eaf..a0181cb1b6c9 100644
-> --- a/include/linux/vgaarb.h
-> +++ b/include/linux/vgaarb.h
-> @@ -31,7 +31,6 @@ int vga_get(struct pci_dev *pdev, unsigned int rsrc, int interruptible);
->  void vga_put(struct pci_dev *pdev, unsigned int rsrc);
->  struct pci_dev *vga_default_device(void);
->  void vga_set_default_device(struct pci_dev *pdev);
-> -int vga_remove_vgacon(struct pci_dev *pdev);
->  int vga_client_register(struct pci_dev *pdev,
->  		unsigned int (*set_decode)(void *data, bool state),
->  		void *data);
-> @@ -55,10 +54,6 @@ static inline struct pci_dev *vga_default_device(void)
->  static inline void vga_set_default_device(struct pci_dev *pdev)
->  {
->  }
-> -static inline int vga_remove_vgacon(struct pci_dev *pdev)
-> -{
-> -	return 0;
-> -}
->  static inline int vga_client_register(struct pci_dev *pdev,
->  		unsigned int (*set_decode)(void *data, bool state),
->  		void *data)
-> -- 
-> 2.56.1
-> 
+Call wled4_cabc_config(wled, wled->cfg.cabc) and
+wled->wled_sync_toggle(wled) before the early return so DT CABC
+configuration takes effect even when the bootloader pre-configured the
+same strings.
+
+Signed-off-by: Devon Openheim <devopenm@proton.me>
+---
+ drivers/video/backlight/qcom-wled.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/video/backlight/qcom-wled.c b/drivers/video/backlight/qcom-wled.c
+index a95eb6736..e41102d56 100644
+--- a/drivers/video/backlight/qcom-wled.c
++++ b/drivers/video/backlight/qcom-wled.c
+@@ -1063,6 +1063,14 @@ static int wled4_setup(struct wled *wled)
+ 	}
+ 
+ 	if (sink_cfg == sink_en) {
++		rc = wled4_cabc_config(wled, wled->cfg.cabc);
++		if (rc < 0)
++			return rc;
++
++		rc = wled->wled_sync_toggle(wled);
++		if (rc < 0)
++			return rc;
++
+ 		rc = wled_auto_detection_at_init(wled);
+ 		return rc;
+ 	}
+
+---
+base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+change-id: 20261214-b4-wled4-cabc-fix-97a3f664ea51
+
+Best regards,
+--  
+Devon Openheim <devopenm@proton.me>
+
+

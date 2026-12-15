@@ -1,98 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.22
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797305850;
-	b=Y+Toz5NEWtaQQ3P+xixrMHtuG1n4H2I39cGDRXvF3vz//srDp9q6NcZzU3trGJ4+KgtY
-	 ryxPsWwLTCT4DK/pXqAvo7fzJUYSO0wi/+rkIl6WHq5x2byREoUXFUcstqEs5z9ZiO0YZ
-	 PcJbvQC+n+GFC4gfDv3b0QVcAYu2fBUL9eh9f1cZdpRekXvKCTX0NTQyEWOie66gdjr5A
-	 Vfx/eHaf8fb06alvRvdD6rZbGXTq4JQFusLboMsRPipDj8j2/BiQziN2I1zGIn7xwfwLz
-	 5mEPnrNxyjzgNAN7Z//Mi+z2+lyepEs4k84EGd68eMFFtYP+dkSNoKuBDDnlUMiJaeQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797305850;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=CF199UWLW4HiMyOvG9GylzX8fLf/v+hUu8la6jAgORE=;
-	b=08p3h1tYHVSYTiYtVk81gR2rqMjmmmr9Ovng9tClh37ojlwjk/6axUJ2puR591OZm47n
-	 d8+x/IxvGI+PlOuCfncHBvIjUJrLg4suENI4PnQXZ9vITqLZMGEHY6JwNovmIKR/UVbap
-	 BvjZextSCAWXv1M1cJh2JQ2b+1jenpSX77ipBXNkNyksMGDxfzopPi7PTEIpJRhVZQjH2
-	 PFItNCRfVEG/9O85gUNgPyoS+sauP0IFrfSMfNkELCiIYVgswGUH7h6lG6w0xjs0AiEFq
-	 TjwurmmHZa/3f4MCLF8U2IW8+IeJxwA1wi2m3zNZo4od43/4B9hPG640jLjlYiPGnDQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=caytgwst;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.22
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011022.outbound.protection.outlook.com [40.93.194.22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A2E1606A31D;
-	Tue, 15 Dec 2026 03:37:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A2E1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=caytgwst
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fw5oehExARXpcKuA8ZBAwSK2V+Zgiidx6FeqpLeIz0zV/qbrZz4PqCY9UnwU12fD+zt4yh0xF77j+vF92C8yY3FrhO2a2n62db/wPpE/wh5a4aViTeSO0RtOzzryKMhcs2BScueDPTjjpTb3FarqVVF9WfJF2VEkGtaeZfNbC9j4VlY+NkrXwxkcvC2/6TayEwxsgggirv6gEEkeXm65JB+qIo8LZj8O2x0D0lEEJsVypF9ZRp7SOew5er2vyoEWRmDUfhv4BwtaS09td+50qOTgbI9QLAPyURHv2+a8brnF68v1GRYnXnEYakrldUjHfHor2ocPUcdStS/iQbVc4g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CF199UWLW4HiMyOvG9GylzX8fLf/v+hUu8la6jAgORE=;
- b=SNPWz1TcKUXVV3agd0mP1PWzPSaLSHFIQzh8D7rAmBsotwuBGMLFMktAsJrkaQAUr59gfTbr01O4WD9vUNVVig2Dbr7CnG1AXJqpHGOTYGBeLBOOTSNAX6FCiKS+Tz1LF+yTXDQP5i4nKhrG1YwjC1+mEhwhICQFFsi4vQX5Rbcjpxo93z+DtRKkTMmO1T2ndkPtwPWP0PT8G6//ONGSKcKersZJXAwMkE0anrgUZxhU7EFy0PhZJGt9CbLAbFoMXfHISOvthFOVy8zdBq7RjNBMRoklguzj/szXX1uHXUgUFYhTu/Wjw76r90hGYFn4NWtoY65FV45kNdNbRFExfg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=CF199UWLW4HiMyOvG9GylzX8fLf/v+hUu8la6jAgORE=;
- b=caytgwstBZfcAbUL4DKxkr13Yf3eZ9xT/dJiA+17fJPZHV4Yp3ovLxjj9YZFsYXuDzOVZNguY/FgbW+jjElYNZVEt3MxxPtABl/7/d7xZP+AIb2fJUlNgll7b3JuTpJ5LCFq0NAb9qApoNiT66yH8WomMOHM+DBc7ifFNn+CBr/z9/HHGvP3HhOWFtbxVH7jZ4JlM3smTmEiBvSDmbkDZhnAw0iw0yFMxMjqIP2aXBkL8K3M/UP7Nw3konHrCgl0UXNt6BBsYm7Fv1TyG6yLkQpyae7Ga7qOlaIKFGPCaO6UcLLkG3GJyJ8hQhWsqfRABoRlUswjYxixGgMNA2yIiA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DSVPR12MB664020.namprd12.prod.outlook.com (2603:10b6:8:3e5::8)
- by DM6PR12MB4481.namprd12.prod.outlook.com (2603:10b6:5:2af::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 03:37:24 +0000
-Received: from DSVPR12MB664020.namprd12.prod.outlook.com
- ([fe80::76b4:63e0:3d27:bacf]) by DSVPR12MB664020.namprd12.prod.outlook.com
- ([fe80::76b4:63e0:3d27:bacf%4]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 03:37:24 +0000
-Date: Mon, 14 Dec 2026 21:37:20 -0600
-From: Daniel Dadap <ddadap@nvidia.com>
-To: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-	linux-fbdev@vger.kernel.org,
-	linux-acpi <linux-acpi@vger.kernel.org>,
-	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>
-Subject: Re: Plan to fix nvidia_wmi_ec backlight issues, help wanted
-Message-ID: <ayC18NTQCum0zguE@ddadap-lakeline.nvidia.com>
-References: <f10c039b-e9ef-4aae-8291-8f1e71074586@oss.qualcomm.com>
- <afoR5jUHLPXpYJ8a@ddadap-lakeline.nvidia.com>
- <e97fd630-d745-40bb-aa0f-bc28484bcf3d@oss.qualcomm.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e97fd630-d745-40bb-aa0f-bc28484bcf3d@oss.qualcomm.com>
-X-ClientProxiedBy: SJ0PR05CA0052.namprd05.prod.outlook.com
- (2603:10b6:a03:33f::27) To DSVPR12MB664020.namprd12.prod.outlook.com
- (2603:10b6:8:3e5::8)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797312387;
+	b=EeRyc2BWn1xma9yiQh4sIFx+AP9rP9SG+y7p638D1B6zhpaihqJf+bA1eXVydQ11iiBI
+	 mQ7g79XKIcIwZPGz89tNKps1l/eGPorHRoibRsTbDzlxS/pbehFgDtYHYJLV/AOYGRkRJ
+	 Nk2AQRPjegDp0QCsGBVhLUmEL78hIPWLA3NmJJkbXMwCVRS8y7+dyv8tZs8YAyDDmvl6R
+	 Oi4z0rUmCR8FV4a/CTnQll/cGpijxPLW+QztZnzWcqy1ZCLAKUraqNoQuxlbMylYu2B0A
+	 Dt0JscZeJSRBJEJNz5ZDOhcHOgvi+wkeoeBGaYqjMMcPSfn3MbqmnkFcI3tQxJIKWAw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797312387;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Lw7XbYuH9HO+5NZsx7Pd9lalq1A+1M4j6ptBht382Xc=;
+	b=N7l+e4oxwevmiHM/Eyu+a5AF0awB8UWv0NmwHxv55E/n7XeElKC5tEh2UT+gKpKj/tXP
+	 LGCiYLxrXCxnvIE6Yv9jhiayhsJFM7HA71LRbA4A9HWzONszo/J+POIWsZsGb1AibVyB8
+	 8BlDUqeII54hD6jOWNYTy8X0sy0hy1nDd5gm/Wkg/l4tZlIPMwUxUz1BgW+H/JhYPfU/o
+	 CaQvsG2Mszfz7c3ueYZWQkwtpa8VxtU6WJAd48omCyaQ6wYCQ4rxq0JBDgGsCNqBa+yxS
+	 dxZhtGfy1oMzxsILIt4JvY94C5XcuFbgBPetuzor67bMo/G6berr7kv8kPCTWf3T4Ig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 772D1606A31D;
+	Tue, 15 Dec 2026 05:26:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 772D1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Lw7XbYuH9H
+	O+5NZsx7Pd9lalq1A+1M4j6ptBht382Xc=; b=5MsMuOqN1jIYwuRK6OXDU66/xh
+	hbnxDQmjQaKL7XkDcD46Pq9WM62xj/6PP6ryzpwzTjOUoOArYLl96IPJ/HCgmy4a
+	23G7eP58/CSSGyNPP6LgbL1Bc4RUr7waghNIrnVGFDOlzJPT/DzwZam5s7wAMsUx
+	K9yq9oJh1scwSIppc=
+Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBmK8VyzyBr8Q5LAA--.6989S2;
+	Tue, 15 Dec 2026 13:26:11 +0800 (CST)
+From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+To: Helge Deller <deller@gmx.de>
+Cc: linux-fbdev@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>
+Subject: [PATCH] fbdev: arkfb: release the DAC after unregistering the framebuffer
+Date: Tue, 15 Dec 2026 13:26:10 +0800
+Message-Id: <20261215052610.37244-1-26031212453@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -102,364 +57,70 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DSVPR12MB664020:EE_|DM6PR12MB4481:EE_
-X-MS-Office365-Filtering-Correlation-Id: 51354c7a-d79c-4840-aece-08df5a5cbb9a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|10067099003|261026140227099003|261026121527099003|261021135927099003|261022105027099003|261022075727099003|261021130227099003|261028144727099003|261022113327099003|261021123027099003|261026130827099003|261022115727099003|261021121427099003|261102130727099003|261102123227099003|261009223027099003|6133799003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	OZVllFs+o94WMl5n97jUfQpXu2HktyCZjiC5c2pcLydUMOhUMYJUQRCiqHuGyfdG5KfQA+G0j5a/woXSdUVW8eD4NE1g0WqSZcjEJ8dCcEWkpKyJ0bGJSKG1jRhlaSTl4sIRjUgCkfwGHhsN2jaPFf0CDNgp0AiHf6Fao4CqM8mduTKeThVqgC6/Coud86R1RG09cH5uCcWyhILa+GNX2N98vgPgYOhG2/JFoiGSscvcsL4unFUjLWyXuIIsKVu1oEZ2wxe5m3cf7/vCeSmYulXWOTNET2pFlIuLVBi15DV1WY7yDvZm0vNuBXu3l4Wa30TwuDLiqAWxg/kpAmMcFzzJ32AP7kKd0EP+rJ/kWs7s+OxG5yFdKLochFY6MpEDaCAC3mRBs7Rzqfr6IPCIr5WIkHvPEy3BHpYl0DcJnGj+xTarEhAkr0hXoyd9xLeNJd5DGuwegtrvwjoBvFXXTSNIjRMGncXqKK7GUSMSDnBkSvt14u3BdKos3mqFqHAbZhKODjpWtzLjvpwaAjti33kG596KhtFaWYUayi7eID0gPu3nq7a1B3hLFd1fLH9fYOpEOsHf8hQGDYddHD1T5kZdGqowDPMq1HZtx0/F92euHEI2sLZk3gJzogtdZi4E4beU2NgRgCyp7aXHnrOK+4x3Pr5RTAqEeLj66YFYr8A=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DSVPR12MB664020.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261026140227099003)(261026121527099003)(261021135927099003)(261022105027099003)(261022075727099003)(261021130227099003)(261028144727099003)(261022113327099003)(261021123027099003)(261026130827099003)(261022115727099003)(261021121427099003)(261102130727099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?+Te15KRv+3EobAiEeZYYQlx/pYBOtxsb288QqIr4Jz9FR6WH5v/d0MxYZ0xD?=
- =?us-ascii?Q?1zB/jhQtwEY2g8S6C8ujqcuR2QQ4NDCGEnA67blXXHUADf77ilMTO2kcf5pb?=
- =?us-ascii?Q?rgQ8Gdwpj3dZTJxpslIjs/P0AhfomaXg53DVmdGQcN8zoTaWmPjHFVG++VqZ?=
- =?us-ascii?Q?XOyxbycj7bxmgmoxN8di7V6yOY2TUwcDmEmkg1jREtjL2tXFiqomEuhLGkz8?=
- =?us-ascii?Q?8sJn/CIZ0+ln7gtbqed/5nGnN43tQOUBoxiAu8Hon3y/lxjXecmiPiVYvveh?=
- =?us-ascii?Q?DT/uEOzAa7zOHzSzw7As7HYF5TGI9myg4neX9viLhej1TDuN6jjW83ZrrW3V?=
- =?us-ascii?Q?cSU+U/RkpbYmwQPSj1EBeyBDAzW80uF9fw853vZHZK9dBvdJ1g8QpNdgLjGG?=
- =?us-ascii?Q?HJJBvzSM1EoQTvMP+adUyfVKch2pFuCN54CbkWzvMSz+Eqo1xKFLZMtus3sG?=
- =?us-ascii?Q?6FC3BoP0gPra+tMsZPyDgTs7AuPJsnXUx4binUS50ylNPKXCStVAM/2b+FZk?=
- =?us-ascii?Q?el4bR0a5fjUTyUrGRgEa3CnmI18BV3a90VI46NauLYNiZ2mgsEIZeF/mBs5Q?=
- =?us-ascii?Q?5+kEqIXXvZtcOidHvG6mUZl8CZL2B9GpWpIkgmGG/S3RDsL4ymh5AHkrTZuQ?=
- =?us-ascii?Q?w5uiEvYDsw9y+5ICT+FOnESOTecKokJmoxxeQehTWqgD8OvCeIpDIeV84FXS?=
- =?us-ascii?Q?6bhbqYUherENAlzNfLsuiuR6gkDVXO0JqhoBkaLmScdY9x5/QsqCF4HO9vOG?=
- =?us-ascii?Q?3bR2kXFV4Tbp+MC/zrKZUE9ugGqMl69vdv9DUeWOCsmJOiYgvwqfTNUNgNg9?=
- =?us-ascii?Q?u4DOSMzeMq1eKEi//1KgN++wqRwdunhnyjZM5tiq07AE6CsvfxASZek+PZzB?=
- =?us-ascii?Q?vhNDbO7hGA2l8cj7TeHNH//Bevp0H/vlGiZVwDst7avWyCuTqq5Ginin0PtL?=
- =?us-ascii?Q?IY6pnqMShg/cpnWWZoIgPx6bP5bFUR2O/tI1Je4x3vs42E39irDVIsSkQUIy?=
- =?us-ascii?Q?sOMTD9a6Dz6oZmgB5the2qqeeSjWd91NMrHEHbaiVTy74Kad1GjbQCJPbVGR?=
- =?us-ascii?Q?C9POFwFsk3HvSbKPARzhYz/Gfvs+kp3Fq3caR8RSedxKC+DrQAyCpzNKgC6R?=
- =?us-ascii?Q?9NlOuT+XtUqZANGROYq5QcLY1jeY/Olyfah0yjhLFZfnHT2/JUDbhoAHROqZ?=
- =?us-ascii?Q?PRFzHsEdIYBt3DIGxmbolPypfuePJNCweDic5mRrlsNTZsHsyoXdxQhmQVSg?=
- =?us-ascii?Q?CzRws/Chm+Iuj1+a++MuhJ2dZKibRCVTZlEPPGTJA1+PmJ2wpEyXXvu3s/6U?=
- =?us-ascii?Q?rVCU7OKQRbaQ1VXh9iJiKVA6YPmD/rgHoFGlfJq7YzQsgkyV0R+6ecPOg3/I?=
- =?us-ascii?Q?nPi/v2vHs7PL6DCjbI2fL6ZNfN6wh3DCmgZRKXvBXw7NOtWyhRYX/3vLafhI?=
- =?us-ascii?Q?qifaV9I/2ferr+1YeoooB+q5k4A32bxTl6VICbyr6BKF+p5A7BVcyQBzuAAF?=
- =?us-ascii?Q?KF0FlWWNQAqX82LNv0QzNtnVUszOVypz7B9iFQaFCuieFnWofeBJcHGpgmXB?=
- =?us-ascii?Q?7Rm2ATyRm5wVaSBKHOsfElSmK5Ni0eZigj70Cdiw6evNuo9x9L+0fW84FClH?=
- =?us-ascii?Q?dFIzcioSwpC1z6PHDtMbuZIzr6W4RWIUjkY6MhkNjS9YiFyh/WWJVpGViOJJ?=
- =?us-ascii?Q?YpWUX8XFCuHr+Y+y5mRa6J1BW+RmjftjseFgwb8eDEzzH8y19boNi2WGCfPB?=
- =?us-ascii?Q?0h/1zLhCzQ=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 51354c7a-d79c-4840-aece-08df5a5cbb9a
-X-MS-Exchange-CrossTenant-AuthSource: DSVPR12MB664020.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 03:37:24.1637
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5C4e4QN/Q24NLTbphD4cWJHrSVFpNYaf5GUnPGs2TFqvB0c1vf4Wxh/07n43vluwZZWUSnj6dEKVLCN80vCibg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4481
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkBmK8VyzyBr8Q5LAA--.6989S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZrW3GrWxKw18WFWxAw4UCFg_yoW8WF43pF
+	s5JFWYkrZrtF48Ca1DCF1IgFyrA3WaqryFkFW7tw1SvFn8ArW0vrW8tFyjga98ArZ7Cr4I
+	qF98K3yDWFZ8uFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
+	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8mZX5UUUUU==
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUIBWsgA2BfPQAAsA
 
-On Mon, Dec 14, 2026 at 12:09:09PM +0100, Hans de Goede wrote:
-> Hi,
-> 
-> On 5-May-26 17:51, Daniel Dadap wrote:
-> > Thanks, Hans -
-> 
-> You're welcome and sorry for this late reply brought to you by the better
-> late then never department.
+Unregistering the framebuffer can call arkfb_release() through
+fbcon. The release callback still needs the DAC to set the display
+mode. KASAN reported a use-after-free during PCI device removal:
 
-I'm never one to complain about a late reply, being a habitually late
-replyer myself. :)
+  BUG: KASAN: slab-use-after-free in arkfb_release+0x1f6/0x200
+  Call Trace:
+   arkfb_release+0x1f6/0x200
+   fbcon_release+0x82/0x270
+   fbcon_fb_unbind+0x25b/0x3d0
+   unregister_framebuffer+0x2cf/0x350
+   ark_pci_remove+0x124/0x1d0
 
-> 
-> > On Tue, May 05, 2026 at 11:52:55AM +0200, Hans de Goede wrote:
-> >> <resend adding pdx86 list, sorry>
-> >>
-> >> Hi All,
-> >>
-> >> A while ago Nvidia introduced a new Nvidia specific firmware method
-> >> for controlling the backlight on laptops with runtime switchable
-> >> Nvidia hybrid graphics.
-> >>
-> >> This is supported through the nvidia-wmi-ec-backlight driver, but has
-> >> never worked 100%.
-> >>
-> >> The new WMI firmware interface has a method to ask the firmware if
-> >> the backlight is controlled though the EC and this the new WMI interface
-> >> should be used; or if it is directly controlled by the GPU and the GPU
-> >> driver's native backlight support should be used.
-> >>
-> >> There are several bugs in the implementation of this on various laptops:
-> >>
-> >> 1. The method to get the backlight control source sometimes does not
-> >> report the correct value.
-> >>
-> >> 2. On some laptop models which method (native-gpu vs nvidia-wmi) works
-> >> changes at runtime, e.g. when plugging in a charger.
-> >>
-> >> Known affected laptop models/bug reports about this:
-> >> - Acer Predator PH315-55: needs acpi_backlight=native
-> >> - Dell G15 5515 with RTX 3050: *needs* acpi_backlight=native
-> >> - Dell G15 5515 with RTX 3060: *breaks* with acpi_backlight=native
-> >> - Lenovo Legion Slim 7 2021
-> >> - https://bugzilla.kernel.org/show_bug.cgi?id=217026
-> >> - https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/work_items/784
-> >> - https://gitlab.freedesktop.org/drm/amd/-/issues/4512
-> >> - https://bugzilla.suse.com/show_bug.cgi?id=1217750
-> > 
-> > I believe there were also a couple of cases where different builds of the
-> > same notebook (as far as DMI quirks tables could detect) would be driven
-> > by different methods, exacerbating problem (1) because adding a quirtk to
-> > fix one notebook would break other versions of the "same" notebook. (Oh,
-> > maybe that's the two G15 5515 bugs linked above.)
-> 
-> Correct, and that is indeed the 2 G15 5515 bugs IIRC.
-> 
-> > 
-> >>
-> >> It turns out that under Windows both a WMI backlight driver and a GPU
-> >> native backlight driver get installed and Windows simply always calls
-> >> both when the backlight changes working around these kind of firmware
-> >> bugs.
-> >>
-> > 
-> > Yes, it's frustrating that so many notebooks have implementations of this
-> > interface that have bugs that get masked by Windows always using both of
-> > the interfaces. I wonder whether Windows behaves this way because bugs of
-> > this type are so prevalent, or if the bugs are prevalent because Windows
-> > always behaved that way so nobody noticed.
-> 
-> See Armin's reply.
-> 
-> >> When this first came up, about 2 years ago, I came up with the below
-> >> plan to fix this. Nvidia was supposed to work in implementing this,
-> >> but so far an implementation of this plan has not happened.
-> >>
-> >> Note I do not have time to work on this myself. I'm posting this here
-> >> in the hope that either Nvidia will pick this up after all; or that
-> >> someone else can make this happen.
-> >>
-> >> I'm more then happy to help answering any questions which may come up
-> >> while implementing this; and to review the resulting patches.
-> >>
-> > 
-> > Sorry about that - I totally forgot about this proposal. I'm still happy
-> > to help here, although if someone else is especially eager to implement
-> > these changes, I'm also happy to answer questions, test, review, and help
-> > in other ways as bandwidth allows. I have some clarifying questions about
-> > the plan - it's been some time since we talked about this, so I apologize
-> > if I've already asked these questions and you've already answered them.
-> 
-> As mentioned in your patch with special handling for some Asus laptops
-> for this. I still believe we should do this instead (see e.g. the Dell
-> G15 5515 case) and this should also fix the Asus case in a more generic
-> way.
-> 
-> So if you can make time to implement this that would be great.
-> 
+Keep the DAC alive through unregister_framebuffer(). Release it
+after unmapping the framebuffer, as in the probe error path.
 
-I'll give it a crack soon. I agree that having a couple of bugs that this
-could have helped with come in short succession of each other is a good
-reminder that this is needed. (I'm still not totally sure that the CBL1
-thing would be resolved by having a backlight aggregate mechanism alone.)
+The fix was compile-tested on x86-64 with W=1 on Linux 7.3.1.
+No runtime test of the fix was performed.
 
-> 
-> 
-> >  
-> >>
-> >> The plan
-> >> ========
-> >>
-> >> 1. Modify the core backlight code to allow registering a backlight-device
-> >> for in kernel use only, disabling the registering of a class device under
-> >> /sys/class/backlight .
-> >>
-> >> 2. Add a new backlight-aggregate.c backlight driver, which exports a
-> >> devm_backlight_aggregate_register_or_add() function. Drivers can call
-> >> this passing in an existing backlight-device (with its sysfs interface
-> >> disabled). This either creates a singleton /sys/class/backlight/aggregate
-> >> device, or adds the passed in backlight to the existing singleton instance
-> >> if it already exists.
-> >>
-> >> This new driver always exposes a range of 0-255 to userspace. This acts
-> >> as a proxie for any backlight-devices registered to be part of
-> >> the aggregate, forwarding any brightness set calls to all backlights,
-> >> scaled to their actual range. For reads this will report the last set
-> >> brightness value (starting with the value of the first registered
-> >> backlight-device).
-> >>
-> >> 3. Add a new nvidia_wmi_ec_and_native type to drivers/acpi/video_detect.c
-> >> for both DMI quirks and commandline handling.
-> >>
-> > 
-> > So by default both the native and GPU drivers would register a "normal"
-> > backlight handler, and if the "both" quirk is set (or if requested via
-> > kernel command line) they'll register with the aggregate device?
-> 
-> Yes.
-> 
-> > Would it make sense to make this more generic, with a parameter which
-> > can be set via command line or quirks for which backlight devices to
-> > aggregate? And then maybe instead of a new "nvidia_wmi_ec_and_native"
-> > backlight type in video_detect.c, it could be called "aggregate" or
-> > something else along those lines, used in combination with the list of
-> > backlight types to aggregate.
-> 
-> Maybe, I think for now just nvidia_wmi_ec_and_native should be fine,
-> code wise the aggregrate device I have in mind should already be
-> generic.
-> 
-> The problem is how to make the glue code generic and I don't immediately
-> see a nice way to do this. If you want to take a shot at making this
-> more generic I certainly won't stop you though.
-> 
-> But if that turns out to be complicated I think we can just go with
-> nvidia_wmi_ec_and_native for now.
+Fixes: 681e14730c73 ("arkfb: new framebuffer driver for ARK Logic cards")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+---
+ drivers/video/fbdev/arkfb.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Okay. I'll still go into this targeting a generic framework, but if Rube
-Goldberg sneaks in and takes the place of my rubber duck I'll fall back to
-special casing "nvidia_wmi_ec_and_native" as a preapproved special case.
+diff --git a/drivers/video/fbdev/arkfb.c b/drivers/video/fbdev/arkfb.c
+index 195dbf4a5..87cbd030f 100644
+--- a/drivers/video/fbdev/arkfb.c
++++ b/drivers/video/fbdev/arkfb.c
+@@ -1089,11 +1089,11 @@ static void ark_pci_remove(struct pci_dev *dev)
+ 	if (info) {
+ 		struct arkfb_info *par = info->par;
+ 		arch_phys_wc_del(par->wc_cookie);
+-		dac_release(par->dac);
+ 		unregister_framebuffer(info);
+ 		fb_dealloc_cmap(&info->cmap);
+ 
+ 		pci_iounmap(dev, info->screen_base);
++		dac_release(par->dac);
+ 		pci_release_regions(dev);
+ /*		pci_disable_device(dev); */
+ 
+-- 
+2.34.1
 
-> 
-> 
-> > Have we seen systems where both the iGPU and dGPU register their own
-> > native handlers?
-> 
-> Yes this is quite normal on hybrid GPU systems. Desktop environments,
-> e.g. GNOME even have special handling to detect which GPU is active
-> in this case. Native backlight devices use the internal panel
-> drm-connector as parent (IIRC) and GNOME picks the first native
-> backlight where the parent's drm-connector "status" sysfs property
-> reports "connected". This only works for static dGPU / iGPU selection
-> but under Linux that is the norm.
-> 
-> > I vaguely recall seeing such a system, but I do not
-> > keep careful notes about this sort of thing, so I'm not certain. If
-> > there are indeed such systems, then "native" might not be specific
-> > enough, and it may be necessary to explicitly name backlight drivers
-> > individually in order to aggregate them.
-> 
-> The idea would be to aggregate nvidia-wmi-ec + both native backlight
-> drivers into a single entity.
-> 
-> This is also necessary for the case where it seems that which GPU
-> is driving the display automatically switches when going from AC
-> <-> battery. Desktop environments seem to survive this by seeing
-> unplug of one eDP panel and plug-in of the other. Doing (reverse)
-> prime for sending rendered buffers to the GPU which now has
-> the panel, while keeping rendering on the GPU it was already on.
-> 
-> That is there was this one laptop which needed nvidia-wmi-ec when
-> on AC and native when on battery which I interpret as which GPU
-> drives the eDP panel automatically switching.
-> 
-
-I think I've seen a notebook like that. I don't think it does actually
-switch the eDP mux purely based on whether AC is connected (except at
-boot time, I have seen them set the initially muxed GPU based on whether
-AC was connected when booting), but it does switch the backlight source,
-maybe as preparation for mux switching. I don't think desktop compositors
-are sophisticated enough yet to fully handle a display mux switch and then
-recover gracefully from it on their own, but it's been some time since I
-have tested this. Many (maybe most? or even all, for the latest hardware
-generation?) of the dynamic muxing platforms don't even issue HPD pulses
-when switching the internal panel, so I don't know how the desktop would
-even know that it needs to react to a mux switch.
-
-> (I cannot find the exact bug report I'm afraid).
-> 
-> Either way I believe we've seen all cases of needing either
-> the iGPU and/or the dGPU the native driver even though
-> the nvidia-wmi-ec detection says it should be used, so I belive
-> we should just aggregate all 3.
-
-Yes, easier to do that I suppose. If we run into issues where somehow
-multiple devices all have functioning backlight control and they fight
-with each other, we could always add a mechanism to mask certain devices
-later on.
-
-> 
-> > 
-> >>
-> >> 4. Modify acpi_video_backlight_use_native() to also return true if
-> >> the __acpi_video_get_backlight_type() call there returns the new
-> >> acpi_backlight_nvidia_wmi_ec_and_native.
-> > 
-> >> 5. Add a new devm_backlight_device_register_native() helper which
-> >> calls __acpi_video_get_backlight_type(true, NULL) and if that returns
-> >> the new nvidia_wmi_ec_and_native type then registers the passed in
-> >> backlight with the flag to not register a sysfs class interface and
-> >> then on success calls the new devm_backlight_aggregate_register_or_add()
-> >> with the just registered backlight device; and if the returned type
-> >> instead is acpi_backlight_native register the passed in backlight
-> >> normally through devm_backlight_device_register()
-> >>
-> >> 5. Modify the i915 and amdgpu drivers to use the new
-> >> devm_backlight_device_register_native() helper. Since this new helper
-> >> checks the backlight-type itself, drop acpi_video_backlight_use_native()
-> >> checks *if* the registration is the only thing guarded by that check.
-> >>
-> >> 6. drivers/platform/x86/nvidia-wmi-ec-backlight.c to not return
-> >> early from probe when acpi_video_get_backlight_type() returns
-> >> the new nvidia_wmi_ec_and_native type and for that type make it
-> >> registers its backlight with the flag to not register a sysfs class
-> >> interface and then on success calls the new
-> >> devm_backlight_aggregate_register_or_add().
-> >>
-> > 
-> > There still isn't anything tying a particular sysfs backlight interface
-> > node to a specific display panel, right?
-> 
-> There is in the form of the parent (for native backlights) see
-> how GNOME deals with having 2 native backlight providers on older
-> hybrid-gfx setups. There is no such thing for other backlight providers
-> though.
-> 
-> > Is there a plan to eventually
-> > support this? How would this interact with that plan? I'm just a little
-> > worried about designing ourselves into a corner that makes things harder
-> > to untangle individual devices later if the need arises.
-> 
-> Yes there is:
-> 
-> https://lore.kernel.org/dri-devel/20261119-superm1-backlight-property-v12-0-89d5217d3618@amd.com/
-> 
-> to add a property to control the backlight on the drm_connector object.
-> 
-
-Okay, nice.
-
-> ATM this only deals with native backlight support, but the plan is to extend
-> this to also support older backlight methods like the acpi_video and
-> laptop vendor specific methods. See my reply to an older version:
-> 
-> https://lore.kernel.org/dri-devel/3566a1c5-c273-4928-9a07-56064c0936f0@oss.qualcomm.com/
-> 
-> Since we won't know if native backlight control will actually work in
-> the nvida-wmi-ec case, the plan would be for the drm-connector
-> property in this case to go through the aggregator backlight device
-> instead of it directly controlling the native backlight, so in that case
-> things should work fine as it is just another userspace API to get to
-> the aggregator backlight device.
-
-Okay, sounds good. I'll have to read through your proposal in more detail
-later to fully understand how the non-GPU (and by extension non-DRM-KMS)
-backlight handlers end up getting mapped to a DRM connector property, but
-it's good enough for now to know that it's being thoroughly considered at
-the design phase.
-
-I will close with a caveat that I do not actually know with certainty that
-Windows behaves in the way I've described. It's merely been my observation,
-on systems of this type, that Windows behaves in a way that can be most
-easily explained by routing backlight change requests to multiple drivers
-somehow. I have intentionally avoided looking into the internals of this,
-since I don't want to be contaminated with knowledge that can't then be
-cleanly contributed to Linux. While working on this I will try to source
-the assertion that Windows behaves in the hypothesized way with the results
-of targeted experiments and inspection of public Windows APIs and/or system
-state that can be inspected by the public, and include documentation of the
-relevant findings along with the changes.
-
-> 
-> Regards,
-> 
-> Hans
-> 

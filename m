@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358099;
-	b=vIEvRcbECyTecwbgx0CsavSXpv5J4L5QU0k7ei2WmGfZY01sUBVX54BWdfK6CqLWHhx7
-	 Ij1IaFfn92EHIQw8+VzYryfaCt8W/WjStEldSZRSewCF2b0ov5c9WYXzLaIElyt0dfBvM
-	 NIyelT/6k5qkYQw72TXuhpmLOZ83YJjD17yOdV7qRvyvuSgbfOw3+UpYmA3IjWOG5Kdtb
-	 iFHUFBR31b9Vxv2u37q+2IHS6aXFH/2lZyiLtRukaowUKh7CuQFuDU3NkDVld1M21G0s7
-	 QInXu4MDHLK50XacQz8TXGk7ZlGLiuoM6VezQRJsaTDzjsaIq6L6pcM0LgiDKf7/Rdg==
+	t=1797367830;
+	b=DvJbLW8u2cU3sIKKFYE+7/XfU/jq7WzZLx/fORWs99Jd0eYqkwVMl4w/fDXUKLR98tQ0
+	 +PuA51ZUB85qj3BIgSSnb9JhPGfPyUnj8YI78PWEVuH9G4rWa2Np3WEN15/ji3zc6Zw5i
+	 8QTvk7jGnYrX+lBFfsIy2XGCg3ybwHcG4zIXloTTUlBfntQjKKUg9X6Uo+Y24XyUFVVnd
+	 7K7ZEMHb9qzf/Einst+1c7WmlehfQA//C62laF97GGXyPcqtRnOuFvLjqUIb8oMu7pmde
+	 55YRgBWrWOj5TVO0Z2SX0AM6msJ41uNxZXsAyBfjZrNEs5MYqd0QlebRr7N8AfZO+Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358099;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Vq83UKD9lJgxI10NwL6QlSwob0vH28wp7tW8qNXXW3k=;
-	b=4yCm6TOHUgyLL3ZFitF4+oG7DGonuRTXQWeVHjHG9ORsUQeUDGahFI/GJKQAkO0lMEKF
-	 v4WCBx2uOJi82T6euI7F1dktuyPjbehWgynG69e1ba18X2vPd7KwoZWV+W585lcLhHv7O
-	 oMDx2fs16ZirAfHCozR6R8u5Wo96j/2eTFitZsoHCGNb8EOq7ygY+dVXBBaa3CyxUB6vX
-	 yrF6vOqxwZVrKMoVi14QAB1puBj/Hf7m5wJV/2ITxNNI2/zurUapZFKmI4/BO3N8Ni4F7
-	 bJmfzUBSNeNS0IXQKjZYt9gL2bUuaA5DOeidnN638STst8Cp+uTwShnj+NW7VNnX7rA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797367830;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=RqAKfmodZJdaWqXxQBJK8SRZueFBsmLbmjAklRDMkik=;
+	b=q8+kyyj2DN+ncf+Qtf0XxIyMwgpO3qgVl+FJMAZFpM3oBLnksBo4SmP1j8qKBH5U6Xge
+	 i53uq3sH9CSrNe4agK7O9N5Fk4Zw3ust/4DgKe+MCYkWSXOkecDJUBCdfaIrQOt6qSgPa
+	 ZzRbRmBULereoVmQQyCBKD+2oTTGha+1nstdY3EVZQ0phZBIxAg6HZM1nL88dfRozhpGz
+	 LQ4/SJLRN650PIInW24vUVn+2QPoM7las4ATQ2Jsz3DiwkTuO7KXjwAu8P4qIfmMekxs/
+	 WrAAVn2BU+lXd5Y8N/x83knxay44Q0RRQYuPx4AN4wBmtocnchFEGm58YFswvbD21AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ehxFdfSm;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+aHc2uT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6881E606A31D;
-	Tue, 15 Dec 2026 18:08:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6881E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1F4606A31F;
+	Tue, 15 Dec 2026 20:50:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ehxFdfSm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797358096;
-	bh=6DNvYy9noeTBo3J5eR1k2DdRW+F89q9wA3wg9YuStck=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To:From;
-	b=ehxFdfSm1G2K/P/9SXVxdO7tT9sGKDujdZWOlF3vOQf0KwdjeosD2ST6c1Fie4hdR
-	 IBq/TTwHUBU7VJxN72G96MDAmWAr5GVMgegZjC6VfkwlFTS2vDbxqvhRY5aM/EtT8b
-	 ivBukLcudBxZLfzmyHiYjLfrO5VVhcwN1x6z55dP4awIss5sWbAKnCItsRzRDk/VV3
-	 tE4UOMTJqvNqDq8DehTDWnVkk8qk6Wa4bjsVsrLfYu/s8QpbbAkF/hmM6Gp0/pPLLn
-	 6fVZhMgA7SRaFDdLoWRpV7e32+uqzH3fROpPlSYMYITNn2fNvOiGJqPGBglsSdQzOW
-	 LkrwJJUB/7YmQ==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 01B2617E02FC;
-	Tue, 15 Dec 2026 19:08:15 +0100 (CET)
-Message-ID: <25a4b0d1-3e15-481a-bb94-9de6d1cc0e97@collabora.com>
-Date: Tue, 15 Dec 2026 20:08:15 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+aHc2uT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7146B1F01564;
+	Tue, 15 Dec 2026 20:50:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797367829;
+	bh=RqAKfmodZJdaWqXxQBJK8SRZueFBsmLbmjAklRDMkik=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=a+aHc2uTCIPEsdqP2XtHa5tEypft5+iEoFDcO1scgDKPBMn6f4FIsBDPO/dz9Upzi
+	 YbJ828cOywDlqt4p5UMsRWNCFS9O1sE6nKMJiZxxAJ9PGaJ2FArAoR0EtQBHwRIjaL
+	 9WudY1NrsA7qF8O3ZHwe1lEYvwkgpWRUdM3rfl6taWDdxtqE9QDkOVlHiAJaElJ6YS
+	 KtuSsDLlI10l8DdlB/mitL1iUiOkOjFKFV+fFN8c5C8VVD+3QQK/5RkDHHj1j2pHRV
+	 pA0pqjhX6ZZOa8oo/tNLlGnAPnBhy90KQQ85sC6AdwXjK3bJdcGmYxpVnFT3vdOI+K
+	 6+BKKFwuNDBSg==
+Date: Tue, 15 Dec 2026 14:50:28 -0600
+From: Rob Herring <robh@kernel.org>
+To: Luka Panio <lukapanio@gmail.com>
+Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
+	pavel@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
+	mitltlatltl@gmail.com, andreas@kemnade.info,
+	dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-fbdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/6] dt-bindings: leds: backlight: Add Awinic AW99703
+ backlight
+Message-ID: <20261215205028.GA2963397-robh@kernel.org>
+References: <20261205005118.884885-1-lukapanio@gmail.com>
+ <20261205005118.884885-3-lukapanio@gmail.com>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -61,90 +63,167 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject
- connectors lacking HDMI funcs
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-To: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>,
- Sam Ravnborg <sam@ravnborg.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>
-Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
- <20261202-drm-conn-hdmi-cleanup-v2-4-ba7d32550ea4@collabora.com>
-Content-Language: en-US
-In-Reply-To: <20261202-drm-conn-hdmi-cleanup-v2-4-ba7d32550ea4@collabora.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205005118.884885-3-lukapanio@gmail.com>
 
-Hi Maxime,
-
-On 12/2/26 4:19 AM, Cristian Ciocaltea wrote:
-> Connectors not initialized via drmm_connector_hdmi_init() may still end
-> up in drm_atomic_helper_connector_hdmi_check(), e.g. when a driver
-> reuses parts of the HDMI state helpers.  Such connectors used to fail
-> gracefully: with max_bpc and supported_formats both zero,
-> hdmi_compute_config() found no usable format/bpc combination and
-> returned -EINVAL before hdmi_generate_infoframes() dereferenced
-> hdmi.funcs.
+On Sat, Dec 05, 2026 at 01:51:14AM +0100, Luka Panio wrote:
+> The Awinic AW99703 is a 3-channel WLED driver with an integrated boost
+> converter and 11-bit brightness control over I2C, optionally combined
+> with a PWM input.
 > 
-> Upcoming changes replace the max_bpc and supported_formats fields with
-> drm_connector_hdmi_funcs counterparts, which would cause a NULL pointer
-> dereference in hdmi_compute_config() for such connectors.  Preserve the
-> existing behaviour by returning -EINVAL early when hdmi.funcs is not
-> set, along with a debug message, instead of running the format/bpc
-> computation only to have it fail with misleading messages.
-> 
-> While at it, fix an indentation issue in a later drm_dbg_kms() call.
-> 
-> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+> Signed-off-by: Luka Panio <lukapanio@gmail.com>
 > ---
->  drivers/gpu/drm/display/drm_hdmi_state_helper.c | 14 ++++++++++----
->  1 file changed, 10 insertions(+), 4 deletions(-)
+>  .../leds/backlight/awinic,aw99703.yaml        | 118 ++++++++++++++++++
+>  MAINTAINERS                                   |   2 +
+>  2 files changed, 120 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
 > 
-> diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-> index c50cedc7fa65..37f4810db7c6 100644
-> --- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-> +++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-> @@ -676,12 +676,18 @@ hdmi_compute_config(const struct drm_connector *connector,
->  		    struct drm_connector_state *conn_state,
->  		    const struct drm_display_mode *mode)
->  {
-> -	unsigned int max_bpc = clamp_t(unsigned int,
-> -				       conn_state->max_bpc,
-> -				       8, connector->max_bpc);
->  	enum drm_output_color_format fmt;
-> +	unsigned int max_bpc;
->  	int ret;
+> diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+> new file mode 100644
+> index 000000000000..a08da356542c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+> @@ -0,0 +1,118 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/leds/backlight/awinic,aw99703.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Awinic AW99703 3-channel WLED Backlight Driver
+> +
+> +maintainers:
+> +  - Luka Panio <lukapanio@gmail.com>
+> +
+> +description:
+> +  The AW99703 is a 3-channel WLED driver with an integrated boost converter
+> +  and 11-bit brightness control over I2C, optionally combined with a PWM
+> +  input.
+> +
+> +allOf:
+> +  - $ref: common.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: awinic,aw99703
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  enable-gpios:
+> +    description: GPIO connected to the HWEN pin.
+> +    maxItems: 1
+> +
+> +  vin-supply:
+> +    description: Regulator supplying the VIN pin.
+> +
+> +  label:
+> +    description:
+> +      Name of the backlight device, e.g. to tell several AW99703 on one board
+> +      apart.
+
+Based on the name you used below, shouldn't there be a link from the 
+panel to this node and that will tell you which device is which.
+
+> +
+> +  led-sources:
+> +    description: |
+> +      LED strings connected to the device:
+> +        0 - LED1
+> +        1 - LED2
+> +        2 - LED3
+> +    minItems: 1
+> +    maxItems: 3
+
+       uniqueItems: true
+
+> +    items:
+> +      maximum: 2
+> +    default: [0, 1, 2]
+> +
+> +  led-max-microamp:
+> +    description:
+> +      Full-scale current of each enabled LED string. All strings share the
+> +      same setting.
+> +    minimum: 4800
+> +    maximum: 29600
+> +    multipleOf: 800
+> +    default: 20000
+> +
+> +  awinic,ovp-microvolt:
+> +    description: Boost over-voltage protection threshold.
+> +    enum: [17500000, 24000000, 31000000, 38000000, 41500000]
+> +    default: 38000000
+> +
+> +  awinic,ocp-microamp:
+> +    description: Boost over-current protection threshold.
+> +    enum: [900000, 1800000, 2700000, 3400000]
+> +    default: 2700000
+> +
+> +  awinic,sw-freq-hz:
+> +    description: Boost switching frequency.
+> +    enum: [500000, 1000000]
+> +    default: 1000000
+> +
+> +  awinic,inductor-nanohenry:
+> +    description: Value of the boost inductor fitted on the board.
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    enum: [4700, 10000]
+> +    default: 4700
+> +
+> +  awinic,pwm-input:
+> +    description:
+> +      The PWM input pin is connected and its duty cycle is combined with the
+> +      brightness set over I2C.
+> +    type: boolean
+> +
+> +  default-brightness:
+> +    maximum: 2047
+> +
+> +  max-brightness:
+> +    maximum: 2047
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        backlight@36 {
+> +            compatible = "awinic,aw99703";
+> +            reg = <0x36>;
+> +            enable-gpios = <&gpio 7 GPIO_ACTIVE_HIGH>;
+> +            vin-supply = <&vreg_bl>;
+> +            label = "lcd-backlight";
+> +            led-sources = <0 1>;
+> +            led-max-microamp = <20000>;
+> +            awinic,ocp-microamp = <3400000>;
+> +            awinic,inductor-nanohenry = <10000>;
+> +        };
+> +    };
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index bb36b126e531..e46fc60bc623 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -4605,7 +4605,9 @@ F:	sound/hda/codecs/side-codecs/aw88399*
 >  
-> +	if (!connector->hdmi.funcs) {
-> +		drm_dbg_kms(connector->dev, "Missing HDMI connector funcs.\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	max_bpc = clamp_t(unsigned int, conn_state->max_bpc,
-> +			  8, connector->max_bpc);
-> +
->  	if (conn_state->color_format != DRM_CONNECTOR_COLOR_FORMAT_AUTO) {
->  		switch (conn_state->color_format) {
->  		case DRM_CONNECTOR_COLOR_FORMAT_AUTO:
-> @@ -701,7 +707,7 @@ hdmi_compute_config(const struct drm_connector *connector,
->  			break;
->  		default:
->  			drm_dbg_kms(connector->dev, "HDMI does not support color format '%d'.\n",
-> -				conn_state->color_format);
-> +				    conn_state->color_format);
->  			return -EINVAL;
->  		}
-
-Just a kind reminder on this one, so that we can merge the first 20 patches of
-the series.
-
-I'll resend the remaining 5 patches once the commits mentioned in the cover
-letter land in drm-misc-next, since they're required to get some of these tests
-passing.
-
-Thanks,
-Cristian
+>  AWINIC AW99706 WLED BACKLIGHT DRIVER
+>  M:	Junjie Cao <junjie.cao@linux.dev>
+> +R:	Luka Panio <lukapanio@gmail.com>
+>  S:	Maintained
+> +F:	Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+>  F:	Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.yaml
+>  F:	drivers/video/backlight/aw99706.c
+>  
+> -- 
+> 2.55.0
+> 

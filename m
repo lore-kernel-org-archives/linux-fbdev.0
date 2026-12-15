@@ -1,53 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797312387;
-	b=EeRyc2BWn1xma9yiQh4sIFx+AP9rP9SG+y7p638D1B6zhpaihqJf+bA1eXVydQ11iiBI
-	 mQ7g79XKIcIwZPGz89tNKps1l/eGPorHRoibRsTbDzlxS/pbehFgDtYHYJLV/AOYGRkRJ
-	 Nk2AQRPjegDp0QCsGBVhLUmEL78hIPWLA3NmJJkbXMwCVRS8y7+dyv8tZs8YAyDDmvl6R
-	 Oi4z0rUmCR8FV4a/CTnQll/cGpijxPLW+QztZnzWcqy1ZCLAKUraqNoQuxlbMylYu2B0A
-	 Dt0JscZeJSRBJEJNz5ZDOhcHOgvi+wkeoeBGaYqjMMcPSfn3MbqmnkFcI3tQxJIKWAw==
+	t=1797313695;
+	b=nhHxmFwdLafee3UwxK/YcHgG7gQFTDilMbYtdAxH5QOCjPezLfpowIKX6NnrGu662b1q
+	 Cu7YyQmPLV7hijZDhsE6OnHRP7f44MvVG1V+h1vEKo+Dtn/oru/WHk7Toau40k5k5qF9W
+	 pLINLkOHfXJCoRBYfc8P7wlbXmrNEjmdoiG/ANQMwcfG6pib4+EtdQIOPJx93iccyO8mk
+	 cB44KZQndrX9lAnEg6DK9TUdYTb49jVugHFQkqf8vhPksXvIS87QUlXpnrjdy14xQxWYy
+	 aVF/xoDs/TOHpA3RkyZm7ialOvcaU+pE/fsdwz1iGrjwO43PAzibV1ewBzpkMxyA0Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797312387;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Lw7XbYuH9HO+5NZsx7Pd9lalq1A+1M4j6ptBht382Xc=;
-	b=N7l+e4oxwevmiHM/Eyu+a5AF0awB8UWv0NmwHxv55E/n7XeElKC5tEh2UT+gKpKj/tXP
-	 LGCiYLxrXCxnvIE6Yv9jhiayhsJFM7HA71LRbA4A9HWzONszo/J+POIWsZsGb1AibVyB8
-	 8BlDUqeII54hD6jOWNYTy8X0sy0hy1nDd5gm/Wkg/l4tZlIPMwUxUz1BgW+H/JhYPfU/o
-	 CaQvsG2Mszfz7c3ueYZWQkwtpa8VxtU6WJAd48omCyaQ6wYCQ4rxq0JBDgGsCNqBa+yxS
-	 dxZhtGfy1oMzxsILIt4JvY94C5XcuFbgBPetuzor67bMo/G6berr7kv8kPCTWf3T4Ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313695;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=XxTVvVTjs4dgTdzWYfDK2KbzrHWBIzVmoDX7zSmjziw=;
+	b=NToL+a0/pJ0Dh9rc/25FmcY7D+IgQ2fHmziIcAzoRwlQ5uA21SQYOfsBflw8NhO4CIa4
+	 vG6WcGcEbleeJl0nP3xI9pVT4zLwiej2Iv3lwg9AGOgYUkM0Nv9r4IX7r+1cc/MIeowGQ
+	 fMLy5mA9jJFb4meNO4tAmLLNiac+NElEWAdo8OG/pvMdqEdkIsVsJZZvFC1ImZwOg17il
+	 MT0fshgUWlNFZrn35Nh00bthL0XN5n6NNbn39OQAWaeYKFM7I5NACQE+c9wpcTLk8nWzX
+	 /pzPks5rGfMDD+5GKbzNPnODDW/U/Ltab6WiN9DEGxPkDAtRdI5pGiuJQ+F437QjswA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 772D1606A31D;
-	Tue, 15 Dec 2026 05:26:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 772D1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g5MCa++R;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD14606A31F
+	for <linux-fbdev@vger.kernel.org>; Tue, 15 Dec 2026 05:48:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD14606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g5MCa++R
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd829e7984so3265835e9.0
+        for <linux-fbdev@vger.kernel.org>; Mon, 14 Dec 2026 21:48:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Lw7XbYuH9H
-	O+5NZsx7Pd9lalq1A+1M4j6ptBht382Xc=; b=5MsMuOqN1jIYwuRK6OXDU66/xh
-	hbnxDQmjQaKL7XkDcD46Pq9WM62xj/6PP6ryzpwzTjOUoOArYLl96IPJ/HCgmy4a
-	23G7eP58/CSSGyNPP6LgbL1Bc4RUr7waghNIrnVGFDOlzJPT/DzwZam5s7wAMsUx
-	K9yq9oJh1scwSIppc=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBmK8VyzyBr8Q5LAA--.6989S2;
-	Tue, 15 Dec 2026 13:26:11 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>
-Subject: [PATCH] fbdev: arkfb: release the DAC after unregistering the framebuffer
-Date: Tue, 15 Dec 2026 13:26:10 +0800
-Message-Id: <20261215052610.37244-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1797313693; x=1797918493; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XxTVvVTjs4dgTdzWYfDK2KbzrHWBIzVmoDX7zSmjziw=;
+        b=g5MCa++RT3lcsiz7T2v+XCTP+lrUfgj7zaLFEoOeVODKVf85XfZLdCkROjL+HxAKV/
+         Gj4+r1Ylhb0KkJ1jUzOB2LIKyTygmI8cvqHJRqiThgZVfEY6gz5uUnl8qluoyxts5H+L
+         /lCp9YsUmmwZ1EomfQM/3ZVFQ+lOLVmD/4TWpG5x+oWr0QcyrV7YAtA9X7o2d929hV+K
+         o99qahWYGcsnHcm38vXgDuKUz48uPoafx8J8Y6B/yEy6t8RjY/1qjtGhOBFcq+dqz1C0
+         2rYHaYK5YdHV2KOc6mXEBurJnkfzpKryJhZgskW+wT78mRPuWLIjr1RBPaby/5Y7a2R6
+         ZgCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797313693; x=1797918493;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XxTVvVTjs4dgTdzWYfDK2KbzrHWBIzVmoDX7zSmjziw=;
+        b=kYvDCNDktKnCm4XndJxeDEuQbmU1ntum4kzplJSbRnhXkDkYSRwGPf9UMJ1lwDPV5+
+         6xH3sGvkWtwavIdhB26KhHlpSZOjA9gamqbE2TAnHxs25JHCLEZRDIXTZTOX9GF569WA
+         +77lJcNGrvLnAFeStL+tI3aKjafHcjP4f4rHvgraYzbXd9+cRM+p9NB8ErcM64aVxx3z
+         guHodBdTj/MkAwgUJni2PeK00TE6sAAxU8PMN1DwIAMFWCO44IZaPMOL2E53jImbdohE
+         8I4X0Gd3eI0jhTDr4OZX7DkRi4hPlhgpXKLtXy8p/pRd7sgeaxOWJB206Sda/pS5dago
+         shVA==
+X-Forwarded-Encrypted: i=1; AL+hErEarCuQ+bdzQ6rLkcNIJzoxWNlQuOO9w+cA9WDpd5a9/mGsp34wtxDvHT2pD+ElE5paaWV9XpN3k8fuig==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/iNnsKqzHAvN15Fa6v1/XAZ3pj0L+X+2wSnl324inJtvDUereI
+	oCQk+lidzvj5pBRsZxBgSGN9IFMw2J6APsmm69bDETU7EX+yQctxEboHvsEXjpv4J4lx0Nv4
+X-Gm-Gg: AZFdTZcoYXqXOHPQLCYwbw5ARZF3+Aj3bae6lftH7gI/Q3wKOiK7++gN8OvMooWnyao
+	rymEf2S/r1sx4BpyB2YlFzxrFnw1juGJF9sryUqaqgTuJRCbrRl4ZKzRIgAIyERBEfvvzeOYJ3q
+	u9W+udxlQNnu/rmfbeZIQLlYpP0fc+DqSwYvxtROsQ8t1TSFHcHy8/+RDnd/XCwvqfbQAm7MLaD
+	qhLoThVStqBDVgdnIui5iJsM7+FtSdBKKHY3BBj2bS0XAD2etMejNRrJSb1LkYWpF1DDw6bcHok
+	2EGzzAHo7E0geu/ZHOVLS43vjpknVrOH5X+d9MEBChVow+jJPlCffS/iWbfzzuA9ur2s3EiPaIi
+	Tm6lkOY5Cp4aua3OoHVhUPGMveNrcMixOGjXTrCl0EIOTWV57y7zxPbCi6c0vcvH/1WiNs/b3hI
+	+brr1u8bn2alvPA0po3+L8uj59NESnHP99yj8n6Ufx2RIjpvWs0KOtmF+BYRifOECMEceZsI4Ss
+	FhMpOnbIyXmccArAuJIukAZWFO9UrCkqabKeojDct19MNgdE9r59+2WSpg/N/aMFqPlKkOMWNmc
+	ZlMIn9vgs3OEp0JyZlh19eW/UEeKJ93iXOrLLtpMd1yWJ1GOghdvzuyG62bi+y4lO5z8z1f+B9y
+	StF8Kp6eqDoRUlgqd3qGhiB7kXmtZ7iH/4U1bRHFkH3wqiKGkUc5L7/bJ9erUWIM6qGUowmhKl5
+	fRGTEbXzRUFk2Htw==
+X-Received: by 2002:a05:600c:4e44:b0:4bc:23a9:d35e with SMTP id 5b1f17b1804b1-4bd8c1962dfmr12198785e9.10.1797313693049;
+        Mon, 14 Dec 2026 21:48:13 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f295914sm1068748f8f.53.2026.12.14.21.48.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 21:48:12 -0800 (PST)
+Date: Tue, 15 Dec 2026 08:48:07 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: Matvey Poloskov <matvey.poloskov.dev@gmail.com>
+Cc: Sudip Mukherjee <sudipm.mukherjee@gmail.com>,
+	Teddy Wang <teddy.wang@siliconmotion.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev
+Subject: Re: [PATCH] staging: sm750fb: replace busy-wait loop with udelay()
+ in sw_i2c_wait()
+Message-ID: <ayDUlzu2HjEosxmj@stanley.mountain>
+References: <20261214231256.58043-1-matvey.poloskov.dev@gmail.com>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -57,70 +101,27 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkBmK8VyzyBr8Q5LAA--.6989S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZrW3GrWxKw18WFWxAw4UCFg_yoW8WF43pF
-	s5JFWYkrZrtF48Ca1DCF1IgFyrA3WaqryFkFW7tw1SvFn8ArW0vrW8tFyjga98ArZ7Cr4I
-	qF98K3yDWFZ8uFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
-	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8mZX5UUUUU==
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUIBWsgA2BfPQAAsA
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214231256.58043-1-matvey.poloskov.dev@gmail.com>
 
-Unregistering the framebuffer can call arkfb_release() through
-fbcon. The release callback still needs the DAC to set the display
-mode. KASAN reported a use-after-free during PCI device removal:
+On Tue, Dec 15, 2026 at 08:12:53AM +0900, Matvey Poloskov wrote:
+> sw_i2c_wait() currently implements a delay using a loop with dummy
+> arithmetic on an unused variable 'tmp', which triggers a
+> -Wunused-but-set-variable warning and can be optimized away by the
+> compiler.
+> 
+> Replace the loop and obsolete comments with udelay(5) to ensure a
+> reliable delay for bit-banged I2C operations and fix the compiler
+> warning.
+> 
+> Signed-off-by: Matvey Poloskov <matvey.poloskov.dev@gmail.com>
+> ---
 
-  BUG: KASAN: slab-use-after-free in arkfb_release+0x1f6/0x200
-  Call Trace:
-   arkfb_release+0x1f6/0x200
-   fbcon_release+0x82/0x270
-   fbcon_fb_unbind+0x25b/0x3d0
-   unregister_framebuffer+0x2cf/0x350
-   ark_pci_remove+0x124/0x1d0
+We know there is a bug here but we can't do anything about it until
+someone can test it.  This patch just hides the bug and makes it
+harder to find in the future.
 
-Keep the DAC alive through unregister_framebuffer(). Release it
-after unmapping the framebuffer, as in the probe error path.
-
-The fix was compile-tested on x86-64 with W=1 on Linux 7.3.1.
-No runtime test of the fix was performed.
-
-Fixes: 681e14730c73 ("arkfb: new framebuffer driver for ARK Logic cards")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
----
- drivers/video/fbdev/arkfb.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/video/fbdev/arkfb.c b/drivers/video/fbdev/arkfb.c
-index 195dbf4a5..87cbd030f 100644
---- a/drivers/video/fbdev/arkfb.c
-+++ b/drivers/video/fbdev/arkfb.c
-@@ -1089,11 +1089,11 @@ static void ark_pci_remove(struct pci_dev *dev)
- 	if (info) {
- 		struct arkfb_info *par = info->par;
- 		arch_phys_wc_del(par->wc_cookie);
--		dac_release(par->dac);
- 		unregister_framebuffer(info);
- 		fb_dealloc_cmap(&info->cmap);
- 
- 		pci_iounmap(dev, info->screen_base);
-+		dac_release(par->dac);
- 		pci_release_regions(dev);
- /*		pci_disable_device(dev); */
- 
--- 
-2.34.1
+regards,
+dan carpenter
 

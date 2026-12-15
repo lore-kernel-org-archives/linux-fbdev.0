@@ -1,57 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332515;
-	b=bdrd3XBluIquXBLEhJZQh8rLcf/fvfuHHOnyxsUxRLXStR5G58c0J6O7WocMA+9sANBM
-	 7BkM9vJcS1tYU0JIVM+M7pe5Re0aPCiOlagMYtAz3Ogw2M5lCwKZ4AkandbyOLvcHMyQv
-	 q6ePTRHOJCrqKrw6qoFfXViLfks1P2/x1WsUK0fllI5KD+yeUK9JMTi2dZvbBNRsd6WIx
-	 VuFjB70TI/Csq4u1KTkhkfGK5YUoN5FkapcG5n5z1H3ne5rzizpM+P58mP7Va0Fpo6Hgm
-	 g9dcNaRGhg+j3SgkQuv059CIZRcItIyfxO7Cki1zM7rpFra48+WWVt/qk6BqabHvjZA==
+	t=1797340857;
+	b=Pm2vfUs8jn3CUdXkQFEkCrvBC/KztM/o120/Mpolsp8aJj4CySi2zHrnYjWtdUp+XnU4
+	 xjpVoIBPVk+MA78YnJEETP6huFa0Ml/Wz4ZQfwk7cdjlcA1BMh3SLqNrGoGIZRAvDGm5l
+	 JtLEHAYKGDonbnp0CRf/56II8OzBvkqXJ1lfMsx6lOoStKHgyJxx6VWnJmXNz/wetFIVF
+	 gS8211Ycis/f7FuMLrNsbEZnzaeSZ5DyuhVBEV18d8GzYrTdMFQHflYIum3OlwB3gpdi4
+	 X1a/Shq94K3HWiAgYUHtD3SQcG0TvBhAC/N6JCvLEeezGewnVFvwpEpBLgztvdO0nWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332515;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=BSqYx92okwn1TAX6jE8htguO8xnpbAv35hts8F/twpg=;
-	b=NDDEFF2ZiXRx4rBoFloPEESjguwITMc9Sq9e3XZzhwNdyhooHotHTUFFTUr7IM1qn1zp
-	 wQI98PnbXdf8dhq6tYnpr1PToZ5ZsyXh33ZJjm0hSw9PTo9pUfVMFacWCCOK0rM0XPjux
-	 /CjayiGaAl85SEEMNF3FYVibaGj0UyNdPBrZSZVQokbEw/P9WjIVHeQjBCHgOcLyHKcJH
-	 Bd7aB8W0czKaqRdZL+NoWn+I8WUD6GbUypsSU5HpqjlK+sbcnmAOIialiyNKF1MhKthFz
-	 Y9EubXUujZaLs3H/+QXirSV7CRlkcwYYcc2UPkLUQxHi6X5HJZ2ApaA3/6faYCMzQhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340857;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-AI-Review-Draft;
+	bh=SKoBsNXM0Xiqq0w70j8DXNMyD2xD/+MRqHnKV1tW7+I=;
+	b=fVEEDtzPV6an94T8XiZt08xVey1oAu2RuLzqY4bcXGx4wPttEjdMUZmgjDXyuT+9FxGZ
+	 fpHCvlLB3U+qqWqf38OFptWg5eIYxOICkihTkTFIFGV4Vez/BeKQWXzQJpy2MIW8ymAwh
+	 V2Bsq0eszZZU9GMTVmNpNe6UZzk153c3/HLBmCh0KIiv71F3UBtiywtff9Zcm5bwc7mAI
+	 mGbkOTYb3b2ERcSS3ur9VGynT1x6O1dZD6E3+Rt53KjWuCKzWSZ2CJpSoQmuA9QS1wbZQ
+	 maQwoYBW+wubac13oFgKt7VPdIc/qSZMIGgRA3CRsPZOSipZdLqhL8dtQOt4u6euI4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2BA1606A31F;
-	Tue, 15 Dec 2026 11:01:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2BA1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=BSqYx92okwn1TAX6jE8htguO8xnpbAv35h
-	ts8F/twpg=; b=dsjiz3ycL/+PVjBMgx3iV2qTRh0ri2IVYjmRoSL5m+UneQfQKs
-	XwZnqqW/NA1kDDKSjpoxD0TK2WVZNLxE3euX9+jZxC5ONJKhKYNcGTUTbYP5low0
-	8NRH5yvu2PiDtsKBkInHppZgnZo9tBymweripkXyweHrwYdmPtQcgMlz4=
-Received: from q.localdomain (unknown [113.200.174.117])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkBGDpUFHiFrlr1NAA--.59963S3;
-	Tue, 15 Dec 2026 19:01:42 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Helge Deller <deller@gmx.de>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Cc: Shixiong Ou <oushixiong@kylinos.cn>,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>
-Subject: [PATCH v2 2/2] fbdev: matrox: Balance PCI device enablement with pcim_enable_device()
-Date: Tue, 15 Dec 2026 19:01:24 +0800
-Message-Id: <20261215110125.86926-2-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261215110125.86926-1-23159100078@stu.xidian.edu.cn>
-References: <20261215110125.86926-1-23159100078@stu.xidian.edu.cn>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaTLVRgJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5AE6606A31D;
+	Tue, 15 Dec 2026 13:20:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaTLVRgJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AC5E1F01567;
+	Tue, 15 Dec 2026 13:20:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797340857;
+	bh=SKoBsNXM0Xiqq0w70j8DXNMyD2xD/+MRqHnKV1tW7+I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aaTLVRgJ/LmRYSbBb7lhMBhtGutQ9Ig+sStbqxQC6aVEDjAEdh+uZaQ3OWrrHK+Gs
+	 YS1uBj2/RtP/fZPmOTh6QsyzLMMqNrK+Zs9x5ZCDjqSRPDny7aT9DaNdam19PN3eJk
+	 iJ9INtBaAwd/28y+eddIj7rNeQ/WDcQr1Iky+thPumkV/A+irfe73wrb5IHxYcPEQC
+	 paF8nsj2VIrXCqJ8+m7/0HrqE2OGtwWWTaeW7xvx8IUfhH2QfJB53Gdy/Mb5iiyojf
+	 7sJ9+dV+Pr55nFWeBLKZL8T1DkBgjiExIJ/9dQE/KGTixyIwoh/SQq5PjBKasTIGth
+	 r9RHohTziWpNw==
+Date: Tue, 15 Dec 2026 13:20:50 +0000
+From: Lee Jones <lee@kernel.org>
+To: Andreas Kemnade <andreas@kemnade.info>
+Cc: Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-fbdev@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
+Message-ID: <179681574315.43862.5332645907446183833@kernel.org>
+References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
+ <20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -61,66 +70,613 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkBGDpUFHiFrlr1NAA--.59963S3
-X-Coremail-Antispam: 1UD129KBjvJXoW7Cw1rXw43AF17CFyUury7Awb_yoW8WF48pF
-	ZxGFyrKFy5GFyYga1UW397ZF15ta17J34fKrn7Cws8uwnxArWSvryfZFW5W3Z8XrWkCF9F
-	yFy3tr18Gay7CFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmC14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
-	x26xkF7I0E14v26r1I6r4UM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
-	ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
-	M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
-	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
-	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
-	C7MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8KwCF04k20xvY0x0EwIxGrwCFx2Iq
-	xVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r
-	106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AK
-	xVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7
-	xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_
-	Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JU2_M-UUUUU=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUICWsgA2CX9gAAsP
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
+X-AI-Review-Draft: <20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
 
-The preceding revert restores pci_enable_device() in matroxfb_probe()
-without a matching pci_disable_device() on subsequent probe failure
-or driver detach.
+--- checkpatch.pl (1 issue) ---
+Line 497: WARNING: DT compatible string "awinic,aw99703" appears un-documented -- check ./Documentation/devicetree/bindings/
+----------------------------------
 
-Use pcim_enable_device() to drop the enable reference on both paths.
-This keeps PCI disablement in the driver core's cleanup path, even
-when matroxfb defers framebuffer teardown until the last close.
+> Add a driver for the Awinic AW99703. It currently only implements
+> controlling the brightness via I2C. Controlling it
+> via PWM input is not supported at the moment.
+>
+> Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+> ---
+>  drivers/video/backlight/Kconfig   |  10 +
+>  drivers/video/backlight/Makefile  |   1 +
+>  drivers/video/backlight/aw99703.c | 462 ++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 473 insertions(+)
+>
+> diff --git a/drivers/video/backlight/Kconfig b/drivers/video/backlight/Kconfig
+> index dbf4ca23a9b6d..2df54994d057e 100644
+> --- a/drivers/video/backlight/Kconfig
+> +++ b/drivers/video/backlight/Kconfig
+> @@ -156,6 +156,16 @@ config BACKLIGHT_ATMEL_LCDC
+>  	  If in doubt, it's safe to enable this option; it doesn't kick
+>  	  in unless the board's description says it's wired that way.
+>
+> +config BACKLIGHT_AW99703
+> +	tristate "Backlight Driver for Awinic AW99703"
+> +	depends on I2C
+> +	select REGMAP_I2C
+> +	help
+> +	  If you have a backlight connected to the Awininc AW99703
+> +	  and want to set the brightness through I2C, say y here.
+> +	  Controlling the brightness through PWM input is not supported
+> +	  by this driver yet.
+> +
+>  config BACKLIGHT_AW99706
+>  	tristate "Backlight Driver for Awinic AW99706"
+>  	depends on I2C
+> diff --git a/drivers/video/backlight/Makefile b/drivers/video/backlight/Makefile
+> index 34469711c6cd9..09ec9bd71c92a 100644
+> --- a/drivers/video/backlight/Makefile
+> +++ b/drivers/video/backlight/Makefile
+> @@ -25,6 +25,7 @@ obj-$(CONFIG_BACKLIGHT_ADP8870)		+= adp8870_bl.o
+>  obj-$(CONFIG_BACKLIGHT_APPLE)		+= apple_bl.o
+>  obj-$(CONFIG_BACKLIGHT_APPLE_DWI)	+= apple_dwi_bl.o
+>  obj-$(CONFIG_BACKLIGHT_AS3711)		+= as3711_bl.o
+> +obj-$(CONFIG_BACKLIGHT_AW99703)		+= aw99703.o
+>  obj-$(CONFIG_BACKLIGHT_AW99706)		+= aw99706.o
+>  obj-$(CONFIG_BACKLIGHT_BD6107)		+= bd6107.o
+>  obj-$(CONFIG_BACKLIGHT_CGBC)		+= cgbc_bl.o
+> diff --git a/drivers/video/backlight/aw99703.c b/drivers/video/backlight/aw99703.c
+> new file mode 100644
+> index 0000000000000..ef310bda74513
+> --- /dev/null
+> +++ b/drivers/video/backlight/aw99703.c
+> @@ -0,0 +1,462 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * aw99703.c   aw99703 backlight module
 
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20261214070122.51492-5-23159100078@stu.xidian.edu.cn
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
-Changes in v2:
-- Restore only managed PCI enablement after the revert.
-- Remove v1's extra PCI device reference and deferred
-  pci_disable_device() call.
+No filenames in the header please.
 
-For stable, please apply this patch after 1/2.
+Is there any more info to provide, besides "backlight module"?
 
- drivers/video/fbdev/matrox/matroxfb_base.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> + *
+> + * Copyright (c) 2026 Andreas Kemnade <andreas@kemnade.info>
+> + *
 
-diff --git a/drivers/video/fbdev/matrox/matroxfb_base.c b/drivers/video/fbdev/matrox/matroxfb_base.c
-index ac04a19b684923bf3f1d369a22fa6798d930d82b..8772f62fb2166b517ba71becd4799447079d0650 100644
---- a/drivers/video/fbdev/matrox/matroxfb_base.c
-+++ b/drivers/video/fbdev/matrox/matroxfb_base.c
-@@ -2069,9 +2069,8 @@ static int matroxfb_probe(struct pci_dev* pdev, const struct pci_device_id* dumm
- 		return -ENODEV;
- 	}
- 	pci_read_config_dword(pdev, PCI_COMMAND, &cmd);
--	if (pci_enable_device(pdev)) {
-+	if (pcim_enable_device(pdev))
- 		return -1;
--	}
- 
- 	minfo = kzalloc_obj(*minfo);
- 	if (!minfo)
+Remove this line please.
+
+> + */
+> +
+> +#include <linux/bits.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/i2c.h>
+> +#include <linux/slab.h>
+> +#include <linux/types.h>
+> +#include <linux/regulator/consumer.h>
+> +#include <linux/device.h>
+> +#include <linux/module.h>
+> +#include <linux/gpio/consumer.h>
+> +#include <linux/delay.h>
+> +#include <linux/backlight.h>
+> +#include <linux/regmap.h>
+
+Alphabetical.
+
+> +#define AW99703_REG_MAX				0x10
+> +#define AW99703_REG_MODE			0x02
+> +#define AW99703_REG_LEDCUR			0x03
+> +#define AW99703_REG_BSTCTR1			0x04
+> +#define AW99703_REG_LEDLSB			0x06
+> +#define AW99703_REG_LEDMSB			0x07
+> +#define AW99703_REG_TURNCFG			0x09
+> +
+> +/* MODE:0x02 */
+> +#define AW99703_MODE_PDIS_MASK			BIT(4)
+> +#define AW99703_MODE_MAP_MASK			BIT(2)
+> +#define AW99703_MODE_WORKMODE_MASK		GENMASK(1, 0)
+> +#define AW99703_MODE_WORKMODE_STANDBY		0
+> +#define AW99703_MODE_WORKMODE_BACKLIGHT		BIT(0)
+> +
+> +/* LEDCUR:0x03 */
+> +#define AW99703_LEDCUR_BLFS_MASK		GENMASK(7, 3)
+> +#define AW99703_LEDCUR_CHANNEL_MASK		GENMASK(2, 0)
+> +
+> +/* BSTCTR1:0x04 */
+> +#define AW99703_BSTCTR1_OVPSEL_MASK		GENMASK(4, 2)
+> +#define AW99703_BSTCTR1_OCPSEL_MASK		GENMASK(1, 0)
+> +
+> +/* BSTCTR2:0x05 */
+> +#define AW99703_BSTCTR2_IDCTSEL_MASK		BIT(6)
+> +#define AW99703_REG_BSTCTR2			0x05
+> +
+> +/* TURNCFG:0x09 */
+> +#define AW99703_TURNCFG_ON_TIM_MASK		GENMASK(7, 4)
+> +#define AW99703_TURNCFG_OFF_TIM_MASK		GENMASK(3, 0)
+> +
+> +#define MAX_BRIGHTNESS		(2047)
+
+No need for the parentheses here, and please prefix this with AW99703_.
+
+> +struct aw99703_data {
+> +	struct device *dev;
+> +	struct regmap *regmap;
+> +	struct regulator *vin;
+> +	unsigned int brightness;
+> +	bool enable;
+> +	u8 pwm_cfg;
+
+This appears to be unused.
+
+> +	u8 full_scale_current;
+> +	struct gpio_desc *hwen_gpio;
+> +	const char *label;
+> +	u8 ovp_level;
+> +	u8 ocp_level;
+> +	u8 channel_mask;
+> +	u8 map_type;
+> +	u8 inductor;
+> +
+> +	struct backlight_device *bl_dev;
+
+This is never populated or used.
+
+> +};
+> +
+> +static int aw99703_set_channel_mask(struct aw99703_data *drvdata)
+> +{
+> +	int ret = 0;
+> +	unsigned int val = FIELD_PREP(AW99703_LEDCUR_CHANNEL_MASK, drvdata->channel_mask);
+
+Nit: Reverse these please.
+
+> +
+> +	ret = regmap_update_bits(drvdata->regmap,
+> +				 AW99703_REG_LEDCUR,
+> +				 AW99703_LEDCUR_CHANNEL_MASK,
+> +				 val);
+
+You're already using 100-chars above, why not here?
+
+> +	return ret;
+> +}
+
+No need for 'ret' here - just return regmap_update_bits() directly.
+
+> +
+> +static int aw99703_i2c_mode_enable(struct aw99703_data *drvdata)
+> +{
+> +	unsigned int v = FIELD_PREP(AW99703_MODE_PDIS_MASK, 1);
+> +
+> +	return regmap_update_bits(drvdata->regmap, AW99703_REG_MODE,
+> +				  AW99703_MODE_PDIS_MASK,
+> +				  v);
+> +}
+> +
+> +static int aw99703_set_ovp_level(struct aw99703_data *drvdata)
+> +{
+> +	unsigned int v;
+> +
+> +	v = FIELD_PREP(AW99703_BSTCTR1_OVPSEL_MASK, drvdata->ovp_level);
+> +
+> +	return regmap_update_bits(drvdata->regmap,
+> +				  AW99703_REG_BSTCTR1,
+> +				  AW99703_BSTCTR1_OVPSEL_MASK, v);
+> +}
+> +
+> +static int aw99703_set_ocp_level(struct aw99703_data *drvdata)
+> +{
+> +	unsigned int v = FIELD_PREP(AW99703_BSTCTR1_OCPSEL_MASK,
+> +				    drvdata->ocp_level);
+> +
+> +	return regmap_update_bits(drvdata->regmap,
+> +				  AW99703_REG_BSTCTR1,
+> +				  AW99703_BSTCTR1_OCPSEL_MASK,
+> +				  v);
+> +}
+> +
+> +static int aw99703_set_full_scale_cur(struct aw99703_data *drvdata)
+> +{
+> +	unsigned int v = FIELD_PREP(AW99703_LEDCUR_BLFS_MASK,
+> +				    drvdata->full_scale_current);
+> +
+> +	return regmap_update_bits(drvdata->regmap,
+> +				  AW99703_REG_LEDCUR,
+> +				  AW99703_LEDCUR_BLFS_MASK,
+> +				  v);
+> +}
+> +
+> +static int aw99703_set_work_mode(struct aw99703_data *drvdata, int work_mode)
+> +{
+> +	int v = FIELD_PREP(AW99703_MODE_WORKMODE_MASK,
+> +			   work_mode);
+> +
+> +	return regmap_update_bits(drvdata->regmap,
+> +				  AW99703_REG_MODE,
+> +				  AW99703_MODE_WORKMODE_MASK,
+> +				  v);
+> +}
+> +
+> +static int aw99703_set_inductor(struct aw99703_data *drvdata)
+> +{
+> +	int v = FIELD_PREP(AW99703_BSTCTR2_IDCTSEL_MASK, drvdata->inductor);
+
+'v' is a terrible variable name.
+
+> +	return regmap_update_bits(drvdata->regmap,
+> +				  AW99703_REG_BSTCTR2,
+> +				  AW99703_BSTCTR2_IDCTSEL_MASK,
+> +				  v);
+> +}
+> +
+> +static int aw99703_set_map_type(struct aw99703_data *drvdata)
+> +{
+> +	unsigned int v = FIELD_PREP(AW99703_MODE_MAP_MASK, drvdata->map_type);
+> +
+> +	return regmap_update_bits(drvdata->regmap,
+> +				  AW99703_REG_MODE,
+> +				  AW99703_MODE_MAP_MASK,
+> +				  v);
+> +}
+
+Most of these single-line wrapper helpers only have a single call site in
+aw99703_backlight_init().  Would it be simpler to inline the
+regmap_update_bits() calls there directly with a comment to replace
+using the function name as documentation?
+
+> +
+> +static int aw99703_backlight_init(struct aw99703_data *drvdata)
+> +{
+> +	int r;
+
+Please use 'ret' consistently across the driver rather than mixing 'r',
+'rc', and 'ret'.
+
+> +
+> +	r = aw99703_set_ovp_level(drvdata);
+> +	if (r)
+> +		return r;
+> +
+> +	r = aw99703_set_ocp_level(drvdata);
+> +	if (r)
+> +		return r;
+> +
+> +	r = aw99703_set_full_scale_cur(drvdata);
+> +	if (r)
+> +		return r;
+> +
+> +	r = aw99703_set_channel_mask(drvdata);
+> +	if (r)
+> +		return r;
+> +
+> +	r = aw99703_set_inductor(drvdata);
+> +	if (r)
+> +		return r;
+> +
+> +	r = aw99703_i2c_mode_enable(drvdata);
+> +	if (r)
+> +		return r;
+> +
+> +	return aw99703_set_map_type(drvdata);
+> +
+
+Unnecessary blank line.
+
+> +}
+> +
+> +static int aw99703_powerup(struct aw99703_data *drvdata)
+> +{
+> +	int ret;
+> +
+> +	ret = regulator_enable(drvdata->vin);
+> +	if (ret < 0)
+
+Prefer 'if (ret)' throughout when positive return values aren't expected.
+
+> +		return ret;
+> +
+> +	ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
+> +	if (ret < 0) {
+> +		regulator_disable(drvdata->vin);
+> +		return ret;
+> +	}
+> +
+> +	usleep_range(250, 1000);
+> +	return 0;
+> +}
+> +
+> +static int aw99703_powerdown(struct aw99703_data *drvdata)
+> +{
+> +	int ret;
+> +
+> +	ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 0);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	ret = regulator_disable(drvdata->vin);
+> +	if (ret < 0) {
+> +		gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
+> +		return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +
+
+One blank line is sufficient.
+
+> +static int aw99703_set_brightness(struct aw99703_data *drvdata, int brt_val)
+> +{
+> +	int ret;
+> +
+> +	if (!drvdata->enable && brt_val > 0) {
+> +		ret = aw99703_powerup(drvdata);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		ret = aw99703_backlight_init(drvdata);
+> +		if (ret < 0) {
+> +			aw99703_powerdown(drvdata);
+> +			return ret;
+> +		}
+> +
+> +		drvdata->enable = true;
+> +	}
+> +
+> +	if (brt_val > 0) {
+> +		ret = regmap_write(drvdata->regmap,
+> +				   AW99703_REG_LEDLSB,
+> +				   brt_val & 0x07);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		ret = regmap_write(drvdata->regmap,
+> +				   AW99703_REG_LEDMSB,
+> +				   (brt_val >> 3) & 0xff);
+
+No magic numbers please.  Define all of them, inc. shifts and masks.
+
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		ret = aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_BACKLIGHT);
+> +		if (ret < 0)
+> +			return ret;
+> +	} else if (drvdata->enable) {
+> +		ret = aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_STANDBY);
+> +		if (ret < 0)
+> +			return ret;
+> +	}
+> +
+> +	drvdata->brightness = brt_val;
+> +
+> +	if (drvdata->brightness == 0) {
+> +		if (drvdata->enable) {
+> +			/*
+> +			 * do not report error, the backlight is off with a bit
+
+Sentences start with upper-case chars.
+
+> +			 * more power consumption, turning it back on together
+> +			 * with an error is probably even worse.
+> +			 */
+> +			ret = aw99703_powerdown(drvdata);
+> +			if (ret < 0)
+> +				return 0;
+> +		}
+> +		drvdata->enable = false;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int aw99703_bl_update_status(struct backlight_device *bl_dev)
+> +{
+> +	struct aw99703_data *drvdata = bl_get_data(bl_dev);
+> +	int brt;
+> +
+> +	brt = backlight_get_brightness(bl_dev);
+> +
+> +	return aw99703_set_brightness(drvdata, brt);
+> +}
+> +
+> +static const struct backlight_ops aw99703_bl_ops = {
+> +	.update_status = aw99703_bl_update_status,
+> +	.options = BL_CORE_SUSPENDRESUME,
+> +};
+> +
+> +static const struct regmap_config aw99703_regmap_config = {
+> +	.reg_bits = 8,
+> +	.val_bits = 8,
+> +	.max_register = AW99703_REG_MAX,
+> +};
+> +
+> +static void parse_dt_prop_list(struct device *dev, const char *name, u32 def,
+> +			       const u32 *values, u8 num_values,
+> +			       u8 *dest, int *err)
+> +{
+> +	int ret;
+> +	u32 dt_val;
+> +	u8 i;
+
+You can declare 'i' inside the for() loop scope.
+
+> +
+> +	if (*err)
+> +		return;
+> +
+> +	ret = device_property_read_u32(dev, name, &dt_val);
+> +	if (ret < 0)
+> +		dt_val = def;
+> +
+> +	for (i = 0; i < num_values; i++)
+> +		if (values[i] == dt_val) {
+> +			*dest = i;
+> +			return;
+> +		}
+> +
+> +	*err = -EINVAL;
+> +	dev_err_probe(dev, *err, "invalid value for prop %s\n", name);
+> +}
+> +
+> +#define PARSE_DT_LIST(name, def, values, dest, err) \
+> +	parse_dt_prop_list(dev, name, def, values, ARRAY_SIZE(values), dest, err)
+
+Passing 'dev' implicitly through a macro hides what's going on.  If
+parse_dt_prop_list() returned an int, you wouldn't need the 'err'
+accumulator pointer either.
+
+> +
+> +static const u32 ovp_level_vals[] = {17500000, 24000000, 31000000, 38000000, 41500000};
+> +static const u32 ocp_level_vals[] = {900000, 1800000, 2700000, 3400000};
+> +/* auto freq high/low */
+> +static const u32 channel_mask_vals[] = {0, 1, 2, 3, 4, 5, 6, 7};
+> +static const u32 map_type_vals[] = {0, 1};
+> +static const u32 henry_vals[] = {4700, 10000};
+> +
+> +static int aw99703_get_dt_data(struct aw99703_data *drvdata)
+> +{
+> +	int rc = 0;
+> +	u32 dtval;
+> +	struct device *dev = drvdata->dev;
+> +
+> +	PARSE_DT_LIST("awinic,ovp-microvolt", 38000000, ovp_level_vals, &drvdata->ovp_level, &rc);
+> +	PARSE_DT_LIST("awinic,ocp-microamp", 2700000, ocp_level_vals, &drvdata->ocp_level, &rc);
+> +	PARSE_DT_LIST("awinic,inductor-nanohenry", 4700, henry_vals, &drvdata->inductor, &rc);
+> +
+> +	if (rc < 0)
+> +		return rc;
+> +
+> +	if (device_property_read_u32(dev, "awinic,iled-max-microamp", &dtval) < 0)
+> +		dtval = 20000;
+> +
+> +	if ((dtval % 800) || dtval < 4800 || dtval > 29600)
+> +		return dev_err_probe(dev, -EINVAL, "invalid value for max current\n");
+> +
+> +	drvdata->full_scale_current = dtval / 800 - 6;
+> +
+> +	PARSE_DT_LIST("awinic,channel-mask", 7, channel_mask_vals, &drvdata->channel_mask, &rc);
+> +	PARSE_DT_LIST("awinic,map-type", 0, map_type_vals, &drvdata->map_type, &rc);
+> +	if (device_property_read_string(dev, "label", &drvdata->label) < 0)
+> +		drvdata->label = dev_name(dev);
+> +
+> +	return rc;
+> +}
+> +
+> +static void aw99703_disable(void *d)
+> +{
+> +	struct aw99703_data *drvdata = d;
+> +
+> +	aw99703_set_brightness(drvdata, 0);
+> +}
+> +
+> +static int aw99703_probe(struct i2c_client *client)
+> +{
+> +	struct aw99703_data *drvdata;
+> +	struct backlight_device *bl_dev;
+> +	struct backlight_properties props = {};
+> +	int ret = 0;
+> +
+> +	drvdata = devm_kzalloc(&client->dev, sizeof(struct aw99703_data),
+> +			       GFP_KERNEL);
+
+sizeof(*drvdata)
+
+> +	if (!drvdata)
+> +		return -ENOMEM;
+> +
+> +	drvdata->dev = &client->dev;
+> +	drvdata->brightness = 0;
+> +	drvdata->enable = false;
+
+devm_kzalloc() already zeroes 'brightness' and 'enable'.
+
+> +	ret = aw99703_get_dt_data(drvdata);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	i2c_set_clientdata(client, drvdata);
+
+Where is the matching i2c_get_clientdata() call?  If it's unused, please
+drop it.
+
+> +
+> +	drvdata->regmap = devm_regmap_init_i2c(client, &aw99703_regmap_config);
+> +	if (IS_ERR(drvdata->regmap))
+> +		return dev_err_probe(&client->dev, PTR_ERR(drvdata->regmap),
+> +				    "Failed to init regmap\n");
+> +
+> +	drvdata->hwen_gpio = devm_gpiod_get_optional(&client->dev, "enable",
+> +						     GPIOD_OUT_LOW);
+> +	if (IS_ERR(drvdata->hwen_gpio))
+> +		return dev_err_probe(&client->dev,
+> +				     PTR_ERR(drvdata->hwen_gpio),
+> +				     "Failed to get gpio\n");
+> +
+> +	drvdata->vin = devm_regulator_get(&client->dev, "vin");
+> +	if (IS_ERR(drvdata->vin))
+> +		return dev_err_probe(&client->dev,
+> +				     PTR_ERR(drvdata->vin),
+> +				     "Failed to get regulator\n");
+> +
+> +	props.type = BACKLIGHT_RAW;
+> +	props.scale = drvdata->map_type ? BACKLIGHT_SCALE_LINEAR :
+> +					  BACKLIGHT_SCALE_NON_LINEAR;
+> +	props.max_brightness = MAX_BRIGHTNESS;
+> +
+> +	ret = devm_add_action_or_reset(&client->dev, aw99703_disable, drvdata);
+> +	if (ret)
+> +		return ret;
+> +
+> +	bl_dev = devm_backlight_device_register(&client->dev,
+> +						drvdata->label,
+> +						&client->dev, drvdata,
+> +						&aw99703_bl_ops, &props);
+> +	if (IS_ERR(bl_dev))
+> +		return dev_err_probe(&client->dev, PTR_ERR(bl_dev),
+> +				     "Failed to register backlight!\n");
+> +
+> +	return 0;
+
+Isn't an initial backlight_update_status() (or reading
+'default-brightness') needed here so the hardware state matches the
+registered backlight device?
+
+> +}
+> +
+> +static const struct i2c_device_id aw99703_id[] = {
+> +	{ .name = "aw99703" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(i2c, aw99703_id);
+> +
+> +static const struct of_device_id match_table[] = {
+> +	{.compatible = "awinic,aw99703"},
+
+Missing spaces.
+
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, match_table);
+> +
+> +static struct i2c_driver aw99703_i2c_driver = {
+> +	.probe = aw99703_probe,
+> +	.id_table = aw99703_id,
+> +	.driver = {
+> +		.name = "aw99703",
+> +		.of_match_table = match_table,
+> +	},
+> +};
+> +
+> +module_i2c_driver(aw99703_i2c_driver);
+> +MODULE_DESCRIPTION("Backlight driver for aw99703");
+
+Isn't it AW?
+
+> +MODULE_LICENSE("GPL");
+> +
+>
+> -- 
+> 2.47.3
+>
+
 -- 
-2.34.1
-
+Lee Jones

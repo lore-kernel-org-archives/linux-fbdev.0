@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424323;
-	b=YHVWdmdCfPLRPCRWCb+jsEnqO6HWWAShs8e8VM8Lqnt8WefQVsM0ZYd9oBzVdKl0Hp5b
-	 rQZ+hqjZfmcJ3jgVfCoyX66RfPeNI2tT7fUANwrUBGljG0pulOZHSA+/FV6gzV4/OGimI
-	 DbUHsa4BDZC2jAw/fm4eI7WtjnopdUEj5Y2ek4jLiiFCI4cmMNRO+imsSeJQW0RyCzGrU
-	 TpNFh1cNnbOFIPSoTLaSVwHG7Xs6SLNAX/GC8xjr8OAZpBfJpQJw+g2fxoPBOg4+KYwu7
-	 sBt0pl/ULyiluUyc6JeCCam+BbAjVeh5rnqjv2hliSVPTcvtG/wynREOKqV2LvtSinQ==
+	t=1797429159;
+	b=0t10W4gG5W6RZlgX0vXaw3aqE8IpVY8w9aGsZAOmx7rDZ1L/x2100vw+9h1gGd7qWnHR
+	 xqTWhj94np884taSEXT2rWI+0z0dbKNxk/pVregoy8qE9HGXiU0X/xdDlrPovJDj4su4H
+	 AmnhRCS29TAlAJuanYuDzfXUGhAjLY2V/APV6WpWQXEPPPF24PkDtCPM9JphPxXOEljPt
+	 bMYhnLKmTETmKZU4Ipzd770SE/SQ6qjTK64glZuTjttX91aqe+TArJz7POq5hM+esjbDM
+	 +b73efnUXQOOV53GkcUHz6ayRoDuAOqKMvXlowkvZZtRnaVMXoHeGkm2cnEV/xDAapg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424323;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=q7827cnEXprE93oybZ9Kr/gPDZOiKJ7OywyOZnh8sSI=;
-	b=uIhfLL2HPzNnLaZRqsBnsZgXZEF1y9df1qKw6z9fISz38LbziDnGw7ChnPDsXIH+6Gu2
-	 pc9ginVlr/7J7IKZ2iuJENrKmVvlRhFWMS452B+UuyYVLkvjHYlOcYh/y84kdiK3ggDi/
-	 sTEyt1Q8QjutzA3f4xurnmRqb/ew7jKim40cyxNCVAKUomQhbQreczdxO0fRMib2z5UjR
-	 QEnswjMjz6HesvHecG/pbT7347ACVlU+2EPSQCt1S8OOP6rbGo79vPS9MdOcLdMJg6ydu
-	 vAW2BRJiJ5KI8bFShdjwiyFuEc2DU26cCcECOjNWcVMcDuF9Y7ohuqLhGMFo/u+oGGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429159;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pGOGfINM18BhkpHoOXtsonm7g4luweINflzgd7Uc1+Q=;
+	b=zQHLQziBTRgpqpsqZGawQTGuoQyhbpqBoypBvFJBRYEmGc2nYLZAD+JnS33pUwWLK0IN
+	 2DBsMdT9M+U27ggZz6jW1L4NDB67xcjO2e65U7pOiqhUQeCYR/OMAxI4mqxgFPciOMPoZ
+	 X7lFjK4zgkjznD0ALORgD9pCkE5HFkKFbNJ/DHtb/Yojm9Ee0+A4OZNI9hixYDzTVPy1I
+	 LwhtfJPvGaDlDyPNOfz7c2TiOx0HkDtpqhvScZyZVkcmIu1BBhbeXxH07SXfrkkR6D8e+
+	 zNloG/X9g6DXvbxR30rwwkdOUdd/SQ+aUw21nQhJnRdAaXaqjBrC1DXLqUqO4bxjB7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=D0jFlIH+;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="aCyC+4/1";
+	arc=none smtp.remote-ip=185.70.43.166
+Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4805A606A32D;
-	Wed, 16 Dec 2026 12:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4805A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F41606A31D
+	for <linux-fbdev@vger.kernel.org>; Wed, 16 Dec 2026 13:52:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F41606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=D0jFlIH+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797424321;
-	bh=QjieM9NcVaWuklLNaPHcq5sPfjqb0LngTJv9RRDliSc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=D0jFlIH+uYDcRoeXGmG/CtYloIqGF5uCxaiw7RK3ym+KL/gz4A72GnWBq+8gLU1QN
-	 iBh4GQ5pQO/fzoJqhEr2TDUWZNbtzjDJU00Z2F0q4K6aFGIopnCuXIpMNxfZzlrTkK
-	 DOON+0u6NtKgL6ZIca05+6iohxCP6wJTuCR2ykNmGghHh2PzFwn7eCj2wRwxiFGNqq
-	 mXpyvQECBXHP93hLiKw6DTRM4bD9wCAbmZq8h6fvIr5zxhTr+nRJP4cn46ICB3TXVp
-	 WnrySUcw8vNyZCihSUT2K1INZyQa3RTBhN0H+WHXPX3xDDXNVf9iQ2qmUDm2B7Uvl5
-	 FzL9A2cKjcc5w==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id CBAF517E00B2;
-	Wed, 16 Dec 2026 13:32:00 +0100 (CET)
-Message-ID: <a682a5b9-8d7b-42c5-b250-07a887a4362d@collabora.com>
-Date: Wed, 16 Dec 2026 14:32:00 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=aCyC+4/1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797429157; x=1797688357;
+	bh=pGOGfINM18BhkpHoOXtsonm7g4luweINflzgd7Uc1+Q=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=aCyC+4/1FA98WIKtYlG5vz9y5UcGIrb/WcGWy48vhpPiMFw41W/lDsS/+fV3ITluU
+	 qJtqvChWzFUXUW9siPW6flkmqP5PzytRI8yIvlM7CbvXMISPIYV6BopgqOMBrTNiF+
+	 1s+iFCDwH5IOJvh8HIussh7VPVsQcLDCjpkqj0TfyFzAbk/m4GMRjgg9wxN8B/DOtb
+	 I1hq1a3EVMRrqghIqWd77NPQOvRo2KvR8zE88cVNftIyAZMrs9U74SQyISncbMh/fp
+	 Btiey7ImeYXwJT2HFQAK2YLx2MzgyvG53IZqwLINE7ayj3xQeXwd8fmPywXf486p5r
+	 q6rdXvDHf/EPA==
+Date: Wed, 16 Dec 2026 13:52:33 +0000
+To: Helge Deller <deller@gmx.de>
+From: Minwoo Choi <binast.c@proton.me>
+Cc: "linux-fbdev@vger.kernel.org" <linux-fbdev@vger.kernel.org>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>
+Subject: [PATCH] fbdev: pvr2fb: release PCI resources on probe failure and removal
+Message-ID: <DByl854G0bOfR4z1nqU_BbLmzao-rxkNDQL7suyKhbQVLIbtzxzb-KBxzZfE69kVTRkt7W2N8AgtHWoGU8KmyC4jhtYoj8JjwbhysbDdvTY=@proton.me>
+Feedback-ID: 240701770:user:proton
+X-Pm-Message-ID: 1b911b646af9b053648029959a9fd6a27d9d891b
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -61,166 +61,68 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 21/25] drm/tests: hdmi: Add HDMI 2.0 scrambling helpers
- coverage
-To: Maxime Ripard <mripard@kernel.org>
-Cc: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>,
- Sam Ravnborg <sam@ravnborg.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- kernel@collabora.com, linux-fbdev@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
- <20261202-drm-conn-hdmi-cleanup-v2-21-ba7d32550ea4@collabora.com>
- <ayJgTvqRDRPwGRW5@houat>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <ayJgTvqRDRPwGRW5@houat>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Maxime,
+pvr2fb enables the PCI device before requesting regions and initializing
+the framebuffer. A failed region request leaves the device enabled, while
+a failed framebuffer initialization leaves both the regions and device
+enabled. The remove callback also leaves the device enabled.
 
-On 12/16/26 12:15 PM, Maxime Ripard wrote:
-> Hi,
-> 
-> On Wed, Dec 02, 2026 at 04:20:15AM +0200, Cristian Ciocaltea wrote:
->> In order to provide test coverage for the scrambling helpers, i.e.
->> drm_hdmi_mode_needs_scrambling() and
->> drm_connector_hdmi_{enable,disable}_scrambling(), as well as the SCDC
->> status monitoring work, provide a fake DDC adapter modelling the SCDC
->> register map of a sink, and let __connector_hdmi_init() optionally hook
->> it up to the connector, so that the sink side of the scrambling setup
->> can be verified.
-> 
-> Given that DDC is mandatory for HDMI iirc, is there a reason to make it
-> optional?
+Balance these resource acquisitions on each exit path.
 
-No particular reason, just wanted to keep some flexibility.  Should we enable
-this unconditionally, i.e. drop the 'with_scdc' check below?
+An x86_64 QEMU KUnit test injected region-request and framebuffer-init
+failures. The original probe skipped the expected PCI cleanup; both
+failure paths are balanced with this change. Hardware removal was not
+tested.
 
-[...]
+OpenAI Codex assisted with source analysis, code and commit-message
+drafting, and KUnit test preparation. KUnit was run in QEMU.
 
->> +	if (with_scdc) {
->> +		strscpy(priv->ddc.name, "fake-scdc-ddc", sizeof(priv->ddc.name));
->> +		priv->ddc.owner = THIS_MODULE;
->> +		priv->ddc.algo = &fake_scdc_algorithm;
->> +		priv->ddc.dev.parent = dev;
->> +		i2c_set_adapdata(&priv->ddc, priv);
->> +
->> +		ret = i2c_add_adapter(&priv->ddc);
->> +		KUNIT_ASSERT_EQ(test, ret, 0);
->> +
->> +		ret = kunit_add_action_or_reset(test, i2c_del_adapter_wrapper,
->> +						&priv->ddc);
->> +		KUNIT_ASSERT_EQ(test, ret, 0);
->> +
->> +		ddc = &priv->ddc;
->> +	}
->> +
-> 
-> I'd turn this into its own function
+Signed-off-by: Minwoo Choi <binast.c@proton.me>
+---
+ drivers/video/fbdev/pvr2fb.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Like having a small helper for DDC setup?
+diff --git a/drivers/video/fbdev/pvr2fb.c b/drivers/video/fbdev/pvr2fb.c
+index a6e7abca7a06f85e58863a2f3ef359a4c26a1ddd..2949022bb98e4fda404e1e158a5=
+05f9f4eb162c9 100644
+--- a/drivers/video/fbdev/pvr2fb.c
++++ b/drivers/video/fbdev/pvr2fb.c
+@@ -961,6 +961,7 @@ static int pvr2fb_pci_probe(struct pci_dev *pdev,
+ =09ret =3D pci_request_regions(pdev, "pvr2fb");
+ =09if (ret) {
+ =09=09printk(KERN_ERR "pvr2fb: PCI request regions failed\n");
++=09=09pci_disable_device(pdev);
+ =09=09return ret;
+ =09}
+=20
+@@ -975,7 +976,13 @@ static int pvr2fb_pci_probe(struct pci_dev *pdev,
+=20
+ =09fb_info->device=09=09=3D &pdev->dev;
+=20
+-=09return pvr2fb_common_init();
++=09ret =3D pvr2fb_common_init();
++=09if (ret) {
++=09=09pci_release_regions(pdev);
++=09=09pci_disable_device(pdev);
++=09}
++
++=09return ret;
+ }
+=20
+ static void pvr2fb_pci_remove(struct pci_dev *pdev)
+@@ -990,6 +997,7 @@ static void pvr2fb_pci_remove(struct pci_dev *pdev)
+ =09}
+=20
+ =09pci_release_regions(pdev);
++=09pci_disable_device(pdev);
+ }
+=20
+ static const struct pci_device_id pvr2fb_pci_tbl[] =3D {
 
-[...]
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+--=20
+2.54.0 (Apple Git-157)
 
->> +static int count_scrambler_enable(struct drm_connector *connector)
->> +{
->> +	struct drm_atomic_helper_connector_hdmi_priv *priv =
->> +		connector_to_priv(connector);
->> +
->> +	priv->scrambler_enable_count++;
->> +
->> +	return priv->scrambler_enable_ret;
->> +}
->> +
->> +static int count_scrambler_disable(struct drm_connector *connector)
->> +{
->> +	struct drm_atomic_helper_connector_hdmi_priv *priv =
->> +		connector_to_priv(connector);
->> +
->> +	priv->scrambler_disable_count++;
->> +
->> +	return 0;
->> +}
->> +
-> 
-> Is there any drawback to always register them for HDMI 2.0 too?
 
-It shouldn't, so we could get rid of the dummy
-accept_scrambler_{enable,disable}() callbacks.
-
->> +
->> +	conn = &priv->connector;
->> +	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
->> +
->> +	conn_state = kunit_kzalloc(test, sizeof(*conn_state), GFP_KERNEL);
->> +	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-> 
-> You should use atomic_create_state here
-
-Ack.
-
->> +	conn_state->hdmi.scrambler_needed = false;
-> 
-> And here an assertion
-
-Ack.
-
->> +	priv->scdc_regs[SCDC_TMDS_CONFIG] = SCDC_TMDS_CONFIG_SCRAMBLED;
-> 
-> I'd move this part above to make it clear it's part of the
-> initial state setup, not the behaviour you want to test
-
-Ack.
-
-> 
->> +	ret = drm_connector_hdmi_enable_scrambling(conn, conn_state);
->> +	KUNIT_EXPECT_EQ(test, ret, 0);
->> +
->> +	KUNIT_EXPECT_EQ(test, priv->scdc_regs[SCDC_TMDS_CONFIG], 0);
->> +	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 0);
->> +	KUNIT_EXPECT_FALSE(test, conn->hdmi.scrambler_enabled);
->> +	KUNIT_EXPECT_FALSE(test, conn->hdmi.scdc_work_initialized);
->> +}
->> +
->> +/*
->> + * Test that enabling scrambling fails without touching the sink when the
->> + * source doesn't support it.
->> + */
->> +static void drm_test_hdmi_scrambling_enable_source_unsupported(struct kunit *test)
->> +{
->> +	struct drm_connector_hdmi_funcs hdmi_funcs = scdc_connector_hdmi_funcs;
->> +	struct drm_atomic_helper_connector_hdmi_priv *priv;
->> +	struct drm_connector_state *conn_state;
->> +	struct drm_connector *conn;
->> +	int ret;
->> +
->> +	hdmi_funcs.supported_hdmi_ver = HDMI_VERSION_1_4;
-> 
-> I really don't think we should modify data. I'd rather create multiple
-> sets of drm_connector_hdmi_funcs for 1.4 and 2.0 if we need to.
-
-Ack.
-
-[...]
-
->> +	conn = &priv->connector;
->> +	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.supported);
->> +
->> +	conn_state = kunit_kzalloc(test, sizeof(*conn_state), GFP_KERNEL);
->> +	KUNIT_ASSERT_NOT_NULL(test, conn_state);
->> +
->> +	conn_state->hdmi.scrambler_needed = true;
->> +
->> +	priv->scdc_xfer_err = -EIO;
-> 
-> And same story there. We should have a dedicated set of functions that
-> always return an error.
-
-Sure, will do.
-
-Thanks,
-Cristian

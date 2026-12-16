@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429159;
-	b=0t10W4gG5W6RZlgX0vXaw3aqE8IpVY8w9aGsZAOmx7rDZ1L/x2100vw+9h1gGd7qWnHR
-	 xqTWhj94np884taSEXT2rWI+0z0dbKNxk/pVregoy8qE9HGXiU0X/xdDlrPovJDj4su4H
-	 AmnhRCS29TAlAJuanYuDzfXUGhAjLY2V/APV6WpWQXEPPPF24PkDtCPM9JphPxXOEljPt
-	 bMYhnLKmTETmKZU4Ipzd770SE/SQ6qjTK64glZuTjttX91aqe+TArJz7POq5hM+esjbDM
-	 +b73efnUXQOOV53GkcUHz6ayRoDuAOqKMvXlowkvZZtRnaVMXoHeGkm2cnEV/xDAapg==
+	t=1797431580;
+	b=jqmejvWUorFVV2qq1NvggNSxdUrfYQbD+3atFzw3a9jbB7rn52MJi2ZteoUpfF/4ui8v
+	 4Ov46Ki/mn4rh6MVdfQl1DgRCab2fIfmZ8sicSITEbwcQ7fufgyRO4I/mv5LmAao5HLsa
+	 9/egl5Fk/EKW0XBXDgbTcsUM1LnHxivA0rwAV70ypGwB49dXrkfKJUwrYVACa5uNopX8J
+	 umTE89bwRxlnB3Y8Tp+PEQdcUwSfuZ9cnqU8yveLj8u1DNqMEm3Djrno5H57vzMwn9LWm
+	 xlg9C4YDlPhp776+slGpWi499tjZzRn7SSgMjFAEZ2L25iAwQRrPHkmCq2ALVzCsCAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429159;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431580;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=pGOGfINM18BhkpHoOXtsonm7g4luweINflzgd7Uc1+Q=;
-	b=zQHLQziBTRgpqpsqZGawQTGuoQyhbpqBoypBvFJBRYEmGc2nYLZAD+JnS33pUwWLK0IN
-	 2DBsMdT9M+U27ggZz6jW1L4NDB67xcjO2e65U7pOiqhUQeCYR/OMAxI4mqxgFPciOMPoZ
-	 X7lFjK4zgkjznD0ALORgD9pCkE5HFkKFbNJ/DHtb/Yojm9Ee0+A4OZNI9hixYDzTVPy1I
-	 LwhtfJPvGaDlDyPNOfz7c2TiOx0HkDtpqhvScZyZVkcmIu1BBhbeXxH07SXfrkkR6D8e+
-	 zNloG/X9g6DXvbxR30rwwkdOUdd/SQ+aUw21nQhJnRdAaXaqjBrC1DXLqUqO4bxjB7g==
+	bh=zaoQv16XB+Twgq/JAMEs6dHy9L4GWcZ7rC3L+YfI/6Q=;
+	b=vih5HcY8OFa1B45FLCj7ZPa+H1iR3ZQrg4Afux25x6mFLKadDPMuoBurOk5l17X+qb/r
+	 sYLTXZaCy5NSa6JvDkUHXEghC49+tmO7dLY6q9vWoy/ilksHwLwRhjL65n9airsaEjqcA
+	 E4RiRcGIj+ZU0X9BGWkoM9XPfYbjRQGfHZ2enuNBSFmZyyzRO7xr0WwSkE0Zfv2BgsSS0
+	 mVTTZwOfmqrJaOvuJp3XVvyRcyPTAN+mo8HH71KU0Q/mdU0K2AED3/vTpcAVmpidA8yje
+	 ht2X0j4GMQcooNouLo+ashiT4spZEEqUwiEE0Ngqte9NzNujfhjAYd3dRzhxcTAWHqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="aCyC+4/1";
-	arc=none smtp.remote-ip=185.70.43.166
-Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ri8r4uQ9;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F41606A31D
-	for <linux-fbdev@vger.kernel.org>; Wed, 16 Dec 2026 13:52:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F41606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 559C4606A31D;
+	Wed, 16 Dec 2026 14:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 559C4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=aCyC+4/1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797429157; x=1797688357;
-	bh=pGOGfINM18BhkpHoOXtsonm7g4luweINflzgd7Uc1+Q=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=aCyC+4/1FA98WIKtYlG5vz9y5UcGIrb/WcGWy48vhpPiMFw41W/lDsS/+fV3ITluU
-	 qJtqvChWzFUXUW9siPW6flkmqP5PzytRI8yIvlM7CbvXMISPIYV6BopgqOMBrTNiF+
-	 1s+iFCDwH5IOJvh8HIussh7VPVsQcLDCjpkqj0TfyFzAbk/m4GMRjgg9wxN8B/DOtb
-	 I1hq1a3EVMRrqghIqWd77NPQOvRo2KvR8zE88cVNftIyAZMrs9U74SQyISncbMh/fp
-	 Btiey7ImeYXwJT2HFQAK2YLx2MzgyvG53IZqwLINE7ayj3xQeXwd8fmPywXf486p5r
-	 q6rdXvDHf/EPA==
-Date: Wed, 16 Dec 2026 13:52:33 +0000
-To: Helge Deller <deller@gmx.de>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: "linux-fbdev@vger.kernel.org" <linux-fbdev@vger.kernel.org>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>
-Subject: [PATCH] fbdev: pvr2fb: release PCI resources on probe failure and removal
-Message-ID: <DByl854G0bOfR4z1nqU_BbLmzao-rxkNDQL7suyKhbQVLIbtzxzb-KBxzZfE69kVTRkt7W2N8AgtHWoGU8KmyC4jhtYoj8JjwbhysbDdvTY=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 1b911b646af9b053648029959a9fd6a27d9d891b
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ri8r4uQ9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=zaoQv16XB+Twgq/JAMEs6dHy9L4GWcZ7rC3L+YfI/6Q=; t=1797431580; x=1798641180; 
+	b=ri8r4uQ9TuMVdTDzb50RPsyXyvtqAbzxUknDjp8EuiXfuBTQtvZjlSGaLktXRtpNnVdx3eaLo1V
+	EfXJ506QHw64g3ORx0rFPBgMOO/Zc0iKU3aOraPi8EVw9tMfCQwFOSxHw5i/oCoKr7yNQ6ND+rMjW
+	Wuztz0tcVyLEhM4KVi+wrYEprRKpfSPLK3UEuZdRzbzMUu0XP2edHYPY98dO4O4wpxSEBj3FZdte+
+	NhOCdpY8Ju5LQ+UyElXAoEM/cl0Gq7Bk9NxNE7uULOC41dWS8YteXE3ZPCx0V3A6nnIGxjlQ2xzeo
+	6okCFqyUdNFuxjAkBDq2pxzAZ0xXCvnPOV7Q==;
+Date: Wed, 16 Dec 2026 15:32:39 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Lee Jones <lee@kernel.org>
+Cc: Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, Frank Li
+ <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix
+ Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org,
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
+Message-ID: <20261216153239.4107a2ef@kemnade.info>
+In-Reply-To: <179681574315.43862.5332645907446183833@kernel.org>
+References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
+	<20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
+	<179681574315.43862.5332645907446183833@kernel.org>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -61,68 +71,25 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-pvr2fb enables the PCI device before requesting regions and initializing
-the framebuffer. A failed region request leaves the device enabled, while
-a failed framebuffer initialization leaves both the regions and device
-enabled. The remove callback also leaves the device enabled.
+On Tue, 15 Dec 2026 13:20:50 +0000
+Lee Jones <lee@kernel.org> wrote:
 
-Balance these resource acquisitions on each exit path.
+> --- checkpatch.pl (1 issue) ---
+> Line 497: WARNING: DT compatible string "awinic,aw99703" appears un-documented -- check ./Documentation/devicetree/bindings/
+> ----------------------------------
+> 
+hmm, it is defined in patch 1. I cannot reproduce it. Did something on your
+end mess up with the parallel submission of two drivers for the same chip?
 
-An x86_64 QEMU KUnit test injected region-request and framebuffer-init
-failures. The original probe skipped the expected PCI cleanup; both
-failure paths are balanced with this change. Hardware removal was not
-tested.
+In general before doing anything else, do your review comments indicate that
+you are fine with having two separate drivers for AW99703/6? Looking at the
+diffstat for adding AW99703 support to the AW99706 deos not look like much
+similarity.
+No strong preference on my side. But I do not want to continue into a dead
+road.
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
-
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- drivers/video/fbdev/pvr2fb.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/video/fbdev/pvr2fb.c b/drivers/video/fbdev/pvr2fb.c
-index a6e7abca7a06f85e58863a2f3ef359a4c26a1ddd..2949022bb98e4fda404e1e158a5=
-05f9f4eb162c9 100644
---- a/drivers/video/fbdev/pvr2fb.c
-+++ b/drivers/video/fbdev/pvr2fb.c
-@@ -961,6 +961,7 @@ static int pvr2fb_pci_probe(struct pci_dev *pdev,
- =09ret =3D pci_request_regions(pdev, "pvr2fb");
- =09if (ret) {
- =09=09printk(KERN_ERR "pvr2fb: PCI request regions failed\n");
-+=09=09pci_disable_device(pdev);
- =09=09return ret;
- =09}
-=20
-@@ -975,7 +976,13 @@ static int pvr2fb_pci_probe(struct pci_dev *pdev,
-=20
- =09fb_info->device=09=09=3D &pdev->dev;
-=20
--=09return pvr2fb_common_init();
-+=09ret =3D pvr2fb_common_init();
-+=09if (ret) {
-+=09=09pci_release_regions(pdev);
-+=09=09pci_disable_device(pdev);
-+=09}
-+
-+=09return ret;
- }
-=20
- static void pvr2fb_pci_remove(struct pci_dev *pdev)
-@@ -990,6 +997,7 @@ static void pvr2fb_pci_remove(struct pci_dev *pdev)
- =09}
-=20
- =09pci_release_regions(pdev);
-+=09pci_disable_device(pdev);
- }
-=20
- static const struct pci_device_id pvr2fb_pci_tbl[] =3D {
-
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
---=20
-2.54.0 (Apple Git-157)
-
-
+Regards,
+Andreas

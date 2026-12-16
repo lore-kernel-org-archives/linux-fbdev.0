@@ -1,56 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416111;
-	b=ucIhTaYJlFcvDvWFBC3dK+LrxgyNLP3J7S5Y9JI7mvatNteYExiPPqx18ITGCbow83mR
-	 lj/2dOmouhUD6oQA+hW9+TqnGR/dLk7GZJKzMCy5ADMZ0WFRPzNnimzYwuJqxYD8q7Cxp
-	 07kDmJbudjUpJRBF1SYy19403JpL4mNVCoN/KdpiOQuIdBGTUO6fmGZQdVnS5PIkyXwMM
-	 aLO8nRD2ImzR+CM9sQr+G60NWSHrufubQg+/ZsLnKiGIgDz0y788iDb1jOp5LHh52h/68
-	 9OHA/2e7EUkbVDE9Z3f/vq+QUBGBlpEnCrmxy6tyb57PQFe2+812gDFjWOXpLEOnzxA==
+	t=1797421182;
+	b=xid/BqbAJuVki+KRcAXpa/EVl/f04z9h8VT9x8GZtTYw593/7ey/krcveh9azEG+laN9
+	 uuGxC0ZM/sny24ecKJyiyK2Z6Zu6qMEyPKZsuZ6lLftek6ejMwWZvWjpHnnkrd7mAS9l7
+	 Zb1VLDDFbJzU6UWP1tW/aal1iy2sflhuMay6yxlNuPu2VBXPib4TTlLfMpr4Pc2a9Ropg
+	 Yo3/Oe6hSnkYnpiwRQiHJj1QjV2Gw2OiVGfCZUL1NGKhbaCITRskAHNbYaBJPhW7SLXuB
+	 Nv3CIAuv6/Apu8PKIhRvBP39UheFnyt3pO7pNlBkldrjas0kH0/Fm1PvGrW2nCVdyzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416111;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/vAzl7+24TECl4hUAjBN6PTAZxXYLVs54tD0PtMKxM4=;
-	b=5j1gErFXLH/TP9QKwaqRpAOwM1XWxOrenp/Jw5MfYFhM5yF81682yNhV9B76mgoKQx0J
-	 89VxaBuDZE9g0jAZY64eWx5TwY7RxylkGlt9y19lZta3bvUN2yga7yG07XGsXNAZz3pbT
-	 F+7hua8DTBQVYew9wHVzxq4myPQnndKOPZvt9LHGNttGhMAjJpDp9x/1VhlhEU3ipEZ7l
-	 rtQop9Vxi5hS0s/9UuF7DV0VNJfnGFfrQjw6HGH4U8pi2rjQow3XvaJyx46sBKn0W1LIi
-	 GEPRDgMgXrzesHX76oL8DPic/t0Vs3B1MhajBhTFJJGQ4P90CUAL/xmbhZaNYmhst7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421182;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=i4SQr0OBJoyR6hGM+jQz+wtqoFlp9PfKapSTXcbRKJ0=;
+	b=pf2MOJiPH1+lsNnyDRp+dl0rTufmLnOCJHRVir5JatXIAG2vgUkEYLkII4+E/A5pS/KE
+	 /QiLt98IvUKrmQpmBABMwhUy59dVcFMh2AE9BHFEXZyu6/9OXQot+rQassjhs0vSA67io
+	 nzyG5xFrme/UH1jPee6bzNjQ0Yx4BTkvDDlK5R22lUeYiMDm+o3wWTeeFBL/+1Jl4t6PO
+	 3WrnZt4gmXKGhKJyBo4s/vDAHD8CUHtMo6kXiuUfg0ESkkjdxe0H+6oiVG14oUnDcDwap
+	 E3EWBLfNV0dywefTl+Qr/oAUiuocFtUna2jo0D7W6rnruNKRGY9VTuYweHKadYucG/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2ueDhRl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZcyLgUWw;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZFy3k8r5;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FA6606A696;
-	Wed, 16 Dec 2026 10:15:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D330F606A320
+	for <linux-fbdev@vger.kernel.org>; Wed, 16 Dec 2026 11:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D330F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2ueDhRl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B24E81F01567;
-	Wed, 16 Dec 2026 10:15:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416111;
-	bh=/vAzl7+24TECl4hUAjBN6PTAZxXYLVs54tD0PtMKxM4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T2ueDhRlyNkzTTZeceGkHmkipGFCcMCZHd2uRCqhd8LI3GkvnnzICVEpilEDQNX1I
-	 j3KfZLzZxJrtnA2zqFBizA8GB8Km7DDvOaJ8Fi5M5FjdkBW5E3dgBxywRidV9VG1gL
-	 KTapwTKxV89gHiOyNaOjWu2EthwxpYsKk9/5n/USL+xyJFUrrTs9ziRSzpoB7Q/epW
-	 zCGkibkfz+oSM9ORZRULWXYr3BFuYVmv2BGNTqCVURSShJNUpypRtEnJAMxV9vy+Y7
-	 VJdcXIhgesdiLNInc26X/kH8YtQRlhoi2WjFu/b/773I3E+iv/Wo8s3JzLwtRd0rpr
-	 9DZj8fS9HmNMw==
-Date: Wed, 16 Dec 2026 11:15:07 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Cc: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Sam Ravnborg <sam@ravnborg.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, kernel@collabora.com, 
-	linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 21/25] drm/tests: hdmi: Add HDMI 2.0 scrambling
- helpers coverage
-Message-ID: <ayJgTvqRDRPwGRW5@houat>
-References: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
- <20261202-drm-conn-hdmi-cleanup-v2-21-ba7d32550ea4@collabora.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZcyLgUWw;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZFy3k8r5
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbLhF258930
+	for <linux-fbdev@vger.kernel.org>; Wed, 16 Dec 2026 11:39:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	i4SQr0OBJoyR6hGM+jQz+wtqoFlp9PfKapSTXcbRKJ0=; b=ZcyLgUWw9wmHQvNb
+	AXMQp+1A5kk9mNsvzNqR9bdayGwixBn5IerRYnENtkxjVNBdVdoa+xrrWFB7alvN
+	G9H8aeue/LqXiapJGwHcm6Q9nY+kiknFd2TZysQokWHnZzIcDa/tohuXuuKCQxxS
+	sLDb0ijIyKjWGLOD+fHf2zTGkHUPyiWcVef+tq/NqLwTnJJburhgvCUu/gLs+hCP
+	t5dYtTftsnkPhLfcfFmJ/0U1njVVYtkqrDHtRTOgd/Q0H2V8JEpd7wg3Mc7e7sGU
+	GotQtenDOs2JQXRpOaL/eO26sBxsb+PE3AylQuSvzd8m/gqMDMvQesoLPD2cZBbb
+	3wq8Sw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0ghha-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-fbdev@vger.kernel.org>; Wed, 16 Dec 2026 11:39:40 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94b04f29e19so39033985a.3
+        for <linux-fbdev@vger.kernel.org>; Wed, 16 Dec 2026 03:39:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797421180; x=1798025980; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i4SQr0OBJoyR6hGM+jQz+wtqoFlp9PfKapSTXcbRKJ0=;
+        b=ZFy3k8r5dxa1OgNUt2w1IznKz/4R7Lhg9csDU5S82uYwu2rdIDXKrP+dPOyeOgP94r
+         Q3iPLd8Kn+2YakqQwRqQDiS52i1dh8PdElMfVOntEWgEWhybBmk6C7TTax2PLFSh8i+R
+         z6/ir3bikLfdOJuCMmcezacN0pg/mgqTkpPHCshMpoUmY0TA/3DbqgD75l8ALfHMtx8I
+         PNzoRgxwb7AvAqhre+RYQQDfdQDv+9YZtfGkz436qttmmmzEs+OXECsnqlk8rEpHPMrD
+         3I5Fo8JlO2o3Rhh4JJ7bTUw8hdnNEemXb64eo+uuMdOfQ9YVnnukEDnOyS/TvsoTXabY
+         cSrQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797421180; x=1798025980;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i4SQr0OBJoyR6hGM+jQz+wtqoFlp9PfKapSTXcbRKJ0=;
+        b=PaU3fOtUe5wcB2rVGqB1Cgq1/pR6M/nBN2rwuUMox276iDs0uCmXsHVl/ZsAy+2FUB
+         DL9wl1SO48etagYrSwK7PuiCswQHbMeo8kez9J71KyUwZQKFZOiwnUMmXUfTPnOWK+FO
+         atPNTYslkISA3R42GSTLUJ73o4xK0CddlBCW29O5NovZp9vyMAn+45whTMoE/rzfPdfp
+         q3Xk4euCl8C9tEG0252jGIzzrJZmNIb24EYKP0IuXDH3PeupBl4QRAzKQvy89BGBimxB
+         1624wxy+WCxIgLox/i7QPZkASOwENSTNwatatW2gV7Z79oT9tY9t1Yluoyv0+4iVisoT
+         SQug==
+X-Forwarded-Encrypted: i=1; AL+hErGvogXdJyajKhMi2J4nMcNSGtfy5naO3TI/KmgZWIOxtzaZqznxn6RXG01l02PaRpKrVQ1NrfrrXtAJHQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8axeyexvZNTEyaxsQ2NOTOvk5BC6Ra3C2rhLUgp/CV1AI8eb5
+	UPuKcv5VcVTTh/nFQiUumyu88oz3bzHBs7ydWdn8yzWPreEhZJmcxQh4IRAi8RJh83F+ENSB6ey
+	jtcpze6bu748xD/kg/EBJafutgH/vby8IRPgr3mM5FCQjh+RmgVNf0e93dC89bRcn3A==
+X-Gm-Gg: AZFdTZel+ZHK7aaRMBFxK2OAUIL8FB74JHsWW7aqrJc0gzk7h3ZcksWWAgVx2wtzqZf
+	B19Z8WvGHLynCl4o/BMoZHcY20vITZN36L/Nhw/CuCUcl3IK179WtEwT8OeLn8mjeZcvv2RA/QE
+	1H4GsDqIFwRkqXKHmNCQxSaet26nMS7FgZE0fecgDtqIJCtfzh0Mcnp5XGAKf7YTU1KiXaXpTnV
+	JtnwsSmxm65pdnPvT3J+qdZ+k0RtV7MIZXtQabwYIs2cfwoMZDypj499MjO3eofBUC0OVviGmBh
+	lhuTqne1rWUEWsHI60MoVc4lF/QRVy/xvm9XrbgDyQrGVPWgr251SXAg/w2aiUoupUwjilDOnWm
+	4InfXUITO9EWgXNjizoBgi5mskELkOiEuSE85kyjSWVH8lJvrIIhJu+qXLEyvP6VJg6odwPrHBp
+	8W+a44GQ==
+X-Received: by 2002:a05:622a:5c1a:b0:560:370d:1426 with SMTP id d75a77b69052e-5603dd99193mr58839531cf.3.1797421179895;
+        Wed, 16 Dec 2026 03:39:39 -0800 (PST)
+X-Received: by 2002:a05:622a:5c1a:b0:560:370d:1426 with SMTP id d75a77b69052e-5603dd99193mr58839251cf.3.1797421179470;
+        Wed, 16 Dec 2026 03:39:39 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb1bd9sm71346766b.42.2026.12.16.03.39.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 03:39:38 -0800 (PST)
+Message-ID: <2002607b-036e-451b-a53f-8579dad55e30@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 12:39:37 +0100
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -60,633 +116,81 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="mi3rpaqwbszxhc6q"
-Content-Disposition: inline
-In-Reply-To: <20261202-drm-conn-hdmi-cleanup-v2-21-ba7d32550ea4@collabora.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] backlight: qcom-wled: apply CABC config when strings
+ match bootloader
+To: devopenm@proton.me, Lee Jones <lee@kernel.org>,
+        Daniel Thompson <danielt@kernel.org>,
+        Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
+        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        linux-fbdev@vger.kernel.org
+References: <20261214-b4-wled4-cabc-fix-v1-1-5ba88a2fd006@proton.me>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261214-b4-wled4-cabc-fix-v1-1-5ba88a2fd006@proton.me>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: eHeWR2kC1R8FXrIBYVZ37qHiFszxvQ97
+X-Proofpoint-GUID: eHeWR2kC1R8FXrIBYVZ37qHiFszxvQ97
+X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b22787c cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=RxfGKH2TrToiC8y-SawA:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NiBTYWx0ZWRfX0qovp9zi28y4
+ j6cx0yDAFqKcREYILC++jMk1vEfJrud7ezfZ3cTNXsiVSd+lh6bFeRpBCat7cLH3IePBiJF3L7V
+ UN+DW7w0UhADfvl0FEqPt/O3fbuAuJA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NiBTYWx0ZWRfXz26CznTqFCD4
+ Gc/E7jib6k5ZiyjW2/kjfNi+Qp04FzuT8ZMqWfV7SiSvJgMZZWnMjxKXgWZplA0Bp1vxT2bXhCD
+ D7vF/q+SatdG21XaGzBAXX/95h00mHx4Jb333wJ4AqaIkbRVaUTaprvHrl3y8v9qDHEK/XZXw7Y
+ DFhzv0Ao/xv+RIDMSkJN1Y1wrsxwiIctVnQjMGphsbpSkaNzF/mdC/3LnsSHF3wnD6J/g3sAcYZ
+ 3/fsOJTt1A8cBJ8Ekjdau5Gs+M2+v/YqEHyoRjNAv1nvZ3R/x5cFDj6ktEwE/XG7hM1CMulksIB
+ zuz/9QPaby/jKihRAvV1UpNoxL/QygDsythNvkE0dJbQOMxtCbWRGfFwag7JYERRCc44XF4fWRk
+ nI9m1Uo7nSqq8cBg2oNWr23qV3Tdv31d4U96KDp+KC6a7wR2K9HDCbMv21NjB/frlMpMJGOXmOn
+ hDUYqSB5T+LBYihMufw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
+ malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160046
 
-
---mi3rpaqwbszxhc6q
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2 21/25] drm/tests: hdmi: Add HDMI 2.0 scrambling
- helpers coverage
-MIME-Version: 1.0
-
-Hi,
-
-On Wed, Dec 02, 2026 at 04:20:15AM +0200, Cristian Ciocaltea wrote:
-> In order to provide test coverage for the scrambling helpers, i.e.
-> drm_hdmi_mode_needs_scrambling() and
-> drm_connector_hdmi_{enable,disable}_scrambling(), as well as the SCDC
-> status monitoring work, provide a fake DDC adapter modelling the SCDC
-> register map of a sink, and let __connector_hdmi_init() optionally hook
-> it up to the connector, so that the sink side of the scrambling setup
-> can be verified.
-
-Given that DDC is mandatory for HDMI iirc, is there a reason to make it
-optional?
-
-> Add tests to make sure that:
->=20
-> - drm_hdmi_mode_needs_scrambling() accounts for the mode, bpc and output
->   format when comparing the TMDS character rate against 340 MHz
-> - enabling scrambling configures both the sink and the source, and
->   advertises the source SCDC version, while disabling reverts that
-> - enabling scrambling for a mode not needing it clears any stale
->   scrambling setup on the sink side, without involving the source
-> - enabling scrambling fails without touching the sink when the source or
->   the sink lack support, or when there is no DDC adapter
-> - DDC and source-side failures are reported and rolled back
-> - disabling scrambling is a no-op unless enabled, and copes with
->   scrambler_enabled being forced by the driver
-> - the monitoring work restores the sink setup when lost, stops once the
->   sink reports scrambling as active, and never touches the DDC bus after
->   the connector got unregistered
->=20
-> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+On 12/14/26 6:18 PM, Devon Openheim via B4 Relay wrote:
+> From: Devon Openheim <devopenm@proton.me>
+> 
+> In wled4_setup(), when sink_cfg == sink_en (because the bootloader
+> already enabled the same LED strings), the function returns early after
+> wled_auto_detection_at_init() without calling wled4_cabc_config() or
+> toggling the sync bit.
+> 
+> Call wled4_cabc_config(wled, wled->cfg.cabc) and
+> wled->wled_sync_toggle(wled) before the early return so DT CABC
+> configuration takes effect even when the bootloader pre-configured the
+> same strings.
+> 
+> Signed-off-by: Devon Openheim <devopenm@proton.me>
 > ---
->  drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 700 +++++++++++++++=
-+++++-
->  1 file changed, 697 insertions(+), 3 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers=
-/gpu/drm/tests/drm_hdmi_state_helper_test.c
-> index d32e79c55334..44204fcd4e16 100644
-> --- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-> +++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-> @@ -4,6 +4,9 @@
->   * Kunit test for drm_hdmi_state_helper functions
->   */
-> =20
-> +#include <linux/i2c.h>
-> +#include <linux/workqueue.h>
-> +
->  #include <drm/drm_atomic.h>
->  #include <drm/drm_atomic_state_helper.h>
->  #include <drm/drm_atomic_uapi.h>
-> @@ -19,6 +22,7 @@
-> =20
->  #include <drm/display/drm_hdmi_helper.h>
->  #include <drm/display/drm_hdmi_state_helper.h>
-> +#include <drm/display/drm_scdc_helper.h>
-> =20
->  #include "../drm_crtc_internal.h"
-> =20
-> @@ -41,6 +45,16 @@ struct drm_atomic_helper_connector_hdmi_priv {
-> =20
->  	u8 spd_infoframe[HDMI_INFOFRAME_SIZE(SPD)];
->  	size_t spd_infoframe_len;
-> +
-> +	/* Fake DDC adapter exposing an SCDC register map */
-> +	struct i2c_adapter ddc;
-> +	u8 scdc_regs[256];
-> +	unsigned int scdc_xfer_count;
-> +	int scdc_xfer_err;
-> +
-> +	unsigned int scrambler_enable_count;
-> +	unsigned int scrambler_disable_count;
-> +	int scrambler_enable_ret;
->  };
-> =20
->  #define connector_to_priv(c) \
-> @@ -310,13 +324,87 @@ static const struct drm_encoder_helper_funcs test_e=
-ncoder_helper_funcs =3D {
->  	.atomic_enable =3D test_encoder_atomic_enable,
->  };
-> =20
-> +#define TEST_SCDC_I2C_ADDR	0x54
-> +
-> +/*
-> + * Minimal SCDC sink model: register reads are expected as a one byte of=
-fset
-> + * write followed by a read, and register writes as a single message car=
-rying
-> + * the offset followed by the data, matching drm_scdc_{read,write}().
-> + */
-> +static int fake_scdc_xfer(struct i2c_adapter *adapter,
-> +			  struct i2c_msg *msgs, int num)
-> +{
-> +	struct drm_atomic_helper_connector_hdmi_priv *priv =3D
-> +		i2c_get_adapdata(adapter);
-> +	unsigned int offset;
-> +
-> +	priv->scdc_xfer_count++;
-> +
-> +	if (priv->scdc_xfer_err)
-> +		return priv->scdc_xfer_err;
-> +
-> +	if (msgs[0].addr !=3D TEST_SCDC_I2C_ADDR || msgs[0].flags & I2C_M_RD ||
-> +	    !msgs[0].len)
-> +		return -ENXIO;
-> +
-> +	offset =3D msgs[0].buf[0];
-> +
-> +	if (num =3D=3D 2 && msgs[0].len =3D=3D 1 &&
-> +	    msgs[1].addr =3D=3D TEST_SCDC_I2C_ADDR && msgs[1].flags & I2C_M_RD)=
- {
-> +		if (offset + msgs[1].len > sizeof(priv->scdc_regs))
-> +			return -EINVAL;
-> +
-> +		memcpy(msgs[1].buf, &priv->scdc_regs[offset], msgs[1].len);
-> +		return num;
-> +	}
-> +
-> +	if (num =3D=3D 1) {
-> +		if (offset + msgs[0].len - 1 > sizeof(priv->scdc_regs))
-> +			return -EINVAL;
-> +
-> +		memcpy(&priv->scdc_regs[offset], &msgs[0].buf[1], msgs[0].len - 1);
-> +		return num;
-> +	}
-> +
-> +	return -EOPNOTSUPP;
-> +}
-> +
-> +static u32 fake_scdc_func(struct i2c_adapter *adapter)
-> +{
-> +	return I2C_FUNC_I2C;
-> +}
-> +
-> +static const struct i2c_algorithm fake_scdc_algorithm =3D {
-> +	.master_xfer =3D fake_scdc_xfer,
-> +	.functionality =3D fake_scdc_func,
-> +};
-> +
-> +static void i2c_del_adapter_wrapper(void *ptr)
-> +{
-> +	i2c_del_adapter(ptr);
-> +}
-> +
-> +/*
-> + * The SCDC monitoring work may still be pending when a test completes, =
-make
-> + * sure it is gone before the DDC adapter gets removed.
-> + */
-> +static void cancel_scdc_work_wrapper(void *ptr)
-> +{
-> +	struct drm_connector *connector =3D ptr;
-> +
-> +	if (connector->hdmi.scdc_work_initialized)
-> +		cancel_delayed_work_sync(&connector->hdmi.scdc_work);
-> +}
-> +
->  static
->  struct drm_atomic_helper_connector_hdmi_priv *
->  __connector_hdmi_init(struct kunit *test,
->  		      const struct drm_connector_hdmi_funcs *hdmi_funcs,
-> -		      const void *edid_data, size_t edid_len)
-> +		      const void *edid_data, size_t edid_len,
-> +		      bool with_scdc)
->  {
->  	struct drm_atomic_helper_connector_hdmi_priv *priv;
-> +	struct i2c_adapter *ddc =3D NULL;
->  	struct drm_connector *conn;
->  	struct drm_encoder *enc;
->  	struct drm_device *drm;
-> @@ -356,14 +444,37 @@ __connector_hdmi_init(struct kunit *test,
->  	conn->ycbcr_420_allowed =3D !!(hdmi_funcs->supported_formats &
->  				     BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR420));
-> =20
-> +	if (with_scdc) {
-> +		strscpy(priv->ddc.name, "fake-scdc-ddc", sizeof(priv->ddc.name));
-> +		priv->ddc.owner =3D THIS_MODULE;
-> +		priv->ddc.algo =3D &fake_scdc_algorithm;
-> +		priv->ddc.dev.parent =3D dev;
-> +		i2c_set_adapdata(&priv->ddc, priv);
-> +
-> +		ret =3D i2c_add_adapter(&priv->ddc);
-> +		KUNIT_ASSERT_EQ(test, ret, 0);
-> +
-> +		ret =3D kunit_add_action_or_reset(test, i2c_del_adapter_wrapper,
-> +						&priv->ddc);
-> +		KUNIT_ASSERT_EQ(test, ret, 0);
-> +
-> +		ddc =3D &priv->ddc;
-> +	}
-> +
+>  drivers/video/backlight/qcom-wled.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/drivers/video/backlight/qcom-wled.c b/drivers/video/backlight/qcom-wled.c
+> index a95eb6736..e41102d56 100644
+> --- a/drivers/video/backlight/qcom-wled.c
+> +++ b/drivers/video/backlight/qcom-wled.c
+> @@ -1063,6 +1063,14 @@ static int wled4_setup(struct wled *wled)
+>  	}
+>  
+>  	if (sink_cfg == sink_en) {
+> +		rc = wled4_cabc_config(wled, wled->cfg.cabc);
+> +		if (rc < 0)
+> +			return rc;
 
-I'd turn this into its own function
+Is that OK to take place with WLED enabled? Other existing paths
+only do it with REG_MOD_EN=0
 
->  	priv->hdmi_funcs =3D *hdmi_funcs;
->  	ret =3D drmm_connector_hdmi_init(drm, conn,
->  				       &dummy_connector_funcs,
->  				       &priv->hdmi_funcs,
->  				       DRM_MODE_CONNECTOR_HDMIA,
-> -				       NULL);
-> +				       ddc);
->  	KUNIT_ASSERT_EQ(test, ret, 0);
-> =20
-> +	if (with_scdc) {
-> +		ret =3D kunit_add_action_or_reset(test, cancel_scdc_work_wrapper,
-> +						conn);
-> +		KUNIT_ASSERT_EQ(test, ret, 0);
-> +	}
-> +
->  	drm_connector_helper_add(conn, &dummy_connector_helper_funcs);
->  	drm_connector_attach_encoder(conn, enc);
-> =20
-> @@ -379,7 +490,10 @@ __connector_hdmi_init(struct kunit *test,
->  }
-> =20
->  #define drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test, funcs=
-, edid)	\
-> -	__connector_hdmi_init(test, funcs, edid, ARRAY_SIZE(edid))
-> +	__connector_hdmi_init(test, funcs, edid, ARRAY_SIZE(edid), false)
-> +
-> +#define drm_kunit_helper_connector_hdmi_init_with_scdc(test, funcs, edid=
-)	\
-> +	__connector_hdmi_init(test, funcs, edid, ARRAY_SIZE(edid), true)
-> =20
->  static
->  struct drm_atomic_helper_connector_hdmi_priv *
-> @@ -4098,13 +4212,593 @@ static struct kunit_suite drm_atomic_helper_conn=
-ector_hdmi_infoframes_test_suite
->  	.test_cases	=3D drm_atomic_helper_connector_hdmi_infoframes_tests,
->  };
-> =20
-> +struct drm_hdmi_mode_needs_scrambling_test {
-> +	const char *desc;
-> +	u8 vic;
-> +	unsigned int bpc;
-> +	enum drm_output_color_format fmt;
-> +	bool expected;
-> +};
-> +
-> +static const struct drm_hdmi_mode_needs_scrambling_test
-> +drm_hdmi_mode_needs_scrambling_params[] =3D {
-> +	{ "1080p60 RGB 8bpc",     16,  8, DRM_OUTPUT_COLOR_FORMAT_RGB444,   fal=
-se },
-> +	{ "2160p30 RGB 8bpc",     95,  8, DRM_OUTPUT_COLOR_FORMAT_RGB444,   fal=
-se },
-> +	{ "2160p30 RGB 10bpc",    95, 10, DRM_OUTPUT_COLOR_FORMAT_RGB444,   tru=
-e },
-> +	{ "2160p30 YUV422 12bpc", 95, 12, DRM_OUTPUT_COLOR_FORMAT_YCBCR422, fal=
-se },
-> +	{ "2160p60 RGB 8bpc",     97,  8, DRM_OUTPUT_COLOR_FORMAT_RGB444,   tru=
-e },
-> +	{ "2160p60 YUV420 8bpc",  97,  8, DRM_OUTPUT_COLOR_FORMAT_YCBCR420, fal=
-se },
-> +	{ "2160p60 YUV420 12bpc", 97, 12, DRM_OUTPUT_COLOR_FORMAT_YCBCR420, tru=
-e },
-> +};
-> +
-> +static void
-> +drm_hdmi_mode_needs_scrambling_desc(const struct drm_hdmi_mode_needs_scr=
-ambling_test *t,
-> +				    char *desc)
-> +{
-> +	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
-> +}
-> +
-> +KUNIT_ARRAY_PARAM(drm_hdmi_mode_needs_scrambling, drm_hdmi_mode_needs_sc=
-rambling_params,
-> +		  drm_hdmi_mode_needs_scrambling_desc);
-> +
-> +/*
-> + * Test that drm_hdmi_mode_needs_scrambling() requires scrambling only w=
-hen the
-> + * TMDS character rate resulting from the mode, bpc and output format ex=
-ceeds
-> + * 340 MHz.
-> + */
-> +static void drm_test_hdmi_mode_needs_scrambling(struct kunit *test)
-> +{
-> +	const struct drm_hdmi_mode_needs_scrambling_test *params =3D test->para=
-m_value;
-> +	struct drm_display_mode *mode;
-> +	struct drm_device *drm;
-> +	struct device *dev;
-> +
-> +	dev =3D drm_kunit_helper_alloc_device(test);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
-> +
-> +	drm =3D __drm_kunit_helper_alloc_drm_device(test, dev, sizeof(*drm), 0,
-> +						  DRIVER_MODESET);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, drm);
-> +
-> +	mode =3D drm_kunit_display_mode_from_cea_vic(test, drm, params->vic);
-> +	KUNIT_ASSERT_NOT_NULL(test, mode);
-> +
-> +	KUNIT_EXPECT_EQ(test,
-> +			drm_hdmi_mode_needs_scrambling(mode, params->bpc, params->fmt),
-> +			params->expected);
-> +}
-> +
-> +static int count_scrambler_enable(struct drm_connector *connector)
-> +{
-> +	struct drm_atomic_helper_connector_hdmi_priv *priv =3D
-> +		connector_to_priv(connector);
-> +
-> +	priv->scrambler_enable_count++;
-> +
-> +	return priv->scrambler_enable_ret;
-> +}
-> +
-> +static int count_scrambler_disable(struct drm_connector *connector)
-> +{
-> +	struct drm_atomic_helper_connector_hdmi_priv *priv =3D
-> +		connector_to_priv(connector);
-> +
-> +	priv->scrambler_disable_count++;
-> +
-> +	return 0;
-> +}
-> +
+I'm not sure who to ask.. perhaps +Kamal does?
 
-Is there any drawback to always register them for HDMI 2.0 too?
-
-> +static const struct drm_connector_hdmi_funcs scdc_connector_hdmi_funcs =
-=3D {
-> +	.vendor =3D "Vendor",
-> +	.product =3D "Product",
-> +	.supported_hdmi_ver =3D HDMI_VERSION_2_0,
-> +	.supported_formats =3D BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
-> +	.max_bpc =3D 8,
-> +	.scrambler_enable =3D count_scrambler_enable,
-> +	.scrambler_disable =3D count_scrambler_disable,
-> +	.avi =3D {
-> +		.clear_infoframe =3D accept_infoframe_clear_infoframe,
-> +		.write_infoframe =3D accept_infoframe_write_infoframe,
-> +	},
-> +	.hdmi =3D {
-> +		.clear_infoframe =3D accept_infoframe_clear_infoframe,
-> +		.write_infoframe =3D accept_infoframe_write_infoframe,
-> +	},
-> +};
-> +
-> +#define SCDC_TMDS_CONFIG_SCRAMBLED \
-> +	(SCDC_SCRAMBLING_ENABLE | SCDC_TMDS_BIT_CLOCK_RATIO_BY_40)
-> +
-> +/*
-> + * drm_connector_hdmi_enable_scrambling() arms the SCDC monitoring work =
-with
-> + * a delay. Cancel it, so that the test alone controls when the work run=
-s,
-> + * whether or not it has already done so. As the fake sink never reports
-> + * scrambling as active, a past run leaves the sink setup unchanged.
-> + */
-> +static void scdc_test_stop_work(struct drm_connector *connector)
-> +{
-> +	cancel_delayed_work_sync(&connector->hdmi.scdc_work);
-> +}
-> +
-> +static void scdc_test_run_work(struct drm_connector *connector)
-> +{
-> +	struct work_struct *work =3D &connector->hdmi.scdc_work.work;
-> +
-> +	work->func(work);
-> +}
-> +
-> +/*
-> + * Test that enabling scrambling configures both the sink, through SCDC,=
- and
-> + * the source, advertises the source SCDC version and starts monitoring =
-the
-> + * sink status, while disabling it reverts all of that.
-> + */
-> +static void drm_test_hdmi_scrambling_enable_disable(struct kunit *test)
-> +{
-> +	struct drm_atomic_helper_connector_hdmi_priv *priv;
-> +	struct drm_connector_state *conn_state;
-> +	struct drm_connector *conn;
-> +	int ret;
-> +
-> +	priv =3D drm_kunit_helper_connector_hdmi_init_with_scdc(test,
-> +				&scdc_connector_hdmi_funcs,
-> +				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-> +	KUNIT_ASSERT_NOT_NULL(test, priv);
-> +
-> +	conn =3D &priv->connector;
-> +	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.support=
-ed);
-> +
-> +	conn_state =3D kunit_kzalloc(test, sizeof(*conn_state), GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-> +
-> +	conn_state->hdmi.scrambler_needed =3D true;
-> +
-> +	priv->scdc_regs[SCDC_SINK_VERSION] =3D 1;
-> +
-> +	ret =3D drm_connector_hdmi_enable_scrambling(conn, conn_state);
-> +	KUNIT_ASSERT_EQ(test, ret, 0);
-> +
-> +	KUNIT_EXPECT_EQ(test, priv->scdc_regs[SCDC_SOURCE_VERSION], 1);
-> +	KUNIT_EXPECT_EQ(test, priv->scdc_regs[SCDC_TMDS_CONFIG],
-> +			SCDC_TMDS_CONFIG_SCRAMBLED);
-> +	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 1);
-> +	KUNIT_EXPECT_EQ(test, priv->scrambler_disable_count, 0);
-> +	KUNIT_EXPECT_TRUE(test, conn->hdmi.scrambler_enabled);
-> +	/* The work may be executing already, i.e. not pending */
-> +	KUNIT_EXPECT_TRUE(test, work_busy(&conn->hdmi.scdc_work.work));
-> +
-> +	ret =3D drm_connector_hdmi_disable_scrambling(conn);
-> +	KUNIT_ASSERT_EQ(test, ret, 0);
-> +
-> +	KUNIT_EXPECT_EQ(test, priv->scdc_regs[SCDC_TMDS_CONFIG], 0);
-> +	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 1);
-> +	KUNIT_EXPECT_EQ(test, priv->scrambler_disable_count, 1);
-> +	KUNIT_EXPECT_FALSE(test, conn->hdmi.scrambler_enabled);
-> +	KUNIT_EXPECT_FALSE(test, delayed_work_pending(&conn->hdmi.scdc_work));
-> +}
-> +
-> +/*
-> + * Test that enabling scrambling for a mode that doesn't need it leaves =
-the
-> + * source alone, but clears any stale scrambling setup on the sink side.
-> + */
-> +static void drm_test_hdmi_scrambling_enable_not_needed(struct kunit *tes=
-t)
-> +{
-> +	struct drm_atomic_helper_connector_hdmi_priv *priv;
-> +	struct drm_connector_state *conn_state;
-> +	struct drm_connector *conn;
-> +	int ret;
-> +
-> +	priv =3D drm_kunit_helper_connector_hdmi_init_with_scdc(test,
-> +				&scdc_connector_hdmi_funcs,
-> +				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-> +	KUNIT_ASSERT_NOT_NULL(test, priv);
-> +
-> +	conn =3D &priv->connector;
-> +	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.support=
-ed);
-> +
-> +	conn_state =3D kunit_kzalloc(test, sizeof(*conn_state), GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-
-You should use atomic_create_state here
-
-> +	conn_state->hdmi.scrambler_needed =3D false;
-
-And here an assertion
-
-> +	priv->scdc_regs[SCDC_TMDS_CONFIG] =3D SCDC_TMDS_CONFIG_SCRAMBLED;
-
-I'd move this part above to make it clear it's part of the
-initial state setup, not the behaviour you want to test
-
-> +	ret =3D drm_connector_hdmi_enable_scrambling(conn, conn_state);
-> +	KUNIT_EXPECT_EQ(test, ret, 0);
-> +
-> +	KUNIT_EXPECT_EQ(test, priv->scdc_regs[SCDC_TMDS_CONFIG], 0);
-> +	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 0);
-> +	KUNIT_EXPECT_FALSE(test, conn->hdmi.scrambler_enabled);
-> +	KUNIT_EXPECT_FALSE(test, conn->hdmi.scdc_work_initialized);
-> +}
-> +
-> +/*
-> + * Test that enabling scrambling fails without touching the sink when the
-> + * source doesn't support it.
-> + */
-> +static void drm_test_hdmi_scrambling_enable_source_unsupported(struct ku=
-nit *test)
-> +{
-> +	struct drm_connector_hdmi_funcs hdmi_funcs =3D scdc_connector_hdmi_func=
-s;
-> +	struct drm_atomic_helper_connector_hdmi_priv *priv;
-> +	struct drm_connector_state *conn_state;
-> +	struct drm_connector *conn;
-> +	int ret;
-> +
-> +	hdmi_funcs.supported_hdmi_ver =3D HDMI_VERSION_1_4;
-
-I really don't think we should modify data. I'd rather create multiple
-sets of drm_connector_hdmi_funcs for 1.4 and 2.0 if we need to.
-
-> +	priv =3D drm_kunit_helper_connector_hdmi_init_with_scdc(test, &hdmi_fun=
-cs,
-> +				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-> +	KUNIT_ASSERT_NOT_NULL(test, priv);
-> +
-> +	conn =3D &priv->connector;
-> +	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.support=
-ed);
-> +
-> +	conn_state =3D kunit_kzalloc(test, sizeof(*conn_state), GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-> +
-> +	conn_state->hdmi.scrambler_needed =3D true;
-> +
-> +	ret =3D drm_connector_hdmi_enable_scrambling(conn, conn_state);
-> +	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
-> +
-> +	KUNIT_EXPECT_EQ(test, priv->scdc_xfer_count, 0);
-> +	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 0);
-> +	KUNIT_EXPECT_FALSE(test, conn->hdmi.scrambler_enabled);
-> +}
-> +
-> +/*
-> + * Test that enabling scrambling fails without touching the sink when the
-> + * sink doesn't support it.
-> + */
-> +static void drm_test_hdmi_scrambling_enable_sink_unsupported(struct kuni=
-t *test)
-> +{
-> +	struct drm_atomic_helper_connector_hdmi_priv *priv;
-> +	struct drm_connector_state *conn_state;
-> +	struct drm_connector *conn;
-> +	int ret;
-> +
-> +	priv =3D drm_kunit_helper_connector_hdmi_init_with_scdc(test,
-> +				&scdc_connector_hdmi_funcs,
-> +				test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz);
-> +	KUNIT_ASSERT_NOT_NULL(test, priv);
-> +
-> +	conn =3D &priv->connector;
-> +	KUNIT_ASSERT_FALSE(test, conn->display_info.hdmi.scdc.scrambling.suppor=
-ted);
-> +
-> +	conn_state =3D kunit_kzalloc(test, sizeof(*conn_state), GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-> +
-> +	conn_state->hdmi.scrambler_needed =3D true;
-> +
-> +	ret =3D drm_connector_hdmi_enable_scrambling(conn, conn_state);
-> +	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
-> +
-> +	KUNIT_EXPECT_EQ(test, priv->scdc_xfer_count, 0);
-> +	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 0);
-> +	KUNIT_EXPECT_FALSE(test, conn->hdmi.scrambler_enabled);
-> +}
-> +
-> +/*
-> + * Test that enabling scrambling fails on a connector without a DDC adap=
-ter,
-> + * which is needed to configure the sink.
-> + */
-> +static void drm_test_hdmi_scrambling_enable_no_ddc(struct kunit *test)
-> +{
-> +	struct drm_atomic_helper_connector_hdmi_priv *priv;
-> +	struct drm_connector_state *conn_state;
-> +	struct drm_connector *conn;
-> +	int ret;
-> +
-> +	priv =3D drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-> +				&scdc_connector_hdmi_funcs,
-> +				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-> +	KUNIT_ASSERT_NOT_NULL(test, priv);
-> +
-> +	conn =3D &priv->connector;
-> +	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.support=
-ed);
-> +
-> +	conn_state =3D kunit_kzalloc(test, sizeof(*conn_state), GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-> +
-> +	conn_state->hdmi.scrambler_needed =3D true;
-> +
-> +	ret =3D drm_connector_hdmi_enable_scrambling(conn, conn_state);
-> +	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
-> +
-> +	KUNIT_EXPECT_EQ(test, priv->scrambler_enable_count, 0);
-> +	KUNIT_EXPECT_FALSE(test, conn->hdmi.scrambler_enabled);
-> +}
-> +
-> +/*
-> + * Test that a failure to configure the sink through SCDC is reported an=
-d the
-> + * source is left alone.
-> + */
-> +static void drm_test_hdmi_scrambling_enable_ddc_error(struct kunit *test)
-> +{
-> +	struct drm_atomic_helper_connector_hdmi_priv *priv;
-> +	struct drm_connector_state *conn_state;
-> +	struct drm_connector *conn;
-> +	int ret;
-> +
-> +	priv =3D drm_kunit_helper_connector_hdmi_init_with_scdc(test,
-> +				&scdc_connector_hdmi_funcs,
-> +				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-> +	KUNIT_ASSERT_NOT_NULL(test, priv);
-> +
-> +	conn =3D &priv->connector;
-> +	KUNIT_ASSERT_TRUE(test, conn->display_info.hdmi.scdc.scrambling.support=
-ed);
-> +
-> +	conn_state =3D kunit_kzalloc(test, sizeof(*conn_state), GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-> +
-> +	conn_state->hdmi.scrambler_needed =3D true;
-> +
-> +	priv->scdc_xfer_err =3D -EIO;
-
-And same story there. We should have a dedicated set of functions that
-always return an error.
-
-Maxime
-
---mi3rpaqwbszxhc6q
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayJkqwAKCRAnX84Zoj2+
-dn0/AX0R8MmQs9I5gw+tqZxUnlYTmyXcECUgA9Dg+macJ/enmd61rI8YjPS3yDiz
-u5vY5E4BgIfxUVL+KF6r3j2Zp5pO36KPqNEbzVBobjZwZTjsoUkP6x60QGfQPtKj
-e8sXijXBmA==
-=mMKE
------END PGP SIGNATURE-----
-
---mi3rpaqwbszxhc6q--
+Konrad

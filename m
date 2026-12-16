@@ -1,68 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410718;
-	b=tT1/jRWOi+k8Hg4j5qWMXw6neXWgfNvSGb/X2oJMbhZy9YRSoIPWtqmy0WWeYpWKGuvo
-	 BImLzAKlukeGBZIxXxCPl6vaWKLiVXoFp8sorpP+sAon2JgCE1sO0PPsb8HsHbJplNeWI
-	 enR/9lQryuuaQodGBU15V0Ks9cY/hsRdrJuZcmicAeqsRhpcNaQQMSWran+lK5sAPRbc4
-	 BZjpY6IS+Artc39o8qDso3YTlAJgZUgN0orz34fpsHNq+QYNLckojqWAPegSGh0e88w0m
-	 /CJkn1EeG5uP3LBopj1eHikDwcuAb5EEU2KFsD39VBcXCaxRBBH9UxdYTCgiUZRYvUw==
+	t=1797411721;
+	b=gSF5Ri2FShXI0xOc33KlzUYK4qEpyVwFbWEetUf+9U8EbutEm16Cd3oZeJCswf+/GaJG
+	 CtLpG4OpmnG+5yXjt6kcnZab5hd0GatIf/7Pt9//CGXmpwyskjTJzcfxjLxl9zYJAL3Mn
+	 5TVqm6J7seIESpvlQwNdOQr3yRVNuGKd8rLOosktzyTxcptz1Rh4F+I5V4rLF55HhAZW3
+	 K9/60dPSRARf+zjyfWB7ZiL79hjRKLWanFbJ7RNELka8DS5SonKsZg1NsAJq/PjjK7za8
+	 7GQVlOSZb0BVgiFSUZ9l4ZWYZQfrRZGHnMnSV5eEi519DTZqF5ygM6bay+BP+A1cFpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411721;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-AI-Review-Draft;
-	bh=t9GMEeOWwtnReQI3YG+Ag1P7PG1dAydQDAqaKdTdBy4=;
-	b=U75LdBL0GkFmlSPWqc9nLZEAktnbjrgh1YJt06QYCpd6YQ4MAvMiyFNeBYPlZ0Kupupv
-	 ho4wluu2B1RMco7IzDvSy7khiQOVOjKw8owksY7fRfpN9ioLvoUTCOBYXcGdkKKGOWZY8
-	 /hCF9Vm/pbjd6ialKtRe3cZipqNJo5VAXqo0veUdsU+0jGAJeFaqegu8+7PVVx/JU5AoG
-	 PEvZM1eydFVadzf8ucqASXDr9NyV4vBpcbe/bw0JMwDfvgMVG7k+wq5EGwF7hfVE1Zr/h
-	 cPsx28xbbaan9tN+xNDCO/pTk/X0GA78gv4T4/F4vWK4HmQb5SvTHCWUjtV0TQtN2tA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CLNKaKKaKue/OeCbEspT6DCWAxj3sdCxOu9MgSMAPAU=;
+	b=bR54FXUIhHjNJwe3h8rJiZY8ACweYtzRVe95KoSEaifpUUFfoy13JpbW6YYY7Eyji9nc
+	 R+q04LlLQw0esO6fYvQ6fgBEOkDzQKzr0xKy9XEgz041ReV0bzniujPqILq32T7QxGEH1
+	 7NufjWkhuIn97GBBKxKMAe1S7lNnjxHG3tzd5ugVi2ArtyJ+Ob8RmlSOk2Ov+Ib5P+RFZ
+	 QNEwnjSGo5S/ltbs0ufRuRdN4KmwWh0lJhqhamEdsIE5lxArlK/eb6pus4SsZrjMsPHi0
+	 j0ctsdUnca0a6dqOi7aQVubHCSOVsN6Q13XF+3/12CUmxFkARcSBs0RluyGasa8HQKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jeLCT8YZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWyhEkiW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89989606A321;
-	Wed, 16 Dec 2026 08:45:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC93606A31F;
+	Wed, 16 Dec 2026 09:02:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jeLCT8YZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3254D1F00936;
-	Wed, 16 Dec 2026 08:45:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWyhEkiW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BBE51F00936;
+	Wed, 16 Dec 2026 09:01:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410718;
-	bh=t9GMEeOWwtnReQI3YG+Ag1P7PG1dAydQDAqaKdTdBy4=;
+	s=k20260515; t=1797411720;
+	bh=CLNKaKKaKue/OeCbEspT6DCWAxj3sdCxOu9MgSMAPAU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jeLCT8YZVXhSv0HKwa4f6AOt5Q5OckXLzol0D7sWMhhvh11sfeGv4/q46fJJHrKZa
-	 bOWKYS8lrEVa8J1/Zv13JVn779mSonHVfkNByUH1jT07VaV9KrMzMKImaAW6T9tW3Q
-	 d4TR4fot49bU2piMUFhHNvLY13ijA8iOGtSUljHW9jiVSgqyQJ/SoUA8HEzdhRL12o
-	 mOncclvJUEOtwsf+itssd7ltj8/BbP02LS5YM6+6ytv/DbquHVfS28OBWYJYDXWWYg
-	 YEE9/xob5fTyIIYPmLr8BYNwtirkYl8QXYDm8vg4GWLkyHjcJ3Qbqm4HSgTVwfap9/
-	 m91VpX3K23puA==
-Date: Wed, 16 Dec 2026 08:45:11 +0000
-From: Lee Jones <lee@kernel.org>
-To: Ramiro Oliveira <ramiro.oliveira@advantech.com>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Daniel Thompson <danielt@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
-	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	linux-i2c@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org, linux-watchdog@vger.kernel.org,
-	Wenkai Chung <wenkai.chung@advantech.com.tw>,
-	Francisco Aragon-Trivino <francisco.aragon-trivino@advantech.com>,
-	Hongzhi Wang <hongzhi.wang@advantech.com>,
-	Mikhail Tsukerman <mikhail.tsukerman@advantech.com>,
-	Thomas Kastner <thomas.kastner@advantech.com>
-Subject: Re: [PATCH v3 1/6] mfd: add Advantech EIO driver
-Message-ID: <179681559489.43862.16392806411240018513@kernel.org>
-References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
- <20261207-upstream-v3-v3-1-edf087ac8ae3@advantech.com>
+	b=HWyhEkiWTSfluDjRSkiQ77HDw8dOA4BhUu6GW5gbs5qyXHY0ZY0s59BWfoSrE8ZSs
+	 QcSRNWsE5dvK8Ihz5p8bWk4RI3Mj86RibgSWlX0vkP34ABbrXcdkbpIexCSp9nAjf5
+	 wD5UVHuulRGo60tInqdqlY92d/9LYDolGWSC0tLf7OBQ05dHnRvesDjdjPiwATPz56
+	 mzj20wYWi1bi2/gdrCrzIpYlspgYOYt8BcAEnwMvWXW02vJ0o6rmhU4GmSWUVXe/Wa
+	 9kRQHJ1nBfyTXgUR0jBNwllbx/wR/ZQgyqkGLylHds5iib1qg9+THBToGeEWLpreev
+	 xxi9cOaGdDrWA==
+Date: Wed, 16 Dec 2026 10:01:56 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Sam Ravnborg <sam@ravnborg.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, kernel@collabora.com, 
+	linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject
+ connectors lacking HDMI funcs
+Message-ID: <ayJS-IbSPrGdVwPP@houat>
+References: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
+ <20261202-drm-conn-hdmi-cleanup-v2-4-ba7d32550ea4@collabora.com>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -72,938 +60,64 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha384;
+	protocol="application/pgp-signature"; boundary="qaxqgihlag2lj2im"
 Content-Disposition: inline
-In-Reply-To: <20261207-upstream-v3-v3-1-edf087ac8ae3@advantech.com>
-X-AI-Review-Draft: <20261207-upstream-v3-v3-1-edf087ac8ae3@advantech.com>
+In-Reply-To: <20261202-drm-conn-hdmi-cleanup-v2-4-ba7d32550ea4@collabora.com>
 
-Please review, explain or fix the Sashiko review(s).
 
-If this is a set, this request includes the other patches too.
+--qaxqgihlag2lj2im
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject
+ connectors lacking HDMI funcs
+MIME-Version: 1.0
 
-> Creating the core driver for Advantech EIO Multi-function device,
-> all other drivers depend on this.
->
-> This core driver provides register access and coordination for the EIO's
-> subdevices (GPIO, watchdog, hwmon, thermal, backlight, I2C).
-> This driver supports EIO-IS200, EIO-201, EIO-210 and EIO-211, these
-> devices are available in several of Advantech x86-based boards, and
-> provide several different interfaces like I2C, GPIO, Watchdog, Hardware
-> Monitoring, Thermal Control, and Backlight control.
->
-> Signed-off-by: Ramiro Oliveira <ramiro.oliveira@advantech.com>
-> ---
->  MAINTAINERS             |   6 +
->  drivers/mfd/Kconfig     |  11 +
->  drivers/mfd/Makefile    |   1 +
->  drivers/mfd/eio_core.c  | 657 ++++++++++++++++++++++++++++++++++++++++++++++++
->  include/linux/mfd/eio.h | 123 +++++++++
->  5 files changed, 798 insertions(+)
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index ee1adff49523..2e38605883a2 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -642,6 +642,12 @@ S:	Maintained
->  F:	Documentation/scsi/advansys.rst
->  F:	drivers/scsi/advansys.c
->
-> +ADVANTECH EIO DRIVER
-> +M:	Ramiro Oliveira <ramiro.oliveira@advantech.com>
-> +S:	Maintained
-> +F:	drivers/mfd/eio_core.c
-> +F:	include/linux/mfd/eio.h
-> +
->  ADVANTECH SWBTN DRIVER
->  M:	Andrea Ho <Andrea.Ho@advantech.com.tw>
->  L:	platform-driver-x86@vger.kernel.org
-> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> index 81b5cb566996..1e5045f28bf8 100644
-> --- a/drivers/mfd/Kconfig
-> +++ b/drivers/mfd/Kconfig
-> @@ -548,6 +548,17 @@ config MFD_DLN2
->  	  etc. must be enabled in order to use the functionality of
->  	  the device.
->
-> +config MFD_EIO
-> +	tristate "Advantech EIO core"
-> +	select ISA_BUS_API
-> +	select MFD_CORE
-> +	help
-> +	  This enables support for the Advantech EIO multi-function device.
-> +	  This core driver provides register access and coordination for the
-> +	  EIO's subdevices (GPIO, watchdog, hwmon, thermal, backlight, I2C).
-> +	  This driver supports EIO-IS200, EIO-201, EIO-210 and EIO-211.
-> +
+Hi,
 
-One blank line is enough.
+On Wed, Dec 02, 2026 at 04:19:58AM +0200, Cristian Ciocaltea wrote:
+> Connectors not initialized via drmm_connector_hdmi_init() may still end
+> up in drm_atomic_helper_connector_hdmi_check(), e.g. when a driver
+> reuses parts of the HDMI state helpers.  Such connectors used to fail
+> gracefully: with max_bpc and supported_formats both zero,
+> hdmi_compute_config() found no usable format/bpc combination and
+> returned -EINVAL before hdmi_generate_infoframes() dereferenced
+> hdmi.funcs.
+>=20
+> Upcoming changes replace the max_bpc and supported_formats fields with
+> drm_connector_hdmi_funcs counterparts, which would cause a NULL pointer
+> dereference in hdmi_compute_config() for such connectors.  Preserve the
+> existing behaviour by returning -EINVAL early when hdmi.funcs is not
+> set, along with a debug message, instead of running the format/bpc
+> computation only to have it fail with misleading messages.
+>=20
+> While at it, fix an indentation issue in a later drm_dbg_kms() call.
+>=20
+> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-> +
->  config MFD_ENE_KB3930
->  	tristate "ENE KB3930 Embedded Controller support"
->  	depends on I2C
-> diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-> index 0697f8bbb65f..14a68cef67a4 100644
-> --- a/drivers/mfd/Makefile
-> +++ b/drivers/mfd/Makefile
-> @@ -20,6 +20,7 @@ obj-$(CONFIG_MFD_CROS_EC_DEV)	+= cros_ec_dev.o
->  obj-$(CONFIG_MFD_CS42L43)	+= cs42l43.o
->  obj-$(CONFIG_MFD_CS42L43_I2C)	+= cs42l43-i2c.o
->  obj-$(CONFIG_MFD_CS42L43_SDW)	+= cs42l43-sdw.o
-> +obj-$(CONFIG_MFD_EIO)		+= eio_core.o
->  obj-$(CONFIG_MFD_ENE_KB3930)	+= ene-kb3930.o
->  obj-$(CONFIG_MFD_EXYNOS_LPASS)	+= exynos-lpass.o
->  obj-$(CONFIG_MFD_GATEWORKS_GSC)	+= gateworks-gsc.o
-> diff --git a/drivers/mfd/eio_core.c b/drivers/mfd/eio_core.c
-> new file mode 100644
-> index 000000000000..c81cbba6f918
-> --- /dev/null
-> +++ b/drivers/mfd/eio_core.c
-> @@ -0,0 +1,657 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Advantech Embedded Controller base Driver
-> + *
-> + * This driver provides an interface to access the EIO Series EC
-> + * firmware via its own Power Management Channel (PMC) for subdrivers:
-> + *
-> + * A system may have one or two independent EIO devices.
-> + *
-> + * Copyright (C) 2025 Advantech Co., Ltd.
-> + */
-> +
-> +#include <linux/delay.h>
-> +#include <linux/isa.h>
-> +#include <linux/mfd/core.h>
-> +#include <linux/mfd/eio.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/regmap.h>
-> +#include <linux/sysfs.h>
-> +#include <linux/time.h>
-> +#include <linux/uaccess.h>
-> +#include <linux/unaligned.h>
-> +
-> +#define DEFAULT_TIMEOUT 5000
-> +#define SLEEP_MAX	200
-> +#define NUM_EC		1
-> +
-> +struct eio_dev_port {
-> +	u16 idx_port;
-> +	u16 data_port;
-> +};
-> +
-> +static struct eio_dev_port pnp_port[] = {
-> +	{ .idx_port = EIO_PNP_INDEX, .data_port = EIO_PNP_DATA },
-> +	{ .idx_port = EIO_SUB_PNP_INDEX, .data_port = EIO_SUB_PNP_DATA },
-> +};
-> +
-> +static const struct mfd_cell eio_devs[] = {
-> +	MFD_CELL_NAME("eio_wdt"),
-> +	MFD_CELL_NAME("gpio_eio"),
-> +	MFD_CELL_NAME("eio_hwmon"),
-> +	MFD_CELL_NAME("i2c_eio"),
-> +	MFD_CELL_NAME("eio_thermal"),
-> +	MFD_CELL_NAME("eio_fan"),
-> +	MFD_CELL_NAME("eio_bl"),
-> +};
+I'm really not sure why we care. All connectors should be allocated
+through drmm_connector_hdmi_init(), and if people want to use
+drm_atomic_helper_connector_hdmi_check() without it, then the least they
+can do is to set the funcs pointer. It just cannot make any sense
+without it.
 
-Didn't you say in the changelog that you merged 'eio_thermal' and
-'eio_fan' into the hwmon driver?  Why are they still registered here?
+So I'm not sure why we should have funcs pointer check everywhere,
+especially as deep as hdmi_compute_config is. If the only reason is to
+make sashiko happy, then let's ignore it.
 
-Also, please use hyphens instead of underscores in device names, and keep
-a consistent naming scheme:
+Maxime
 
-E.g. eio-wdt, eio-gpio, eio-hwmon, eio-i2c and eio-backlight.
+--qaxqgihlag2lj2im
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> +static const struct regmap_range eio_range[] = {
-> +	regmap_reg_range(EIO_PNP_INDEX, EIO_PNP_DATA),
-> +	regmap_reg_range(EIO_SUB_PNP_INDEX, EIO_SUB_PNP_DATA),
-> +	regmap_reg_range(0x200, 0x3FF),
+-----BEGIN PGP SIGNATURE-----
 
-Why aren't these defined?
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayJThAAKCRAnX84Zoj2+
+dpZ/AYDOpQ51yWSz3e2ZlWId5lmkmv5ooQYxeqkSBvDlHafdeWfnQDW7IWAmGjpO
+CFMW9bYBfRbYsQBegBeR0Ee+LSr9sq7t9DJ0UdRJSjvkNhLUb9dsyQxDJds8IkMh
+bnt1VvHncg==
+=l2YO
+-----END PGP SIGNATURE-----
 
-> +};
-> +
-> +static const struct regmap_access_table volatile_regs = {
-> +	.yes_ranges = eio_range,
-> +	.n_yes_ranges = ARRAY_SIZE(eio_range),
-> +};
-> +
-> +static const struct regmap_config pnp_regmap_config = {
-> +	.name = "eio_core",
-> +	.reg_bits = 16,
-> +	.val_bits = 8,
-> +	.volatile_table = &volatile_regs,
-> +	.io_port = true,
-> +	.cache_type = REGCACHE_NONE,
-> +};
-
-Everything from here ...
-
-> +static struct {
-> +	char name[32];
-> +	int cmd;
-> +	int ctrl;
-> +	int dev;
-> +	int size;
-> +	enum {
-> +		HEX,
-> +		NUMBER,
-> +		PNP_ID,
-> +	} type;
-> +} attrs[] = {
-> +	{ "board_name", 0x53, 0x10, 0, 16 },
-> +	{ "board_serial", 0x53, 0x1F, 0, 16 },
-> +	{ "board_manufacturer", 0x53, 0x11, 0, 16 },
-> +	{ "board_id", 0x53, 0x1E, 0, 4 },
-> +	{ "firmware_version", 0x53, 0x21, 0, 4 },
-> +	{ "firmware_name", 0x53, 0x22, 0, 16 },
-> +	{ "firmware_build", 0x53, 0x23, 0, 26 },
-> +	{ "firmware_date", 0x53, 0x24, 0, 16 },
-> +	{ "chip_id", 0x53, 0x12, 0, 12 },
-> +	{ "chip_detect", 0x53, 0x15, 0, 12 },
-> +	{ "platform_type", 0x53, 0x13, 0, 16 },
-> +	{ "platform_revision", 0x53, 0x04, 0x44, 4 },
-> +	{ "eapi_version", 0x53, 0x04, 0x64, 4 },
-> +	{ "eapi_id", 0x53, 0x31, 0, 4 },
-> +	{ "boot_count", 0x55, 0x10, 0, 4, NUMBER },
-> +	{ "powerup_hour", 0x55, 0x11, 0, 4, NUMBER },
-> +	{ "pnp_id", 0x53, 0x04, 0x68, 4, PNP_ID },
-> +};
-> +
-> +static ssize_t info_show(struct device *dev, struct device_attribute *attr, char *buf)
-> +{
-> +	uint i;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(attrs); i++) {
-> +		int ret;
-j> +		char str[32] = "";
-> +		int val;
-> +
-> +		struct pmc_op op = {
-> +			.cmd = attrs[i].cmd,
-> +			.control = attrs[i].ctrl,
-> +			.device_id = attrs[i].dev,
-> +			.payload = (u8 *)str,
-> +			.size = attrs[i].size,
-> +		};
-> +
-> +		if (strcmp(attr->attr.name, attrs[i].name))
-> +			continue;
-> +
-> +		ret = eio_core_pmc_operation(dev, &op);
-> +		if (ret)
-> +			return ret;
-> +
-> +		if (attrs[i].size != 4)
-> +			return sysfs_emit(buf, "%s\n", str);
-> +
-> +		val = get_unaligned_le32(str);
-> +
-> +		if (attrs[i].type == HEX)
-> +			return sysfs_emit(buf, "0x%08X\n", val);
-> +
-> +		if (attrs[i].type == NUMBER)
-> +			return sysfs_emit(buf, "%d\n", val);
-> +
-> +		if (attrs[i].type == PNP_ID)
-> +			return sysfs_emit(buf, "%c%c%c, %X\n",
-> +				(val >> 14 & 0x3F) + 0x40,
-> +				((val >> 9 & 0x18) | (val >> 25 & 0x07)) + 0x40,
-> +				(val >> 20 & 0x1F) + 0x40,
-> +				val & 0xFFF);
-> +	}
-> +
-> +	return -EINVAL;
-> +}
-> +
-> +
-> +PMC_DEVICE_ATTR_RO(board_name);
-> +PMC_DEVICE_ATTR_RO(board_serial);
-> +PMC_DEVICE_ATTR_RO(board_manufacturer);
-> +PMC_DEVICE_ATTR_RO(firmware_name);
-> +PMC_DEVICE_ATTR_RO(firmware_version);
-> +PMC_DEVICE_ATTR_RO(firmware_build);
-> +PMC_DEVICE_ATTR_RO(firmware_date);
-> +PMC_DEVICE_ATTR_RO(chip_id);
-> +PMC_DEVICE_ATTR_RO(chip_detect);
-> +PMC_DEVICE_ATTR_RO(platform_type);
-> +PMC_DEVICE_ATTR_RO(platform_revision);
-> +PMC_DEVICE_ATTR_RO(board_id);
-> +PMC_DEVICE_ATTR_RO(eapi_version);
-> +PMC_DEVICE_ATTR_RO(eapi_id);
-> +PMC_DEVICE_ATTR_RO(boot_count);
-> +PMC_DEVICE_ATTR_RO(powerup_hour);
-> +PMC_DEVICE_ATTR_RO(pnp_id);
-> +
-> +static struct attribute *pmc_attrs[] = {
-> +	&dev_attr_board_name.attr,
-> +	&dev_attr_board_serial.attr,
-> +	&dev_attr_board_manufacturer.attr,
-> +	&dev_attr_firmware_name.attr,
-> +	&dev_attr_firmware_version.attr,
-> +	&dev_attr_firmware_build.attr,
-> +	&dev_attr_firmware_date.attr,
-> +	&dev_attr_chip_id.attr,
-> +	&dev_attr_chip_detect.attr,
-> +	&dev_attr_platform_type.attr,
-> +	&dev_attr_platform_revision.attr,
-> +	&dev_attr_board_id.attr,
-> +	&dev_attr_eapi_version.attr,
-> +	&dev_attr_eapi_id.attr,
-> +	&dev_attr_boot_count.attr,
-> +	&dev_attr_powerup_hour.attr,
-> +	&dev_attr_pnp_id.attr,
-> +	NULL
-> +};
-> +
-> +ATTRIBUTE_GROUPS(pmc);
-> +
-> +static int eio_pnp_read(struct device *dev, struct eio_dev_port *port, u8 idx, unsigned int *val)
-> +{
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	ret = regmap_write(eio->map, port->idx_port, idx);
-> +	if (ret) {
-> +		dev_err(dev, "Error port write 0x%X\n", port->idx_port);
-> +		return ret;
-> +	}
-> +
-> +	ret = regmap_read(eio->map, port->data_port, val);
-> +	if (ret)
-> +		dev_err(dev, "Error port read 0x%X\n", port->data_port);
-> +
-> +	return ret;
-> +}
-> +
-> +static int eio_pnp_write(struct device *dev, struct eio_dev_port *port, u8 idx, u8 data)
-> +{
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	ret = regmap_write(eio->map, port->idx_port, idx);
-> +	if (ret) {
-> +		dev_err(dev, "Error port write 0x%X %X\n", port->idx_port, port->data_port);
-> +		return ret;
-> +	}
-> +
-> +	ret = regmap_write(eio->map, port->data_port, data);
-> +	if (ret)
-> +		dev_err(dev, "Error port write 0x%X %X\n", port->idx_port, port->data_port);
-> +
-> +	return ret;
-> +}
-> +
-> +static int eio_unlock_port(struct device *dev, struct eio_dev_port *port)
-> +{
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	/* Write 0x87 to index port twice to unlock IO port */
-> +	ret = regmap_write(eio->map, port->idx_port, EIO_EXT_MODE_ENTER);
-> +	if (ret) {
-> +		dev_err(dev, "Error entering PNP mode on 0x%X: %d\n", port->idx_port, ret);
-> +		return ret;
-> +	}
-> +
-> +	ret = regmap_write(eio->map, port->idx_port, EIO_EXT_MODE_ENTER);
-> +	if (ret)
-> +		dev_err(dev, "Error entering PNP mode on 0x%X: %d\n", port->idx_port, ret);
-> +
-> +	return ret;
-> +}
-> +
-> +static int eio_lock_port(struct device *dev, struct eio_dev_port *port)
-> +{
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +	int ret;
-> +	/* Write 0xAA to index port once to lock IO port */
-> +	ret = regmap_write(eio->map, port->idx_port, EIO_EXT_MODE_EXIT);
-> +	if (ret)
-> +		dev_err(dev, "Error port write 0x%X\n", port->idx_port);
-> +
-> +	return ret;
-> +}
-> +
-> +static int pmc_write_data(struct device *dev, int id, u8 value)
-> +{
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	ret = eio_core_pmc_wait(dev, id, PMC_WAIT_INPUT);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_write(eio->map, eio->pmc[id].data, value);
-> +	if (ret)
-> +		dev_err(dev, "Error PMC write %X:%X\n",
-> +			eio->pmc[id].data, value);
-> +
-> +	return ret;
-> +}
-> +
-> +static int pmc_write_cmd(struct device *dev, int id, u8 value)
-> +{
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	ret = eio_core_pmc_wait(dev, id, PMC_WAIT_INPUT);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_write(eio->map, eio->pmc[id].cmd, value);
-> +	if (ret)
-> +		dev_err(dev, "Error PMC write %X:%X\n",
-> +			eio->pmc[id].cmd, value);
-> +
-> +	return ret;
-> +}
-> +
-> +static int pmc_read_data(struct device *dev, int id, u8 *value)
-> +{
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +	unsigned int val;
-> +	int ret;
-> +
-> +	ret = eio_core_pmc_wait(dev, id, PMC_WAIT_OUTPUT);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_read(eio->map, eio->pmc[id].data, &val);
-> +	if (ret)
-> +		dev_err(dev, "Error PMC read %X\n", eio->pmc[id].data);
-> +	else
-> +		*value = (u8)(val & 0xFF);
-> +
-> +	return ret;
-> +}
-> +
-> +static int pmc_read_status(struct device *dev, int id)
-> +{
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +	unsigned int val;
-> +
-> +	if (regmap_read(eio->map, eio->pmc[id].status, &val)) {
-> +		dev_err(dev, "Error PMC read %X\n",
-> +			eio->pmc[id].status);
-> +		return 0;
-> +	}
-> +
-> +	return val;
-> +}
-> +
-> +static void pmc_clear(struct device *dev, int id)
-> +{
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +	unsigned int val;
-> +
-> +	/* Check if input buffer blocked */
-> +	if ((pmc_read_status(dev, id) & EIO_PMC_STATUS_IBF) == 0)
-> +		return;
-> +
-> +	/* Read out previous garbage */
-> +	if (regmap_read(eio->map, eio->pmc[id].data, &val))
-> +		dev_err(dev, "Error pmc clear\n");
-> +
-> +	usleep_range(10, 100);
-> +}
-> +
-> +int eio_core_pmc_wait(struct device *dev, int id, enum eio_pmc_wait wait)
-> +{
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +	uint val;
-> +	int timeout = DEFAULT_TIMEOUT;
-> +
-> +	if (wait == PMC_WAIT_INPUT)
-> +		return regmap_read_poll_timeout(eio->map, eio->pmc[id].status,
-> +						val, (val & EIO_PMC_STATUS_IBF) == 0,
-> +						SLEEP_MAX, timeout);
-> +	return regmap_read_poll_timeout(eio->map,
-> +					eio->pmc[id].status, val,
-> +					(val & EIO_PMC_STATUS_OBF) != 0,
-> +					SLEEP_MAX, timeout);
-> +}
-> +EXPORT_SYMBOL_GPL(eio_core_pmc_wait);
-> +
-> +int eio_core_pmc_operation(struct device *dev, struct pmc_op *op)
-> +{
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +	u8 i;
-> +	int ret;
-> +	bool reading = op->cmd & EIO_FLAG_PMC_READ;
-> +
-> +	mutex_lock(&eio->mutex);
-> +
-> +	pmc_clear(dev, op->chip);
-> +
-> +	ret = pmc_write_cmd(dev, op->chip, op->cmd);
-> +	if (ret)
-> +		goto err;
-> +
-> +	ret = pmc_write_data(dev, op->chip, op->control);
-> +	if (ret)
-> +		goto err;
-> +
-> +	ret = pmc_write_data(dev, op->chip, op->device_id);
-> +	if (ret)
-> +		goto err;
-> +
-> +	ret = pmc_write_data(dev, op->chip, op->size);
-> +	if (ret)
-> +		goto err;
-> +
-> +	for (i = 0; i < op->size; i++) {
-> +		if (reading)
-> +			ret = pmc_read_data(dev, op->chip, &op->payload[i]);
-> +		else
-> +			ret = pmc_write_data(dev, op->chip, op->payload[i]);
-> +
-> +		if (ret)
-> +			break;
-> +	}
-> +
-> +err:
-> +	mutex_unlock(&eio->mutex);
-> +	if (ret)
-> +		return ret;
-> +	return 0;
-> +
-> +}
-> +EXPORT_SYMBOL_GPL(eio_core_pmc_operation);
-> +
-> +static int get_pmc_port(struct device *dev, int id,
-> +			struct eio_dev_port *port)
-> +{
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +	struct _pmc_port *pmc = &eio->pmc[id];
-> +	int ret;
-> +	unsigned int high, low;
-> +
-> +	ret = eio_unlock_port(dev, port);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Switch to PMC device page */
-> +	ret = eio_pnp_write(dev, port, EIO_LDN, EIO_LDN_PMC1);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Active this device */
-> +	ret = eio_pnp_write(dev, port, EIO_LDAR, EIO_LDAR_LDACT);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Get PMC data port */
-> +	ret = eio_pnp_read(dev, port, EIO_IOBA0H, &high);
-> +	if (ret)
-> +		return ret;
-> +	ret = eio_pnp_read(dev, port, EIO_IOBA0L, &low);
-> +	if (ret)
-> +		return ret;
-> +	pmc->data = (high << 8) | low;
-> +
-> +	/* Get PMC cmd */
-> +	ret = eio_pnp_read(dev, port, EIO_IOBA1H, &high);
-> +	if (ret)
-> +		return ret;
-> +	ret = eio_pnp_read(dev, port, EIO_IOBA1L, &low);
-> +	if (ret)
-> +		return ret;
-> +	pmc->cmd = (high << 8) | low;
-> +
-> +	/* Disable IRQ */
-> +	ret = eio_pnp_write(dev, port, EIO_IRQCTRL, 0);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = eio_lock_port(dev, port);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Make sure IO ports are not occupied */
-> +	if (!devm_request_region(dev, pmc->data, 2, KBUILD_MODNAME)) {
-> +		dev_err(dev, "Request region %X error\n", pmc->data);
-> +		return -EBUSY;
-> +	}
-> +	if (!devm_request_region(dev, pmc->cmd, 2, KBUILD_MODNAME)) {
-> +		dev_err(dev, "Request region %X error\n", pmc->data);
-> +		return -EBUSY;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int eio_init(struct device *dev)
-> +{
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +	u16 chip_id;
-> +	unsigned int msb, lsb;
-> +	int tmp;
-> +	int ret = -ENOMEM;
-> +	int valid_chip = 0;
-> +
-> +	for (int chip = 0; chip < ARRAY_SIZE(pnp_port); chip++) {
-> +		struct eio_dev_port *port = pnp_port + chip;
-> +
-> +		if (!devm_request_region(dev, pnp_port[chip].idx_port,
-> +					 pnp_port[chip].data_port - pnp_port[chip].idx_port + 1,
-> +					 KBUILD_MODNAME))
-> +			continue;
-> +
-> +		ret = eio_unlock_port(dev, port);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = eio_pnp_read(dev, port, EIO_CHIPID1, &msb);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = eio_pnp_read(dev, port, EIO_CHIPID2, &lsb);
-> +		if (ret)
-> +			return ret;
-> +
-> +		chip_id = (msb << 8) | lsb;
-> +
-> +		if (chip_id != EIO200_CHIPID && chip_id != EIO201_211_CHIPID) {
-> +			dev_dbg(dev, "Chip %u version not supported!", chip);
-> +
-> +			ret = eio_lock_port(dev, port);
-> +			if (ret)
-> +				return ret;
-> +
-> +			continue;
-> +		}
-> +		valid_chip++;
-> +
-> +		/* Turn on the enable flag */
-> +		ret = eio_pnp_read(dev, port, EIO_SIOCTRL, &tmp);
-> +		if (ret)
-> +			return ret;
-> +
-> +		tmp |= EIO_SIOCTRL_SIOEN;
-> +
-> +		ret = eio_pnp_write(dev, port, EIO_SIOCTRL, tmp);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = eio_lock_port(dev, port);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = get_pmc_port(dev, chip, port);
-> +		if (ret)
-> +			return ret;
-> +
-> +		if (chip == 0)
-> +			eio->flag |= EIO_F_CHIP_EXIST;
-> +		else
-> +			eio->flag |= EIO_F_SUB_CHIP_EXIST;
-> +	}
-> +
-> +	if (!valid_chip)
-> +		ret = -ENODEV;
-> +	return ret;
-> +}
-> +
-> +static int acpi_ram_access(struct device *dev, uint8_t offset, uint8_t *value)
-> +{
-> +	int ret;
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +
-> +	/* We only store information on primary EC */
-> +	int chip = 0;
-> +
-> +	mutex_lock(&eio->mutex);
-> +
-> +	pmc_clear(dev, chip);
-> +
-> +	ret = pmc_write_cmd(dev, chip, EIO_PMC_CMD_ACPIRAM_READ);
-> +	if (ret)
-> +		goto err;
-> +
-> +	ret = pmc_write_data(dev, chip, offset);
-> +	if (ret)
-> +		goto err;
-> +
-> +	ret = pmc_write_data(dev, chip, sizeof(*value));
-> +	if (ret)
-> +		goto err;
-> +
-> +	ret = pmc_read_data(dev, chip, value);
-> +	if (ret)
-> +		goto err;
-> +
-> +err:
-> +	mutex_unlock(&eio->mutex);
-> +	return ret;
-> +}
-> +
-> +static int firmware_code_base(struct device *dev)
-> +{
-> +	struct eio_dev *eio = dev_get_drvdata(dev);
-> +	u8 ic_vendor, ic_code, code_base;
-> +	int ret;
-> +
-> +	ret = acpi_ram_access(dev, EIO_ACPIRAM_ICVENDOR, &ic_vendor);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = acpi_ram_access(dev, EIO_ACPIRAM_ICCODE, &ic_code);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = acpi_ram_access(dev, EIO_ACPIRAM_CODEBASE, &code_base);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (ic_vendor != 'R')
-> +		return -ENODEV;
-> +
-> +	if (ic_code != EIO200_ICCODE && ic_code != EIO201_ICCODE &&
-> +	    ic_code != EIO211_ICCODE)
-> +		goto err;
-> +
-> +	if (code_base == EIO_ACPIRAM_CODEBASE_NEW) {
-> +		eio->flag |= EIO_F_NEW_CODE_BASE;
-> +		return 0;
-> +	}
-> +
-> +err:
-> +	dev_err(dev, "Codebase check fail: vendor: 0x%X, code: 0x%X, base: 0x%X\n",
-> +		ic_vendor, ic_code, code_base);
-> +	return -ENODEV;
-> +}
-
-... down to here - needs moving out of MFD.
-
-I suggest drivers/platform or drivers/soc.
-
-> +static int eio_probe(struct device *dev, unsigned int id)
-> +{
-> +	int ret = 0;
-> +	struct eio_dev *eio;
-> +	void __iomem *iomem;
-> +
-> +	eio = devm_kzalloc(dev, sizeof(*eio), GFP_KERNEL);
-> +	if (!eio)
-> +		return -ENOMEM;
-> +
-> +	eio->dev = dev;
-> +	mutex_init(&eio->mutex);
-> +
-> +	iomem = devm_ioport_map(dev, 0, EIO_SUB_PNP_DATA + 1);
-> +	if (IS_ERR(iomem))
-
-devm_ioport_map() returns NULL on error, not an ERR_PTR().  Checking
-IS_ERR() here means a failed mapping goes unnoticed and crashes when
-dereferenced.
-
-> +		return PTR_ERR(iomem);
-> +
-> +	eio->map = devm_regmap_init_mmio(dev, iomem, &pnp_regmap_config);
-> +	if (IS_ERR(eio->map))
-> +		return PTR_ERR(eio->map);
-> +
-> +	dev_set_drvdata(dev, eio);
-> +
-> +	if (eio_init(dev))
-> +		return -ENODEV;
-
-Propagate the error returned by eio_init() instead of overwriting it with
--ENODEV.
-
-> +
-> +	ret = firmware_code_base(dev);
-> +	if (ret) {
-> +		dev_err(dev, "Chip code base check fail\n");
-> +		return ret;
-> +	}
-> +
-> +	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO,
-> +				   eio_devs, ARRAY_SIZE(eio_devs),
-> +				   NULL, 0, NULL);
-> +	if (ret)
-> +		dev_err(dev, "Cannot register child devices (error = %d)\n", ret);
-
-Just a simple "...: %d\n", ret); is preferred.
-
-> +	return ret;
-> +}
-> +
-> +static struct isa_driver eio_driver = {
-> +	.probe    = eio_probe,
-> +	.driver = {
-> +		.name = "eio_core",
-> +		.dev_groups = pmc_groups,
-> +	},
-> +};
-> +module_isa_driver(eio_driver, NUM_EC);
-> +
-> +MODULE_AUTHOR("Wenkai Chung <wenkai.chung@advantech.com.tw>");
-> +MODULE_AUTHOR("Ramiro Oliveira <ramiro.oliveira@advantech.com>");
-> +MODULE_DESCRIPTION("Advantech EIO series EC core driver");
-> +MODULE_LICENSE("GPL");
-> diff --git a/include/linux/mfd/eio.h b/include/linux/mfd/eio.h
-> new file mode 100644
-> index 000000000000..366c6331d7a4
-> --- /dev/null
-> +++ b/include/linux/mfd/eio.h
-> @@ -0,0 +1,123 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * Copyright (C) 2025 Advantech Co., Ltd.
-
-This is getting a big long in the tooth now.  Please update.
-
-> + */
-> +
-> +#ifndef _MFD_EIO_H_
-> +#define _MFD_EIO_H_
-> +
-> +#include <linux/io.h>
-> +#include <linux/regmap.h>
-> +
-> +/* CHIP ID versions */
-
-Are these ID versions or register addresses?
-
-> +#define EIO_CHIPID1		0x20
-> +#define EIO_CHIPID2		0x21
-> +#define EIO_CHIPVER		0x22
-> +#define EIO_SIOCTRL		0x23
-> +#define EIO_SIOCTRL_SIOEN	BIT(0)
-> +#define EIO_SIOCTRL_SWRST	BIT(1)
-> +#define EIO_IRQCTRL		0x70
-> +#define EIO200_CHIPID		0x9610
-> +#define EIO201_211_CHIPID	0x9620
-> +#define EIO200_ICCODE		0x10
-> +#define EIO201_ICCODE		0x20
-> +#define EIO211_ICCODE		0x21
-> +
-> +/* LPC PNP */
-> +#define EIO_PNP_INDEX		0x299
-> +#define EIO_PNP_DATA		0x29A
-> +#define EIO_SUB_PNP_INDEX	0x499
-> +#define EIO_SUB_PNP_DATA	0x49A
-> +#define EIO_EXT_MODE_ENTER	0x87
-> +#define EIO_EXT_MODE_EXIT	0xAA
-> +
-> +/* LPC LDN */
-> +#define EIO_LDN			0x07
-> +#define EIO_LDN_PMC0		0x0C
-> +#define EIO_LDN_PMC1		0x0D
-> +
-> +/* PMC registers */
-> +#define EIO_PMC_STATUS_IBF	BIT(1)
-> +#define EIO_PMC_STATUS_OBF	BIT(0)
-> +#define EIO_LDAR		0x30
-> +#define EIO_LDAR_LDACT		BIT(0)
-> +#define EIO_IOBA0H		0x60
-> +#define EIO_IOBA0L		0x61
-> +#define EIO_IOBA1H		0x62
-> +#define EIO_IOBA1L		0x63
-> +#define EIO_FLAG_PMC_READ	BIT(0)
-> +
-> +/* PMC command list */
-> +#define EIO_PMC_CMD_ACPIRAM_READ	0x31
-> +#define EIO_PMC_CMD_CFG_SAVE		0x56
-> +
-> +/* OLD PMC */
-> +#define EIO_PMC_NO_INDEX	0xFF
-> +
-> +/* ACPI RAM Address Table */
-> +#define EIO_ACPIRAM_VERSIONSECTION	(0xFA)
-> +#define EIO_ACPIRAM_ICVENDOR		(EIO_ACPIRAM_VERSIONSECTION + 0x00)
-> +#define EIO_ACPIRAM_ICCODE		(EIO_ACPIRAM_VERSIONSECTION + 0x01)
-> +#define EIO_ACPIRAM_CODEBASE		(EIO_ACPIRAM_VERSIONSECTION + 0x02)
-> +
-> +#define EIO_ACPIRAM_CODEBASE_NEW	BIT(7)
-> +
-> +/* Firmware */
-> +#define EIO_F_SUB_NEW_CODE_BASE	BIT(6)
-> +#define EIO_F_SUB_CHANGED	BIT(7)
-> +#define EIO_F_NEW_CODE_BASE	BIT(8)
-> +#define EIO_F_CHANGED		BIT(9)
-> +#define EIO_F_SUB_CHIP_EXIST	BIT(30)
-> +#define EIO_F_CHIP_EXIST	BIT(31)
-> +
-> +/* Others */
-
-???
-
-> +#define EIO_EC_NUM	2
-> +
-> +struct _pmc_port {
-> +	union {
-> +		u16 cmd;
-> +		u16 status;
-> +	};
-> +	u16 data;
-> +};
-> +
-> +struct pmc_op {
-> +	u8  cmd;
-> +	u8  control;
-> +	u8  device_id;
-> +	u8  size;
-> +	u8  *payload;
-> +	u8  chip;
-> +};
-> +
-> +enum eio_rw_operation {
-> +	OPERATION_READ,
-> +	OPERATION_WRITE,
-> +};
-> +
-> +struct eio_dev {
-
-eio_ddata
-
-> +	struct device *dev;
-> +	struct regmap *map;
-
-regmap
-
-> +	struct mutex mutex; /* Protects PMC command access */
-> +	struct _pmc_port pmc[EIO_EC_NUM];
-
-What's with the '_'?
-
-> +	u32 flag;
-
-Just one?  What kind of flag?
-
-> +};
-> +
-> +int eio_core_pmc_operation(struct device *dev, struct pmc_op *operation);
-
-Why is this prototype needed?
-
-> +enum eio_pmc_wait {
-> +	PMC_WAIT_INPUT,
-> +	PMC_WAIT_OUTPUT,
-> +};
-> +
-> +int eio_core_pmc_wait(struct device *dev, int id, enum eio_pmc_wait wait);
-> +
-> +#define PMC_DEVICE_ATTR_RO(_name)                                             \
-> +	static ssize_t _name##_show(struct device *dev,                       \
-> +				    struct device_attribute *attr, char *buf) \
-> +	{                                                                     \
-> +		return info_show(dev, attr, buf);                             \
-> +	}                                                                     \
-> +	static DEVICE_ATTR_RO(_name)
-
-What's wrong with the default helpers?
-
-> +
-> +#endif
->
-> -- 
-> 2.43.0
->
-
--- 
-Lee Jones
+--qaxqgihlag2lj2im--

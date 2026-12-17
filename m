@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797512941;
-	b=PJuzdWQOr6REYN7Mb7PPb7b1e76NW95s4DpmsClAbye7FQdZzgSvT+2VNyRgmI0Ece+2
-	 JOi6pdn5wpYGWyppADScR3itZ7e9/UADJfTgCuingy+58hnVDN3qckujvhy7oenUxYfl0
-	 RVJbJdKwADo7hidUAD05fEDmb2yJ+SihLPy0tv9w1QZoA9yEYhBCLUMAnRpw+9Iq14iF/
-	 Mk0MNomPcIbct/mGt07c49nNgVkyAGsTxgHusdU9/zAiLV8aCjV5lTW+GC5iAxygyNoHY
-	 JoSZt5tYYTlGZpiPIv1k5WP9aMOSdxGRtvj9IcmPt4bukPqbH5N45qm/FtPTv15M1JA==
+	b=CPS40mYELPq60GUxNY1ipauDGbqpU6o2Pj6ii5FAhfOrSSDAjQj9Z8V/afR/jBFBbUc/
+	 gc/jyLqsT/lGkzKRQudnuLD+FkxWtMOVnLcFluulW/KYeKWzN0b6EejpCdsPPg+Z0Wsn1
+	 R4e16b8m2Msh6Pv70aMRYF4HpcjnZx7+jRqmdlutOMTPqnq3swDCQsbWwTUmZZje7n7f+
+	 GpXdoknScbodpcNJEsSCFHIE4yw/S3mqxY+iueGDQpcNJEOW8dJKo5kWzYSXE04k/hx1X
+	 cwsUlZJlH02X7KkR5cdgE4icPvMA4yHqfdCTFdQLgpPambHzUwWUipSKz82o4b3VKwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797512941;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=Xt+sYpMAXype5oXEFVZKxZPduWJqzQNqvcG1O7gUCZA=;
-	b=QYU8SJJpaofiOeZDjwtqtU3WHJmHlSRIWer2vKFaiMdqQGIx03JZNneVSPfJ6de+M4Ad
-	 dRPhDDgjUBG+WPS13ClHDKaKQ044YecjIMgRRbnSSC/ZFapUXkZAIolWsZJySkezJ1SXc
-	 +cnP6IVt8XniDAZ4QfHQPAzqOpYe2obPZIYuxaV33TdLhJ4uNZiJfuLo1vGsM0VC8ZK9S
-	 Ylmlq1+IbPwAs0wFMQpJk0vRrHwYaKYsk0e1SNf5cGF1MMfzHsmwdTkhQb2WuS3iW5k4N
-	 zS6Bi601kX4Wt2JvIjV2rYAZUk3mLVaMR1x0KM9QPXN2+xtO5HpCc9ITlvkjrGXMa6g==
+	bh=9xWNcgw6YuR9IuwMX4nyxyLyVpZsg/6DnbfmANkjnUQ=;
+	b=2JwgGnXWmAQMCl85hYXOPIwKPQAcee9CGycvPDPvIjuu1K9pYdFUizE4L9zJi2yPXDq+
+	 iOfLx0pc4z/ntGT3KyoCtljVk0JobWVLIRNO6pRsFCB1k4Pr/Suq9FEWO7qi3k45dFJSg
+	 bIK81LQyLmVaUsrhvBAHz+ohPc2c2gzZ2le39/KBnzdTnH+Bs8wrBUcFoGRaVvKZk58qx
+	 sKVSOYLovrO6wll//pM7FY4u95OZnmMtYtymTJHS3FTaupgDObtKT2+IdhnHKEgS5svgx
+	 0ef4faQ+IYM3tMYHEoGXyi2jQ9AtppDHReTj0IAJe9MOmm87h1VAeSHB6uRWe5nxUMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=KdJm6iu9;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=hMDqKOsN;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D2E360A5BD2;
-	Thu, 17 Dec 2026 13:09:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D2E360A5BD2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 320ED60A5BE2;
+	Thu, 17 Dec 2026 13:09:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 320ED60A5BE2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=KdJm6iu9
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=hMDqKOsN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797512938;
-	bh=gQkw7DDwRisxtPSgc5IQ9q7PWEJh3Le3XGva+GqwDys=;
+	s=mail; t=1797512939;
+	bh=stVIDxqMKCmK2io0IGGv6iIlpSCqqOIku5Aq919o4oY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=KdJm6iu9V77ZyOK6PXB8EQr9J7MXvoYUAiM+0uzHSzbCGfkBQecx9FNL1EHNFSROo
-	 8iZzKngsi12HxUDxa8+47RNcRODOd8BXWAGP/aYDcntYnixkRgQUccGhjSrPhtINJN
-	 tbNQmmKLsvbfaaVKiymk6KQe+1Li8iUnNk1tyD9M+A/UgrshGdlT3ClzZIOiDg5hLG
-	 CPNlR7TXzH8RM60upEs1ZNll/ZJ8Dad092V5I5DgWiuh4yql11VPaoQ0yNMGdHWDco
-	 ZuObpjnykUx/R4Ro/21NFQJ+77+watPxomEGJH7OI9jN4WHRcCE8PGEfEoMpCvfVrj
-	 DlSvn2z6tTf1g==
+	b=hMDqKOsNYfpLdXE28zy+o+HFaSnoyNVXyBaaelZyxVUNB5dAgMIsXe/+EaF3bhJlW
+	 wHNgQo5B5Bk0pi3q2ItrDYzmpqcIrPKbf2/s5tQ5/m9+8NWtFk/P8Nu1neWayt1s8M
+	 QMbl+MaIxOaRfXa1taKTDE5mqOdfyosZyRbcv4pdOpLlb6zVIi1xVEVTbRgIFsOYYc
+	 vsmOpbzC6ju40/qWInbBxUFWEIDfXrtte5fcyY4ZBqj77GT0ARkDMOu4oQ9IBFXYaW
+	 x8ZJ0hJ0C2DjGZzrXC9ZfK7WHmrvd7SDnSKskgoQnF6Ga6HMUY3R5TmaJzz7QMdsLt
+	 bXddPHlHVF9Pg==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C3D2D17E0CEA;
-	Thu, 17 Dec 2026 14:08:58 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 85C8C17E0E6F;
+	Thu, 17 Dec 2026 14:08:59 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 15:08:55 +0200
-Subject: [PATCH v3 22/24] drm/tests: bridge: Set supported HDMI version
+Date: Thu, 17 Dec 2026 15:08:56 +0200
+Subject: [PATCH v3 23/24] drm/tests: bridge: Add HDMI 2.0 bridge connector
+ coverage
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -64,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-22-3e838d2231b2@collabora.com>
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-23-3e838d2231b2@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -76,42 +77,256 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Bridges using DRM_BRIDGE_OP_HDMI are now expected to also provide a
-supported HDMI version.  This is not yet enforced, but will become
-mandatory once the migration to the new HDMI connector initialization
-API is completed.
+The bridge connector derives the HDMI connector scrambling capability
+and max TMDS character rate from the HDMI bridge, and forwards the
+scrambler callbacks to it.
 
-Advertise HDMI 1.4 as the default for the test bridges, since that is
-the highest version that does not require additional initialization
-data.  This also avoids implying support for HDMI capabilities they do
-not currently model.
+Let the HDMI bridge init helper take the supported HDMI version and max
+TMDS character rate, and add tests to make sure that:
 
-Reviewed-by: Maxime Ripard <mripard@kernel.org>
+- an HDMI 2.0 bridge results in a scrambling capable connector, limited
+  to the HDMI 2.0 max TMDS character rate, whose scrambler callbacks are
+  forwarded to the bridge
+- an HDMI 1.4 bridge results in a connector without scrambling support,
+  even when the bridge provides scrambler callbacks
+- the bridge max TMDS character rate overrides the version-inferred one
+- the connector creation fails for an HDMI 2.0 bridge missing any of the
+  scrambler callbacks
+
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_bridge_test.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/tests/drm_bridge_test.c | 185 +++++++++++++++++++++++++++++++-
+ 1 file changed, 182 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/tests/drm_bridge_test.c b/drivers/gpu/drm/tests/drm_bridge_test.c
-index f56209c0ab1c..0a0e7a67a886 100644
+index 0a0e7a67a886..000c23d55a86 100644
 --- a/drivers/gpu/drm/tests/drm_bridge_test.c
 +++ b/drivers/gpu/drm/tests/drm_bridge_test.c
-@@ -499,6 +499,7 @@ drm_test_bridge_chain_init(struct kunit *test, unsigned int num_bridges,
- 			bridge->type = DRM_MODE_CONNECTOR_HDMIA;
- 			bridge->vendor = "LNX";
- 			bridge->product = "KUnit";
-+			bridge->supported_hdmi_ver = HDMI_VERSION_1_4;
- 			bridge->supported_formats = (BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
- 						     BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444) |
- 						     BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422) |
-@@ -601,6 +602,7 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
+@@ -30,6 +30,8 @@
+ struct drm_bridge_priv {
+ 	unsigned int enable_count;
+ 	unsigned int disable_count;
++	unsigned int scrambler_enable_count;
++	unsigned int scrambler_disable_count;
+ 	struct drm_bridge bridge;
+ 	void *data;
+ };
+@@ -546,8 +548,10 @@ drm_test_bridge_chain_init(struct kunit *test, unsigned int num_bridges,
+ }
+ 
+ static struct drm_bridge_init_priv *
+-drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
+-			  unsigned int supported_formats, int max_bpc)
++__drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
++			    unsigned int supported_formats, int max_bpc,
++			    enum hdmi_version hdmi_ver,
++			    unsigned long long max_tmds_char_rate)
+ {
+ 	struct drm_bridge_init_priv *priv;
+ 	struct drm_encoder *enc;
+@@ -602,7 +606,8 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
  	bridge->ops |= DRM_BRIDGE_OP_HDMI;
  	bridge->vendor = "LNX";
  	bridge->product = "KUnit";
-+	bridge->supported_hdmi_ver = HDMI_VERSION_1_4;
+-	bridge->supported_hdmi_ver = HDMI_VERSION_1_4;
++	bridge->supported_hdmi_ver = hdmi_ver;
++	bridge->max_tmds_char_rate = max_tmds_char_rate;
  
  	ret = drm_kunit_bridge_add(test, bridge);
  	if (ret)
+@@ -625,6 +630,14 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
+ 	return priv;
+ }
+ 
++static struct drm_bridge_init_priv *
++drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
++			  unsigned int supported_formats, int max_bpc)
++{
++	return __drm_test_bridge_hdmi_init(test, funcs, supported_formats,
++					   max_bpc, HDMI_VERSION_1_4, 0);
++}
++
+ /*
+  * Test that drm_bridge_get_current_state() returns the last committed
+  * state for an atomic bridge.
+@@ -1379,11 +1392,177 @@ static struct kunit_suite drm_bridge_bus_fmt_test_suite = {
+ 	.test_cases = drm_bridge_bus_fmt_tests,
+ };
+ 
++static int drm_test_bridge_hdmi_scrambler_enable(struct drm_bridge *bridge)
++{
++	bridge_to_priv(bridge)->scrambler_enable_count++;
++
++	return 0;
++}
++
++static int drm_test_bridge_hdmi_scrambler_disable(struct drm_bridge *bridge)
++{
++	bridge_to_priv(bridge)->scrambler_disable_count++;
++
++	return 0;
++}
++
++#define DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(_enable, _disable)				\
++	{										\
++		.atomic_destroy_state	= drm_atomic_helper_bridge_destroy_state,	\
++		.atomic_duplicate_state	= drm_atomic_helper_bridge_duplicate_state,	\
++		.atomic_create_state	= drm_atomic_helper_bridge_create_state,	\
++		.hdmi_write_avi_infoframe	= dummy_write_infoframe,		\
++		.hdmi_write_hdmi_infoframe	= dummy_write_infoframe,		\
++		.hdmi_clear_avi_infoframe	= dummy_clear_infoframe,		\
++		.hdmi_clear_hdmi_infoframe	= dummy_clear_infoframe,		\
++		.hdmi_scrambler_enable		= (_enable),				\
++		.hdmi_scrambler_disable		= (_disable),				\
++	}
++
++static const struct drm_bridge_funcs drm_test_bridge_hdmi_scrambler_funcs =
++	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(drm_test_bridge_hdmi_scrambler_enable,
++					     drm_test_bridge_hdmi_scrambler_disable);
++
++static const struct drm_bridge_funcs drm_test_bridge_hdmi_no_scrambler_enable_funcs =
++	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(NULL,
++					     drm_test_bridge_hdmi_scrambler_disable);
++
++static const struct drm_bridge_funcs drm_test_bridge_hdmi_no_scrambler_disable_funcs =
++	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(drm_test_bridge_hdmi_scrambler_enable,
++					     NULL);
++
++/*
++ * Test that the connector created for an HDMI 2.0 bridge reports the
++ * scrambling capability along with the HDMI 2.0 max TMDS character rate,
++ * and forwards the scrambler callbacks to the bridge.
++ */
++static void drm_test_bridge_connector_hdmi_scrambler(struct kunit *test)
++{
++	struct drm_bridge_init_priv *priv;
++	struct drm_connector *connector;
++	int ret;
++
++	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
++					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
++					   HDMI_VERSION_2_0, 0);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
++
++	connector = priv->connector;
++	KUNIT_EXPECT_TRUE(test, drm_connector_hdmi_scrambler_supported(connector));
++	KUNIT_EXPECT_EQ(test, connector->hdmi.max_tmds_char_rate,
++			HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ);
++
++	KUNIT_ASSERT_NOT_NULL(test, connector->hdmi.funcs->scrambler_enable);
++	ret = connector->hdmi.funcs->scrambler_enable(connector);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_enable_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_disable_count, 0);
++
++	KUNIT_ASSERT_NOT_NULL(test, connector->hdmi.funcs->scrambler_disable);
++	ret = connector->hdmi.funcs->scrambler_disable(connector);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_enable_count, 1);
++	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_disable_count, 1);
++}
++
++/*
++ * Test that the connector created for an HDMI 1.4 bridge doesn't report the
++ * scrambling capability and ignores the bridge scrambler callbacks.
++ */
++static void drm_test_bridge_connector_hdmi_no_scrambler(struct kunit *test)
++{
++	struct drm_bridge_init_priv *priv;
++	struct drm_connector *connector;
++
++	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
++					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
++					   HDMI_VERSION_1_4, 0);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
++
++	connector = priv->connector;
++	KUNIT_EXPECT_FALSE(test, drm_connector_hdmi_scrambler_supported(connector));
++	KUNIT_EXPECT_EQ(test, connector->hdmi.max_tmds_char_rate,
++			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
++	KUNIT_EXPECT_NULL(test, connector->hdmi.funcs->scrambler_enable);
++	KUNIT_EXPECT_NULL(test, connector->hdmi.funcs->scrambler_disable);
++}
++
++/*
++ * Test that the max TMDS character rate of an HDMI bridge overrides the
++ * one inferred from the supported HDMI version.
++ */
++static void drm_test_bridge_connector_hdmi_max_tmds_char_rate(struct kunit *test)
++{
++	struct drm_bridge_init_priv *priv;
++
++	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
++					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
++					   HDMI_VERSION_2_0,
++					   HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
++
++	KUNIT_EXPECT_EQ(test, priv->connector->hdmi.max_tmds_char_rate,
++			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
++}
++
++struct drm_bridge_connector_hdmi_missing_scrambler_test {
++	const char *desc;
++	const struct drm_bridge_funcs *funcs;
++};
++
++static const struct drm_bridge_connector_hdmi_missing_scrambler_test
++drm_bridge_connector_hdmi_missing_scrambler_params[] = {
++	{ "hdmi_scrambler_enable", &drm_test_bridge_hdmi_no_scrambler_enable_funcs },
++	{ "hdmi_scrambler_disable", &drm_test_bridge_hdmi_no_scrambler_disable_funcs },
++};
++
++static void
++drm_bridge_connector_hdmi_missing_scrambler_desc(const struct drm_bridge_connector_hdmi_missing_scrambler_test *t,
++						 char *desc)
++{
++	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(drm_bridge_connector_hdmi_missing_scrambler,
++		  drm_bridge_connector_hdmi_missing_scrambler_params,
++		  drm_bridge_connector_hdmi_missing_scrambler_desc);
++
++/*
++ * Test that creating the connector for an HDMI 2.0 bridge fails when any of
++ * the bridge scrambler callbacks is missing.
++ */
++static void drm_test_bridge_connector_hdmi_missing_scrambler(struct kunit *test)
++{
++	const struct drm_bridge_connector_hdmi_missing_scrambler_test *params =
++		test->param_value;
++	struct drm_bridge_init_priv *priv;
++
++	priv = __drm_test_bridge_hdmi_init(test, params->funcs,
++					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
++					   HDMI_VERSION_2_0, 0);
++	KUNIT_EXPECT_EQ(test, PTR_ERR_OR_ZERO(priv), -EINVAL);
++}
++
++static struct kunit_case drm_bridge_connector_hdmi_tests[] = {
++	KUNIT_CASE(drm_test_bridge_connector_hdmi_scrambler),
++	KUNIT_CASE(drm_test_bridge_connector_hdmi_no_scrambler),
++	KUNIT_CASE(drm_test_bridge_connector_hdmi_max_tmds_char_rate),
++	KUNIT_CASE_PARAM(drm_test_bridge_connector_hdmi_missing_scrambler,
++			 drm_bridge_connector_hdmi_missing_scrambler_gen_params),
++	{ }
++};
++
++static struct kunit_suite drm_bridge_connector_hdmi_test_suite = {
++	.name = "drm_bridge_connector_hdmi",
++	.test_cases = drm_bridge_connector_hdmi_tests,
++};
++
+ kunit_test_suites(
+ 	&drm_bridge_get_current_state_test_suite,
+ 	&drm_bridge_helper_reset_crtc_test_suite,
+ 	&drm_bridge_alloc_test_suite,
+ 	&drm_bridge_bus_fmt_test_suite,
++	&drm_bridge_connector_hdmi_test_suite,
+ );
+ 
+ MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
 
 -- 
 2.56.0

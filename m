@@ -1,94 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511644;
-	b=atyuaPMc154QaNo8J/cs5vCPZdv7HODMGthwfzPSFRgOiUW0xPvHmcuD+U7ByLZSJfGW
-	 9jSPS25VBpE97R9k09feYgSftUN5xiFab2Eem+mlxXaO9mInkau/exC3jLPpkQF3aQZSg
-	 kr4Vv/BxalehiMnfNu+yuzLUYya507mlX8xg0G1dvsCb5fJjZfYRdUkZDIsa/PXLa+sX/
-	 vT/gxOc7YzNqvmoXSuRM4WiR+UWHWUVQ+WLNbety6xmkhCclAkZsZyXtZpRlbJauahKbi
-	 ujSWYFkjBcGKA7yMan+B0o664YBOJA93nIkqnIVx6etlWBmhNIFObdIR6oZBe8fmAeQ==
+	t=1797511906;
+	b=YvWCLXgNM1p9IPbfCfUxIf5Pksz65sCCVVuoiiPM2zlxWZtndWO1xqX0VLLCmmsExVTP
+	 O+ezXaPSC1/rPswkpV0vP2jMwZwLYegyUlGWpynLFyO4hX074FS4672c3Edbl81Uj/PKH
+	 LgXIAsX6HozlIeub/zTdmlVc/jdLmOqMLn8HRrhA2qmfl/59wcNUX04ZThV0enKDa2R42
+	 WPm+Z0dbjKX+271s93vRsAc0eFL0QuXIzQ+4J1ubR/8ShqUwbF9mJg+9HXx8Va168A0Wn
+	 yqG6M4EoBYyRx4tvLi4tymmepbTF6Xnytvoe78TB4u7EMB6FyZkRBpHULaSU7V3vlOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511644;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OOKPoTbgkZ7ZBwiKfuwbz6dax5hc2Qb3/hy/B+uTVd4=;
-	b=k53Z5AUIM/NY1RK5k9aA8hGg4s0gVGNfIL7lRrDK0PTxn3luCvtUhUZQlgb5Mrs9cnAh
-	 5a9Q53Wi6YEp7wr7B/Dqc7Tc7N2R2HrK7QVPCLTSdfih6VTAEP4xWIpCMCrf2Oa1tfnuJ
-	 /7sEXlX3Dh5MgoYb2/dB7QL+KXH8GoKINkU1ShIRDw8wVhlz684hmJv/f+/iTCXSz0+Op
-	 yTg8P9TCqnYRZ4Lo9fnETSLkL9Sx7fYA3HcMQuSMzf8g7kkzXfHp862f5A0HMj6I4Ks8z
-	 qIXwQE6vETxh5QhVwiutqj4KdLfsliYrnv6ASndEB1hz1nBp85I7S1tMCmJrxNmgIcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511906;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=QUUBc0/XVpTz40TfoI/Tn3tYmKZOwquSwvt92YSV0mY=;
+	b=ncnPqHazLPQ/sztoa+0Br1KVqZiVec8ZGkXmmPWGfgSZWIgVmMw7ci3SKmWPgdSQKNBw
+	 x6E5yP3i0Rw9YRzoTj8wZytZOBEDIE/AwvMxtBUice1BY8WixJjrrfCVAxXxEw79IjucA
+	 XT33B0FrrWUCOkAySvmjfrvvZMNWnuvXZNp0LPw6LppJidBazuz3p097J+GxoIYnJAuba
+	 l9kwDHkoZFTn4yayygJVDJ5JWt83PUK9lVi7rA/4r7VajnsEpFd8H65RuCljFueCqsHgm
+	 kt/jgWX2ihm0LqWasn4bP2inwiSmhiKcYnE/mlDgm9hSQRpZGOvWh0MRz1Ea08JAuXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BgqaFA85;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5jpuRlJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 262F7606A323
-	for <linux-fbdev@vger.kernel.org>; Thu, 17 Dec 2026 12:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 262F7606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB9C9606A31D;
+	Thu, 17 Dec 2026 12:51:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BgqaFA85
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f52b18e736so5018605ad.0
-        for <linux-fbdev@vger.kernel.org>; Thu, 17 Dec 2026 04:47:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797511643; x=1798116443; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OOKPoTbgkZ7ZBwiKfuwbz6dax5hc2Qb3/hy/B+uTVd4=;
-        b=BgqaFA859q+75n77JhQkOiaANsHvsaWqtzVMYJJKchL8ujpktmSa/an6mtuyL/je45
-         ei48Kb5wKs3VILl1PFOmjSfoLvNlSIg7KhlFkNzCLQIWJ7M2aADKHKoJhW1fGmZD10DN
-         DmamdRIkSmROe6SmBxNuZGFWfDtBMX2jQFr0vkzTKSW/xrJ3sDAp1o46dqz3bidB4Fe0
-         PfLmXNBXTp/sk64qYuanm53wW8T3zQb7TedtGz3B0V+69FjF6GfNv3139FwE9iXb92VE
-         tt4Kfckqhn67QRli6aKfJWmFeohQno0zXHgti0+nxRf6EEXZwV7R0s76AliDELAo+dfJ
-         1QjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797511643; x=1798116443;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OOKPoTbgkZ7ZBwiKfuwbz6dax5hc2Qb3/hy/B+uTVd4=;
-        b=nw0eGFl14LaoJR1fH/VoLkKtLSJORTzXFimBrfpdl2/lE/UatLowUcXpwsnIZrrCXp
-         iQOzKaepBVjCmnxjwEpgxGErwSmLk6p1A3XjD2gGZziYdd43eTnEL8X9c/zmBEh/gOlI
-         vNRvlZvBo6ItylyjvpUUq6y6gaPAFKmHZoiUShBBWGkOGOSYdefaVStkmEgdl6isKNeb
-         L4zMZTakJze5t1JnQs4tRoL2Vf0pPFq5Qfvqn6dWFkLDmovbWBzId0jdkOKsyYRqsE2T
-         3a5yArZFlt8pg+uskFTzCVrhoIoFdepB5ZBu5NxmF7HIsCxF1gSOshUe1plSpk4YvypE
-         ECrA==
-X-Forwarded-Encrypted: i=1; AL+hErFi2JsImXoN1SWEw1+X/IN0UflubC3YPbYn6iasGE3ui90Gny0O2K9097Ps5xu1mbduBATpHj7MajWOEw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHALt1Az7keu6cHar2DPkb3vWD/le7qi5Iv2qtROyI3upFtmJme
-	3TyUmFi6Uk2svJRLSYR78vfrEGjvV5sQ9zL2TO4TMBcfCW4d93/0Wm4S
-X-Gm-Gg: AZFdTZc9v7hWFUftKi6XyH1BQuuq9sQYvMhJ7woJgUhAWEH/4i59NknbTvRaAJX6Cr9
-	+GVtLBdVnuEI4dAfcqR0GrT4bxA8BR23ZqruDcqzM+FdTxSLQYrAnTtwrEKe63UG1ERLcRcsEL5
-	nNt+lmmGs8D47QDYZpYOShxV0uW8P2Wxj9GrYtuN9qLUDRTsT3Embc7aYR4IfCm0j70hqKTT55z
-	NBe575op0RsNn9ACrqUTFLSrfpmHs3o2Wd0qo7tunSEIGaTHuEAxbD8DgaTeM+aQ5kehX24Yjdw
-	3lIUoAT5eEq4QhRVslo+Yv7gkS4I4tJyIjczlg1yvim82JZf74sgQopJvd3R6OBBMC99+CsVkzE
-	3XHZPoOnoPRnlrkV03DRVY/Pnxny3oIdUMAAFeNZJMhRjdDk041JMHhEnAjco7AN28KtryCUn/T
-	qIrvkPjhZcLpv/L3ay1ubY+/vDPTj0aH9utV+OoqlUJ0N+l1bsmHrk/ChTlGlF7ShGBCH1qm3Ul
-	NN0WFKqZOwctfhZLy3ytJkpKbAs28sbL2NFSrkRB1vLzZChbTXSvtjRP91sRD5rQ0j2kd4y40Q+
-	VarqC0EDhG3Fprm9gJK3DpitmrWzlXZttRqECzPpX4IExkNOZN3GZAjHcZGjC++nmgX1aPhjMxw
-	ViCOYFb6DtKT9f019uw==
-X-Received: by 2002:a17:902:d4c4:b0:2f5:3278:9d2 with SMTP id d9443c01a7336-2f548c78365mr18470315ad.25.1797511643349;
-        Thu, 17 Dec 2026 04:47:23 -0800 (PST)
-Received: from LAPTOP-D7M84332.localdomain ([104.28.223.142])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56d02sm72952585ad.32.2026.12.17.04.47.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:47:22 -0800 (PST)
-From: Prapti Patra <prpatra1782@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: sudipm.mukherjee@gmail.com,
-	teddy.wang@siliconmotion.com,
-	linux-fbdev@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	Prapti Patra <prpatra1782@gmail.com>
-Subject: [PATCH] staging: sm750fb: set color offsets on the requested var in check_var
-Date: Thu, 17 Dec 2026 12:30:33 +0000
-Message-ID: <20261217123033.45259-1-prpatra1782@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5jpuRlJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 487B71F00936;
+	Thu, 17 Dec 2026 12:51:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797511906;
+	bh=QUUBc0/XVpTz40TfoI/Tn3tYmKZOwquSwvt92YSV0mY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=L5jpuRlJDxtE5Ip39xr6RozZ72NMnku47Hj272JAstRX0dj2VgvwSgdI/1hXAEJQ8
+	 C3WqnwJWYLw7lfxMlkqneX+GT2JMl/FGKW10h8g2R/dFstcXDUdmZ/Sux3PzEADO0A
+	 hoeqsTu8iG/G41rSd3QoFVKmNTMVOK9cf6ZxkiG7iB8uY9gKG3H1obU+OhyXsfQIBV
+	 xp/X6xiejogRFCZs9nsXW+nqoLOQiPHeZpy+Vho0svVrNDanbiB4cqImt/KijLdqzM
+	 elVHC1zCHvqU0LAFdIFlqx450n50thiPxTxBxKM01CmzfBX+NY+fzLvzM7YqJIwt4K
+	 WSsv4ltXdyxPQ==
+Date: Thu, 17 Dec 2026 12:51:39 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
+	Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
+	Kiran Gunda <quic_kgunda@quicinc.com>,
+	Subbaraman Narayanamurthy <quic_subbaram@quicinc.com>,
+	Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: Re: [PATCH v3 2/7] regulator: qcom-lcdb: limit short-circuit
+ restarts to ten per second
+Message-ID: <e20b1fcc-5ad3-488e-a1d0-0db0a8034130@sirena.org.uk>
+References: <20261217-sm8150-display-card-v3-0-19c16f1f2afe@oss.qualcomm.com>
+ <20261217-sm8150-display-card-v3-2-19c16f1f2afe@oss.qualcomm.com>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -98,136 +71,46 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="nQkUqiSuk1efJBiM"
+Content-Disposition: inline
+In-Reply-To: <20261217-sm8150-display-card-v3-2-19c16f1f2afe@oss.qualcomm.com>
+X-Cookie: You are magnetic in your bearing.
 
-lynxfb_ops_check_var() is meant to validate and adjust the mode the
-caller asks for, passed in @var, without touching the current mode in
-info->var. Instead it calls lynxfb_set_color_offsets(info), which only
-looks at and writes info->var. As a result:
 
- - the red/green/blue/transp bitfields of the requested mode are never
-   filled in, so FBIOPUT_VSCREENINFO copies back to userspace whatever
-   bitfields the caller passed in, e.g. a 32bpp layout for a 16bpp
-   request. FB_ACTIVATE_TEST never reaches fb_set_par(), so there the
-   wrong layout is all the caller ever gets;
- - the "bpp not supported" check tests the current depth, which is
-   always valid, so it can never fail for the requested one;
- - info->var and info->fix.visual are written from inside check_var.
+--nQkUqiSuk1efJBiM
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-The live mode itself ends up correct, because fb_set_var() copies @var
-into info->var and lynxfb_ops_set_par() then recomputes the bitfields
-there.
+On Thu, Dec 17, 2026 at 12:08:58PM +0200, Dmitry Baryshkov wrote:
+> The short-circuit handler is meant to restart the module up to ten
+> times within a second and keep the outputs off after that. However the
+> window start is moved to the time of every fault, so the handler only
+> looks at the gap since the previous fault: occasional faults coming
+> less than a second apart, e.g. one every 0.8s, never reset the counter
+> and eventually turn the outputs off for good. On top of that the limit
+> is checked with a '>' before the counter is incremented, allowing
+> eleven restarts.
+>=20
+> Start the window at the first fault only and stop at ten restarts.
 
-This was introduced when the color offset code of check_var and set_par
-was merged into one helper taking struct fb_info.
+This looks like a random fix that's mixed in with this series for some
+reason, is there a dependency I'm missing?
 
-Make lynxfb_set_color_offsets() work on the fb_var_screeninfo it is
-given, pass @var from check_var and &info->var from set_par, and set
-the visual only in set_par, where info->fix is allowed to change.
+--nQkUqiSuk1efJBiM
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Since an unsupported depth requested from userspace now reaches the
-error path, demote the message in check_var to dev_dbg() so it cannot
-be used to flood the kernel log.
+-----BEGIN PGP SIGNATURE-----
 
-Compile tested only; I don't have SM750 hardware.
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj2toACgkQJNaLcl1U
+h9Bczgf/RbIWqj42fc+xLCE3puhwSAq0jAVelWopoWybNS1woPvUmdyi1iA4B04J
+CpCq+ADY8zSPFGmDg4JlWJbJLGXm++iDae2qDv2KiZHzU4Ozm82Ts7nJo7p3c9Aw
+bQTykb9gcxFYFWlNM/hm6dWxDNd2FpC8MD3enk35cpCJlpn4CZ+LwX18tktF8PXI
+ZMGrKDzqIQ02bSexKDYHfVk2F9FxIx2DIQo7BJvW88R4Cf7h+WbMqr9Ll8P88j+x
+F/lbDL6de8x8y+u7o50bMguuuh5GQWBgJA0CRSyzGtqx6PHN8rdrWSuZUVw7JJAk
+4+DuXgI9ryEt8M2ltJf4Ntrt4A4bDQ==
+=muPf
+-----END PGP SIGNATURE-----
 
-Fixes: b610e1193a91 ("staging: sm750fb: add common function to set color offsets and visual mode")
-Signed-off-by: Prapti Patra <prpatra1782@gmail.com>
----
- drivers/staging/sm750fb/sm750.c | 57 ++++++++++++++++-----------------
- 1 file changed, 28 insertions(+), 29 deletions(-)
-
-diff --git a/drivers/staging/sm750fb/sm750.c b/drivers/staging/sm750fb/sm750.c
-index aa5cd32f587b..d0a4851aa9ba 100644
---- a/drivers/staging/sm750fb/sm750.c
-+++ b/drivers/staging/sm750fb/sm750.c
-@@ -290,39 +290,37 @@ static inline void lynxfb_set_visual_mode(struct fb_info *info)
- 	}
- }
- 
--static inline int lynxfb_set_color_offsets(struct fb_info *info)
-+static inline int lynxfb_set_color_offsets(struct fb_var_screeninfo *var)
- {
--	lynxfb_set_visual_mode(info);
--
--	switch (info->var.bits_per_pixel) {
-+	switch (var->bits_per_pixel) {
- 	case 8:
--		info->var.red.offset = 0;
--		info->var.red.length = 8;
--		info->var.green.offset = 0;
--		info->var.green.length = 8;
--		info->var.blue.offset = 0;
--		info->var.blue.length = 8;
--		info->var.transp.length = 0;
--		info->var.transp.offset = 0;
-+		var->red.offset = 0;
-+		var->red.length = 8;
-+		var->green.offset = 0;
-+		var->green.length = 8;
-+		var->blue.offset = 0;
-+		var->blue.length = 8;
-+		var->transp.length = 0;
-+		var->transp.offset = 0;
- 		break;
- 	case 16:
--		info->var.red.offset = 11;
--		info->var.red.length = 5;
--		info->var.green.offset = 5;
--		info->var.green.length = 6;
--		info->var.blue.offset = 0;
--		info->var.blue.length = 5;
--		info->var.transp.length = 0;
--		info->var.transp.offset = 0;
-+		var->red.offset = 11;
-+		var->red.length = 5;
-+		var->green.offset = 5;
-+		var->green.length = 6;
-+		var->blue.offset = 0;
-+		var->blue.length = 5;
-+		var->transp.length = 0;
-+		var->transp.offset = 0;
- 		break;
- 	case 24:
- 	case 32:
--		info->var.red.offset = 16;
--		info->var.red.length = 8;
--		info->var.green.offset = 8;
--		info->var.green.length = 8;
--		info->var.blue.offset = 0;
--		info->var.blue.length = 8;
-+		var->red.offset = 16;
-+		var->red.length = 8;
-+		var->green.offset = 8;
-+		var->green.length = 8;
-+		var->blue.offset = 0;
-+		var->blue.length = 8;
- 		break;
- 	default:
- 		return -EINVAL;
-@@ -359,7 +357,8 @@ static int lynxfb_ops_set_par(struct fb_info *info)
- 	 * and these data should be set before setcolreg routine
- 	 */
- 
--	ret = lynxfb_set_color_offsets(info);
-+	ret = lynxfb_set_color_offsets(var);
-+	lynxfb_set_visual_mode(info);
- 
- 	var->height = -1;
- 	var->width = -1;
-@@ -465,10 +464,10 @@ static int lynxfb_ops_check_var(struct fb_var_screeninfo *var,
- 	par = info->par;
- 	crtc = &par->crtc;
- 
--	ret = lynxfb_set_color_offsets(info);
-+	ret = lynxfb_set_color_offsets(var);
- 
- 	if (ret) {
--		dev_err(info->device, "bpp %d not supported\n",
-+		dev_dbg(info->device, "bpp %d not supported\n",
- 			var->bits_per_pixel);
- 		return ret;
- 	}
--- 
-2.43.0
-
+--nQkUqiSuk1efJBiM--

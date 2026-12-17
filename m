@@ -1,95 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539705;
-	b=Erh1FPxx7PIankUEotpKln5+o7gN9bwf3FWSVyNS5Y0Ghe++clMyiR1oH5yea0qThvW0
-	 mcnRx2zABhUxCyxm8ElB9ifkpnsyxZfYNgrj8LrmFegKAZaEFXsGkfSJ2iyPHIAZngBf8
-	 ih+sCtyxRtoOgQ73/8qm8mhm7KOxxu2nmE7lu2WzWi/+Kbm28OtgCjUzZbkyy5t/iCwDT
-	 PwR0qxKu3LsTnaqqTpS307KpWWWdwA0xHR1QKyXnNl45CgUyLDGDFUCXdKliWsxeLzZNz
-	 vmN2n8brbHHq+RrPmHrxALHE8mKh32myA6nAOYv4TsP6mGL0ansZEaoQIvxczc8/8Ew==
+	t=1797542813;
+	b=YPzdVhLRg47criD80y+lQxjk8Pd/QihEJhxmf2UvA2epBjtBquTXjSr+IbtsoZvLJe3t
+	 h1QHh1itA+SyTN3xuJ2qaaqo/6qkvoijZfqXvRiAefiz8rVrWpOesD4ysm/MpRkgfH7th
+	 xg0QssPgUkVZn1AUseEwkuVB7kyWI5tAqT+8Zr4OGAHhV894Ko69/5DWSmPkM32MCcVdx
+	 to68z9rHLtcPxjB+AikYS7dgXz0r2q9U7/aYFuWj0ziSuCtw5gTZfXyn3UJRMumJN0wFK
+	 sjkeF9ZAIp3WjtvPe8zFcbiht7OQy44YxcAZDfBawLR5Ed2l9K5PbWksW01S7IECIkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539705;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EWltVGc39HYDrMJT4lfOJ+1bSz2EDeHn7IrTuXhxuoA=;
-	b=Hc7ivdUrtlBDk6qqOIhOcjTYI9UmGYUiZQcFsVK36YIQigcLt5ivs1RfuCgWmLFWMY5O
-	 hH4TXRqnqEd9gTQg40R00CvIHBxc0THri2ZmdxKuux36LUhJU0IeugwFvQeZMXZwSzFHt
-	 X+TLK/1QozUcj5IIPphXUy1ZqsAzXd2HEaoKOQ8DZM4p5eqlQtifB3kWhIcnAAch+nqBy
-	 EMAk9kKU+lGvie7fKpDaYdVkjSWsPlz59MkUXhUdp0b0ddphI96toT+ay8BWwPQN6V9XP
-	 4l93I6rt650ooBESB9AlpLNeXAkEgS1mU9/Qj3Yaa2KoV+L0QnK1chwltWXMWXHOjdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542813;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=dm3LGeBwlyWWbsL2c5ruJTULPsxDbGOpDi3vUwcNpMY=;
+	b=XnX+EkWvq+/BacMg+/Vn+ZDN3zouH7TBjQvDQhz4JFm5DEDf1eGIqmZ2+6bRHD2qGGJk
+	 PRq2rQmnH0D4nhNiDGg4SociSZoX1lAvvuICA2CHngOP5qiN++rbOH8rpMFYyOPIw+6Cq
+	 PWqNf/XQzgPaXy7SUmRFM0ILLY36XJYi0a5iRB90k+JCCSJi+0vmSgj6PMWUUwIupgGAz
+	 5Kvkbt4WhqJwD53dJ0SSq9xPf0H6WsO+Pn2R4AzFQv9vDAL8nw1H9PWghqdyA4faUuxxq
+	 gbiOK3UzOwExe6mDIGUcdC+MN4HGnII3CTMNoRWW9l5fjsmk2pRZhjZWlNbVAFgCwpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h5jrhLqQ;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="fPP/VuEf";
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBF7606A329
-	for <linux-fbdev@vger.kernel.org>; Thu, 17 Dec 2026 20:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBF7606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0225606A329;
+	Thu, 17 Dec 2026 21:26:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0225606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h5jrhLqQ
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so10516405e9.3
-        for <linux-fbdev@vger.kernel.org>; Thu, 17 Dec 2026 12:35:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797539704; x=1798144504; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EWltVGc39HYDrMJT4lfOJ+1bSz2EDeHn7IrTuXhxuoA=;
-        b=h5jrhLqQcal96WrJ1hZKRy0B/5b0l/B6mK9/Ql19MgkCBkbjR0hiPo3u7fAnmWru3K
-         cFJjCn2T1E7bhWc51KHD6j0asJOhRFBtWhzV7ShOp96e93M3DoqFbwHWUPT1vM/12Ag2
-         iWOvQicSyQliwRYh2d4tSZVU8xdAJ5y/8rzstaPMezBXtST/HR6cparzKoJYDdOKCMAs
-         2zU6ICbGvsjc/Gi7aqPaAitM7hojXvfkn3Ax9DsYmPjXvMryqdG1wFIAqqz+pYbcnL0T
-         jiyFWvcy3GRTJ9k7kVyJeTUsN7lDnDmmvNQ2fjIv0mBVJ3S+69Ys50ic2xevyVcpwaEz
-         effg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797539704; x=1798144504;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EWltVGc39HYDrMJT4lfOJ+1bSz2EDeHn7IrTuXhxuoA=;
-        b=sGoTlQGE11HHNxdqMvaPRYNuWuzlzI/yriyWUEf3k2OLMCuqoNT+jbn+4Xec8nNXGO
-         8X1UCm8/LyROwx4GZcefmr/IVCrzereZU/WdwMEnpBms/ChnaOrSMJnV86TT4uvgpt/S
-         +HUL6VrrLXz2QugAzTdFxp+XnvBbb3rhMhOf/7oqP8TM8y7CUvynS0znXExCb9X7KgD0
-         tjveUqwipuo1fvvR6rEwgc4EZGmjECCWalZE3bx5zlR81yj+k3VdXV2c+hnhmnCAxc/W
-         NGaLqT056+IBDRCs4i6eUuso/134rFcy4vQjt92CKqdPySkyRoNmNmv1vKlZvJ4+XXhI
-         kX5g==
-X-Forwarded-Encrypted: i=1; AL+hErHxy08MExxi+lszql+bqIQaKwnNanFJObj3dY8KVKyKZooELKBvkHcloc/Aqj4Bqbu1D35HzQoRRwUC3Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGY/lbVaLARQ29ytfTmbxHcEG5/uJ3DYZcSeyLp0ypYHtyy+hqP
-	W+Eib1XZftPQ2oxYhIyDbFRdRVwQcO07z0WPw8olHT8Fpmu889lV76Xs
-X-Gm-Gg: AZFdTZeqOaFQA2tcWJ9VTYhOxU/0X8mCEmDUfPPmpfn6AUl9H4xOqK67XAYQTy3Rypc
-	61wiBL8XwgfoDztSFCmLVAmn9lJeBzDtzRqGWggeJtJ7GBlDroh9YgU0xsLuovx+P5YpbqE3/Aa
-	eOr8n1yBKxg6dnO8xzyJbtz30UrnaVEGQ75Jxpswh+dRdkRTxtjKoGh9Y8HAtBTYur3Sn6ywaQw
-	kOHopDyEGbzgjDRs463MiodhMI+tQdkdyIE8WnTQ7SLa0qW/CSylqpnrJ9v3fhW59DE/ckNqj8l
-	7nhRWEl2x00y51EtN5WFNdmMM1nNOjq/HLNgZc95Kuq5v9M3FWaZ89501PzcSdIvXGw1rQzdVap
-	aRERmmWe6In9TzgDwTAiTfR9PjAqfiIZVJionLhe5k8mzFm8zIUlF0zBQ4a2HVr5CphXpUihrN7
-	ktDFQFozCEg37p+9VhNrnzaD7Ck1SAEQQqeDBuWUgI60EV+ec7DE6nDMP0ERcMm1pWhqKPyZmrp
-	FLYh9sBUEHTDVjsAG6fgTbkI3/SRxmQ4h4hmBFpLsrAuPPKh8oapTjvRREBi52/sZQ9Zj//7DRW
-	7vS7xYUuVDfA1nJzCE1ar85I2vImNWo2HP5aYUmqJL2/P0cBSZU3Ek9Zp55tMn8zfRA=
-X-Received: by 2002:a05:600c:3f07:b0:4bd:9166:4634 with SMTP id 5b1f17b1804b1-4bd9e0bf808mr53672725e9.18.1797539703618;
-        Thu, 17 Dec 2026 12:35:03 -0800 (PST)
-Received: from Matej-PC (Cust-249-48.Ada-Net.cz. [95.140.249.48])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm336659785e9.15.2026.12.17.12.35.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 12:35:03 -0800 (PST)
-From: =?UTF-8?q?Mat=C4=9Bj=20P=C3=A1cl?= <matej.pacl@gmail.com>
-To: Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Mat=C4=9Bj=20P=C3=A1cl?= <matej.pacl@gmail.com>
-Subject: [PATCH] staging: fbtft: fb_ra8875: return -EINVAL instead of -1
-Date: Thu, 17 Dec 2026 21:34:38 +0100
-Message-ID: <20261217203438.79842-1-matej.pacl@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=fPP/VuEf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797542811;
+	bh=MussHfnoCzVm/dch2BXd7+QiTUMujWyXhd+PMVOZ+uk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=fPP/VuEfqCl/xznAQj4rfsy+hPrzZgtwkLg2TjLuMtg4yTvny+7aPKMVkn+xeENdS
+	 wcKOEd5q1Ttm6v2lpxfoKo2Uc2HYD1Y8DNybgt0L6WENVuKc4V/C+iY/iPwB0mxQvQ
+	 RnHuT6iwfj4ScFc2krwVm4e1ZJIalPSChV9FK2Jflz9WR4WIjwGnsq/KzOjn5josaC
+	 C09OP95bz/YSwly8nVoAkzzkjQ5Pqjp30hMfXFqAsu/J77nco1w7EBLNL7mxgo2gqJ
+	 U46bEQB2R15k4TvwYqwE2wNxGkiLY9c8bQ7YBPO7w7H3NNwUuipkg0B1QBCcpHaCY5
+	 h1XXlxdkek1gA==
+Received: from localhost (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 585B317E0778;
+	Thu, 17 Dec 2026 22:26:51 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Date: Thu, 17 Dec 2026 23:26:34 +0200
+Subject: [PATCH v4 01/24] video/hdmi: Copy SPD vendor/product with
+ strtomem_pad()
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -99,50 +63,90 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v4-1-47945d3f6b71@collabora.com>
+References: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
+In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
+To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-write_spi() and init_display() currently return -1 on error, which
-corresponds to -EPERM. Return -EINVAL instead to match standard kernel
-error-reporting conventions and other fbtft drivers.
+The HDMI specification defines the SPD InfoFrame Vendor Name and Product
+Description as fixed-size fields, padded with zeros and left without any
+trailing NUL when a name spans the whole field.
 
-Also include <linux/errno.h> explicitly for EINVAL.
+Mark the fields as non-strings, so that the copies can be handed over to
+strtomem_pad(), which implements precisely the required semantics.  This
+also bounds the reads from the source strings, whereas the open-coded
+strlen() could run past the end of the buffer in the
+hdmi_spd_infoframe_unpack() path, where the names come straight from the
+wire and are not NUL-terminated.
 
-Signed-off-by: Matěj Pácl <matej.pacl@gmail.com>
+Fixes: 35bed3fa9ec5 ("drivers/video: Fix -Wstringop-truncation in hdmi.c")
+Cc: stable@vger.kernel.org # v6.1+
+Reviewed-by: Maxime Ripard <mripard@kernel.org>
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/staging/fbtft/fb_ra8875.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/video/hdmi.c | 11 +++++------
+ include/linux/hdmi.h |  4 ++--
+ 2 files changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/staging/fbtft/fb_ra8875.c b/drivers/staging/fbtft/fb_ra8875.c
-index 0ab1de664..04b3ba620 100644
---- a/drivers/staging/fbtft/fb_ra8875.c
-+++ b/drivers/staging/fbtft/fb_ra8875.c
-@@ -6,6 +6,7 @@
+diff --git a/drivers/video/hdmi.c b/drivers/video/hdmi.c
+index 45b42f14a750..cd18121afa20 100644
+--- a/drivers/video/hdmi.c
++++ b/drivers/video/hdmi.c
+@@ -217,23 +217,22 @@ EXPORT_SYMBOL(hdmi_avi_infoframe_pack);
+  * @vendor: vendor string
+  * @product: product string
+  *
++ * Both strings are copied into the fixed-size infoframe fields,
++ * truncated if too long and padded with zeros otherwise.
++ *
+  * Returns 0 on success or a negative error code on failure.
+  */
+ int hdmi_spd_infoframe_init(struct hdmi_spd_infoframe *frame,
+ 			    const char *vendor, const char *product)
+ {
+-	size_t len;
+-
+ 	memset(frame, 0, sizeof(*frame));
  
- #include <linux/module.h>
- #include <linux/kernel.h>
-+#include <linux/errno.h>
- #include <linux/init.h>
- #include <linux/delay.h>
+ 	frame->type = HDMI_INFOFRAME_TYPE_SPD;
+ 	frame->version = 1;
+ 	frame->length = HDMI_SPD_INFOFRAME_SIZE;
  
-@@ -29,7 +30,7 @@ static int write_spi(struct fbtft_par *par, void *buf, size_t len)
- 	if (!par->spi) {
- 		dev_err(par->info->device,
- 			"%s: par->spi is unexpectedly NULL\n", __func__);
--		return -1;
-+		return -EINVAL;
- 	}
+-	len = strlen(vendor);
+-	memcpy(frame->vendor, vendor, min(len, sizeof(frame->vendor)));
+-	len = strlen(product);
+-	memcpy(frame->product, product, min(len, sizeof(frame->product)));
++	strtomem_pad(frame->vendor, vendor, 0);
++	strtomem_pad(frame->product, product, 0);
  
- 	spi_message_init(&m);
-@@ -144,7 +145,7 @@ static int init_display(struct fbtft_par *par)
- 		write_reg(par, 0x1F, 0x01);
- 	} else {
- 		dev_err(par->info->device, "display size is not supported!!");
--		return -1;
-+		return -EINVAL;
- 	}
+ 	return 0;
+ }
+diff --git a/include/linux/hdmi.h b/include/linux/hdmi.h
+index b80a5ee63bb2..08922d5330d6 100644
+--- a/include/linux/hdmi.h
++++ b/include/linux/hdmi.h
+@@ -271,8 +271,8 @@ struct hdmi_spd_infoframe {
+ 	enum hdmi_infoframe_type type;
+ 	unsigned char version;
+ 	unsigned char length;
+-	char vendor[8];
+-	char product[16];
++	char vendor[8] __nonstring;
++	char product[16] __nonstring;
+ 	enum hdmi_spd_sdi sdi;
+ };
  
- 	/* PWM clock */
+
 -- 
-2.56.1
+2.56.0
 

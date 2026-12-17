@@ -1,59 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512942;
-	b=0OWkbykIZs86Zx3CDtgCkHjtF5Vv04owLo2bgc3fypg7ZH9m2aw2q9gOKg+lRsWas/dB
-	 5Y3morEjcXpL+kBXdOB1l1nqPZfYXnfLaGmarr0osuaeCkaV6LeJk1cgYsDnWZZphGFVM
-	 0X+eEjD6Ehmwo2kMjEKHiDcEAfA9c6bq+k4otK9oW5xKtTKK8+0dgIgePE9gUXwE0Vl5q
-	 ieEnBldisgVRjBlR7wPMdg8IhFLRLSdqNzkqYVCp/RdIjWtlhpv6Cy30TPUhQ9BVeUrpr
-	 DEBvB8CVM5co16Mfj/1v5+1bvyidaY5bIMCBMBh1Y5QFnO2ZkUiFY7SeX5fJ0hkJgBg==
+	t=1797513086;
+	b=nOjVp99faeTISeXnWMEpKZK6n7jDwCVA4hE/ZpbfN5YZ38T4uNczqg6JzP1lPZbUHDeD
+	 Q9yrOSWhFchTzvsxUbtcj7aNysI3fzakKEYzsdeO9to+sLZsAAjpa8kH4mEZW4W/A+onn
+	 IZViOBxFnr9pUrmdOmmCudvp5bT3KEcs2l7vwFpmw8LhHpivXfSsRdZW2MiEeGsL8whB4
+	 KtUvPtN0nospoR8va8gx1MVpDF0Il4INf/as5MCVUl0E7uGfQeVOSfm1dwIWs6jr9w9Z6
+	 U3Y0A9h+iSAMpwKvu1flH9D8kijOT+24RjaRK0OUYmFvl6EnEOOqiipWzGMAwl1LQLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512942;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=tvrlBCAz84IHnVHjiXPVpSOzxSHOVov+E7/ouzhKgDE=;
-	b=5NpnGOjAoQW6ixjjqJDmj7XFdNMNDdX2AY1ncsUJmtnmnTAMmx2RAzTAq795WHqxqEJg
-	 XeehRzCsimSU04v6N2uoi85Bg7jfnjxRqHMEvj015F6Y7nhPlcPoTgb0pQwpNV8hn+rnw
-	 C/AcqhbZ883EXhsGZ6oHaizJ8zN0Fs7O0euEC6oDKIrzreJOC5ShikWczkNI3JGhVh40W
-	 YAZ83e9Doc0NJ9i9XQRUJugJz8Kk3q1kNnSFPvmZKm1GRMr0TJQmSv/9A5HICsSk2nRJq
-	 9XFFRkJU68gIgpV+I1tHYNF8KHPv0hwTpBAi1ze5MvSUGW52QoGa8CB2oCwnRS9ef3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513086;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OOKPoTbgkZ7ZBwiKfuwbz6dax5hc2Qb3/hy/B+uTVd4=;
+	b=2eJn/RB6rcjqd8N8EOYOEPfV1GcF6/alYjER0i+BgL/q5yqDT757D3H14vXbe7ZhXakt
+	 pLV27Npqw2NaEcGhB0QR2aXY2A6JPVoIhpdQs6NrQmXQzOqtVRHwFmzvrN79sjO/Subop
+	 RNMRLCgYdCJ4qDhTr3YwVfdAvt5Him+qnaj+txnua8gleUQ46StDqjm7YF9njzvGWCXMp
+	 xMFIRy/wJfmjkVJMXCfgqNTl1XX20E1SeiMjtSYX6piwJZZttr9do7nFmKgp246BOKOVy
+	 JMFEPiGg2CWOjOP16HTeMEpnbBVHXr/5lPGHO1eJlxBfuzcvkJPtHRTttv21iIM/isw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Gts7jBp3;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZYzD+DTl;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86E9606A336;
-	Thu, 17 Dec 2026 13:09:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D86E9606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41402606A323
+	for <linux-fbdev@vger.kernel.org>; Thu, 17 Dec 2026 13:11:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41402606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Gts7jBp3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797512940;
-	bh=q8YxitCLXIoiDyHwWcus3cdVy65RpFGHngoEFCcMx6o=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Gts7jBp3J5AH0HFjqdHDmSh061+Jef/3S1UwGXBXxbLJG743Qn+AApVpwfBEbpy86
-	 VDCXTg6LeeGK0VA13KGsMKJDH0lNRrhaVz8tWdETTR7u/hfJsrHhAIgTvwuI1pcPsr
-	 FyJjdpxTdhlacl69EXI7vwoKULq2W26mYrrZtFheTNz8a4AeFeDiuqxmgnS3YBiJoX
-	 JlEOgYktf6KSx0AH/RiTGkn3clLN9myY7muTe7Jz6qO1ZxrpI878rENiYlWir902xo
-	 5W+b3eF+eXxVYTefOqeDyyhbwFjYpXANYMgwvOinoSr8IUL8sIjLXklSi9WpRZACqL
-	 QcAbXSKq2J6BA==
-Received: from localhost (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 5484317E1003;
-	Thu, 17 Dec 2026 14:09:00 +0100 (CET)
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 15:08:57 +0200
-Subject: [PATCH v3 24/24] drm/tests: probe-helper: Add .force_ctx()
- callback coverage
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZYzD+DTl
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so700479a91.0
+        for <linux-fbdev@vger.kernel.org>; Thu, 17 Dec 2026 05:11:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797513085; x=1798117885; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OOKPoTbgkZ7ZBwiKfuwbz6dax5hc2Qb3/hy/B+uTVd4=;
+        b=ZYzD+DTlQQAJJ4NwpTcqH+dfafMdK0v9Pl2ocvTlA02RPRwRwT5rGUqHqKi47eBRhb
+         luAyfl//6t9U6Enjf1Nwu5Q61XUG5kSXQ1moo32pd4HbETQ14W9rgMMuPYr5K9xv+Kjm
+         /RmL5IWSudE8hPoPjkl9XbD1OUulXcDl3XUzGPI7gQxin+YpTU9XFurCn3k0ZWvTXtlN
+         DXX3flfQGETSno909wzSlEf5I2J4/5X3sK8oXfyIk48T/Zj7P6vV5e2e78pVj9dTzGGd
+         usFd61psgRjyURRjFK4QYsUPpOjFtBQJY3Yuotag8yH3mIAU5vblk35wdlhGcgyofyt2
+         +bEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797513085; x=1798117885;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OOKPoTbgkZ7ZBwiKfuwbz6dax5hc2Qb3/hy/B+uTVd4=;
+        b=mFM8sr+HdO0+QBbPVlfqYqVriUa2YcacB9Don4/C2YwjiOV8kxS8Z/lEWpqdxSF5p9
+         lin9pmsyVeg49PTE019uBPWEhvEhB7rjDEMfiTdFkaSw10IuZ1dIdP1x+l6WF4IhC7Yi
+         NXxZ0gyQbGsoTSkZDlmvs9UNO6JOgwHmxIE+74lYDlEMsWbQRa/KM+enU6bAthGKY4PN
+         4pxt04BVGJbrdw72GHmIgAMSmwcH+ioTC0xi0F3hRhyomAbdJP7sXhJDejC8SRebwBy1
+         xzWTKuADAZPqB3hdetTOgvA6AxWcoG7J0Zu1W9pExQ3I01TOxn1G3vp+ZwNLcuROam+V
+         h/HA==
+X-Forwarded-Encrypted: i=1; AL+hErG/2WP4GuRJ2Wvr1sdAQ8JVA6mdDQh0q2GYr4fvw+MG8di8wNUD9eFFJtgkBgNl1LYvVoEiK3jSTu63aQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZhllg/Sx/5TWN7+5Qe3C1XyLGhuRfbpDO04y7LWF7+rMoTpg5
+	cyFsL9BEG24zEo3mT1shauXdFQNv8dMYLe5LBWEMB3894UCtcfMGp7Su
+X-Gm-Gg: AZFdTZcLza/NLIbaRQV5iFokYs0+GQWa7GFOB5ItmJ2NP+l+dXmMWQ5C9OVoE1uyRWF
+	twY8g/0/04WxdWvpWh/34V7DNjYDxAY8RR3jny/RxAjnH5eY/4AxO9GZDDi1sosKUOxLwdweOOl
+	yoOCmwpCm0RNXQvB7RLGQJHeYABZFO91rYW9coCRD1XQskgNJYhvBSD4mQD4ROFsrJUfAEjQEpS
+	UEnd/S1JBj/0/DhUjJxmSd4r19u4HZGoU+/o4ROR4Sslp4Cwz+UV8t50sB04PsvT0XARP+7qgrg
+	KJoJsOXkpV5sgRprJ7izcKvkoOz3XkxzaEDJG4iFqNxqeSm8A8SgsDVA08lFd6ox1QdH+Rtp5Vr
+	Mxu1bJV+L1E2Y5XR0STE09vBoQmvnoAITU9RN6Ngd0Rs8UBXdJ12Zje0bMSCIkLkONT/TUBtMiF
+	kjwaHvU2YAKztxpZnsAnS3E5AE2akzNK6H2On9oiPdzLVCbjkZYQ2j//xZWqgZsSU/C0BC8IsJj
+	RTo3Dt1GQiPP6SLK/8LMP1K1YsCooDzldaK16TVzDjgacPPmTitDdn4R5sYkFJoERj0RJwx3A8b
+	utja0FN2lyrQbRP8Qugalv4e7vBH7Ow38dl6nGfXqPTSMqyQxAEjuIU9UeFd9YfiQrxgcwMU
+X-Received: by 2002:a17:90b:55c3:b0:3a0:9c9d:eb18 with SMTP id 98e67ed59e1d1-3b96fff2818mr1588113a91.54.1797513085507;
+        Thu, 17 Dec 2026 05:11:25 -0800 (PST)
+Received: from LAPTOP-D7M84332.localdomain ([104.28.223.141])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703c94sm8253076b3a.15.2026.12.17.05.11.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 05:11:25 -0800 (PST)
+From: Prapti Patra <prpatra1782@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: sudipm.mukherjee@gmail.com,
+	teddy.wang@siliconmotion.com,
+	linux-fbdev@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	Prapti Patra <prpatra1782@gmail.com>
+Subject: [PATCH] staging: sm750fb: set color offsets on the requested var in check_var
+Date: Thu, 17 Dec 2026 13:11:19 +0000
+Message-ID: <20261217131119.45654-1-prpatra1782@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -63,374 +97,136 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-24-3e838d2231b2@collabora.com>
-References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
-To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-The .force_ctx() connector helper callback takes precedence over the
-.force() connector callback when probing a forced connector.
+lynxfb_ops_check_var() is meant to validate and adjust the mode the
+caller asks for, passed in @var, without touching the current mode in
+info->var. Instead it calls lynxfb_set_color_offsets(info), which only
+looks at and writes info->var. As a result:
 
-Add tests to make sure that:
+ - the red/green/blue/transp bitfields of the requested mode are never
+   filled in, so FBIOPUT_VSCREENINFO copies back to userspace whatever
+   bitfields the caller passed in, e.g. a 32bpp layout for a 16bpp
+   request. FB_ACTIVATE_TEST never reaches fb_set_par(), so there the
+   wrong layout is all the caller ever gets;
+ - the "bpp not supported" check tests the current depth, which is
+   always valid, so it can never fail for the requested one;
+ - info->var and info->fix.visual are written from inside check_var.
 
-- .force_ctx() is called instead of .force(), with the forced status
-  already set and the connection_mutex held through the acquire context
-- errors other than -EDEADLK don't prevent the connector from being
-  probed
-- .force() is still called when .force_ctx() is not provided
-- -EDEADLK makes the probe back off and retry, while restoring the
-  connector status beforehand, so that the status change gets detected
+The live mode itself ends up correct, because fb_set_var() copies @var
+into info->var and lynxfb_ops_set_par() then recomputes the bitfields
+there.
 
-For the latter, a genuine deadlock is needed, since
-drm_modeset_backoff() expects a contended lock.  Create one with an
-older acquire context in a kthread, which wounds the probe context by
-requesting the connection_mutex while holding a lock that the probe
-context tries to take from .force_ctx().
+This was introduced when the color offset code of check_var and set_par
+was merged into one helper taking struct fb_info.
 
-Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Make lynxfb_set_color_offsets() work on the fb_var_screeninfo it is
+given, pass @var from check_var and &info->var from set_par, and set
+the visual only in set_par, where info->fix is allowed to change.
+
+Since an unsupported depth requested from userspace now reaches the
+error path, demote the message in check_var to dev_dbg() so it cannot
+be used to flood the kernel log.
+
+Compile tested only; I don't have SM750 hardware.
+
+Fixes: b610e1193a91 ("staging: sm750fb: add common function to set color offsets and visual mode")
+Signed-off-by: Prapti Patra <prpatra1782@gmail.com>
 ---
- drivers/gpu/drm/tests/drm_probe_helper_test.c | 296 ++++++++++++++++++++++++++
- 1 file changed, 296 insertions(+)
+ drivers/staging/sm750fb/sm750.c | 57 ++++++++++++++++-----------------
+ 1 file changed, 28 insertions(+), 29 deletions(-)
 
-diff --git a/drivers/gpu/drm/tests/drm_probe_helper_test.c b/drivers/gpu/drm/tests/drm_probe_helper_test.c
-index ebc0392585e7..5d7dc4725518 100644
---- a/drivers/gpu/drm/tests/drm_probe_helper_test.c
-+++ b/drivers/gpu/drm/tests/drm_probe_helper_test.c
-@@ -3,6 +3,9 @@
-  * Kunit test for drm_probe_helper functions
-  */
+diff --git a/drivers/staging/sm750fb/sm750.c b/drivers/staging/sm750fb/sm750.c
+index aa5cd32f587b..d0a4851aa9ba 100644
+--- a/drivers/staging/sm750fb/sm750.c
++++ b/drivers/staging/sm750fb/sm750.c
+@@ -290,39 +290,37 @@ static inline void lynxfb_set_visual_mode(struct fb_info *info)
+ 	}
+ }
  
-+#include <linux/completion.h>
-+#include <linux/kthread.h>
-+
- #include <drm/drm_atomic_state_helper.h>
- #include <drm/drm_connector.h>
- #include <drm/drm_device.h>
-@@ -11,14 +14,24 @@
- #include <drm/drm_mode.h>
- #include <drm/drm_modes.h>
- #include <drm/drm_modeset_helper_vtables.h>
-+#include <drm/drm_modeset_lock.h>
- #include <drm/drm_probe_helper.h>
+-static inline int lynxfb_set_color_offsets(struct fb_info *info)
++static inline int lynxfb_set_color_offsets(struct fb_var_screeninfo *var)
+ {
+-	lynxfb_set_visual_mode(info);
+-
+-	switch (info->var.bits_per_pixel) {
++	switch (var->bits_per_pixel) {
+ 	case 8:
+-		info->var.red.offset = 0;
+-		info->var.red.length = 8;
+-		info->var.green.offset = 0;
+-		info->var.green.length = 8;
+-		info->var.blue.offset = 0;
+-		info->var.blue.length = 8;
+-		info->var.transp.length = 0;
+-		info->var.transp.offset = 0;
++		var->red.offset = 0;
++		var->red.length = 8;
++		var->green.offset = 0;
++		var->green.length = 8;
++		var->blue.offset = 0;
++		var->blue.length = 8;
++		var->transp.length = 0;
++		var->transp.offset = 0;
+ 		break;
+ 	case 16:
+-		info->var.red.offset = 11;
+-		info->var.red.length = 5;
+-		info->var.green.offset = 5;
+-		info->var.green.length = 6;
+-		info->var.blue.offset = 0;
+-		info->var.blue.length = 5;
+-		info->var.transp.length = 0;
+-		info->var.transp.offset = 0;
++		var->red.offset = 11;
++		var->red.length = 5;
++		var->green.offset = 5;
++		var->green.length = 6;
++		var->blue.offset = 0;
++		var->blue.length = 5;
++		var->transp.length = 0;
++		var->transp.offset = 0;
+ 		break;
+ 	case 24:
+ 	case 32:
+-		info->var.red.offset = 16;
+-		info->var.red.length = 8;
+-		info->var.green.offset = 8;
+-		info->var.green.length = 8;
+-		info->var.blue.offset = 0;
+-		info->var.blue.length = 8;
++		var->red.offset = 16;
++		var->red.length = 8;
++		var->green.offset = 8;
++		var->green.length = 8;
++		var->blue.offset = 0;
++		var->blue.length = 8;
+ 		break;
+ 	default:
+ 		return -EINVAL;
+@@ -359,7 +357,8 @@ static int lynxfb_ops_set_par(struct fb_info *info)
+ 	 * and these data should be set before setcolreg routine
+ 	 */
  
- #include <kunit/test.h>
+-	ret = lynxfb_set_color_offsets(info);
++	ret = lynxfb_set_color_offsets(var);
++	lynxfb_set_visual_mode(info);
  
-+struct drm_probe_helper_contender;
-+
- struct drm_probe_helper_test_priv {
- 	struct drm_device *drm;
- 	struct device *dev;
- 	struct drm_connector connector;
-+
-+	unsigned int force_count;
-+	unsigned int force_ctx_count;
-+	int force_ctx_ret;
-+	bool force_ctx_locked;
-+	enum drm_connector_status force_ctx_status;
-+	struct drm_probe_helper_contender *contender;
- };
+ 	var->height = -1;
+ 	var->width = -1;
+@@ -465,10 +464,10 @@ static int lynxfb_ops_check_var(struct fb_var_screeninfo *var,
+ 	par = info->par;
+ 	crtc = &par->crtc;
  
- static const struct drm_connector_helper_funcs drm_probe_helper_connector_helper_funcs = {
-@@ -212,6 +225,289 @@ static struct kunit_suite drm_test_connector_helper_tv_get_modes_suite = {
+-	ret = lynxfb_set_color_offsets(info);
++	ret = lynxfb_set_color_offsets(var);
  
- kunit_test_suite(drm_test_connector_helper_tv_get_modes_suite);
- 
-+/*
-+ * Runs an acquire context older than the probe one, which first takes @lock,
-+ * then waits to be told to also request the connection_mutex held by the
-+ * probe context.  Being older, it wounds the probe context, which will get
-+ * -EDEADLK as soon as it tries to take @lock.
-+ */
-+struct drm_probe_helper_contender {
-+	struct drm_device *drm;
-+	struct drm_modeset_lock lock;
-+	struct completion locked;
-+	struct completion go;
-+	struct completion done;
-+	int ret;
-+};
-+
-+static int drm_probe_helper_contender_fn(void *data)
-+{
-+	struct drm_probe_helper_contender *contender = data;
-+	struct drm_modeset_acquire_ctx ctx;
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+	contender->ret = drm_modeset_lock(&contender->lock, &ctx);
-+	complete(&contender->locked);
-+
-+	if (!contender->ret) {
-+		if (wait_for_completion_timeout(&contender->go, 5 * HZ))
-+			contender->ret =
-+				drm_modeset_lock(&contender->drm->mode_config.connection_mutex,
-+						 &ctx);
-+		else
-+			contender->ret = -ETIMEDOUT;
-+	}
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+
-+	complete(&contender->done);
-+
-+	return 0;
-+}
-+
-+static struct drm_probe_helper_test_priv *
-+connector_to_probe_priv(struct drm_connector *connector)
-+{
-+	return container_of(connector, struct drm_probe_helper_test_priv, connector);
-+}
-+
-+static void drm_probe_helper_test_force(struct drm_connector *connector)
-+{
-+	connector_to_probe_priv(connector)->force_count++;
-+}
-+
-+static int drm_probe_helper_test_force_ctx(struct drm_connector *connector,
-+					   struct drm_modeset_acquire_ctx *ctx)
-+{
-+	struct drm_probe_helper_test_priv *priv = connector_to_probe_priv(connector);
-+	struct drm_probe_helper_contender *contender = priv->contender;
-+	int ret;
-+
-+	priv->force_ctx_count++;
-+	priv->force_ctx_status = connector->status;
-+	priv->force_ctx_locked =
-+		drm_modeset_is_locked(&connector->dev->mode_config.connection_mutex);
-+
-+	if (contender && priv->force_ctx_count == 1) {
-+		complete(&contender->go);
-+
-+		ret = drm_modeset_lock(&contender->lock, ctx);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return priv->force_ctx_ret;
-+}
-+
-+static int drm_probe_helper_test_get_modes(struct drm_connector *connector)
-+{
-+	return 0;
-+}
-+
-+static const struct drm_connector_helper_funcs drm_probe_helper_force_ctx_helper_funcs = {
-+	.get_modes	= drm_probe_helper_test_get_modes,
-+	.force_ctx	= drm_probe_helper_test_force_ctx,
-+};
-+
-+static const struct drm_connector_helper_funcs drm_probe_helper_force_helper_funcs = {
-+	.get_modes	= drm_probe_helper_test_get_modes,
-+};
-+
-+static const struct drm_connector_funcs drm_probe_helper_force_connector_funcs = {
-+	.force			= drm_probe_helper_test_force,
-+	.atomic_create_state	= drm_atomic_helper_connector_create_state,
-+	.atomic_destroy_state	= drm_atomic_helper_connector_destroy_state,
-+	.atomic_duplicate_state	= drm_atomic_helper_connector_duplicate_state,
-+};
-+
-+static int drm_probe_helper_force_test_init(struct kunit *test)
-+{
-+	struct drm_probe_helper_test_priv *priv;
-+	int ret;
-+
-+	priv = kunit_kzalloc(test, sizeof(*priv), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+	test->priv = priv;
-+
-+	priv->dev = drm_kunit_helper_alloc_device(test);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv->dev);
-+
-+	priv->drm = __drm_kunit_helper_alloc_drm_device(test, priv->dev,
-+							sizeof(*priv->drm), 0,
-+							DRIVER_MODESET | DRIVER_ATOMIC);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv->drm);
-+
-+	ret = drmm_connector_init(priv->drm, &priv->connector,
-+				  &drm_probe_helper_force_connector_funcs,
-+				  DRM_MODE_CONNECTOR_HDMIA,
-+				  NULL);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	drm_connector_helper_add(&priv->connector,
-+				 &drm_probe_helper_force_ctx_helper_funcs);
-+
-+	priv->connector.force = DRM_FORCE_ON;
-+
-+	return 0;
-+}
-+
-+static int drm_probe_helper_test_probe(struct drm_probe_helper_test_priv *priv)
-+{
-+	int count;
-+
-+	mutex_lock(&priv->drm->mode_config.mutex);
-+
-+	count = drm_helper_probe_single_connector_modes(&priv->connector, 1920, 1080);
-+
-+	mutex_unlock(&priv->drm->mode_config.mutex);
-+
-+	return count;
-+}
-+
-+/*
-+ * Test that probing a forced connector calls .force_ctx(), in favour of
-+ * .force(), with the forced status already set and the connection_mutex held
-+ * through the acquire context.
-+ */
-+static void drm_test_probe_helper_force_ctx(struct kunit *test)
-+{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	int count;
-+
-+	count = drm_probe_helper_test_probe(priv);
-+	KUNIT_EXPECT_GT(test, count, 0);
-+
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->force_count, 0);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_connected);
-+	KUNIT_EXPECT_TRUE(test, priv->force_ctx_locked);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
-+}
-+
-+/*
-+ * Test that probing a connector forced off calls .force_ctx() with the
-+ * disconnected status set.
-+ */
-+static void drm_test_probe_helper_force_ctx_off(struct kunit *test)
-+{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	int count;
-+
-+	priv->connector.force = DRM_FORCE_OFF;
-+
-+	count = drm_probe_helper_test_probe(priv);
-+	KUNIT_EXPECT_EQ(test, count, 0);
-+
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_disconnected);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_disconnected);
-+}
-+
-+/*
-+ * Test that a .force_ctx() error other than -EDEADLK doesn't prevent the
-+ * forced connector from being probed.
-+ */
-+static void drm_test_probe_helper_force_ctx_error(struct kunit *test)
-+{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	int count;
-+
-+	priv->force_ctx_ret = -EIO;
-+
-+	count = drm_probe_helper_test_probe(priv);
-+	KUNIT_EXPECT_GT(test, count, 0);
-+
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
-+}
-+
-+/*
-+ * Test that a .force_ctx() returning -EDEADLK makes the probe back off and
-+ * retry, while restoring the connector status beforehand, so that the status
-+ * change still gets detected.
-+ */
-+static void drm_test_probe_helper_force_ctx_deadlock(struct kunit *test)
-+{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	struct drm_probe_helper_contender *contender;
-+	struct task_struct *task;
-+	int count = 0;
-+	bool done;
-+
-+	KUNIT_ASSERT_EQ(test, priv->connector.status, connector_status_unknown);
-+	KUNIT_ASSERT_FALSE(test, priv->drm->mode_config.delayed_event);
-+
-+	contender = kunit_kzalloc(test, sizeof(*contender), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, contender);
-+
-+	contender->drm = priv->drm;
-+	drm_modeset_lock_init(&contender->lock);
-+	init_completion(&contender->locked);
-+	init_completion(&contender->go);
-+	init_completion(&contender->done);
-+
-+	task = kthread_run(drm_probe_helper_contender_fn, contender,
-+			   "drm-probe-contender");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, task);
-+
-+	/* Make sure the contender context is the older one */
-+	wait_for_completion(&contender->locked);
-+	if (!contender->ret) {
-+		priv->contender = contender;
-+		count = drm_probe_helper_test_probe(priv);
-+	}
-+
-+	/* The contender must be gone before releasing its resources */
-+	done = wait_for_completion_timeout(&contender->done, 10 * HZ);
-+	KUNIT_ASSERT_TRUE(test, done);
-+	KUNIT_ASSERT_EQ(test, contender->ret, 0);
-+
-+	KUNIT_EXPECT_GT(test, count, 0);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 2);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_status, connector_status_connected);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
-+	KUNIT_EXPECT_TRUE(test, priv->drm->mode_config.delayed_event);
-+}
-+
-+/*
-+ * Test that probing a forced connector still calls .force() when no
-+ * .force_ctx() is provided.
-+ */
-+static void drm_test_probe_helper_force(struct kunit *test)
-+{
-+	struct drm_probe_helper_test_priv *priv = test->priv;
-+	int count;
-+
-+	drm_connector_helper_add(&priv->connector,
-+				 &drm_probe_helper_force_helper_funcs);
-+
-+	count = drm_probe_helper_test_probe(priv);
-+	KUNIT_EXPECT_GT(test, count, 0);
-+
-+	KUNIT_EXPECT_EQ(test, priv->force_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->force_ctx_count, 0);
-+	KUNIT_EXPECT_EQ(test, priv->connector.status, connector_status_connected);
-+}
-+
-+static struct kunit_case drm_test_probe_helper_force_tests[] = {
-+	KUNIT_CASE(drm_test_probe_helper_force_ctx),
-+	KUNIT_CASE(drm_test_probe_helper_force_ctx_off),
-+	KUNIT_CASE(drm_test_probe_helper_force_ctx_error),
-+	KUNIT_CASE(drm_test_probe_helper_force_ctx_deadlock),
-+	KUNIT_CASE(drm_test_probe_helper_force),
-+	{ }
-+};
-+
-+static struct kunit_suite drm_test_probe_helper_force_suite = {
-+	.name = "drm_probe_helper_force",
-+	.init = drm_probe_helper_force_test_init,
-+	.test_cases = drm_test_probe_helper_force_tests,
-+};
-+
-+kunit_test_suite(drm_test_probe_helper_force_suite);
-+
- MODULE_AUTHOR("Maxime Ripard <maxime@cerno.tech>");
- MODULE_DESCRIPTION("Kunit test for drm_probe_helper functions");
- MODULE_LICENSE("GPL");
-
+ 	if (ret) {
+-		dev_err(info->device, "bpp %d not supported\n",
++		dev_dbg(info->device, "bpp %d not supported\n",
+ 			var->bits_per_pixel);
+ 		return ret;
+ 	}
 -- 
-2.56.0
+2.43.0
 

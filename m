@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797512930;
-	b=MKFkcrNCddoRQRS577u7oXIoP6mvzi32VfmqFpA0CNJJE/FEqhU3HBkbiEbJnimeGDXI
-	 FD3coJ+SvM1ds3Rzz3Qkt4Ri3+bPlOBf/Om6KfEUWfW2POvYFDJN+O44T2lhHHy+73FEd
-	 FS+JkBhq1s6WKGLLk8rgLRym+JRqfMlpyTNAt1cVCGXnX/M4AOwX65aEA68AI2alq7ME3
-	 mokWOudnu5xszPKMiKoZHO6gERk84tEY7/ahW9EYWW6HyizV5iwD2yZu8QMVqW0ZYqNms
-	 Vqfl9mxJ9bGiw5P/ycE3AVeXrfo/EYz/9D3esaKmNbsDx5OM8bmcBMXReRvtIyqjQ7Q==
+	b=Py2VoaHn4xreInjBURew+qQaI80dx2eXe6GPWeps8WbEWUCWK4fz0PfPAzNHN+jE48fo
+	 5SGQmQtklBZnLcbFyguL2Me4hgKxqtVXBxzeka8hQRQtbPjlLBxRn6QbJyNYGP1lbeedv
+	 G1XW/uRFQlQLcfdbcBYyaMyf/rqZL1hZ8rrHYqSNhIkmXtxAmrdUnVA8NzNZAFOmZzTnk
+	 ZJcW9ed4l0/27m+ALsE3Gz3iIQqmBYi8Pvu5RErg8jgg3SMiMCw+D4co9y2944OPyhIzF
+	 yx6WhAs0KXdMJDH2zNOZmY+7dVNVmR5v+CazRvATVdI/IoBsOas1CIF6Nhs+WTgv8AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797512930;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=585AuRpL3DUKOEHTJWElNdQAlTh9IOWdPqMVhdor9TY=;
-	b=FryCbabE/1d8yVawUdHEQVDTDnaKQu/cOHLMXjHVnPqnn+l83CyJJZHRbUpLsTundMQL
-	 DbZwImhfesK7tylQsGVfiyAzH7a78hhEjUa8Jco4Gadj/zW1Hklg60BWgm6azco7d5aMY
-	 OudqKjK/GdMghIqMTzp5PzQAQdVNJ6aKbrhKj+OgVWC+Upq5gPeSyotMx5IhgmIciAr+E
-	 wuxbGhmR1YFUm5pPjGJwNSw7K5caKcyMU9ukNQ3JOZMugk99hqyL/w8nh63L+0/WkgFZS
-	 f1+aSNNS1cgKz2kkNr+3cDrzfS/lSl2Gp+QnmcvCVwgpxem7Y8lLguyk6caEFrafA9A==
+	bh=TG1Yc1iX+CV5qbCRirNx6j5BASWiIMHfrC6pGb+rWqY=;
+	b=Y3o7PBkK+Ia30jt+ihtvY3IYx/gN+CMRWHemPJToDhrHOuRMAcRkWeiY7zSJlo4sNaAz
+	 mdQhZ6HymDS5Gs2foOivFF3Q6PFAdXDAgqZY7oZ84UwVGg+xzZs+R+hdIU3kiG4ea3Q+8
+	 zC9RAI4oNXdQPbJ97ga/2Vrsa8ODYx/utdvfeRax9eRQ0rQPuvjqyECSQhruLdbQGC/GR
+	 d/pkViK1CjN8ghZmxt+IEjNQrBKH+b9yHwKfjQqsABNLirfCND0LOXcxhm9uBGtddt4yC
+	 at8CqLMPpRMiqJXuuCI+q0jYEWiUJmm9XaLUfGKqouiifz5Ob4Csw7hDrZKXLlTcypA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jn6DHeuB;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=PsiEERhT;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A89BF606A69E;
-	Thu, 17 Dec 2026 13:08:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A89BF606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40680606A68C;
+	Thu, 17 Dec 2026 13:08:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40680606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jn6DHeuB
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=PsiEERhT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
 	s=mail; t=1797512928;
-	bh=3T+vVtvA819ebGafzmU3uR3BNZQUqLU3pfKcb/uIXTY=;
+	bh=2YlS2EsKRUvGqTWuFhLcyykXK8AN8Egl8qVQI5Qh2Mg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=jn6DHeuBZV3CxzJH6WR8ZiddRYnRpvfYARkBrm7fJmycvlpOvzTlfl+Huosv7YiqI
-	 CYpfbZFCad3tziKCxzbalx3nm3SgOq+I7PVE8k5EXNBi+HwAPmT+obE7b4SiTXTaBj
-	 egqZ0qNoMlChH9Pde8lGgbHC4tV6rpajq5RMHpVtuCQqvLXcMFN4AKdvsm7MICCm4O
-	 wWHff2A6Pd4K2anfAMkMORbEKNKk1M5Gysh6D4jlAakG4wRBMwVlQoJzZpKiqUJbNe
-	 52+ILVRyacIOG8rEwhMVljZ0PMopxesVivvC0QhzF2MreNJiBw8tGu0zJChv/5KzBH
-	 K+mH4aHHhdViA==
+	b=PsiEERhThin+IgAz3FulheQeXwwQvknJSBiLvcYBNyRtdrol8e4q/r0ySIulZI1AL
+	 nj42e1KEMbpAaekXfJko928rW4vYPErHb9CyUR6ZonegDLtERCGB5SxOVrom1nNKCw
+	 B4CRYhD3a/L9B1OCqjY5NsqYksFJNU6kibSxWAQ6/gNqZC6kcMtkh/wNu8jj6d6mVV
+	 CHDKn6r8JrjojtAqQgcQHDfABRI/NAm5v1ZVbCTEEKyuRKlFv8CGnTJbIO3sJyQwzI
+	 WngozEO0El1PaNycNKgjlj1iVZI95Qbw2tGuKHy28sjBnzwNmCI+jgJMvcohK/6v43
+	 7ik95DXm/DEKw==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id E9D5217E1072;
-	Thu, 17 Dec 2026 14:08:47 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B1B2217E10C0;
+	Thu, 17 Dec 2026 14:08:48 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 15:08:41 +0200
-Subject: [PATCH v3 08/24] drm/connector: Drop redundant hdmi
- supported_formats field
+Date: Thu, 17 Dec 2026 15:08:42 +0200
+Subject: [PATCH v3 09/24] drm/connector: Drop redundant max_bpc field
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -65,7 +64,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-8-3e838d2231b2@collabora.com>
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-9-3e838d2231b2@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -81,12 +80,11 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
 X-Mailer: b4 0.15.2
 
 Now that all users migrated to the new drmm_connector_hdmi_init()
-signature, supported_formats is provided through struct
-drm_connector_hdmi_funcs, a reference to which is already stored in
-drm_connector_hdmi.
+signature, max_bpc is provided through struct drm_connector_hdmi_funcs,
+a reference to which is already stored in drm_connector_hdmi.
 
-Drop the redundant field from drm_connector_hdmi and point its users to
-hdmi.funcs->supported_formats instead.
+Drop the redundant connector->max_bpc field and point its users to
+hdmi.funcs->max_bpc instead.
 
 Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
 Reviewed-by: Maxime Ripard <mripard@kernel.org>
@@ -95,55 +93,71 @@ Tested-by: Igor Paunovic <royalnet026@gmail.com> # RK3588 Orange Pi 5 Plus, dual
 Acked-by: Maxime Ripard <mripard@kernel.org>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/display/drm_hdmi_state_helper.c | 2 +-
- drivers/gpu/drm/drm_connector.c                 | 3 ---
- include/drm/drm_connector.h                     | 6 ------
- 3 files changed, 1 insertion(+), 10 deletions(-)
+ drivers/gpu/drm/display/drm_hdmi_state_helper.c | 6 +++---
+ drivers/gpu/drm/drm_connector.c                 | 2 --
+ include/drm/drm_connector.h                     | 5 -----
+ 3 files changed, 3 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-index b553ca0c5a71..48331fbf6392 100644
+index 48331fbf6392..40f5b76a1cf4 100644
 --- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
 +++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
-@@ -427,7 +427,7 @@ sink_supports_format_bpc(const struct drm_connector *connector,
- 		return false;
- 	}
+@@ -320,7 +320,7 @@
+ void __drm_atomic_helper_connector_hdmi_state_init(struct drm_connector_state *new_conn_state,
+ 						   struct drm_connector *connector)
+ {
+-	unsigned int max_bpc = connector->max_bpc;
++	unsigned int max_bpc = connector->hdmi.funcs ? connector->hdmi.funcs->max_bpc : 0;
  
--	if (!(connector->hdmi.supported_formats & BIT(format))) {
-+	if (!(connector->hdmi.funcs->supported_formats & BIT(format))) {
- 		drm_dbg_kms(dev, "%s format unsupported by the connector.\n",
- 			    drm_hdmi_connector_get_output_format_name(format));
- 		return false;
+ 	new_conn_state->max_bpc = max_bpc;
+ 	new_conn_state->max_requested_bpc = max_bpc;
+@@ -678,7 +678,7 @@ hdmi_compute_config(const struct drm_connector *connector,
+ {
+ 	unsigned int max_bpc = clamp_t(unsigned int,
+ 				       conn_state->max_bpc,
+-				       8, connector->max_bpc);
++				       8, connector->hdmi.funcs->max_bpc);
+ 	enum drm_output_color_format fmt;
+ 	int ret;
+ 
+@@ -811,7 +811,7 @@ static int hdmi_generate_hdr_infoframe(const struct drm_connector *connector,
+ 	if (!connector->hdmi.funcs->hdr_drm.write_infoframe)
+ 		return 0;
+ 
+-	if (connector->max_bpc < 10)
++	if (connector->hdmi.funcs->max_bpc < 10)
+ 		return 0;
+ 
+ 	if (!conn_state->hdr_output_metadata)
 diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-index 898b619aa699..0cb38d4427e2 100644
+index 0cb38d4427e2..3fda52515b33 100644
 --- a/drivers/gpu/drm/drm_connector.c
 +++ b/drivers/gpu/drm/drm_connector.c
-@@ -617,9 +617,6 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
- 	if (ret)
- 		return ret;
+@@ -658,8 +658,6 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
+ 	}
  
+ 	drm_connector_attach_max_bpc_property(connector, 8, hdmi_funcs->max_bpc);
 -	/* TODO: remove after conversion to new drmm_connector_hdmi_init() */
--	connector->hdmi.supported_formats = hdmi_funcs->supported_formats;
--
- 	/*
- 	 * The supported HDMI version can be used to determinate the maximum
- 	 * TMDS character rate allowed by the specification. Some controllers,
+-	connector->max_bpc = hdmi_funcs->max_bpc;
+ 
+ 	if (hdmi_funcs->max_bpc > 8)
+ 		drm_connector_attach_hdr_output_metadata_property(connector);
 diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
-index 70c73e9759e2..cbda7474b1f8 100644
+index cbda7474b1f8..1157b909e11c 100644
 --- a/include/drm/drm_connector.h
 +++ b/include/drm/drm_connector.h
-@@ -2180,12 +2180,6 @@ struct drm_connector_hdmi_audio {
-  * struct drm_connector_hdmi - DRM Connector HDMI-related structure
-  */
- struct drm_connector_hdmi {
+@@ -2501,11 +2501,6 @@ struct drm_connector {
+ 	 */
+ 	struct drm_property_blob *path_blob_ptr;
+ 
 -	/**
--	 * @supported_formats: Bitmask of @drm_output_color_format
--	 * supported by the controller.
+-	 * @max_bpc: Maximum bits per color channel the connector supports.
 -	 */
--	unsigned long supported_formats;
+-	unsigned int max_bpc;
 -
  	/**
- 	 * @max_tmds_char_rate: Maximum TMDS character rate, in Hz,
- 	 * supported by the controller.
+ 	 * @max_bpc_property: Default connector property for the max bpc to be
+ 	 * driven out of the connector.
 
 -- 
 2.56.0

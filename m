@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530614;
-	b=J432l8Hd/TxV5I5dwFPt6KlT5L1Padp5t2Fcu+8WB6lWjf1EtecqXCXA0fAIKZywbvyz
-	 YDuYClz0F+dwqztFWZS4ctSowxxbaEs2vJKLmz12suZYZdaNEaLcqewGVt2in4lTxUd6N
-	 8pFxdprvO3EPKAsokftYpyKCjwAEgCxAAVQ2w1X7DAOSnnH9V5Rh0nHC3izp5Y0w5R4cT
-	 7feKV5oJzhA6iHTpSIvGgM0ZhkDWzlAbAVFGAK5m3PJPNSJfy8NDOcErUVubx/0S5xUMJ
-	 FYIlQywGQJTrL51V62w53bmKYzwT+S86+og4GkelDExqyfs1HPR4PaXF6Co1F3oMS4w==
+	t=1797530616;
+	b=lhxV+S6yUMWHkkIC58eITC4nHMyFExdgUUjMBI+BYakSn6EZbFIyQASb/PNZJzCcGvsM
+	 yVmVI7mDELXIWPTQn/mKAvtrvkKpdIXyzmvhoq5odtOa0zxI8+lntBD1RSTb150d7TTLn
+	 rfQKIt1wge0Kvp1Iu1KtmLTUFBjXqORFgEYRclI6tkzIOQQia/6rruhTuNHFomet08tNe
+	 fAURuECqF117hGNKNGUBRxsW99GtsshLgULaEE2qeee3udWO+BFEaB5g9+L6JsD/xBIHo
+	 7OJAkh4a7wcuA8VVFg+Hp/qxDOHc8hugfbTNu4mm6rpobzdnLizWIIIilX+QZXGnr8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530616;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
 	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=7P1OxhlmFGvZRMt2/2KDlBf2KYLOI3GulI+U5Iv9YzU=;
-	b=bz/UFS5P1UfCaVHWWx6OcQ+3jGCFHRdI4NHCvwai+uUVa5fEUB+f7/HRR0+MOD0QhEUY
-	 5o7yG3zS213StSC++6KVi7ADC5s/x9yx9L3+DqrBIUJACmGNnFJ8+2aot6Gp1ihOVlnWu
-	 hErJRmCo9KqaVm21qqEqw+0c24EltYSPILql9rIiIQ+RbXxAzM2NEWiCW1YcHVUmPRHuY
-	 P0LYHeMLVz3X4/KFim/7NDrdk6neg22YICcJW135XQ3JtQ3aETzb8n5feHIavtNj8az2b
-	 lB2tYrFghLzo4JytbA1ltL5hTX+g4orgsKMdNKWDOOg4Fcsl8VcFwQ1UveaXaLv8oGQ==
+	bh=P0dROed+bW79b9hBk2QePvNFPCv8XhzHouS/0NmUIq4=;
+	b=DnacfIB3RuS0hPHNP+fEHwc5ynT3wXByomxAhbKonrAIUlbyKNWVCJmqX1n+eYAdxJ7M
+	 E9cgds/Q1QLl3H1H4usGUBDXtoNMnGBHoyYGDjYHQKQg9bHD1s5bhrF4hiecv7hKsXx5d
+	 U6YXBOllDqpNm8l9MXUa4bqAJP5dTuKs8SHdKEoj3Lp1yL76kX44stH7ALqg33GuQa4PU
+	 U7ctaxz8FPoz4IIr3zRZ/oLBOSHtg7fymsKhV22bu+4S9t1PP53/g+AH4RkxeLBpMLvu1
+	 C/p8JdHku56Ul/aSrkk7UFSh4l+N1lEbCCgnXrs6L+XEsgd25eF7a07O9wKq3OeCcmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Ot1d5ydf;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PGyOlEHj;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82C4606A33C
-	for <linux-fbdev@vger.kernel.org>; Thu, 17 Dec 2026 18:03:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C82C4606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2588F606A682;
+	Thu, 17 Dec 2026 18:03:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2588F606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Ot1d5ydf
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PGyOlEHj
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 24278C072AE;
-	Thu, 17 Dec 2026 18:03:50 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 0A1091A1B10;
+	Thu, 17 Dec 2026 18:03:35 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7B7AC60439;
-	Thu, 17 Dec 2026 18:03:32 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 32BB0103C1285;
-	Thu, 17 Dec 2026 19:03:28 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CE5E460439;
+	Thu, 17 Dec 2026 18:03:34 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B6788103C1F48;
+	Thu, 17 Dec 2026 19:03:31 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797530611; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797530613; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=7P1OxhlmFGvZRMt2/2KDlBf2KYLOI3GulI+U5Iv9YzU=;
-	b=Ot1d5ydfOVOGFXfUDE0AeNiqJkaH/Gf4Nh3fxTI8+sfMd8SHDMjg+pQOSxuNUe9N7nmaw3
-	5GcfOuKAfuEUQCMvjkF5YQ+oz+4Q9Dxua1spQJmNKhR5QuSFQpsBYU/uZcTaMlqbjo6g5j
-	H7lxDzeo9EbbQ0SWKuPuCdc6X18pccqd0H+01Id7AETTdlKFiUqhDj0xJDocbaO56zRc59
-	ZkOC1EtBR/sAbYG5pFd9CRJcrlG+rB0q8sCBAnhI2XLsqQ5HK7fciOQKCeqiIUJiiGAXNG
-	IStrr5XDxZrlyY7wBXG1UjcFwDuWNdqT/OTg0iVsPkedxInUT6yn0BnFG3yVxQ==
+	bh=P0dROed+bW79b9hBk2QePvNFPCv8XhzHouS/0NmUIq4=;
+	b=PGyOlEHj9++ewOVkSq5CX9CNiLQvseOCdr2XjIJhJvfSL8s1CLReVoUGAPOMc/+kDwrSG7
+	4tzgVn2q4MGqHSFWnGrTdoORTw0h8VB4AVc8ttz/kEalkcHREJ7Ces0QpYlCDXXCv4rvDW
+	ClpdeTlKvE2lBIxW+fAIEo6QIALH9edD9qw0UP6jRPYzheX3IRvRUafQhl+znD8BrhbmJA
+	NAb3DSwvmx8Lek8M9gl84ctSpTqzqqlXlBaIkC//lTuL/28v5qf78Ga5CNxzBhm464coKG
+	rWcnEmwt93Gr7abMuR7EwCFNd3ayUw9rRVD2OyOTTyKuEsseP42NMGRr16mWZA==
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -61,8 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 11/24] drm/connector: Fix comment in
- drmm_connector_hdmi_init()
+Subject: Re: [PATCH v3 22/24] drm/tests: bridge: Set supported HDMI version
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
 To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -72,22 +71,24 @@ Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>,
  Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
  kernel@collabora.com, linux-fbdev@vger.kernel.org, 
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-11-3e838d2231b2@collabora.com>
+In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-22-3e838d2231b2@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
- <20261217-drm-conn-hdmi-cleanup-v3-11-3e838d2231b2@collabora.com>
+ <20261217-drm-conn-hdmi-cleanup-v3-22-3e838d2231b2@collabora.com>
 Date: Thu, 17 Dec 2026 19:02:41 +0100
-Message-Id: <179753056176.816964.2875101421285055443.b4-review@b4>
+Message-Id: <179753056177.816964.14302017590891775543.b4-review@b4>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, 17 Dec 2026 15:08:44 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
-> The comment related to the computation of maximum TMDS character rate
-> refers to a non-existent caps->max_tmds_char_rate, a left-over from the
-> early stages of development.
+On Thu, 17 Dec 2026 15:08:55 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
+> Bridges using DRM_BRIDGE_OP_HDMI are now expected to also provide a
+> supported HDMI version.  This is not yet enforced, but will become
+> mandatory once the migration to the new HDMI connector initialization
+> API is completed.
 > 
-> Update the statement to reference hdmi_funcs->supported_tmds_char_rate.
-> While at it, replace the incorrect "determinate" with "determine" in the
-> same comment block.
+> Advertise HDMI 1.4 as the default for the test bridges, since that is
+> the highest version that does not require additional initialization
+> data.  This also avoids implying support for HDMI capabilities they do
+> not currently model.
 > 
 > [...]
 

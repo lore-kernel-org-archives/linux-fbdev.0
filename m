@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542814;
-	b=O+IvvBDkwAJewv2IkQtTMuISVukIAvOkAMycueVeKTDFk6wxw5Qt4277mIOZq1iUYHyM
-	 8C9q6DObUepWG92UN+PUvhEKhYRxos5FnEf1xm8r5uJT1lLLepsiRIrkPFtYZUAtU9CuU
-	 n7ynk4KKZPVYuSsDfQW70JxPUeLuUqltFKGPXR1PRJTfa+1x5kWKCmRD5Dl4J1yqbBuFb
-	 fWAnxB4P2dxBntf4xLYYRh+SApPIH7PQXkcGBiQkSddGVcmOsqhjTgWWlQzFWB8bE7t7V
-	 15uLfxBFKTSksSg/T7ekQ7PUPsonmm+Xo/RLqJRWF5j34Jk3ALCLJ51nEI/1PGaNh0g==
+	t=1797542815;
+	b=2xgnUb01FFzo6/ON4ULHrohO7UvaAS8hxP75b/WpF6X+L6peK9j5SI7L1WRdlZAnpbKD
+	 52e9vgsObgQ5iZvGrUDpQW0KmwYkI6RqfWNdVOuvh6VopEMRcIA61bu6Xv3qixQsawoHP
+	 F5kHEwW4q6MPK6Ym/jAAIG3cMhhNDseJS0wONUSMR4dYSbuF00/m0vUWu3RrW49nbjcHS
+	 6hKB4HPbufsEY5xzB2rB8WMlez2FN+HcgXCip3lAAiJiYV3QuH2cHzYQoxZHqonkwBzOc
+	 z0ks6PibRm6g/tJoG2UEOanTxXCnXA20gY6Cg+AWttY5Msd9DhQwn9s+H+TPLFaSFcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542815;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=bK93V3z89S70Mau4Fde7IW9klBJy9DVFaKUbQKgJ+5A=;
-	b=NfBrhqaoyXjq40HYUeqFAHyowc2qqq4GaOvM2qt4Pga3T+W7xlKjaaEfQs81Et/d1Mwf
-	 VbQUQnX1gU1lV3qmNdY45ZVVozVeES6z1OjWCbry5t7jc6MQ/O1ERjOvE8f1YNS7JaofL
-	 oqzSwDhe8n1SNwOGR0LvrEhetHvS6oeGJx0ESDYrPs253tTp9S9LUjMeZxOp14FwD5rX0
-	 4I98cpZyOKaH47rkxIu4M3C5CCh2hJNr5otOZ36QOrCPVoFmEtVvDKh/LmYik8Y7IHXTo
-	 gip4OfPdbLukzmetdtPJPquWaaDoONFTUiOHpByW/GJ8Jyac28DX7e9w4TzpjpAdsjA==
+	bh=ujChYVyQh2m5+ge22PuXjpy/mCsclKZFnVXdqrjmPXI=;
+	b=EVLfOGkG7b1CtBgW20KuFIe2i5adix7Q5AhzjyhqS1H1EJ3xj2zIvvk0zaL6Nl/HxMPp
+	 fQP7FjdoF/JLGH4QWceohKr5RSnegDBpV9OqDw7MYkANZuRoZho7C9okSJnYkfHgMik8M
+	 r2fD49rMAKSQYeRhpq+WJGr8Gt/7eKIxviet2Z+R9r0JjVZwExG+QvZSJGb2EYvcsSNLV
+	 78TDKhQu++B49jz/hNaBF5a2Vlssd/vzqb3jVL2i3qgURjQ1AGSxq5op4IluT8+Kv0Vcu
+	 L+X+roodMAz/Y7kio0wXrcrJX0vYej7CXla3MN4U7hg8Ck5n+pScuc3IbTWcg5YZJew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=P1NQRiCS;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=L7LCHq5a;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD223606A337;
-	Thu, 17 Dec 2026 21:26:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD223606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B124606A686;
+	Thu, 17 Dec 2026 21:26:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B124606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=P1NQRiCS
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=L7LCHq5a
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797542812;
-	bh=UPkuu0ZZMVOCYSC2PoyzWg1LhUj0rFAoYHpEAat2XP0=;
+	s=mail; t=1797542813;
+	bh=9IljTDTbWn3TdpcuapQJZnEZWOzhhX/YJOAuadwfTHo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=P1NQRiCSghUqsqyTuE/NM0j2z8r6ujTN/JQzloV9P60EQYOwo79XXb52X+4LVJG91
-	 J73+PhDxFEXHhTCH1+u91laLEOuFAWKFX+mHFK2Lnw8vRPb4aHaXqRM4NFe5HvX/Sp
-	 QOjVWgnkSEZc/FIDL/6bj6OAIRZJb7BXqpPNvnF/KyxY9cr4zxz0zG7/JI/0yEdy0O
-	 2NxJuKzWLMKiFAgK7JIuI7AoXbrhWVEZyo46mL1TySSbMBb/zpQ/LKLbDDDCXqEx4p
-	 IlN51pHspXzwRFdsGwoGXF0gJFzn9MSmxMtRNUMGmQWKRb1jeRskmklL4pohWSyoa1
-	 G/t+INXt1VafA==
+	b=L7LCHq5avUDmknIY6eQI4NyMPcVjIvyjnG/Lg8J8Vgd/N5Iz2oBhmQmRPaxrs7hJu
+	 EclXvxBcZngqq/j3/GHARrQhImrJjTuJT9377tOi4omLTR9bjWPyO04B2LHkGzGFvv
+	 PlHbZhQOn2BHlc7dLECI0smAvN/+ZV5vd1Mz9JFc0V56iYLKLUlTwbwNSukph9SfKo
+	 1G79pK8Mus6yJAvI3pJbpw6rAqoOdXb4aVf92onCZGwKdOKCesYcU9OVnVhvlRlAjy
+	 +IaYI4oaSRt+zbUGfJXG73QQmV72zDsXg1qBgoqagMmAYre9Fa7aVUJluhyWd+KUJA
+	 P62yVQDojAZYQ==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 2806817E079B;
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id E7EA017E0939;
 	Thu, 17 Dec 2026 22:26:52 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 23:26:35 +0200
-Subject: [PATCH v4 02/24] video/hdmi: Define SPD InfoFrame vendor/product
- field lengths
+Date: Thu, 17 Dec 2026 23:26:36 +0200
+Subject: [PATCH v4 03/24] drm/display: hdmi-state-helper: Drop
+ drm_atomic_helper_connector_hdmi_force()
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v4-2-47945d3f6b71@collabora.com>
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v4-3-47945d3f6b71@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
 In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -77,95 +77,54 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-The HDMI specification defines the SPD InfoFrame Vendor Name and
-Product Description as fixed-size fields of 8 and 16 bytes
-respectively.
-
-Add defines for those lengths and use them in place of the related
-magic numbers, including the payload offsets and the log format
-precisions.  While at it, fix the continuation line alignment in
-hdmi_spd_infoframe_log().
-
-No functional change intended.
+With all callers converted to the .force_ctx() connector helper, this
+function has no users left.  Remove it.
 
 Reviewed-by: Maxime Ripard <mripard@kernel.org>
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/video/hdmi.c | 20 +++++++++++++-------
- include/linux/hdmi.h |  7 +++++--
- 2 files changed, 18 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/display/drm_hdmi_state_helper.c | 15 ---------------
+ include/drm/display/drm_hdmi_state_helper.h     |  1 -
+ 2 files changed, 16 deletions(-)
 
-diff --git a/drivers/video/hdmi.c b/drivers/video/hdmi.c
-index cd18121afa20..7eeadac2de69 100644
---- a/drivers/video/hdmi.c
-+++ b/drivers/video/hdmi.c
-@@ -304,9 +304,11 @@ ssize_t hdmi_spd_infoframe_pack_only(const struct hdmi_spd_infoframe *frame,
- 	ptr += HDMI_INFOFRAME_HEADER_SIZE;
- 
- 	memcpy(ptr, frame->vendor, sizeof(frame->vendor));
--	memcpy(ptr + 8, frame->product, sizeof(frame->product));
-+	memcpy(ptr + HDMI_SPD_INFOFRAME_VENDOR_LEN, frame->product,
-+	       sizeof(frame->product));
- 
--	ptr[24] = frame->sdi;
-+	ptr[HDMI_SPD_INFOFRAME_VENDOR_LEN + HDMI_SPD_INFOFRAME_PRODUCT_LEN] =
-+		frame->sdi;
- 
- 	hdmi_infoframe_set_checksum(buffer, length);
- 
-@@ -1284,10 +1286,12 @@ static void hdmi_spd_infoframe_log(const char *level,
- 	hdmi_infoframe_log_header(level, dev,
- 				  (const struct hdmi_any_infoframe *)frame);
- 
--	hdmi_log("    vendor: %.8s\n", frame->vendor);
--	hdmi_log("    product: %.16s\n", frame->product);
-+	hdmi_log("    vendor: %.*s\n", HDMI_SPD_INFOFRAME_VENDOR_LEN,
-+		 frame->vendor);
-+	hdmi_log("    product: %.*s\n", HDMI_SPD_INFOFRAME_PRODUCT_LEN,
-+		 frame->product);
- 	hdmi_log("    source device information: %s (0x%x)\n",
--		hdmi_spd_sdi_get_name(frame->sdi), frame->sdi);
-+		 hdmi_spd_sdi_get_name(frame->sdi), frame->sdi);
+diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+index 66ae678fc078..c50cedc7fa65 100644
+--- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
++++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+@@ -1440,21 +1440,6 @@ int drm_atomic_helper_connector_hdmi_hotplug(struct drm_connector *connector,
  }
+ EXPORT_SYMBOL(drm_atomic_helper_connector_hdmi_hotplug);
  
- static const char *
-@@ -1642,11 +1646,13 @@ static int hdmi_spd_infoframe_unpack(struct hdmi_spd_infoframe *frame,
- 
- 	ptr += HDMI_INFOFRAME_HEADER_SIZE;
- 
--	ret = hdmi_spd_infoframe_init(frame, ptr, ptr + 8);
-+	ret = hdmi_spd_infoframe_init(frame, ptr,
-+				      ptr + HDMI_SPD_INFOFRAME_VENDOR_LEN);
- 	if (ret)
- 		return ret;
- 
--	frame->sdi = ptr[24];
-+	frame->sdi = ptr[HDMI_SPD_INFOFRAME_VENDOR_LEN +
-+			 HDMI_SPD_INFOFRAME_PRODUCT_LEN];
- 
- 	return 0;
- }
-diff --git a/include/linux/hdmi.h b/include/linux/hdmi.h
-index 08922d5330d6..7d96821b486d 100644
---- a/include/linux/hdmi.h
-+++ b/include/linux/hdmi.h
-@@ -267,12 +267,15 @@ enum hdmi_spd_sdi {
- 	HDMI_SPD_SDI_PMP,
- };
- 
-+#define HDMI_SPD_INFOFRAME_VENDOR_LEN	8
-+#define HDMI_SPD_INFOFRAME_PRODUCT_LEN	16
-+
- struct hdmi_spd_infoframe {
- 	enum hdmi_infoframe_type type;
- 	unsigned char version;
- 	unsigned char length;
--	char vendor[8] __nonstring;
--	char product[16] __nonstring;
-+	char vendor[HDMI_SPD_INFOFRAME_VENDOR_LEN] __nonstring;
-+	char product[HDMI_SPD_INFOFRAME_PRODUCT_LEN] __nonstring;
- 	enum hdmi_spd_sdi sdi;
- };
+-/**
+- * drm_atomic_helper_connector_hdmi_force - HDMI Connector implementation of the force callback
+- * @connector: A pointer to the HDMI connector
+- *
+- * This function implements the .force() callback for the HDMI connectors. It
+- * can either be used directly as the callback or should be called from within
+- * the .force() callback implementation to maintain the HDMI-specific
+- * connector's data.
+- */
+-void drm_atomic_helper_connector_hdmi_force(struct drm_connector *connector)
+-{
+-	drm_atomic_helper_connector_hdmi_update(connector, NULL, connector->status);
+-}
+-EXPORT_SYMBOL(drm_atomic_helper_connector_hdmi_force);
+-
+ /**
+  * drm_atomic_helper_connector_hdmi_force_ctx - HDMI Connector implementation
+  * of the force_ctx callback
+diff --git a/include/drm/display/drm_hdmi_state_helper.h b/include/drm/display/drm_hdmi_state_helper.h
+index 21e5a9215319..ddbfb5b80fa8 100644
+--- a/include/drm/display/drm_hdmi_state_helper.h
++++ b/include/drm/display/drm_hdmi_state_helper.h
+@@ -27,7 +27,6 @@ int drm_atomic_helper_connector_hdmi_update_infoframes(struct drm_connector *con
+ int drm_atomic_helper_connector_hdmi_hotplug(struct drm_connector *connector,
+ 					     struct drm_modeset_acquire_ctx *ctx,
+ 					     enum drm_connector_status status);
+-void drm_atomic_helper_connector_hdmi_force(struct drm_connector *connector);
+ int drm_atomic_helper_connector_hdmi_force_ctx(struct drm_connector *connector,
+ 					       struct drm_modeset_acquire_ctx *ctx);
  
 
 -- 

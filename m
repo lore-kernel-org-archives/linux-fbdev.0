@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512941;
-	b=CPS40mYELPq60GUxNY1ipauDGbqpU6o2Pj6ii5FAhfOrSSDAjQj9Z8V/afR/jBFBbUc/
-	 gc/jyLqsT/lGkzKRQudnuLD+FkxWtMOVnLcFluulW/KYeKWzN0b6EejpCdsPPg+Z0Wsn1
-	 R4e16b8m2Msh6Pv70aMRYF4HpcjnZx7+jRqmdlutOMTPqnq3swDCQsbWwTUmZZje7n7f+
-	 GpXdoknScbodpcNJEsSCFHIE4yw/S3mqxY+iueGDQpcNJEOW8dJKo5kWzYSXE04k/hx1X
-	 cwsUlZJlH02X7KkR5cdgE4icPvMA4yHqfdCTFdQLgpPambHzUwWUipSKz82o4b3VKwA==
+	t=1797512937;
+	b=C7PfZ6GvTeiYF/4RYQzOA6oCcoXSFB1oWO7qrPOtj0apuzivq5gjgAHPUFX+ca6Q6UtM
+	 Ot7XeWS+j/M0OC6cRgLrDeyTq7FDkoKU2Cq61AwnWeV5skwzeR2xWV55pSB43lO18DBwj
+	 2p4pOEK9XVnxMHB8DKqsQG8nc5j3oCTbD/vjrBDXqgWwcxXEQ/reTzX+GCsNclTIklepn
+	 aIl9q9CeGWpdhLq3xXLEVPLmXa8IbQrDfWiks8tLk4GD5e416As+rlJ0TbUNK1MUqjEpj
+	 Tspf70yDspwVyRbJonHJcg16xco3pGI5PCqTNdMXrYqlqqb4B0HT9k7X/ZPzsa3E3UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512937;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=9xWNcgw6YuR9IuwMX4nyxyLyVpZsg/6DnbfmANkjnUQ=;
-	b=2JwgGnXWmAQMCl85hYXOPIwKPQAcee9CGycvPDPvIjuu1K9pYdFUizE4L9zJi2yPXDq+
-	 iOfLx0pc4z/ntGT3KyoCtljVk0JobWVLIRNO6pRsFCB1k4Pr/Suq9FEWO7qi3k45dFJSg
-	 bIK81LQyLmVaUsrhvBAHz+ohPc2c2gzZ2le39/KBnzdTnH+Bs8wrBUcFoGRaVvKZk58qx
-	 sKVSOYLovrO6wll//pM7FY4u95OZnmMtYtymTJHS3FTaupgDObtKT2+IdhnHKEgS5svgx
-	 0ef4faQ+IYM3tMYHEoGXyi2jQ9AtppDHReTj0IAJe9MOmm87h1VAeSHB6uRWe5nxUMQ==
+	bh=0GYXGuVMgnUw2G1b9KYjaSjKE/hIQS7ZddRCQ8gckmk=;
+	b=LUnwfZj0WY1BDUOZy37OpEKHf7LpzcdMF+PMGNcL3C9FXdqiPnQTuVzTNDEl+bkDLpxF
+	 PpoUIYwjdGKonDbUgj2GbPkr5qUrdQuOrqB28haebqj9AbyPxRxC47KeWWt6t6YbhNmbC
+	 unF4qEahMKXeWnIfh23KpHoqJ+W5XWPKBaaUcaVDghseGf4NNG4l3zI7UoW98dkCVQmoc
+	 Xf6lqXDJonLM2VRwmKpHFI2q8GyhpJpsid9N5rhBDT3mZMpnPgDpj+tiuPzIuoDJIHm+D
+	 leo9/AepE/t5kGGcRj39WKSJV5R9p+uX+4AXjdqwDJz2NO8fHT5ab7ZI1EgWQtC73qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=hMDqKOsN;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=NMPpVqYK;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 320ED60A5BE2;
-	Thu, 17 Dec 2026 13:09:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 320ED60A5BE2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78AB6606A6AD;
+	Thu, 17 Dec 2026 13:08:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78AB6606A6AD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=hMDqKOsN
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=NMPpVqYK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797512939;
-	bh=stVIDxqMKCmK2io0IGGv6iIlpSCqqOIku5Aq919o4oY=;
+	s=mail; t=1797512935;
+	bh=TGUDvisS81S+IjtLzRFm68GaqdKNzdpqcnoy0stXTIE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=hMDqKOsNYfpLdXE28zy+o+HFaSnoyNVXyBaaelZyxVUNB5dAgMIsXe/+EaF3bhJlW
-	 wHNgQo5B5Bk0pi3q2ItrDYzmpqcIrPKbf2/s5tQ5/m9+8NWtFk/P8Nu1neWayt1s8M
-	 QMbl+MaIxOaRfXa1taKTDE5mqOdfyosZyRbcv4pdOpLlb6zVIi1xVEVTbRgIFsOYYc
-	 vsmOpbzC6ju40/qWInbBxUFWEIDfXrtte5fcyY4ZBqj77GT0ARkDMOu4oQ9IBFXYaW
-	 x8ZJ0hJ0C2DjGZzrXC9ZfK7WHmrvd7SDnSKskgoQnF6Ga6HMUY3R5TmaJzz7QMdsLt
-	 bXddPHlHVF9Pg==
+	b=NMPpVqYK/fEvzG7Q6+2kwtbT3tXNyHkufPTnfOm8NIaQp37bJNTUOxDH/U2FnVt/S
+	 ssM9uTPt1yZcBBCsUNUWkDE06JWMXRB+cZjpV8Z4Gq7HNIG+6zgg4yjnNRDTpbsCFc
+	 E5BIt1oOksu7GZDpkCRx/rN30cEIaqhSWNgJBTVVZX4CM7eoSBSUIg2TUZSK6FRJ6+
+	 pTqR0PXYLkhl/jLc+ziWAAQE5xWDCNqVYB0HPIazW3IMb8ZYjIFwGbhj58KAyd3qhg
+	 0xL+Zyw51DszOTjGKLeDBN8xRUnmJeRGJcRPya6fY7CQ6hDVqdLhwF7vSqszSmlNhH
+	 xJNDwAJBmVtYg==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 85C8C17E0E6F;
-	Thu, 17 Dec 2026 14:08:59 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id E585B17E0E8E;
+	Thu, 17 Dec 2026 14:08:54 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 17 Dec 2026 15:08:56 +0200
-Subject: [PATCH v3 23/24] drm/tests: bridge: Add HDMI 2.0 bridge connector
- coverage
+Date: Thu, 17 Dec 2026 15:08:50 +0200
+Subject: [PATCH v3 17/24] drm/tests: hdmi: Cover mode validation against
+ connector max_tmds_char_rate
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-23-3e838d2231b2@collabora.com>
+Message-Id: <20261217-drm-conn-hdmi-cleanup-v3-17-3e838d2231b2@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
 To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -77,256 +77,161 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-The bridge connector derives the HDMI connector scrambling capability
-and max TMDS character rate from the HDMI bridge, and forwards the
-scrambler callbacks to it.
+Test the hdmi_clock_valid() logic that rejects modes whose TMDS
+character rate exceeds connector->hdmi.max_tmds_char_rate.
 
-Let the HDMI bridge init helper take the supported HDMI version and max
-TMDS character rate, and add tests to make sure that:
+Exercise both an explicit limit set through drm_connector_hdmi_funcs'
+supported_tmds_char_rate and the limit inferred from supported_hdmi_ver.
 
-- an HDMI 2.0 bridge results in a scrambling capable connector, limited
-  to the HDMI 2.0 max TMDS character rate, whose scrambler callbacks are
-  forwarded to the bridge
-- an HDMI 1.4 bridge results in a connector without scrambling support,
-  even when the bridge provides scrambler callbacks
-- the bridge max TMDS character rate overrides the version-inferred one
-- the connector creation fails for an HDMI 2.0 bridge missing any of the
-  scrambler callbacks
+Also verify that a driver hook can further restrict the connector limit.
 
+Acked-by: Maxime Ripard <mripard@kernel.org>
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_bridge_test.c | 185 +++++++++++++++++++++++++++++++-
- 1 file changed, 182 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 116 +++++++++++++++++++++
+ 1 file changed, 116 insertions(+)
 
-diff --git a/drivers/gpu/drm/tests/drm_bridge_test.c b/drivers/gpu/drm/tests/drm_bridge_test.c
-index 0a0e7a67a886..000c23d55a86 100644
---- a/drivers/gpu/drm/tests/drm_bridge_test.c
-+++ b/drivers/gpu/drm/tests/drm_bridge_test.c
-@@ -30,6 +30,8 @@
- struct drm_bridge_priv {
- 	unsigned int enable_count;
- 	unsigned int disable_count;
-+	unsigned int scrambler_enable_count;
-+	unsigned int scrambler_disable_count;
- 	struct drm_bridge bridge;
- 	void *data;
+diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+index 3268bda0030d..3437a0a528c0 100644
+--- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
++++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+@@ -190,6 +190,32 @@ static const struct drm_connector_hdmi_funcs reject_100mhz_connector_hdmi_funcs
+ 	},
  };
-@@ -546,8 +548,10 @@ drm_test_bridge_chain_init(struct kunit *test, unsigned int num_bridges,
- }
  
- static struct drm_bridge_init_priv *
--drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
--			  unsigned int supported_formats, int max_bpc)
-+__drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
-+			    unsigned int supported_formats, int max_bpc,
-+			    enum hdmi_version hdmi_ver,
-+			    unsigned long long max_tmds_char_rate)
- {
- 	struct drm_bridge_init_priv *priv;
- 	struct drm_encoder *enc;
-@@ -602,7 +606,8 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
- 	bridge->ops |= DRM_BRIDGE_OP_HDMI;
- 	bridge->vendor = "LNX";
- 	bridge->product = "KUnit";
--	bridge->supported_hdmi_ver = HDMI_VERSION_1_4;
-+	bridge->supported_hdmi_ver = hdmi_ver;
-+	bridge->max_tmds_char_rate = max_tmds_char_rate;
- 
- 	ret = drm_kunit_bridge_add(test, bridge);
- 	if (ret)
-@@ -625,6 +630,14 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
- 	return priv;
- }
- 
-+static struct drm_bridge_init_priv *
-+drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
-+			  unsigned int supported_formats, int max_bpc)
++static enum drm_mode_status
++accept_any_connector_tmds_char_rate_valid(const struct drm_connector *connector,
++					  const struct drm_display_mode *mode,
++					  unsigned long long tmds_rate)
 +{
-+	return __drm_test_bridge_hdmi_init(test, funcs, supported_formats,
-+					   max_bpc, HDMI_VERSION_1_4, 0);
++	return MODE_OK;
++}
++
++static const struct drm_connector_hdmi_funcs reject_over_165mhz_connector_hdmi_funcs = {
++	.vendor = "Vendor",
++	.product = "Product",
++	.supported_hdmi_ver = HDMI_VERSION_1_3,
++	.supported_tmds_char_rate = HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ,
++	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
++	.max_bpc = 8,
++	.tmds_char_rate_valid = accept_any_connector_tmds_char_rate_valid,
++	.avi = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = accept_infoframe_write_infoframe,
++	},
++	.hdmi = {
++		.clear_infoframe = accept_infoframe_clear_infoframe,
++		.write_infoframe = accept_infoframe_write_infoframe,
++	},
++};
++
+ static int dummy_connector_get_modes(struct drm_connector *connector)
+ {
+ 	struct drm_atomic_helper_connector_hdmi_priv *priv =
+@@ -2791,6 +2817,93 @@ static void drm_test_check_mode_valid_reject_max_clock(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, preferred->clock, 25200);
+ }
+ 
++/*
++ * Test that the max_tmds_char_rate inferred from supported_hdmi_ver is applied
++ * as a mode-filtering limit: with an HDMI 1.3 connector and no driver hook,
++ * drm_hdmi_connector_mode_valid() will reject modes whose TMDS character rate
++ * exceeds 340 MHz, even though the sink itself advertises a higher limit
++ * (600 MHz).
++ */
++static void
++drm_test_check_mode_valid_reject_inferred_max_tmds_char_rate(struct kunit *test)
++{
++	struct drm_connector_hdmi_funcs hdmi_funcs = dummy_connector_hdmi_funcs;
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_display_mode *preferred;
++
++	hdmi_funcs.supported_hdmi_ver = HDMI_VERSION_1_3;
++
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test, &hdmi_funcs,
++					test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	KUNIT_ASSERT_EQ(test, priv->connector.hdmi.max_tmds_char_rate,
++			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
++
++	preferred = find_preferred_mode(&priv->connector);
++	KUNIT_ASSERT_NOT_NULL(test, preferred);
++	KUNIT_EXPECT_EQ(test, preferred->hdisplay, 2560);
++	KUNIT_EXPECT_EQ(test, preferred->vdisplay, 1600);
++	KUNIT_EXPECT_EQ(test, preferred->clock, 268500);
++}
++
++/*
++ * Test that a connector-provided max_tmds_char_rate limit (165 MHz) takes
++ * precedence over a permissive .tmds_char_rate_valid() driver hook and
++ * drm_hdmi_connector_mode_valid() will reject modes whose computed TMDS
++ * character rate exceeds the connector limit.
++ */
++static void
++drm_test_check_mode_valid_connector_max_tmds_char_rate_precedes_driver_hook(struct kunit *test)
++{
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_display_mode *preferred;
++
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
++					&reject_over_165mhz_connector_hdmi_funcs,
++					test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	KUNIT_ASSERT_EQ(test, priv->connector.hdmi.max_tmds_char_rate,
++			HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ);
++
++	preferred = find_preferred_mode(&priv->connector);
++	KUNIT_ASSERT_NOT_NULL(test, preferred);
++	KUNIT_EXPECT_EQ(test, preferred->hdisplay, 2048);
++	KUNIT_EXPECT_EQ(test, preferred->vdisplay, 1152);
++	KUNIT_EXPECT_EQ(test, preferred->clock, 162000);
++}
++
++/*
++ * Test that a connector-provided max_tmds_char_rate (165 MHz) can be further
++ * limited by a more restrictive (100 MHz) .tmds_char_rate_valid() driver hook
++ * and drm_hdmi_connector_mode_valid() will reject modes whose computed TMDS
++ * character rate exceeds the hook limit.
++ */
++static void
++drm_test_check_mode_valid_driver_hook_limits_connector_max_tmds_char_rate(struct kunit *test)
++{
++	struct drm_connector_hdmi_funcs hdmi_funcs = reject_100mhz_connector_hdmi_funcs;
++	struct drm_atomic_helper_connector_hdmi_priv *priv;
++	struct drm_display_mode *preferred;
++
++	hdmi_funcs.supported_hdmi_ver = HDMI_VERSION_1_3;
++	hdmi_funcs.supported_tmds_char_rate = HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ;
++
++	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test, &hdmi_funcs,
++					test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
++	KUNIT_ASSERT_NOT_NULL(test, priv);
++
++	KUNIT_ASSERT_EQ(test, priv->connector.hdmi.max_tmds_char_rate,
++			HDMI_1_0_TMDS_CHAR_RATE_MAX_HZ);
++
++	preferred = find_preferred_mode(&priv->connector);
++	KUNIT_ASSERT_NOT_NULL(test, preferred);
++	KUNIT_EXPECT_EQ(test, preferred->hdisplay, 1440);
++	KUNIT_EXPECT_EQ(test, preferred->vdisplay, 900);
++	KUNIT_EXPECT_EQ(test, preferred->clock, 88750);
 +}
 +
  /*
-  * Test that drm_bridge_get_current_state() returns the last committed
-  * state for an atomic bridge.
-@@ -1379,11 +1392,177 @@ static struct kunit_suite drm_bridge_bus_fmt_test_suite = {
- 	.test_cases = drm_bridge_bus_fmt_tests,
- };
- 
-+static int drm_test_bridge_hdmi_scrambler_enable(struct drm_bridge *bridge)
-+{
-+	bridge_to_priv(bridge)->scrambler_enable_count++;
-+
-+	return 0;
-+}
-+
-+static int drm_test_bridge_hdmi_scrambler_disable(struct drm_bridge *bridge)
-+{
-+	bridge_to_priv(bridge)->scrambler_disable_count++;
-+
-+	return 0;
-+}
-+
-+#define DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(_enable, _disable)				\
-+	{										\
-+		.atomic_destroy_state	= drm_atomic_helper_bridge_destroy_state,	\
-+		.atomic_duplicate_state	= drm_atomic_helper_bridge_duplicate_state,	\
-+		.atomic_create_state	= drm_atomic_helper_bridge_create_state,	\
-+		.hdmi_write_avi_infoframe	= dummy_write_infoframe,		\
-+		.hdmi_write_hdmi_infoframe	= dummy_write_infoframe,		\
-+		.hdmi_clear_avi_infoframe	= dummy_clear_infoframe,		\
-+		.hdmi_clear_hdmi_infoframe	= dummy_clear_infoframe,		\
-+		.hdmi_scrambler_enable		= (_enable),				\
-+		.hdmi_scrambler_disable		= (_disable),				\
-+	}
-+
-+static const struct drm_bridge_funcs drm_test_bridge_hdmi_scrambler_funcs =
-+	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(drm_test_bridge_hdmi_scrambler_enable,
-+					     drm_test_bridge_hdmi_scrambler_disable);
-+
-+static const struct drm_bridge_funcs drm_test_bridge_hdmi_no_scrambler_enable_funcs =
-+	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(NULL,
-+					     drm_test_bridge_hdmi_scrambler_disable);
-+
-+static const struct drm_bridge_funcs drm_test_bridge_hdmi_no_scrambler_disable_funcs =
-+	DRM_TEST_BRIDGE_HDMI_SCRAMBLER_FUNCS(drm_test_bridge_hdmi_scrambler_enable,
-+					     NULL);
-+
-+/*
-+ * Test that the connector created for an HDMI 2.0 bridge reports the
-+ * scrambling capability along with the HDMI 2.0 max TMDS character rate,
-+ * and forwards the scrambler callbacks to the bridge.
-+ */
-+static void drm_test_bridge_connector_hdmi_scrambler(struct kunit *test)
-+{
-+	struct drm_bridge_init_priv *priv;
-+	struct drm_connector *connector;
-+	int ret;
-+
-+	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
-+					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					   HDMI_VERSION_2_0, 0);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
-+
-+	connector = priv->connector;
-+	KUNIT_EXPECT_TRUE(test, drm_connector_hdmi_scrambler_supported(connector));
-+	KUNIT_EXPECT_EQ(test, connector->hdmi.max_tmds_char_rate,
-+			HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ);
-+
-+	KUNIT_ASSERT_NOT_NULL(test, connector->hdmi.funcs->scrambler_enable);
-+	ret = connector->hdmi.funcs->scrambler_enable(connector);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_enable_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_disable_count, 0);
-+
-+	KUNIT_ASSERT_NOT_NULL(test, connector->hdmi.funcs->scrambler_disable);
-+	ret = connector->hdmi.funcs->scrambler_disable(connector);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_enable_count, 1);
-+	KUNIT_EXPECT_EQ(test, priv->test_bridge->scrambler_disable_count, 1);
-+}
-+
-+/*
-+ * Test that the connector created for an HDMI 1.4 bridge doesn't report the
-+ * scrambling capability and ignores the bridge scrambler callbacks.
-+ */
-+static void drm_test_bridge_connector_hdmi_no_scrambler(struct kunit *test)
-+{
-+	struct drm_bridge_init_priv *priv;
-+	struct drm_connector *connector;
-+
-+	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
-+					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					   HDMI_VERSION_1_4, 0);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
-+
-+	connector = priv->connector;
-+	KUNIT_EXPECT_FALSE(test, drm_connector_hdmi_scrambler_supported(connector));
-+	KUNIT_EXPECT_EQ(test, connector->hdmi.max_tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_EXPECT_NULL(test, connector->hdmi.funcs->scrambler_enable);
-+	KUNIT_EXPECT_NULL(test, connector->hdmi.funcs->scrambler_disable);
-+}
-+
-+/*
-+ * Test that the max TMDS character rate of an HDMI bridge overrides the
-+ * one inferred from the supported HDMI version.
-+ */
-+static void drm_test_bridge_connector_hdmi_max_tmds_char_rate(struct kunit *test)
-+{
-+	struct drm_bridge_init_priv *priv;
-+
-+	priv = __drm_test_bridge_hdmi_init(test, &drm_test_bridge_hdmi_scrambler_funcs,
-+					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					   HDMI_VERSION_2_0,
-+					   HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
-+
-+	KUNIT_EXPECT_EQ(test, priv->connector->hdmi.max_tmds_char_rate,
-+			HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ);
-+}
-+
-+struct drm_bridge_connector_hdmi_missing_scrambler_test {
-+	const char *desc;
-+	const struct drm_bridge_funcs *funcs;
-+};
-+
-+static const struct drm_bridge_connector_hdmi_missing_scrambler_test
-+drm_bridge_connector_hdmi_missing_scrambler_params[] = {
-+	{ "hdmi_scrambler_enable", &drm_test_bridge_hdmi_no_scrambler_enable_funcs },
-+	{ "hdmi_scrambler_disable", &drm_test_bridge_hdmi_no_scrambler_disable_funcs },
-+};
-+
-+static void
-+drm_bridge_connector_hdmi_missing_scrambler_desc(const struct drm_bridge_connector_hdmi_missing_scrambler_test *t,
-+						 char *desc)
-+{
-+	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(drm_bridge_connector_hdmi_missing_scrambler,
-+		  drm_bridge_connector_hdmi_missing_scrambler_params,
-+		  drm_bridge_connector_hdmi_missing_scrambler_desc);
-+
-+/*
-+ * Test that creating the connector for an HDMI 2.0 bridge fails when any of
-+ * the bridge scrambler callbacks is missing.
-+ */
-+static void drm_test_bridge_connector_hdmi_missing_scrambler(struct kunit *test)
-+{
-+	const struct drm_bridge_connector_hdmi_missing_scrambler_test *params =
-+		test->param_value;
-+	struct drm_bridge_init_priv *priv;
-+
-+	priv = __drm_test_bridge_hdmi_init(test, params->funcs,
-+					   BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					   HDMI_VERSION_2_0, 0);
-+	KUNIT_EXPECT_EQ(test, PTR_ERR_OR_ZERO(priv), -EINVAL);
-+}
-+
-+static struct kunit_case drm_bridge_connector_hdmi_tests[] = {
-+	KUNIT_CASE(drm_test_bridge_connector_hdmi_scrambler),
-+	KUNIT_CASE(drm_test_bridge_connector_hdmi_no_scrambler),
-+	KUNIT_CASE(drm_test_bridge_connector_hdmi_max_tmds_char_rate),
-+	KUNIT_CASE_PARAM(drm_test_bridge_connector_hdmi_missing_scrambler,
-+			 drm_bridge_connector_hdmi_missing_scrambler_gen_params),
-+	{ }
-+};
-+
-+static struct kunit_suite drm_bridge_connector_hdmi_test_suite = {
-+	.name = "drm_bridge_connector_hdmi",
-+	.test_cases = drm_bridge_connector_hdmi_tests,
-+};
-+
- kunit_test_suites(
- 	&drm_bridge_get_current_state_test_suite,
- 	&drm_bridge_helper_reset_crtc_test_suite,
- 	&drm_bridge_alloc_test_suite,
- 	&drm_bridge_bus_fmt_test_suite,
-+	&drm_bridge_connector_hdmi_test_suite,
- );
- 
- MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
+  * Test that drm_hdmi_connector_mode_valid() will accept modes that require a
+  * 4:2:0 chroma subsampling, even if said mode would violate maximum clock
+@@ -2881,6 +2994,9 @@ static struct kunit_case drm_atomic_helper_connector_hdmi_mode_valid_tests[] = {
+ 	KUNIT_CASE(drm_test_check_mode_valid_reject),
+ 	KUNIT_CASE(drm_test_check_mode_valid_reject_rate),
+ 	KUNIT_CASE(drm_test_check_mode_valid_reject_max_clock),
++	KUNIT_CASE(drm_test_check_mode_valid_reject_inferred_max_tmds_char_rate),
++	KUNIT_CASE(drm_test_check_mode_valid_connector_max_tmds_char_rate_precedes_driver_hook),
++	KUNIT_CASE(drm_test_check_mode_valid_driver_hook_limits_connector_max_tmds_char_rate),
+ 	KUNIT_CASE(drm_test_check_mode_valid_yuv420_only_max_clock),
+ 	KUNIT_CASE(drm_test_check_mode_valid_reject_yuv420_only_connector),
+ 	KUNIT_CASE(drm_test_check_mode_valid_accept_yuv420_also_connector_rgb),
 
 -- 
 2.56.0

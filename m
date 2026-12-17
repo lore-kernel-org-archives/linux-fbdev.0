@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530605;
-	b=YQ5uKrYROVw4Axu8NhAekgeGHg4NRboqjlVpBJ9UN1sgrtV1lSnOF8M/AJDQoIKMvAlJ
-	 ypd0BaoES63kPPVDZbhVdcTb13XbiMjySHpne5YK08cGXZCcdzx3I+pqncd0T3tjsJDji
-	 IRCIkcpu5Oure0z05suTYK8tXoIlgDX0MvebHlp5Loj6i+6MV4bn2bpkMeoa5hrNoUsaQ
-	 RTfXB1hT2IF8Fe2kRI2VETd5MNlvdzrNvu3C66b/5W6RHguSYyVBt0K17unOaJYqpXnP5
-	 ujwOutbb2a/iM2puSu5ZufYliQ0pxeWMKz+A09kwsOT3tnqMgUV4ClSzzZJFybzSXyQ==
+	t=1797530608;
+	b=IUgksiXyvkXFcyZNDzzG3bHmUvC3ax7XlDrmdk0uKydazXbIJj1ebwXYZZfWtpgvMN5K
+	 dhKnr/hd802FI7rs+vABEldaMdc8aPlqsb605XZeDC4KWDpihuRFyz8RaMOv5ywb4moOF
+	 OQHHBBl9E0Iz0Z2UT1/hYyab0Uw7ymequNG08e+vjE3d4PGDSxBO7PDEErQGnJMNqXQgr
+	 cy8NJ38OjJ2xEUI0WX69l3Ay3F0lTTObwGMBVoAfgFFmps+v5jrp5kVqUwvc2NgkArx/b
+	 /Lx0YanCjURJiM4u6tr6bI73B/pMZtY2MZf3wAMTKwpSrCJV4UuGWWpsW/rhdxeuI5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530608;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
 	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=X+H82caFndMoySiA23JCaZzZKAL9kulh31HjFVxjz2k=;
-	b=oa5L1qDP0oqwcl5tIjSqe/BHdOvv2TU7kZabuZmF4oytN3/eLkV2D7VWe0BZyLmwOGr9
-	 6QlfNdhLpOYuZa6kM+3yqkVhpjquvY9jArHAUlr3HInYC54kpn/6c0QfjULVSXSrIV+Tm
-	 E6/lYWAO1E0AL/hToPbpvJGN8LMJuKRLMCDDx04dF4o3rocHVGlNZRU/b9PClBfBmLMpV
-	 uh7vCYNd5bH1Vv39gcuwi2lim+822R6MakFMyowq3SEl6HfcHSPE+hDPLt4Hs0zh/k+OX
-	 0Wi1lVUBzFsuVjwQVIJapJU3p2yCnv23HnWoZGKYwCqqDVEYRbrKquhJj1LRvw1NizQ==
+	bh=vUr5ljyET1YDWR+212I5Ffctpy52s1TGa82L8IvjWBY=;
+	b=ycdXzl++s+HBcHFva1uXO48Ad2uWFnD8GI2z94RLM769UkJyVhLYW17G1JNZRFl7kNVP
+	 /rGkfUdRnGINs53PjOlhWsNsKnjApqn7DydLkdOeW/OBnDFu7ArjWjOiL0+8c6NwpajUG
+	 PmXHWnUNVSFmk/pJMR8eeECQUQXQCIgr/Dj1lG/qEVwZrVcUINGmVNyF+z/rnEQsQviNv
+	 fzMabyWcDTh3gqJgtl3q9sHXrI7pHDcMFez/gIXcZgRDMgJD+tkCN1aTJ6RxI94KSAXSw
+	 OW/M0FxrF+LQYCDW8XNbBde7spcbg4ULhGn6fSfFs9q3KGJVBrMlDx0lcc0dHokPqWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F68WZdvO;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=STo5qTfc;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F26E1606A32D
-	for <linux-fbdev@vger.kernel.org>; Thu, 17 Dec 2026 18:03:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F26E1606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 375D0606A68E
+	for <linux-fbdev@vger.kernel.org>; Thu, 17 Dec 2026 18:03:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 375D0606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F68WZdvO
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=STo5qTfc
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 1D0F9C072AB;
-	Thu, 17 Dec 2026 18:03:41 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id C67F74E419FA;
+	Thu, 17 Dec 2026 18:03:26 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7297C60439;
-	Thu, 17 Dec 2026 18:03:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id ABC73103C1285;
-	Thu, 17 Dec 2026 19:03:15 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 94C5060439;
+	Thu, 17 Dec 2026 18:03:26 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C5DBD103C125F;
+	Thu, 17 Dec 2026 19:03:22 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797530598; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797530605; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=X+H82caFndMoySiA23JCaZzZKAL9kulh31HjFVxjz2k=;
-	b=F68WZdvOJyG9ocjCizrXQJf8xuTGsR0PadMDAtq0YIt1zJlt9BIwVnGnC1UPo3DLdN+qvV
-	Vc/+eCOxqf+FIplhqEPw9xp5liSMKWp0Ob97bIh+P6vn8kAZhgFLDVmcNnMLNyY1chtaWR
-	Tbt8vySbBnx6gVtM5aQt/4kGLcsBb0rd0EmYUhvvfsi1vKBmUWhYkwIerKbkUp6Ek/sjbn
-	MscY/qs8uiVSW6gEadp4YjCbzX3+BDI6KWenaQ3BCJPN86rvn5H+5M14OW3hkRS36rkfA/
-	06ft2r3xb+WZFUUXDShxWUsaDyDxFxj65P+W7SxOejGQiqeBq7I7oOfM539v3w==
+	bh=vUr5ljyET1YDWR+212I5Ffctpy52s1TGa82L8IvjWBY=;
+	b=STo5qTfcWDSoC3ZVGaFS2kvQ4lrwXD15BaWlUb/xv4MVIhY3hAKJMYeDMDlgMnukKzz/5V
+	2QPbweqOZtZmx+cC2FwZR42dq24kCKUGcLxtI2pg0CRTVFdw7xceAHzaJJnvQIevbhnIxh
+	zXFutllDjpzuRdctnVYRuPr4anuH1LhGCIf67Adg8CM8n39TFuNOuKWWn8A4zEevpHW4U/
+	ZrZJKzX3SvqqFVvCVhwFRalSs0ps4dMNB9GVZMQg20/ffqV5ZMJzqOphkZHUKOveW3nj3J
+	nES8b6fkeHrJqtk2IOkBrOaNML2AP4nP59BwET3kfawikstLJvrlZUGjsGOVCw==
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -61,8 +61,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 07/24] drm/connector: Drop redundant hdmi
- vendor/product fields
+Subject: Re: [PATCH v3 08/24] drm/connector: Drop redundant hdmi
+ supported_formats field
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
 To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -75,26 +75,26 @@ Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>,
  Diederik de Haas <diederik@cknow-tech.com>, 
  =?utf-8?q?Robin_R=C3=A4ber?= <robin.raebi@gmail.com>, 
  Igor Paunovic <royalnet026@gmail.com>
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-7-3e838d2231b2@collabora.com>
+In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-8-3e838d2231b2@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
- <20261217-drm-conn-hdmi-cleanup-v3-7-3e838d2231b2@collabora.com>
+ <20261217-drm-conn-hdmi-cleanup-v3-8-3e838d2231b2@collabora.com>
 Date: Thu, 17 Dec 2026 19:02:41 +0100
-Message-Id: <179753056174.816964.2849107304691767393.b4-review@b4>
+Message-Id: <179753056174.816964.16834606539047896529.b4-review@b4>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, 17 Dec 2026 15:08:40 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
+On Thu, 17 Dec 2026 15:08:41 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
 > Now that all users migrated to the new drmm_connector_hdmi_init()
-> signature, vendor and product are provided through struct
+> signature, supported_formats is provided through struct
 > drm_connector_hdmi_funcs, a reference to which is already stored in
 > drm_connector_hdmi.
 > 
-> Drop the redundant fields from drm_connector_hdmi and point its users to
-> hdmi.funcs->vendor and hdmi.funcs->product instead.
+> Drop the redundant field from drm_connector_hdmi and point its users to
+> hdmi.funcs->supported_formats instead.
 > 
 > [...]
 
-Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
 -- 
 Luca Ceresoli, Bootlin

@@ -1,52 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526484;
-	b=vrh0nXqDywwpllqSOe6v9nCGgLBLhZsx0dK644+Lep6tNPZuw1ic4mX07w+cUNOiLLMx
-	 DYwFM2xT0HJvinOdQq0Cf6XJsZqFoyt5ev8bH4pHBAU96FK9FiHnSCjtTZPEGr50ZnJw+
-	 bP0T0muxrpeWxHL+Je7l+6q7lbTXrbfdrN6hwc6hupJap4iiQs5dQQt5hC41+iid5CH9J
-	 E0hgBkAlKt4O6KOFpYOXLoyOHUvs27osHkDA4KxZXa4bDP8mZ9LUX93DE5A5bHyFBdhkz
-	 6pGohatGZKFK6L7PtPOKVcthDQa2jId+ceuvC9mbnyPq6iGSi+okL6OfG6/h85DBQiQ==
+	t=1797530578;
+	b=Kvg5bCrfexQwv4xy1La23B2s2lbvsZTC6q46rC55f3Lj+RoUrf6k0TCjRirAEAfPvZSy
+	 HhuFUexKORrONyb8Q1f1RJs+yuEodG20bbAxqLg4RJqm5hRAb0csLnQgF2FXfAehYkXvy
+	 fzATfgPhyCMbBbuOsPdqPTbs1mtar8JIsGBIlKFkcVJwMr6Q9aQzCSB2QPYHqREjqpue4
+	 ssje8FioUAhAsq90n0mglrfsxtU0mruQyk4H8ztUoClpEblu2LV8Ow2z7DAshYcyBOSfN
+	 pgexF1qxx82rF2nfYsqlenUGqr5MOWFU/jponhwIGwuFLgzA5x89MHPc/vWwZTIyqew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526484;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XXD8wlQNMbqu2in5xcxuEKe5DGPTu9q3Zh79Q4WfVmQ=;
-	b=2ZI8hu5YIJ1sEs6P/pPO4qTbbjZNWwyBsPa1/zSfzl3/Z8TCu4EHF/WcDjl/637bw9Wj
-	 Q1USFAHG2AVrq+y48KT7MP8oc3lH5JzW5wMCPRmD/DmVi+0sc79LmEqyDpYoL5unEs8xE
-	 f4u53HJv3+UlqwxLnN5hhdemoLWQYH9WM9x1z9Mzst1weZUxgEdcww37N+hAImwZCzL8Z
-	 b5jMF9xWXNFwXvE51eQ6W1kc68atgj0WJegESsg1souwbliWQFMc6DUMp/MdgG2Sy30N8
-	 Cul2ciZMSojLTW5gIjmMBQXFRs+nyUX3or6ndiqkM1TALCQWj706E78bkQKfAvplTdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530578;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
+	bh=HuV5C10oSylSEWQZhs/aOBqe6FFcNb7WsYCAP5p9DFk=;
+	b=YDdkG5ETnvM/mLYFV1dCs0gxp2NDIANH2RB5IefZy4oLh6rmw5IcH1pHmvUHVLsSJuE/
+	 jU5Mo9NRFLvZDMkvCrMI8m0jAypAqUjYlUq/fRR/LekH4qXqv05LKJkvxVFjDdhIu80kX
+	 uc9K4x0oS5yrs8Xvf58M3ibAwSWXhD+x/OjXipJkbPC93iADvc/LsyD3iHscw0qy725Vm
+	 V0nINH2d1Qe7j/ScXQlJQzJUGe3HTwOvA8qhXQCX5eZO1fue7ym2SIIR/VjoAdR5hxSrG
+	 iAnXgc178UUb+EYQ+kegnUCP0qG2133mPRKn3/3TJZFbGQuE12SKo29YWBwdXxxaE/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zs2fU3Uq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eHsCNPUS;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D332606A681;
-	Thu, 17 Dec 2026 16:54:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D89AD606A31D
+	for <linux-fbdev@vger.kernel.org>; Thu, 17 Dec 2026 18:02:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D89AD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zs2fU3Uq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B8541F000D9;
-	Thu, 17 Dec 2026 16:54:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797526483;
-	bh=XXD8wlQNMbqu2in5xcxuEKe5DGPTu9q3Zh79Q4WfVmQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Zs2fU3UqdvaOja6Nr834AYrRsCNtmjzgcdNxpdYQyYrDNDRWQ6c+We/0NapTp4CEw
-	 HkbS2MznSU28UBcRvIDb/BwZJVB2uSiV/6zm/lVA7DghImPMBp3xUp7UwK9PLSuaf1
-	 Rl0vaDvFrSkt7NxEO4KcZMvmmYvkZHmifzwtScbA=
-Date: Thu, 17 Dec 2026 17:48:22 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Ayushi Patel <aypatel@redhat.com>
-Cc: Andy Shevchenko <andy@kernel.org>, Tomasz Unger <tomasz.unger@yahoo.pl>,
-	Nam Cao <namcao@linutronix.de>, dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev,
-	Eddie Kovsky <ekovsky@redhat.com>
-Subject: Re: [PATCH] staging: fbtft: align continuation line with open
- parenthesis
-Message-ID: <2026121706-numbly-freeware-dc4d@gregkh>
-References: <20261217161416.4085215-1-aypatel@redhat.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eHsCNPUS
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 2FB631A1B08;
+	Thu, 17 Dec 2026 18:02:55 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 02C5560439;
+	Thu, 17 Dec 2026 18:02:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4C6E3103C1126;
+	Thu, 17 Dec 2026 19:02:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797530569; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=HuV5C10oSylSEWQZhs/aOBqe6FFcNb7WsYCAP5p9DFk=;
+	b=eHsCNPUSoTe7Oeil0CYibq1Hbb9FYohrjNH0H5LPIusH9h3TZnrkTscm3N4yWae0b6rrGP
+	huAKrXdZOPqx0/KOVY/Fc5xHdnENoQ/6Ts7zViN7QvOrrzqvl6FzUTw3ShXu1KY78O8xDv
+	KhI4xU9zlAWyz5uDBINk5XfCt7ie7Sp4kESkedtVrRbvZ21QW0JuQiIqxylAvLalBfnD+P
+	I8HplAtehA1swLmHmTr/sf7C6l8kQfhyntFYQlEaM5xEzqJlRmHWFFNTz7MgmrzCZdDyw0
+	VZrhZDZBh1ijZIvmc9WrbyrGgkb9IQlGafx2V01eQ8WiBX36zSIZAMfokGk64g==
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -56,40 +59,35 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217161416.4085215-1-aypatel@redhat.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 03/24] drm/display: hdmi-state-helper: Drop
+ drm_atomic_helper_connector_hdmi_force()
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ kernel@collabora.com, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-3-3e838d2231b2@collabora.com>
+References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
+ <20261217-drm-conn-hdmi-cleanup-v3-3-3e838d2231b2@collabora.com>
+Date: Thu, 17 Dec 2026 19:02:41 +0100
+Message-Id: <179753056169.816964.6630171838785723009.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, Dec 17, 2026 at 11:14:16AM -0500, Ayushi Patel wrote:
-> Silence the checkpatch warning:
-> 
-> 	CHECK: Alignment should match open parenthesis
-> 
-> Signed-off-by: Ayushi Patel <aypatel@redhat.com>
-> ---
->  drivers/staging/fbtft/fb_tinylcd.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/staging/fbtft/fb_tinylcd.c b/drivers/staging/fbtft/fb_tinylcd.c
-> index afa8f1c740c5..d58b1247262b 100644
-> --- a/drivers/staging/fbtft/fb_tinylcd.c
-> +++ b/drivers/staging/fbtft/fb_tinylcd.c
-> @@ -38,7 +38,7 @@ static int init_display(struct fbtft_par *par)
->  	write_reg(par, 0xE5, 0x00);
->  	write_reg(par, 0xF0, 0x36, 0xA5, 0x53);
->  	write_reg(par, 0xE0, 0x00, 0x35, 0x33, 0x00, 0x00, 0x00,
-> -		       0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
-> +		  0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
->  	write_reg(par, MIPI_DCS_SET_PIXEL_FORMAT, 0x55);
->  	write_reg(par, MIPI_DCS_EXIT_SLEEP_MODE);
->  	fsleep(250);
-> -- 
-> 2.55.0
-> 
-> 
+On Thu, 17 Dec 2026 15:08:36 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
+> With all callers converted to the .force_ctx() connector helper, this
+> function has no users left.  Remove it.
 
-Please look in the archives to understand why this change is incorrect.
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
-thanks,
+-- 
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-greg k-h

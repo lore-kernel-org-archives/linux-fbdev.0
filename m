@@ -1,57 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437043;
-	b=kT4SiF7o6XY+wcl1OKjXFs/VJO36dn5UAPXpiqvw17np4Fk3ls+wmpXv995+xw6a6S2W
-	 JF5Q7spdP0MC4ZbWrzYrjj+IjPPQlXIbmDSGtUnrnIidB0duhGtXXXz85l8g5ANZLyUmt
-	 ps+51lRZUd3ZYF1MsLhwC89yQ4atpBmPmn6GsSsVKqZ5tCT8fLPk6g+KaUZqJQKMIo6VE
-	 +U2HKF5hL00lWeKqP0aXY1qAHh4BEbJPHy3+y+r5Uovm41k1SVbekByfYXAm3vxlJt22p
-	 S7hwyrRAGZCB16dZ2bwKyMIdwd9ISE7eZodx/jyVC9GAI+eAo/1y/wWZM12dQGlICKw==
+	t=1797496855;
+	b=TUyZkUuvWxoq/PPeyCGbLimmQEyuNmgz9NedzL7uNAXp8fRhGQ3Sq8GVa67Q3vKEO5eX
+	 JehaI/uUXiBCoguGiYpyZoxUq/DXJKVoFpp05tA+psqPiKQbvcTw19rJtlcWhme8mZggw
+	 nTCE0AYvs/N9NCIGWHpbQSQCr/Wsda+2hy+anJnWBB27voXATmmlGuBbEXtZgtYr1OzN0
+	 bKVPmlWIT+iRqzu4qLufGqMEJrPzZfp/reftRPNAhQpI4A0PoDCVHRkTiclgCk8iaRJ9U
+	 c3Y9xr3eo0Q+LRqdTvu3mNc6L/qSIpKt/B+5LpJ3kPYoddvipHoFSJuWBiYEkJkaetA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437043;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=slo7j0aJT/9RULDDeEKnhLLV7PGImQo+qHhI+Ecxo/c=;
-	b=IUut3g2pF+5XAOunqpmFmmhfqF7D0aljGLav18VHQn5XWqTBM2/bXLf0TyLTJIapliiH
-	 8EmNrBw+z3YGLvF4x3UAjWAYC9nU1zZRKNvV2VYU2pTVeXMQAeHZymMHbRIIlbAx9o0me
-	 d86n8nJ/HSNzb3cFhO00biXsogR/08ijKl6zcLaN13x+jADLlnBPcXZZ9Y45jZ3ptNbqU
-	 NCsaYj3OEawPsvLCCc1zehMJHWWYpsc6AWUKQMCg6vFb4oK5DewpL1dNfaZJJJARSCeyD
-	 oYYaiBVUC740gy2PTWaVsZq7dZdBxCrlMsTy9Gs3KgGe//TX+z8BQrIDQfOm651XFrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496855;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=+z2ACkxImmGcPXwkhMCcgSCt6oRaPAtHWOWgGmHuXq8=;
+	b=SaXCS1e4123JjHR2JEIM2GN+FJtuapM8XXhyi0vQU8m7IjgTJC43/uFeidcgCxU1ntI3
+	 EOvl0q5wEZaZGY2yeCklmwbrsQsYwmm0Ds89PQSN8DbSmUcb30VDvAiaW9Xw8wWwlVtkr
+	 zME4Cg9/e89qClkZFK3MLbr+qFoeqNl87Uc58vL/t+i0Sma+mbOeYXAAE3lsMv8/drv1n
+	 rS2KUOBsHZU9jawCPnO5FcpoF7g8fJ1XbFZZKKkjURePannwR1GMYHmejt5NhDnfceI5Q
+	 nQOlElr5iU6qOrMDPF3yQtnXXMxyjo9sbi6gUy03li5E9+H4ey25XeuxR7npI7WXbFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex-team.ru;
-	spf=pass smtp.mailfrom=yandex-team.ru;
-	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=AdnLptz0;
-	arc=none smtp.remote-ip=178.154.239.200
-Received: from forwardcorp1d.mail.yandex.net (forwardcorp1d.mail.yandex.net [178.154.239.200])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="k/2IkIWw";
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB9C606A68E;
-	Wed, 16 Dec 2026 16:04:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB9C606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729DA606A688
+	for <linux-fbdev@vger.kernel.org>; Thu, 17 Dec 2026 08:40:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 729DA606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=AdnLptz0
-Received: from mail-nwsmtp-smtp-corp-main-68 (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
-	by forwardcorp1d.mail.yandex.net (postfix) with ESMTPS id 838A580F39;
-	Wed, 16 Dec 2026 19:03:54 +0300 (MSK)
-Received: from [127.0.1.1]
-	by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id l3co0l8aLqM0-1h2M7rJN;
-	Wed, 16 Dec 2026 19:03:53 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
-	s=default; t=1797437033;
-	bh=slo7j0aJT/9RULDDeEKnhLLV7PGImQo+qHhI+Ecxo/c=;
-	h=Cc:In-Reply-To:Message-Id:To:Date:References:From:Subject;
-	b=AdnLptz01GTkBkY79AX93PSr02X6KaxbI9PS7FYzd+1v8VJ8nzXVz/lOxc/gkcIHL
-	 govEny7qGfPhRezk9zpj4gfyd+KAX60JEB8YUGXnoTibhM/MmEu8FK5lC7W128Os+H
-	 Eiq0VQW3wpeNTSg7cn2SJYqacq+IG81DRSXNZGT0=
-Authentication-Results: mail-nwsmtp-smtp-corp-main-68; dkim=pass header.i=@yandex-team.ru
-From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Date: Wed, 16 Dec 2026 19:03:16 +0300
-Subject: [PATCH v5 4/4] video: aperture: hand off EFI earlycon on aperture
- acquisition
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k/2IkIWw
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so6906425e9.1
+        for <linux-fbdev@vger.kernel.org>; Thu, 17 Dec 2026 00:40:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797496854; x=1798101654; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+z2ACkxImmGcPXwkhMCcgSCt6oRaPAtHWOWgGmHuXq8=;
+        b=k/2IkIWwF/T/57VUtymau/ZzTJ1ffx1mQuEvy1zplo8HGBcr8/3MNVfdjQhZJf/Ozm
+         t/AXiG33WMcGhhikCwrht+NHOC7Z4fwort81v4D0qbUVTioeXq9eknSGa8/Ovlwa479S
+         F64a1tYOX1kshc9dxhzYUoKc5lH9xt/P7LevHbFfUvx9moGqzav2T5cIDi/fMNCQVXGQ
+         5A11ZRRl9T31XU+uuthOlUUPGgo2me8O91qUghRiBq4KMpRwntvHkZhdyHZ5HfL5uB2O
+         Dbr/H0tVPzKjWZi1MExiQDKQ4o47HjMkouH/YjMkl/67vLOT/v/wQmHmZJU4eS9bJlza
+         0bwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797496854; x=1798101654;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+z2ACkxImmGcPXwkhMCcgSCt6oRaPAtHWOWgGmHuXq8=;
+        b=DM8pp0VsxESlxalZjlTIr4Y7vZ4bJBOZB/CacwtWCMjPqaBABdFvNTzSlpcFfyCEW2
+         +lGpxyBqhMGrgMjs790Ii73MWgMBKD8Fc0gTcmHBewuMGbcY8tbojfE0o71lN5dONwQF
+         9hUfCrJh7YKz4jEbvaI4K1sPUc84Y2yhLl5ecPV/txr9nrIYGFOiHLNQPr8giR2ZOOtV
+         sz6liZxI/cV1xSbIde8CQ2uipKRN6ojd4D3zqsaTPoLWr0mCBq3DatfWQmcFe/+mWx8k
+         +nkZYPyyTIBgj4XPbAnmQfia5c8F1+k/ZSBwMLge4bjRTkOQUVLy7hRG6Az0vcJX8jlD
+         0PHA==
+X-Forwarded-Encrypted: i=1; AL+hErELazPSlNp1lyVGpSHMA09br/JHnnJC7KVYDl/CgsEjyMZ9WE3B35JVBZmqX9oViRduePcdty0z+UkliA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/y+U5l/7Xv14oUMqWjOwKaDhoJGbEBwuppyhbk2SgLE+JAQJQ
+	/DPZwL8qYRrFBRL2Ay6ZmoT7QGS7lnmmB4kNInSqsSVnsIeww07MZqrP
+X-Gm-Gg: AZFdTZd8/5Zm/EfvF/ra1WoDh7xW6c9asXJGidlxEtO/tvfMrddGUk754PJTRcfo2HA
+	Ay3H6IV/xaQpkVnejO8InV3Sr+nNyErd2acyAj4HXoxprHQvOh4Q9FFeltf3P5/VOpCu3bJE5tO
+	lXKe8gPKphMA2RFaIVVFa6fUu8rgUfOpPbySfb+fwi5HjX5Qq4vz4XwMbDxD5MFFY/Baj9f/Tja
+	cg8I3ArmHN8UtoUMCJRsPcbxR+ubjXOck6v4g/35ZaKXV/2F9Qgc6E9lxG2ruDU7YKXkbs+vsJT
+	jIQGPr6w+uBVkzJO1nrlhBh0u3sVWxCjmtrmKLFrpUNALk7m6YUrk/IoTpU+lLqFQl1CqGr8jvH
+	jWCL1spee49KP7jGl85Lxayst3nIrHndz6fTlfWAirq1FCunFil0ryXjtGPrjBSiuad+wSp0WZO
+	yc1N4oKWLbNjRCyHNHiRzYEY86kYoMV7gI0ki65zGvxVjhCWp+ySho24u/s79PXYgvOrujXngRq
+	TAZX0u/nndYdhI2S6FjecCvMM5Ox3j1+6rN9xNv6EqiyWjXjxQd5jHV3Y6KwQqO1H5uXPVxWP6O
+	kXIltGUHaoX7gohyGNDUEQOCoNd0NCtiGndcXGCWtUEAgh2Jjf8rxKKa4+8dHxk2MjKlHl/jYsr
+	M4g==
+X-Received: by 2002:a05:600c:a301:b0:4bd:8fa0:17f3 with SMTP id 5b1f17b1804b1-4bd9902323cmr49563015e9.17.1797496853754;
+        Thu, 17 Dec 2026 00:40:53 -0800 (PST)
+Received: from ingenieria31.oficinasStQ.local ([79.112.182.70])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e6f9bsm10535460f8f.54.2026.12.17.00.40.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 00:40:53 -0800 (PST)
+From: =?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Helge Deller <deller@gmx.de>,
+	Peter Jones <pjones@redhat.com>
+Cc: Francesco Valla <francesco@valla.it>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Javier Martinez Canillas <javierm@redhat.com>,
+	Jocelyn Falempe <jfalempe@redhat.com>,
+	Sam Ravnborg <sam@ravnborg.org>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	dri-devel@lists.freedesktop.org,
+	linux-efi@vger.kernel.org,
+	linux-fbdev@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-embedded@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7 4/6] drm: client: add splash client
+Date: Thu, 17 Dec 2026 09:40:51 +0100
+Message-Id: <20261217084051.4035658-1-maximpedraza@gmail.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261116002156.1027726-5-maximpedraza@gmail.com>
+References: <20261116002156.1027726-1-maximpedraza@gmail.com> <20261116002156.1027726-5-maximpedraza@gmail.com>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -61,207 +120,36 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-efi-earlycon-v5-4-f6be4b2914b0@yandex-team.ru>
-References: <20261216-efi-earlycon-v5-0-f6be4b2914b0@yandex-team.ru>
-In-Reply-To: <20261216-efi-earlycon-v5-0-f6be4b2914b0@yandex-team.ru>
-To: Ard Biesheuvel <ardb@kernel.org>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, 
- Javier Martinez Canillas <javierm@redhat.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Peter Jones <pjones@redhat.com>, 
- Helge Deller <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
- linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-With keep_bootcon, EFI earlycon can keep writing to the firmware
-framebuffer while a graphics driver takes over. Add a handoff option
-that unregisters it after framebuffer/drm device successfully acquires
-its aperture or when a conflicting-device removal helper is
-called. The option is opt-in, default behavior is preserved.
+Hi Thomas,
 
-When handoff option is effective, unregister the EFI earlycon when a
-graphics device driver acquires aperture (unless it was unregistered
-earlier).
+before you pick this series up: I found a bug in this patch, and I am
+about to send a v8 that fixes it.
 
-Acked-by: Javier Martinez Canillas <javierm@redhat.com>
-Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
----
- Documentation/admin-guide/kernel-parameters.txt |  5 +++-
- drivers/firmware/efi/Kconfig                    |  1 +
- drivers/firmware/efi/earlycon.c                 | 36 +++++++++++++++++++++++--
- drivers/video/aperture.c                        | 13 ++++++++-
- include/linux/efi.h                             |  7 +++++
- 5 files changed, 58 insertions(+), 4 deletions(-)
+If the device is unbound while the firmware request for the BMP is
+still pending, drm_splash_client_unregister() waits for fw_done. When
+the request fails, the callback queues the work before it completes
+fw_done, and the work can run before the second cancel_work_sync().
+It then commits the modeset to a device that drm_dev_unplug() is
+already tearing down. On virtio-gpu, whose virtqueues are released by
+then, a GEM object is left behind and drm_mm_takedown() warns:
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 0b3c140babd94..829bb01cc10d0 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1532,7 +1532,10 @@ Kernel parameters
- 			memory mapped framebuffer (if available). On cache
- 			coherent non-x86 systems that use system memory for
- 			the framebuffer, pass the 'ram' option so that it is
--			mapped with the correct attributes.
-+			mapped with the correct attributes. Pass 'handoff' with
-+			keep_bootcon to retain EFI earlycon until a graphics
-+			driver acquires a firmware framebuffer aperture. Options
-+			may be combined, e.g. earlycon=efifb,ram,handoff.
- 
- 		linflex,<addr>
- 			Use early console provided by Freescale LINFlexD UART
-diff --git a/drivers/firmware/efi/Kconfig b/drivers/firmware/efi/Kconfig
-index 29e0729299f5b..3dcfcd64b1f32 100644
---- a/drivers/firmware/efi/Kconfig
-+++ b/drivers/firmware/efi/Kconfig
-@@ -219,6 +219,7 @@ config EFI_DISABLE_PCI_DMA
- config EFI_EARLYCON
- 	def_bool y
- 	depends on SERIAL_EARLYCON && !ARM
-+	select APERTURE_HELPERS if (DRM || FB || VFIO_PCI_CORE)
- 	select FONT_SUPPORT
- 	select ARCH_USE_MEMREMAP_PROT
- 
-diff --git a/drivers/firmware/efi/earlycon.c b/drivers/firmware/efi/earlycon.c
-index 4ff21ee4a0526..1ec2bfd42bf05 100644
---- a/drivers/firmware/efi/earlycon.c
-+++ b/drivers/firmware/efi/earlycon.c
-@@ -14,15 +14,25 @@
- 
- #include <asm/early_ioremap.h>
- 
--static const struct console *earlycon_console __initdata;
-+static struct console *earlycon_console;
- static const struct font_desc *font;
- static u16 cur_line_y, max_line_y;
- static u32 efi_x_array[1024];
- static u32 efi_x, efi_y;
- static u64 fb_base;
- static bool fb_wb;
-+static bool fb_handoff;
- static void *efi_fb;
- 
-+void efi_earlycon_unregister(void)
-+{
-+	if (!earlycon_console || !fb_handoff)
-+		return;
-+
-+	if (console_is_registered(earlycon_console))
-+		unregister_console(earlycon_console);
-+}
-+
- /*
-  * EFI earlycon needs to use early_memremap() to map the framebuffer.
-  * But early_memremap() is not usable for 'earlycon=efifb keep_bootcon',
-@@ -216,6 +226,28 @@ efi_earlycon_write(struct console *con, const char *str, unsigned int num)
- 	}
- }
- 
-+static void __init efi_earlycon_parse_options(const char *opt)
-+{
-+	fb_wb = false;
-+	fb_handoff = false;
-+
-+	if (!opt)
-+		return;
-+
-+	while (*opt) {
-+		size_t len = strcspn(opt, ",");
-+
-+		if (len == 3 && !strncmp(opt, "ram", len))
-+			fb_wb = true;
-+		else if (len == 7 && !strncmp(opt, "handoff", len))
-+			fb_handoff = true;
-+
-+		opt += len;
-+		if (*opt)
-+			opt++;
-+	}
-+}
-+
- static int __init efi_earlycon_setup(struct earlycon_device *device,
- 				     const char *opt)
- {
-@@ -230,7 +262,7 @@ static int __init efi_earlycon_setup(struct earlycon_device *device,
- 	if (si->capabilities & VIDEO_CAPABILITY_64BIT_BASE)
- 		fb_base |= (u64)si->ext_lfb_base << 32;
- 
--	fb_wb = opt && !strcmp(opt, "ram");
-+	efi_earlycon_parse_options(opt);
- 
- 	xres = si->lfb_width;
- 	yres = si->lfb_height;
-diff --git a/drivers/video/aperture.c b/drivers/video/aperture.c
-index 2b5a1e666e9b2..249b037562103 100644
---- a/drivers/video/aperture.c
-+++ b/drivers/video/aperture.c
-@@ -2,6 +2,7 @@
- 
- #include <linux/aperture.h>
- #include <linux/device.h>
-+#include <linux/efi.h>
- #include <linux/list.h>
- #include <linux/mutex.h>
- #include <linux/pci.h>
-@@ -240,7 +241,13 @@ int devm_aperture_acquire_for_platform_device(struct platform_device *pdev,
- 					      resource_size_t base,
- 					      resource_size_t size)
- {
--	return devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
-+	int ret;
-+
-+	ret = devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
-+	if (!ret)
-+		efi_earlycon_unregister();
-+
-+	return ret;
- }
- EXPORT_SYMBOL(devm_aperture_acquire_for_platform_device);
- 
-@@ -284,6 +291,8 @@ static void aperture_detach_devices(resource_size_t base, resource_size_t size)
- int aperture_remove_conflicting_devices(resource_size_t base, resource_size_t size,
- 					const char *name)
- {
-+	efi_earlycon_unregister();
-+
- 	/*
- 	 * If a driver asked to unregister a platform device registered by
- 	 * sysfb, then can be assumed that this is a driver for a display
-@@ -349,6 +358,8 @@ int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *na
- 	resource_size_t base, size;
- 	int bar, ret = 0;
- 
-+	efi_earlycon_unregister();
-+
- 	sysfb_disable(&pdev->dev);
- 
- 	for (bar = 0; bar < PCI_STD_NUM_BARS; ++bar) {
-diff --git a/include/linux/efi.h b/include/linux/efi.h
-index 3ac5befcfbc05..615202866223f 100644
---- a/include/linux/efi.h
-+++ b/include/linux/efi.h
-@@ -719,6 +719,13 @@ efi_guid_to_str(const efi_guid_t *guid, char *out)
- }
- 
- extern void efi_init (void);
-+#ifdef CONFIG_EFI_EARLYCON
-+void efi_earlycon_unregister(void);
-+#else
-+static inline void efi_earlycon_unregister(void)
-+{
-+}
-+#endif
- #ifdef CONFIG_EFI
- extern void efi_enter_virtual_mode (void);	/* switch EFI to virtual mode, if possible */
- #else
+  Memory manager not clean during takedown.
+  WARNING: drivers/gpu/drm/drm_mm.c:965 at drm_mm_takedown+0x48/0x5c
 
--- 
-2.56.1
+The fix is small: unregister sets a flag under splash->lock before it
+cancels the work, and the work returns early once the flag is set.
 
+v8 also carries the fix for the issue sashiko reported on this patch:
+a probe that finds no connectors (an MST hub going away, for example)
+leaves the modesets as they were, and the splash set the old mode up
+again on a connector that may be gone. The modesets are now switched
+off before every probe.
+
+v8 should be out in the next few days, once both fixes have been
+through the full test run.
+
+Best regards,
+Màxim

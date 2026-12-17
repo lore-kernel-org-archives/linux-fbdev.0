@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530611;
-	b=YFpeh33bxdxZNAuZQsXAE/9gF5zNmxpQ5wpFJ2ooarsjUGVK6PBjvfzk42yUBrBS2mDh
-	 PqV4e0Z9GMCFzsQ/mosnV187pmQE2xOx9KVwWK98d1phv2E/ldKtd3iNz19jf6DoEa8++
-	 Ygyyasnq13gf+KqrHJHpUnVTA/1J3h/4cOiT7CC9y8VuRRsNM49XNYkSHvpQ+bKgfDjMV
-	 beMUI0yThFjgfIHltA57SMlRTsdMOLeuOVmALezfZ/1FUxs+YNB7KobMnrXLUDpEVo9YC
-	 P9Kx8AD8r5Biptq7/CsNMzqVSbR924sy96phWTwXBCrjJdY3bnWoYfjCPpSoDkVWsmw==
+	t=1797530614;
+	b=J432l8Hd/TxV5I5dwFPt6KlT5L1Padp5t2Fcu+8WB6lWjf1EtecqXCXA0fAIKZywbvyz
+	 YDuYClz0F+dwqztFWZS4ctSowxxbaEs2vJKLmz12suZYZdaNEaLcqewGVt2in4lTxUd6N
+	 8pFxdprvO3EPKAsokftYpyKCjwAEgCxAAVQ2w1X7DAOSnnH9V5Rh0nHC3izp5Y0w5R4cT
+	 7feKV5oJzhA6iHTpSIvGgM0ZhkDWzlAbAVFGAK5m3PJPNSJfy8NDOcErUVubx/0S5xUMJ
+	 FYIlQywGQJTrL51V62w53bmKYzwT+S86+og4GkelDExqyfs1HPR4PaXF6Co1F3oMS4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530614;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
 	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=WOj0X+hMKPcZdScqi6WT65UCS4jwdjvq7+q/HFO2bHE=;
-	b=vAM3d49rJGCudj/qbhBp6h7RtQm8sitQHfdn+AT6e9TkcsaPZYHc8rVM1L7BdK59O/ND
-	 EtD82rbWlYAkGUpcUwj2nNeeCEN4+mYWW0cwEpRhG2uAVE/IdWK5/FtyblTEsIpb3J0XL
-	 3YCu0KaCrnl9TsXpHLyL6xUmffTPry9Y+YltxPWE3nsb3c4/lKKBxaYGJqYiwhMnxT3C5
-	 mWMRPsLL8ZfcKQ94NcojZm3qtcoZVMd+GCuAbKWQNvLJx7CQVQihuhbNa/LnP0uQkMmEv
-	 W5bfg2URhJ61ln3AcZRM402B4xgM8ySUadJuFHV23Hz4O/WrBU9xvg/rY1A+OKJTaPw==
+	bh=7P1OxhlmFGvZRMt2/2KDlBf2KYLOI3GulI+U5Iv9YzU=;
+	b=bz/UFS5P1UfCaVHWWx6OcQ+3jGCFHRdI4NHCvwai+uUVa5fEUB+f7/HRR0+MOD0QhEUY
+	 5o7yG3zS213StSC++6KVi7ADC5s/x9yx9L3+DqrBIUJACmGNnFJ8+2aot6Gp1ihOVlnWu
+	 hErJRmCo9KqaVm21qqEqw+0c24EltYSPILql9rIiIQ+RbXxAzM2NEWiCW1YcHVUmPRHuY
+	 P0LYHeMLVz3X4/KFim/7NDrdk6neg22YICcJW135XQ3JtQ3aETzb8n5feHIavtNj8az2b
+	 lB2tYrFghLzo4JytbA1ltL5hTX+g4orgsKMdNKWDOOg4Fcsl8VcFwQ1UveaXaLv8oGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1mZFkgm9;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Ot1d5ydf;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F538606A6A2;
-	Thu, 17 Dec 2026 18:03:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F538606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82C4606A33C
+	for <linux-fbdev@vger.kernel.org>; Thu, 17 Dec 2026 18:03:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C82C4606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1mZFkgm9
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Ot1d5ydf
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 0737D1A1B08;
-	Thu, 17 Dec 2026 18:03:30 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 24278C072AE;
+	Thu, 17 Dec 2026 18:03:50 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D046060439;
-	Thu, 17 Dec 2026 18:03:29 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B29A0103C1126;
-	Thu, 17 Dec 2026 19:03:25 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7B7AC60439;
+	Thu, 17 Dec 2026 18:03:32 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 32BB0103C1285;
+	Thu, 17 Dec 2026 19:03:28 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797530608; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797530611; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=WOj0X+hMKPcZdScqi6WT65UCS4jwdjvq7+q/HFO2bHE=;
-	b=1mZFkgm9Y7dOWbnZc0e6V4AvTKQV3I4kpcA3Xp2Z9aWY71z7PLRa+QtvW0Bcu0dV9w3y0m
-	dUQjW7Q09aVtw/SP+at+JaBB9OIWF+NWXmI2R4fqi9bOebbAa11LBE3kRtQB/x5CGBFkWb
-	GWdOZmBbGpuc4YmSS5ylh9ETS4UHPj7Z27m3qb/Tmg2yrfv9qDY6vnKlAkkDlHXs5G6jIH
-	wUYk0ekruFHeypGlBMejUCTFKZjlGBYpoeWqZiJ7zkUnNL7j1tL9qnI0l/jCBIrwsUjTN6
-	P5jKh1oi4YSGaC+M/WQjsCQTpMe3yMFl5ZRSfFUj1UqZgiUf5Lt4DbTEYRCdQg==
+	bh=7P1OxhlmFGvZRMt2/2KDlBf2KYLOI3GulI+U5Iv9YzU=;
+	b=Ot1d5ydfOVOGFXfUDE0AeNiqJkaH/Gf4Nh3fxTI8+sfMd8SHDMjg+pQOSxuNUe9N7nmaw3
+	5GcfOuKAfuEUQCMvjkF5YQ+oz+4Q9Dxua1spQJmNKhR5QuSFQpsBYU/uZcTaMlqbjo6g5j
+	H7lxDzeo9EbbQ0SWKuPuCdc6X18pccqd0H+01Id7AETTdlKFiUqhDj0xJDocbaO56zRc59
+	ZkOC1EtBR/sAbYG5pFd9CRJcrlG+rB0q8sCBAnhI2XLsqQ5HK7fciOQKCeqiIUJiiGAXNG
+	IStrr5XDxZrlyY7wBXG1UjcFwDuWNdqT/OTg0iVsPkedxInUT6yn0BnFG3yVxQ==
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -61,7 +61,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 09/24] drm/connector: Drop redundant max_bpc field
+Subject: Re: [PATCH v3 11/24] drm/connector: Fix comment in
+ drmm_connector_hdmi_init()
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
 To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
@@ -70,25 +71,23 @@ Cc: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>,
  Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
  kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Diederik de Haas <diederik@cknow-tech.com>, 
- =?utf-8?q?Robin_R=C3=A4ber?= <robin.raebi@gmail.com>, 
- Igor Paunovic <royalnet026@gmail.com>
-In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-9-3e838d2231b2@collabora.com>
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261217-drm-conn-hdmi-cleanup-v3-11-3e838d2231b2@collabora.com>
 References: <20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com>
- <20261217-drm-conn-hdmi-cleanup-v3-9-3e838d2231b2@collabora.com>
+ <20261217-drm-conn-hdmi-cleanup-v3-11-3e838d2231b2@collabora.com>
 Date: Thu, 17 Dec 2026 19:02:41 +0100
-Message-Id: <179753056175.816964.17684903059614390258.b4-review@b4>
+Message-Id: <179753056176.816964.2875101421285055443.b4-review@b4>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, 17 Dec 2026 15:08:42 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
-> Now that all users migrated to the new drmm_connector_hdmi_init()
-> signature, max_bpc is provided through struct drm_connector_hdmi_funcs,
-> a reference to which is already stored in drm_connector_hdmi.
+On Thu, 17 Dec 2026 15:08:44 +0200, Cristian Ciocaltea <cristian.ciocaltea@collabora.com> wrote:
+> The comment related to the computation of maximum TMDS character rate
+> refers to a non-existent caps->max_tmds_char_rate, a left-over from the
+> early stages of development.
 > 
-> Drop the redundant connector->max_bpc field and point its users to
-> hdmi.funcs->max_bpc instead.
+> Update the statement to reference hdmi_funcs->supported_tmds_char_rate.
+> While at it, replace the incorrect "determinate" with "determine" in the
+> same comment block.
 > 
 > [...]
 

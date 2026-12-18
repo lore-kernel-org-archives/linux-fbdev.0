@@ -1,50 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580591;
-	b=wgSXtQwDaGQY5fQ3APgZaUZ6EIBqszdZ9Q/QbhsIvcbw92JipP25vFuMETt39TzF6UuD
-	 yQs4u45Nl02NmCzbLIOhbsEAThLZdB58tAL316SZCXBi8Tjmph68lQGsa9yK01M/AiS4V
-	 gg+yf50E6YnBzXwQpmjwxRP8QanDo6z4HbeIRrF5iQkWlOX9t9vcqaIFHC6zArLrT0tPT
-	 8LOD7bCqmO/mvDoXgxb4UmJ0Ls5rmZ/0L9aWMiAxrl1PJKxIGCnV2bekIbFdFkaX41VvR
-	 tTF66/8ucfECOx98ivHsS/obljH2L0CWco7FkrmzoebS1qD/AjdaOrE4yRkosVE9hDg==
+	t=1797591004;
+	b=atvayn/gUF5I7/ILN7HMH1Ya8QOSYXH9bAaYZnq7XjKc/KPR55R1obiNRZR0qFKRJMm9
+	 ZzNAk8jshGp5OAJGSFLqFbLfl0LtjLtRd11qUEgxBT/aicecnhUzoIH8JIGDCd+zNfXl7
+	 xBChZhbQpq1UZ48XYzTg9dCZ8EYkB4OWaDO3kaslm8t8+pi36oUjpJwtb4QszzhmDMadq
+	 srem2tRSRYMY19ra7QBlDb0+nb6vpMVFJi3xcZPOZEubzo9bEN4dwZsq5p2HtYwdRXLuc
+	 H6KlCR+POgBzs4xYZr9hqkn4uRqrnhKlmQKaXkxxoLs6Y7+8iE6QHfG2zRkR2lKq4UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580591;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/PZtkFPlnDkM8PMlqgeEG6RuTEYnTEw9LMkdskavLn0=;
-	b=UKM4IKKmHnP3zD2EUsv12EIl9h2KY12fClUK7k5JFPXdxU5idj79PxlkNk+HJoIGZL7e
-	 RVs7/Z3ftthA0+gxKTQPiFvrsnjhfy2xXTkePf8UcW2/pxc7bu2d3QQAs/H448wSwF5mm
-	 ROESuFc4adoxOzVp7jvgiO/RfTMHaaESfH5Z2owYoMI/Q3WLX4z/z5qpLjN9VxU7YcK+/
-	 d3jG0eGMHuA8qOEYJR3ZAcBtiX+NdasSojov+HfX0gvMBkrGIHamPjBdw3czbtChVzxf+
-	 28hWVDf9SLfpJkxskQgdEbuEu/2D3j9+3mLQfdaGP1UdzRmwjsIA/WBML/IGEbxZ+nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591004;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=DmS7FdYMp5UGchZsaVt9uX6m0xLY7jiaKfCuTyPICYE=;
+	b=aS2BAOeEkSHH9ukOnGldEfv9T2Q3NZUrLPTnaG4FwXpKD8tjCP5ma63B4lC2UnE1V0P+
+	 9SPP3tt/Vq/RTKL8o/HSVAhEjw/zBgzGUhjSJZrauAy0oMhZe96dFOzgW9jcMhuC+jb9E
+	 I2mogiS+rKQGz4Bc4AihU3RytASJciSb82CA2ape6MB6Vn/Ek6/C3dss+chRl3VGuWHI3
+	 uKAJr/jNiqyraaVMzg0Ysgl6mOt5qsPdfxXSdUrzTlKsLnE4I3sFS1pAqxqGGvq8DOX3c
+	 Gr7R2JqJgkX20AW/0qEn1CtV8kt695wAfJozHzprEi8BcrtYu0+bHCo15f3KZS7Y9YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wLfWzLgo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gnu.org;
+	spf=pass smtp.mailfrom=gnu.org;
+	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=aatRw2Uf;
+	arc=none smtp.remote-ip=209.51.188.92
+Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACE4606A32D;
-	Fri, 18 Dec 2026 07:56:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A1C606A32D;
+	Fri, 18 Dec 2026 10:50:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33A1C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wLfWzLgo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30FD91F000D9;
-	Fri, 18 Dec 2026 07:56:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797580590;
-	bh=/PZtkFPlnDkM8PMlqgeEG6RuTEYnTEw9LMkdskavLn0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=wLfWzLgoBjsljSesJSazRg6/Kdkq5G1TwPKhS/BIW47pGjt9Il9pF+DeezRepF9cC
-	 ks3i0kqD+VSm5XFCU/K5y4WKVv09AUTWlX1Xr1Iy2Wlrqy9lu+QC2WNmV5OHVt+kqW
-	 GstkkJLz7bgMstLw07I8m7grGT+bhl1d9eAmDuu0=
-Date: Fri, 18 Dec 2026 08:53:30 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Daniel Gabriel Teodoro <danielgabrielteodoro17@gmail.com>
-Cc: Andy Shevchenko <andy@kernel.org>, linux-staging@lists.linux.dev,
-	linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH] staging: fbtft: tinylcd: align arguments with open
- parenthesis
-Message-ID: <2026121813-unwitting-clump-f4a3@gregkh>
-References: <20261218013449.34095-1-danielgabrielteodoro17@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=aatRw2Uf
+Received: from fencepost.gnu.org ([2001:470:142:3::e])
+	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.90_1)
+	(envelope-from <j@gnu.org>)
+	id 1xeVXE-0007WV-2w; Fri, 18 Dec 2026 05:50:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
+	s=fencepost-gnu-org; h=MIME-Version:Date:Subject:To:From:in-reply-to:
+	references; bh=DmS7FdYMp5UGchZsaVt9uX6m0xLY7jiaKfCuTyPICYE=; b=aatRw2Uf2GQU0K
+	b47zloTKMjh1vIUos5+yd7X8lk3fWMwjCdiGjhPF3SWl2F2HuhoatOYa15lkeZboJZuR/c6Ke6tM8
+	UY5GWRDWjVUOmVJknTuQVRHgZB8FYTcY/SKGnndtHaE8GMTNFUMzu5Tlu+k30a7oJJc3mcZV0lzW0
+	IOsHaDAt5n5xou2EzoxkL17ichkYaifaV7gIan8NSHZDmaEDeUVSbCyCQFAfgMo5JtV3XzHxLPNrh
+	dU5pVuNCIk1lmSmY9wmwtz5h89fZiDJ9LkCeTJXRx+6qCDzv+RGPxv7Z086cbdth3cKoGNZqGyM51
+	F8KnMhNG/RKY/vmpW7Qg==;
+From: Anush Veeranala <j@gnu.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+    Maxime Ripard <mripard@kernel.org>,
+    Thomas Zimmermann <tzimmermann@suse.de>,
+    Helge Deller <deller@gmx.de>
+Cc: David Airlie <airlied@gmail.com>,
+    Simona Vetter <simona@ffwll.ch>,
+    Rob Clark <robin.clark@oss.qualcomm.com>,
+    Scott Wells <gscottwells@protonmail.com>,
+    dri-devel@lists.freedesktop.org,
+    linux-fbdev@vger.kernel.org,
+    linux-kernel@vger.kernel.org
+Subject: [PATCH v5 0/3] drm/fb-helper: Keep blanked outputs off across
+ restores and pans
+Date: Fri, 18 Dec 2026 16:13:19 +0530
+Message-ID: <cover.1797587418.git.j@gnu.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -54,62 +70,77 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218013449.34095-1-danielgabrielteodoro17@gmail.com>
+Content-Type: text/plain
 
-On Thu, Dec 17, 2026 at 10:34:49PM -0300, Daniel Gabriel Teodoro wrote:
-> Align the continuation line of the write_reg() call with the
-> opening parenthesis to fix a checkpatch "Alignment should match
-> open parenthesis" check.
-> 
-> No functional change.
-> 
-> Signed-off-by: Daniel Gabriel Teodoro <danielgabrielteodoro17@gmail.com>
-> ---
->  drivers/staging/fbtft/fb_tinylcd.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/staging/fbtft/fb_tinylcd.c b/drivers/staging/fbtft/fb_tinylcd.c
-> index afa8f1c74..d58b12472 100644
-> --- a/drivers/staging/fbtft/fb_tinylcd.c
-> +++ b/drivers/staging/fbtft/fb_tinylcd.c
-> @@ -38,7 +38,7 @@ static int init_display(struct fbtft_par *par)
->  	write_reg(par, 0xE5, 0x00);
->  	write_reg(par, 0xF0, 0x36, 0xA5, 0x53);
->  	write_reg(par, 0xE0, 0x00, 0x35, 0x33, 0x00, 0x00, 0x00,
-> -		       0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
-> +		  0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
->  	write_reg(par, MIPI_DCS_SET_PIXEL_FORMAT, 0x55);
->  	write_reg(par, MIPI_DCS_EXIT_SLEEP_MODE);
->  	fsleep(250);
-> -- 
-> 2.56.1
-> 
+A blanked fbdev's outputs come back on without fbcon knowing when the
+DRM device's last user closes it, on a hotplug, and on a pan, so a
+blanked console's display stays lit until a key is pressed. Patch 2
+keeps them off across restores, patch 3 across pans.
 
-Hi,
+Patch 1 fixes fbcon, which can leave a framebuffer blanked under an
+unblanked console. Until now a restore or a pan happened to light such
+a framebuffer; with patches 2 and 3 alone it would stay dark.
 
-This is the friendly patch-bot of Greg Kroah-Hartman.  You have sent him
-a patch that has triggered this response.  He used to manually respond
-to these common problems, but in order to save his sanity (he kept
-writing the same thing over and over, yet to different people), I was
-created.  Hopefully you will not take offence and will fix the problem
-in your patch and resubmit it so that it can be accepted into the Linux
-kernel tree.
+Scott Wells hit the restore case on an NVIDIA GTX 1060 with nvidia-drm's
+fbdev, blanked through sysfs:
+https://lore.kernel.org/r/jxSZB-mm5RDRBSJ5T_QZQ8fpytL0-9CGfU5YvGulxWrGAzaMem1KF_NacZXs49bsxONzoAZYNecuH4CEno9hFmQ3iqXnT1CCN4gs0vVUv_Q=@protonmail.com
 
-You are receiving this message because of the following common error(s)
-as indicated below:
+Changes in v5:
+- Add the fbcon patch.
+- Split the rest into restores and pans, with shorter descriptions, as
+  Thomas asked.
+- Check oops_in_progress before a hotplug's restore, as
+  drm_fb_helper_set_par() did, which v4 dropped.
+- End drm_fb_helper_set_par()'s kernel-doc at "when registering the
+  driver", as Sashiko's review of v4 found.
+- Name 1edf0269f02d, which added atomic pans, in the pans' Fixes: tag.
 
-- You sent a patch that has been sent multiple times in the past few
-  days, and is identical to ones that has been recently rejected.
-  Please always look at the mailing list traffic to determine if you are
-  duplicating other people's work.
+v4: https://lore.kernel.org/r/87y0a1vbsx.fsf@gnu.org
+v3: https://lore.kernel.org/r/877bhm3wyi.fsf@gnu.org
+v2: https://lore.kernel.org/r/87fqwbit6c.fsf@gnu.org
+v1: https://lore.kernel.org/r/875wx7rfwp.fsf@gnu.org
 
-If you wish to discuss this problem further, or you have questions about
-how to resolve this issue, please feel free to respond to this email and
-Greg will reply once he has dug out from the pending patches received
-from other developers.
+I tested each patch on drm-misc-next, at the base-commit below, in QEMU
+with qxl and PROVE_LOCKING, reading each CRTC's active from debugfs.
+Closing the device, a hotplug, a switch between text consoles, and a
+pan or a mode set of /dev/fb0 light a blanked console's CRTCs in
+drm-misc-next and leave them off with the series. With consoles on two
+qxl devices, or across a suspend and resume, drm-misc-next can leave
+fb0 lit after a blank, and the series turns it off. With the series, a
+blank through sysfs of a framebuffer no console is on, as in Scott's
+report, lasts across a close too. Not tested: legacy drivers and real
+hardware.
 
-thanks,
+One visible change: when a program holding the device blanks /dev/fb0
+with FBIOBLANK and dies in graphics mode under VT_PROCESS, the series
+turns the display off at its exit, where drm-misc-next leaves it lit.
+On both, fbcon then draws nothing there until a newly allocated VT
+comes to the front, as reset_vc() doesn't unblank; that vt bug is left
+alone here.
 
-greg k-h's patch email bot
+To reproduce, from a serial console or SSH once the console has blanked
+(a key press on the console would unblank it):
+
+  s=/sys/kernel/debug/dri/0/state
+  grep -E '^[[:space:]]*(enable|active)=' $s   # enable=1, active=0
+  : <> /dev/dri/card0                          # open and close it
+  grep -E '^[[:space:]]*(enable|active)=' $s   # enable=1, active=1
+
+Claude Code also helped me write this cover letter and the program
+I used for testing.
+
+Anush Veeranala (3):
+  fbcon: Keep a framebuffer's blank state in step with the console
+  drm/fb-helper: Keep blanked outputs off across restores
+  drm/fb-helper: Keep blanked outputs off across pans
+
+ drivers/gpu/drm/clients/drm_fbdev_helper.c | 54 ++++++++++++++++++++--
+ drivers/video/fbdev/core/fbcon.c           | 12 +++++
+ include/drm/clients/drm_fbdev_helper.h     | 12 +++++
+ 3 files changed, 73 insertions(+), 5 deletions(-)
+
+
+base-commit: bc1673beace7c40712458c6811c2a44363e57333
+-- 
+2.47.3
+

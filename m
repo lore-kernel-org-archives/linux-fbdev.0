@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591129;
-	b=WVvkR9mhh1A/eI0CajJhCRkGPfEzL4/bzRk158gGAmXvCAj5tV+z+MOasLNqaxSL5oeN
-	 EpLq30zR9IC7Lnnr4xI3HTkgAFgBga/WmGmc4M906i9kpWXPcqiBTfToQ2+G+pHh0DDol
-	 cD+4yofZPgnnZnPpBHs4gmleT/zSF6hfDVVXSbiwEgbDmwMNltibzu1MD7XMsNVW/RRqV
-	 be2geaB7e3cFyTj6LAI9NMwfv9n+UNI8KbRVLoO8CR6Cp3AyYR8PQ00xvsxjMtBGhKcWl
-	 l7JdOAUV6jWfsH7F5UOA/Roiq7sGggFZJEwyRpPixohzRP8QR+Ec9Jcsb6Ih3RhHqTQ==
+	t=1797591131;
+	b=MU7kFkZLH+87hx/ZrqPc3CXaww30K9WhSSvH5Msgq4s84wpDcYr3cM//meXHUXOA1eJ9
+	 3DU2jLfJAMJvMplmLLT1YoHMMHFJ1nd3dBHuXNNds7XQXPQsgmyu1K9N+FEjnlN1WSfat
+	 SrOA+dDJW1QZajBHSN73ew80HbYN1n0I3bcY5tKG5Y2pIuAQZiRTdyVIipd5OBuhW6y/V
+	 G7ufziphGMFctZatgWoYXt1ha5yxp+6OSgiPg/daC0jMj3ZlG0LjCN9E1yqiEY28V2MG9
+	 OXQvM4cl2Y6eeQEbPtmgalJhoEd9lKicrhRneIXF7ArI1wk+qBRFkq267G5/dvk9fAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591131;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=QRwRXLM89UnoOEjo9EGn9AE3PBFxJ1gHBO963ekwGoI=;
-	b=jM8U5BLAGeHcHBvGESBuAYcV1nKFEJTB7MZyj2NPkxAYt+m8BmFGPkAX0cDeKxN+Ubcz
-	 4QghCZl2DcE2B4stj3kbWxFvOFkZhKawW9BG8mdlWGe00QHkSxSLZl7xMvajCH71xxMZ1
-	 pTwm2IWbPtFencw+jj6ISkrvMNbuIsO5EFEIxR3eAJBcUES4VQaEsDxW9cwniqihZAj9X
-	 trwt9Ri2/Mkeg66atVwrAffBBwpsq5XJaVLXRWS8y9LjlldL8iEznmUeSjXSDt/x7VYzL
-	 wfYkdsR83oah4QlFflqN94UgWOqOwWqNEJHrQPdmzpXAv2WwaF7lml7gR8tkvTfeEcA==
+	bh=cn5rUH/LqEYR2KCJXDoJWBOdHFISKEsWG/FrBt6pVFs=;
+	b=I9QuW6B8lTUxwhoYp9QZwhrKrIPCERQ9Gs70NsCAUTfDduwrKGyDseX7g1O70sczBmhg
+	 Krki9qn48eGcteEQHI9uqT/u+2v1qL7rO5xeQ/Ff2MLtnwss0MSBXrQ1HDXXgGrMMNyvj
+	 2wVXm6jF3glPQirtb+IZwR87T0oF/M6zJtEDuoFmY6uvF5oHJ8PYvuVEIkDJZeVDY6FYo
+	 dY4jpxo+khIowSQJgUvaLNjjIO/EoPk9stjMDf2sDcpqx/bje3Ijj1qHiKsoXDv7vX1aA
+	 jc27O7rNoOTHmYQ6CA6ORpBRC5+Lj0tRS7LKJ3Y1snvbo1UVhFUT70beMMLp+qENPOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osdpCWq4;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="TGr/ioEt";
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B037E606A690
-	for <linux-fbdev@vger.kernel.org>; Fri, 18 Dec 2026 10:52:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B037E606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9DF606A333
+	for <linux-fbdev@vger.kernel.org>; Fri, 18 Dec 2026 10:52:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA9DF606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osdpCWq4
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1410296f8f.1
-        for <linux-fbdev@vger.kernel.org>; Fri, 18 Dec 2026 02:52:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TGr/ioEt
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd999df950so13391185e9.3
+        for <linux-fbdev@vger.kernel.org>; Fri, 18 Dec 2026 02:52:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797591127; x=1798195927; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797591129; x=1798195929; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=QRwRXLM89UnoOEjo9EGn9AE3PBFxJ1gHBO963ekwGoI=;
-        b=osdpCWq4L/K30jz7ODvZaKgkOzOB+RttTyK9XFOm62qDJBg3NDhyomyfc26zXxbEQM
-         XezxGcbNpXtifhTuQ2MnZu1V7d3ut0TJSGB3kolba8Qw0uZzvr6kafW14LH5V+jN6SAN
-         t5tqrO7QWDtpLy0wm0dl5KekqBZZ/N+2asyjkH+XE+/4KBnJ6jXdcOHSWq6H8P+E8oYx
-         9IxCuAzmnPJ4iZ3rlK6tYE/DqcEB97LaXTiZlRYJpqY5ZL7Z0wJLfbappEGqRbbG/H97
-         y5iF8jQusJkdOjU4ndH9Eo0AiXU5aqLmBA3BUpG/omr3Xli3OKj3u7zj3sS91BMKtdDe
-         ZRQg==
+        bh=cn5rUH/LqEYR2KCJXDoJWBOdHFISKEsWG/FrBt6pVFs=;
+        b=TGr/ioEtln7/HpGuxEjl2qjA0fVAeZm+DiroEL9FoNG3z+iDPwCLHyG/G6F6wkGCh4
+         VMVqLd38YPCTIAnRyfM84Em36EWkT+kKh6WIH75+SUGf0EuGmEpz3nQds7mQEIaGcZLA
+         g1/T2syMT6731sv9+ZQh0sb5OaMng6C/iotX0UKzYC+EYNuzvg3hGnhgv5ErwAKd/3bX
+         6Xr2dXJT2JMiNHSa4TuPn5v/2Vug3Pr0jJ0W2n5zgXhwtcI5y1Kog82vLmhl+3RtrakQ
+         aY+qUJFWzx5X5tF7zkb1Jp/YNzNCBqHvY2oGfgywbFsUqv02pe1WYV4I0+xOdSV/QfqA
+         VXOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797591127; x=1798195927;
+        d=1e100.net; s=20260707; t=1797591129; x=1798195929;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QRwRXLM89UnoOEjo9EGn9AE3PBFxJ1gHBO963ekwGoI=;
-        b=luS+/y1uwa6nnVmqetkQgclUx0mz+dj2YR3I+yvnTEvuM7gzBWFtapJBHkBRWRS9W6
-         bKLmFZlRzVCFJIlBxK/GwHaDEHNshnVM4IOqOR/FVQLHGWxtOMqJcXmocObu61/3NZ8b
-         sdsRjuMiSoG4hjc/jH5XstIgjbAVDgASKa/XaoAZwkU4O9GQBKak+ujxT0o4REaEJODA
-         eL+mfCGLxSMALaI+V9tpNYEX3AGsYIxrX1ZlYFn8kcK4nFxlcCpx04MSl2Dl8ZMQlJRi
-         1vmniQFqhkk4rgjcojl7mDVd+b2Bo9RbOaIBwARoCZZmuXmecnXmYoN+NUQYIe4AflQg
-         QAhA==
-X-Forwarded-Encrypted: i=1; AL+hErFo6C1PX2wPH7Ha8y1GFlvDtQIoKJDH7uFynR9ZvoB2NyEhujHd7+ySMbPBg5RQJRlBRw08VTwO8Bn3vw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhBUl+d4zH66OohwrCz48+3/e7C9DqL5Umdg/3R2fmaK8ynG6S
-	VaM56qTfu0m/zRAe19T9RTbrLjy6xXBf9hS5cj5tmuUTT/X+gsi6mZ6S
-X-Gm-Gg: AZFdTZdrop4HGb+rtxsXigS9dzHxuuEZE88joYrNCYtv0qxl65wcRoq1IQPHi7W/Sgw
-	oOc707Vu8j53urvmkXt64PAWQJBPylUklyTvQW09ymWo9kdeopt+cb4aYFjeNVRXGR7Tcwo3/uQ
-	NXNKBeVO0+Bivq4sOxio/TPdjaARYqlJ9BrPsA2RsSiCoNXZ0j6VjCYw2mCbGzYBPi2BH+nX93D
-	nXXl6Mb89EMm3U0r0Rz+tPpXyrvkWZr++gFZ9gDHIndKI1iEEeDyx8uj9hcMdGuSXQ8zmo+cRtt
-	/N8icRWw6C9/NHBwfdpfh1mA4dkWLdVJxGAKyEj/95FYS/zly9MXlqGGukVS5mdwLw06S5CVDnz
-	GwLM+1TV6IaYEOM8mLYTRY5Js42Ie2WUUxPC7FQdqsNqqaI4eCaTB3gk7nvO06dizlTDV7hovPX
-	3925SstMcKpun75uADi5DrJBlua5s0uzgHTbzFRMqFdhqwtdDpE723W+WiTOEApHAJr+XnMsuBi
-	f6cotY1qNf8ggg0+iulchd1pwCi5QLbYyBDoxYO6h8Sh5rttQQ6V90icbmRUBp6r9Kqyn2B9ZpH
-	CjyFss3nFAscK+DZ72erzwkZYgK+OWpT7Gs7zErn10SwTHfgDYfgR2YsnYq+Bdn11P2243Y5bNA
-	gig==
-X-Received: by 2002:a05:6000:26cf:b0:4aa:874c:a1c7 with SMTP id ffacd0b85a97d-4ec1efbc0a3mr8883007f8f.43.1797591126911;
-        Fri, 18 Dec 2026 02:52:06 -0800 (PST)
+        bh=cn5rUH/LqEYR2KCJXDoJWBOdHFISKEsWG/FrBt6pVFs=;
+        b=iCDUAd4LrVVV2J3l6cIyDr0LQOILH9DvJbVv1E4nTE90gAFDG/rj8e1/QF41YluzM5
+         8+SibIATni6ClYCeipoYgIU8rjcCPXfbe4/YyGCiR9PxqBRpVex4cy3keiKN37EdyViW
+         ZFyXfKElX/3aybG6yzZyYwaTpY6byvgkBIGyBxdkqSIbUsIncjmSPHIDpHPIRL8CfJdp
+         JKfMI83iN9951TTODhx7YI1Xpy/gecanFu03OikGkyzSmqUXcHmqaG5ILP+N8jCnFkVZ
+         DlAfqoaueMr8L/2YzQ0jiH9hMrdgXHl7TvJ63gqLQRHTeGld7nCD9Cz4IdxNx3trO0ca
+         C4ww==
+X-Forwarded-Encrypted: i=1; AL+hErH5+d2IAuAC5japHVqq59UE8TbFAZzBxqvgau7Hky0IlNiwW3CQPfjBl5oaCzJVdL812AHM0H2YRzFbKA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7pceQKdDjajTU21AFqBS5UFc+YxhKCX6zv5s66dgb7pptAOZ5
+	NtTfvaZF9FhnJ4rtRc6yI/rkg3lQLd8eCBWpfF6JPEULDMqsd2SAeBqh
+X-Gm-Gg: AZFdTZcjun7cjBC0LxNK8rLSQtKE2e2kIYZwnppYeGdHrn6UQkNhDG+M25ErsQ25lqF
+	CnWiefcjatT/0mlYjYcun/+iIUI7VLoZptJTj4vHF91Y079ad9VS5rrmJjQKtCE6+PwBOUc3fGB
+	9YU558ON0d5PP4l4mEOZawDAeNc92ZNFEh89R/hZybpuicw/PGrGwZQzay6h+wkS8YGh1SVKTeP
+	xiylCiAjXtzmFCOAhCFc/aPFoYh8WqQN1qHRz4TjR9cELSKWW3qp9eIMSs1/jgx4hYldyxEmyTk
+	UBGceYSKfVXikyEIgadJYxnHOyqp9BpP3n5DgADL6sNQSzTLiZZWnQcGkT5meiSaYkRpTobaf7d
+	d4GcP8S9+eV6MuB8Mq3lJLCME99VpxzM3u5LwOhXG4d619iaq/zEX8FAUoi2QRzHEHQP8soFF7Z
+	qI+ltwywJbV6YF1VJOBnDrUv19hrRYtB7yUGpF2TWHO+O4V5N8vPU6jeN8HHub1J2lQspIJ9jY2
+	+CBYBRCyw+g9TakZDx6b83fzh1PBPuR5gALyXt9TJaMJx98AsKZbijtelNx0tq6NPxNjC70TNzq
+	9vnIXbXXkTlR5MvDMeeCmJhMITHYQa6YuvM4r6ScFbgAlYbOLot38RyKkEIrxihxtHqfQWbVeUl
+	b7Q==
+X-Received: by 2002:a05:600c:4694:b0:4bb:e5d9:d4f with SMTP id 5b1f17b1804b1-4bd9e0cc8camr83730325e9.21.1797591128852;
+        Fri, 18 Dec 2026 02:52:08 -0800 (PST)
 Received: from ingenieria31.oficinasStQ.local ([79.112.182.70])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm18174524f8f.31.2026.12.18.02.52.05
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm18174524f8f.31.2026.12.18.02.52.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:52:06 -0800 (PST)
+        Fri, 18 Dec 2026 02:52:08 -0800 (PST)
 From: =?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Maxime Ripard <mripard@kernel.org>,
@@ -105,9 +105,9 @@ Cc: Francesco Valla <francesco@valla.it>,
 	linux-doc@vger.kernel.org,
 	linux-embedded@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 2/6] efi: bgrt: add accessors for the boot graphics
-Date: Fri, 18 Dec 2026 11:51:56 +0100
-Message-Id: <20261218105200.1179158-3-maximpedraza@gmail.com>
+Subject: [PATCH v8 3/6] fbdev: efifb: move the BMP headers to <video/bmp.h>
+Date: Fri, 18 Dec 2026 11:51:57 +0100
+Message-Id: <20261218105200.1179158-4-maximpedraza@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261218105200.1179158-1-maximpedraza@gmail.com>
 References: <20261218105200.1179158-1-maximpedraza@gmail.com>
@@ -123,183 +123,171 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The DRM splash client shows the boot graphics the firmware left behind,
-and needs the image address and size, its offsets and the status bits.
-Reading them from bgrt_tab and bgrt_image_size works with drm_client_lib
-built in, but it can be a module, and neither is exported:
+The DRM splash client parses the same BMP headers as efifb. Rather than
+keep a second copy of the structures, move them to include/video/bmp.h
+with the magic number.
 
-  ERROR: modpost: drivers/gpu/drm/clients/drm_client_lib.ko: symbol 'bgrt_tab' undefined!
-  ERROR: modpost: drivers/gpu/drm/clients/drm_client_lib.ko: symbol 'bgrt_image_size' undefined!
+BMP is little endian whatever the CPU, so the header gives the fields
+as __le16 and __le32, and efifb now reads them with
+get_unaligned_le16() and get_unaligned_le32(). Width and height are
+read signed, as the format has them. No change on the little endian
+systems EFI runs on.
 
-Rather than export the data, add an accessor for each of them, exported
-GPL only, with stubs in efi-bgrt.h for CONFIG_ACPI_BGRT=n so that users
-need no #ifdef of their own. The variables stay global for
-drivers/acpi/bgrt.c, and are only written by efi_bgrt_init(): mark them
-__ro_after_init.
-
-The table gives the image address as a u64. efi_bgrt_has_image() only
-says yes when phys_addr_t can hold it, and the address and size are 0
-when it says no, so that they never disagree on kernels with 32-bit
-physical addresses.
-
-Reported-by: Mario Limonciello <mario.limonciello@amd.com>
-Closes: https://lore.kernel.org/dri-devel/5d7067de-97b7-4232-9cf6-e4b978696482@amd.com/
-Suggested-by: Jani Nikula <jani.nikula@linux.intel.com>
+Suggested-by: Thomas Zimmermann <tzimmermann@suse.de>
 Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
+Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
 Signed-off-by: Màxim Pedraza Padilla <maximpedraza@gmail.com>
 ---
- drivers/firmware/efi/efi-bgrt.c | 76 ++++++++++++++++++++++++++++++++-
- include/linux/efi-bgrt.h        | 39 ++++++++++++++++-
- 2 files changed, 112 insertions(+), 3 deletions(-)
+ drivers/video/fbdev/efifb.c | 49 ++++++++++++++-----------------------
+ include/video/bmp.h         | 40 ++++++++++++++++++++++++++++++
+ 2 files changed, 58 insertions(+), 31 deletions(-)
+ create mode 100644 include/video/bmp.h
 
-diff --git a/drivers/firmware/efi/efi-bgrt.c b/drivers/firmware/efi/efi-bgrt.c
-index 1da451582812..8f5f5edf5ede 100644
---- a/drivers/firmware/efi/efi-bgrt.c
-+++ b/drivers/firmware/efi/efi-bgrt.c
-@@ -16,8 +16,8 @@
- #include <linux/efi.h>
- #include <linux/efi-bgrt.h>
+diff --git a/drivers/video/fbdev/efifb.c b/drivers/video/fbdev/efifb.c
+index 3411be06d3e6..fd348a72f780 100644
+--- a/drivers/video/fbdev/efifb.c
++++ b/drivers/video/fbdev/efifb.c
+@@ -16,32 +16,13 @@
+ #include <linux/platform_device.h>
+ #include <linux/printk.h>
+ #include <linux/sysfb.h>
++#include <linux/unaligned.h>
++#include <video/bmp.h>
+ #include <video/vga.h>
+ #include <asm/efi.h>
+ #include <drm/drm_connector.h>  /* For DRM_MODE_PANEL_ORIENTATION_* */
+ #include <drm/drm_panel_quirks.h> /* For drm_get_panel_orientation_quirk */
  
--struct acpi_table_bgrt bgrt_tab;
--size_t bgrt_image_size;
-+struct acpi_table_bgrt bgrt_tab __ro_after_init;
-+size_t bgrt_image_size __ro_after_init;
+-struct bmp_file_header {
+-	u16 id;
+-	u32 file_size;
+-	u32 reserved;
+-	u32 bitmap_offset;
+-} __packed;
+-
+-struct bmp_dib_header {
+-	u32 dib_header_size;
+-	s32 width;
+-	s32 height;
+-	u16 planes;
+-	u16 bpp;
+-	u32 compression;
+-	u32 bitmap_size;
+-	u32 horz_resolution;
+-	u32 vert_resolution;
+-	u32 colors_used;
+-	u32 colors_important;
+-} __packed;
+-
+ static bool use_bgrt = true;
+ static bool request_mem_succeeded = false;
+ static u64 mem_flags = EFI_MEMORY_WC | EFI_MEMORY_UC;
+@@ -145,9 +126,10 @@ static bool efifb_bgrt_sanity_check(const struct screen_info *si, u32 bmp_width)
  
- struct bmp_header {
- 	u16 id;
-@@ -89,3 +89,75 @@ void __init efi_bgrt_init(struct acpi_table_header *table)
- out:
- 	memset(bgrt, 0, sizeof(bgrt_tab));
- }
-+
-+/**
-+ * efi_bgrt_has_image() - Whether the firmware left a boot graphic
-+ *
-+ * Return: true if the BGRT points at a BMP image, which efi_bgrt_init()
-+ * checked and reserved, at an address that phys_addr_t can hold. The
-+ * other accessors only mean something when it returns true.
-+ */
-+bool efi_bgrt_has_image(void)
-+{
-+	return bgrt_tab.image_address &&
-+	       bgrt_tab.image_address == (phys_addr_t)bgrt_tab.image_address;
-+}
-+EXPORT_SYMBOL_GPL(efi_bgrt_has_image);
-+
-+/**
-+ * efi_bgrt_image_address() - Physical address of the boot graphic
-+ *
-+ * Return: the address of the BMP image, or 0 if there is none.
-+ */
-+phys_addr_t efi_bgrt_image_address(void)
-+{
-+	return efi_bgrt_has_image() ? bgrt_tab.image_address : 0;
-+}
-+EXPORT_SYMBOL_GPL(efi_bgrt_image_address);
-+
-+/**
-+ * efi_bgrt_image_size() - Size of the boot graphic
-+ *
-+ * Return: the size of the BMP image, as its header gives it, or 0 if there
-+ * is none.
-+ */
-+size_t efi_bgrt_image_size(void)
-+{
-+	return efi_bgrt_has_image() ? bgrt_image_size : 0;
-+}
-+EXPORT_SYMBOL_GPL(efi_bgrt_image_size);
-+
-+/**
-+ * efi_bgrt_status() - Status field of the BGRT
-+ *
-+ * Return: the status byte. Bit 0 tells whether the image is still on
-+ * screen and, since ACPI 6.2, bits 1-2 how far it has to be turned to show
-+ * upright (ACPI_BGRT_ORIENTATION_OFFSET).
-+ */
-+u8 efi_bgrt_status(void)
-+{
-+	return bgrt_tab.status;
-+}
-+EXPORT_SYMBOL_GPL(efi_bgrt_status);
-+
-+/**
-+ * efi_bgrt_image_offset_x() - Horizontal position of the boot graphic
-+ *
-+ * Return: the X offset, in pixels, at which the firmware drew the image.
-+ */
-+u32 efi_bgrt_image_offset_x(void)
-+{
-+	return bgrt_tab.image_offset_x;
-+}
-+EXPORT_SYMBOL_GPL(efi_bgrt_image_offset_x);
-+
-+/**
-+ * efi_bgrt_image_offset_y() - Vertical position of the boot graphic
-+ *
-+ * Return: the Y offset, in pixels, at which the firmware drew the image.
-+ */
-+u32 efi_bgrt_image_offset_y(void)
-+{
-+	return bgrt_tab.image_offset_y;
-+}
-+EXPORT_SYMBOL_GPL(efi_bgrt_image_offset_y);
-diff --git a/include/linux/efi-bgrt.h b/include/linux/efi-bgrt.h
-index e6cd51005633..1c287e5fd388 100644
---- a/include/linux/efi-bgrt.h
-+++ b/include/linux/efi-bgrt.h
-@@ -9,7 +9,14 @@
- void efi_bgrt_init(struct acpi_table_header *table);
- int __init acpi_parse_bgrt(struct acpi_table_header *table);
+ static void efifb_show_boot_graphics(struct fb_info *info, const struct screen_info *si)
+ {
+-	u32 bmp_width, bmp_height, bmp_pitch, dst_x, y, src_y;
++	u32 bmp_width, bmp_height, bmp_pitch, bitmap_offset, dst_x, y, src_y;
+ 	struct bmp_file_header *file_header;
+ 	struct bmp_dib_header *dib_header;
++	s32 width, height;
+ 	void *bgrt_image = NULL;
+ 	u8 *dst = info->screen_base;
  
--/* The BGRT data itself; only valid if bgrt_image != NULL. */
-+bool efi_bgrt_has_image(void);
-+phys_addr_t efi_bgrt_image_address(void);
-+size_t efi_bgrt_image_size(void);
-+u8 efi_bgrt_status(void);
-+u32 efi_bgrt_image_offset_x(void);
-+u32 efi_bgrt_image_offset_y(void);
-+
-+/* The BGRT data itself; only valid if efi_bgrt_has_image(). */
- extern size_t bgrt_image_size;
- extern struct acpi_table_bgrt bgrt_tab;
+@@ -186,20 +168,25 @@ static void efifb_show_boot_graphics(struct fb_info *info, const struct screen_i
+ 		goto error;
  
-@@ -21,6 +28,36 @@ static inline int __init acpi_parse_bgrt(struct acpi_table_header *table)
- 	return 0;
- }
+ 	file_header = bgrt_image;
+-	if (file_header->id != 0x4d42 || file_header->reserved != 0)
++	if (get_unaligned_le16(&file_header->id) != BMP_FILE_MAGIC_ID ||
++	    get_unaligned_le32(&file_header->reserved) != 0)
+ 		goto error;
++	bitmap_offset = get_unaligned_le32(&file_header->bitmap_offset);
  
-+static inline bool efi_bgrt_has_image(void)
-+{
-+	return false;
-+}
-+
-+static inline phys_addr_t efi_bgrt_image_address(void)
-+{
-+	return 0;
-+}
-+
-+static inline size_t efi_bgrt_image_size(void)
-+{
-+	return 0;
-+}
-+
-+static inline u8 efi_bgrt_status(void)
-+{
-+	return 0;
-+}
-+
-+static inline u32 efi_bgrt_image_offset_x(void)
-+{
-+	return 0;
-+}
-+
-+static inline u32 efi_bgrt_image_offset_y(void)
-+{
-+	return 0;
-+}
-+
- #endif /* !CONFIG_ACPI_BGRT */
+ 	dib_header = bgrt_image + sizeof(*file_header);
+-	if (dib_header->dib_header_size != 40 || dib_header->width < 0 ||
+-	    dib_header->planes != 1 || dib_header->bpp != 24 ||
+-	    dib_header->compression != 0)
++	width = get_unaligned_le32(&dib_header->width);
++	height = get_unaligned_le32(&dib_header->height);
++	if (get_unaligned_le32(&dib_header->dib_header_size) != 40 ||
++	    width < 0 || get_unaligned_le16(&dib_header->planes) != 1 ||
++	    get_unaligned_le16(&dib_header->bpp) != 24 ||
++	    get_unaligned_le32(&dib_header->compression) != 0)
+ 		goto error;
  
- #endif /* _LINUX_EFI_BGRT_H */
+-	bmp_width = dib_header->width;
+-	bmp_height = abs(dib_header->height);
++	bmp_width = width;
++	bmp_height = abs(height);
+ 	bmp_pitch = round_up(3 * bmp_width, 4);
+ 
+-	if ((file_header->bitmap_offset + bmp_pitch * bmp_height) >
++	if ((bitmap_offset + bmp_pitch * bmp_height) >
+ 				bgrt_image_size)
+ 		goto error;
+ 
+@@ -222,12 +209,12 @@ static void efifb_show_boot_graphics(struct fb_info *info, const struct screen_i
+ 
+ 		src_y = y - bgrt_tab.image_offset_y;
+ 		/* Positive header height means upside down row order */
+-		if (dib_header->height > 0)
++		if (height > 0)
+ 			src_y = (bmp_height - 1) - src_y;
+ 
+ 		memset(dst, 0, bgrt_tab.image_offset_x * 4);
+ 		dst_x = bgrt_tab.image_offset_x;
+-		efifb_copy_bmp(bgrt_image + file_header->bitmap_offset +
++		efifb_copy_bmp(bgrt_image + bitmap_offset +
+ 					    src_y * bmp_pitch,
+ 			       (u32 *)dst + dst_x, bmp_width, si);
+ 		dst_x += bmp_width;
+diff --git a/include/video/bmp.h b/include/video/bmp.h
+new file mode 100644
+index 000000000000..8e97ded98dfb
+--- /dev/null
++++ b/include/video/bmp.h
+@@ -0,0 +1,40 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _VIDEO_BMP_H
++#define _VIDEO_BMP_H
++
++#include <linux/types.h>
++
++/* "BM", the first two bytes of a BMP file */
++#define BMP_FILE_MAGIC_ID 0x4d42
++
++/*
++ * The headers at the start of a BMP file. Every field is little endian,
++ * whatever the CPU, and the headers need not be aligned in memory: read them
++ * with get_unaligned_le16() and get_unaligned_le32().
++ */
++struct bmp_file_header {
++	__le16 id;
++	__le32 file_size;
++	__le32 reserved;
++	__le32 bitmap_offset;
++} __packed;
++
++/*
++ * BITMAPINFOHEADER. Width and height are signed: a negative width is
++ * invalid, and a negative height means the rows go top to bottom.
++ */
++struct bmp_dib_header {
++	__le32 dib_header_size;
++	__le32 width;
++	__le32 height;
++	__le16 planes;
++	__le16 bpp;
++	__le32 compression;
++	__le32 bitmap_size;
++	__le32 horz_resolution;
++	__le32 vert_resolution;
++	__le32 colors_used;
++	__le32 colors_important;
++} __packed;
++
++#endif /* _VIDEO_BMP_H */
 -- 
 2.39.5
 

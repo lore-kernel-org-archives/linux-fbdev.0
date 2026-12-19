@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797645580;
-	b=oAy1jW/0DAJJ8yvy7heug8P/SLzmjb3A2dW0rcUjMIeoDK1kTl7DT+pDlq5gjNjBFsno
-	 FPH4D+YTm0N5AoY6dIoVHSN9/TLV5iRK7vOymoLLiyTMlsrNd3yfdjtQRAjtQaCJlZdTs
-	 iDvQ5/colGDCyKV5L3NCAeZdxzpb5Dhrepj8W1wukcxwhWHjpPYsuCjdNCnc/57rIT2J9
-	 vtG48oXbEiecT2N1l7Urjb4Dgh3fUT5Vudv07VfB6k97csbwgFxupSikDxqrv3+vLDBd5
-	 W0TOQycObjt7kX75f+kBfR6z2UuV0x+f8wDTHl8qYLJQGOmYos5khXlGt+4FGXPk0+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797645580;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=RPGDwogEJk2XMWL87AdI12G5JhksY0rlIUJP+ywWekE=;
-	b=EU80KKZ056nCOB4AGlbE/Jy4Ss1hSIMEhNL74uYNGba14fyNi15GYEi7v/ruPgRTNif6
-	 xDSk56TYVRNLQHNugyV15wD3cbu/xc0dA3bqdXMbZ63rNKB3S/yurRG280ZgGgmucQosV
-	 83TfvOaB/ljgdvQzFVYkeoQbCaqr2enV9K28IL6kt8SqAGpY+eQhyN3rw6Ekve/48KTdK
-	 MENcVEZ8JXp+57i/UoYmbRHmzckx0bMkTF53FVnKwpR0NFMrWdC9Is0e00QPoaN+/dMx0
-	 tMWDIM0aaaMPDEM1whqxhUr2CmMhwyP678A/Z0hbTieJZ6mMZvii/QPPY7bARqF1dZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=207.46.229.174
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49041606A32D;
-	Sat, 19 Dec 2026 01:59:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49041606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797677359;
+	b=EKrw5XSpxIitwlq9yemBS/P1butscaEViouL8VlFbra3DEb67QvQ0gekR8RAuxaMxobT
+	 bCvfFGUB3OjMxUSCw5ZnQMXhmhNJwlwwKThe+M2tDElSQaUV3U74Af/LTAoHmUc5EJBSl
+	 u6stRp5p+ijPvwu2fAJrI5MN0c+uHOxEh7Mo8ql7rEwsjj2vqIvppJebpZuWpOXzpmqt5
+	 PtaqZ9srY5Lkw1o78RNIKDSTN1tPipN7twSDrlHwoWgy55nucRXZZrSIKky1q/bzPbNxe
+	 5DOQvFCV6RaSJs1soxQ+6RdqBEG2Dqkk8FT42pzantp5Vw1OIdjunKbb25U5uo6YBTQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797677359;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=9a5jwnxuv1vpTH/QxZeN8dbaf+KOi6kBJjpRe+dESSs=;
+	b=yYgeE87DHnkT9QPrF47VHmzDkQRLhg1sOAngxkJAfF6MCAcNr92AJjAg4WaCNn3afDAN
+	 uTByhfHLqc6KFA0vIIQyQVM2rmhQ8m8DdQzjg8x0rZAterruhfxM3diE/MOUQDLf0TAW4
+	 hrv+2YcOzKokJuyMsnh7nKml4zn0muulaBknD/aT77obF/HiDji3pRGHE/jxOTM08XPtp
+	 WBkLYUcoKFe8zqXDBrrSl8wSmKwE5JvXNM+UlgTjC7jDK53VpUBtPlG9LW8zJc53qLiL0
+	 IF+FDmrrT4KnqQElbIeZh7XiTYXoPNm8iNr6AV2ve+5h1OgqId2Ir//nXVXcPY3G4KA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rBkC5imH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71967606A331
+	for <linux-fbdev@vger.kernel.org>; Sat, 19 Dec 2026 10:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71967606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rBkC5imH
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-680956596cbso2360625d50.0
+        for <linux-fbdev@vger.kernel.org>; Sat, 19 Dec 2026 02:49:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797677358; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lm2HY3Ts6y/1AJjqWppQ3DWB8PHKTK4BVUqj2gENVSBCUtrt3TFab6kBxP1q+CKMDv
+         YCgwdw9Z4eFmQbf3hkKXtIGo/YMd36/sJR0faJj0UQnIGXyN7j2ou03KUbapSOSF0/nW
+         5mYe5KZEOT/HoqsLHb4V80CCFUUiT8NxT7k4n8hzw6xxHtQ4zvqLL4JK123HFRU4x31G
+         3klsCDLhWdIc6ir2XeOTK5W63iM9Ph3G0H4oBrd9UjtABd2Nd/sUYJaG0v11CHKh6mYf
+         Ed0Ldu2C1vQKgrbsQ2J0k31PURPGgbiUiurNLMwFyWHPinUQeX47TedOp+pOBu6OLnXr
+         +Qcw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=9a5jwnxuv1vpTH/QxZeN8dbaf+KOi6kBJjpRe+dESSs=;
+        fh=vEKwbWgweUtElCxG8Ls7DzAEqZLEg2aaJjriyCVBAqQ=;
+        b=dlA3fqK9ZiYrgeKOPPiE7qAOpdVm+on5g9yW+mBZODHo33xnswtPw8VCm+Il0mEKPK
+         LUOMB1fvUsBKF+RBUjRMiLE7i5bYI3q3f7SmbH89tX+NuhBmR1vIUmQEZLPZ2K+8MLTC
+         iaiPdThSRMre9OjCnHTKM28YSIO0qcKVZDBnF/qKyhmhQjgysVmQXMwTrDT8i0MHxxXf
+         yqik/nkpt/H87VRSRAwOuN6Y3+bgZEh8+pXR+6uN6oi/xBp6wgkCOiforgsTY1hWNKvE
+         7mzYHAZjqZDoOk8Xv1CKwmgA2eGtW4tAnqttx2u/2ZYIP3Rmtf5LvbkiH7Mc3H1AmE1+
+         H4og==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=RPGDwogEJk2XMWL87AdI12G5JhksY0rlIU
-	JP+ywWekE=; b=I4OZVItGkygSwWNV2ymbW7X4xVPOgDX2ktzxTkf9MiP2UIXD5r
-	OJO+btMDLgspmKxwHbB+gkZmWaNIg/wbxnwjuvvXWpx8ug50B617GoAK/VaPWj30
-	pVJ9ONMjkrkUt77vmOTNEsIakTWnKXxcKcOM5uKXPiBEzyrjaHbELae9E=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkBmDer25CVr8ZECAA--.8407S2;
-	Sat, 19 Dec 2026 09:59:20 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: Helge Deller <deller@gmx.de>,
-	Florian Tobias Schandinat <FlorianSchandinat@gmx.de>
-Cc: linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>
-Subject: Re: [PATCH] fbdev: viafb: fix slab-out-of-bounds read in hw_bitblt_{1,2}()
-Date: Sat, 19 Dec 2026 09:59:18 +0800
-Message-Id: <20261219015918.256394-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <904365b7-dc3d-4016-844b-8af92c45b4f4@gmx.de>
-References: <20261218030341.198853-1-26031212453@stu.xidian.edu.cn> <904365b7-dc3d-4016-844b-8af92c45b4f4@gmx.de>
+        d=gmail.com; s=20260707; t=1797677358; x=1798282158; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9a5jwnxuv1vpTH/QxZeN8dbaf+KOi6kBJjpRe+dESSs=;
+        b=rBkC5imHyrr3+BfG0PlmYBTGtiFrKmKBsfNF8AVNYgJT6qwWAAbl9GIswL2FNcR0hv
+         vgCHAmPk9M5623tS8A17z4Gc1vN3A6Y3LM2+onDjIkBfvVSvlVQpBsdiM3RPqN8WkmM6
+         HHzO9RdaTUJF0afd3qbkHbTFJup83ZWE95PZfL0MU522EW+QWWjpZPMkwUq870pv5Id9
+         GeNXj5tY8iYzHI33Xi/4EGIHN4kOPrcQfNBwO9ufJ0e4/B6fdVyjWfACz7wBWFSDwQKF
+         r/qy3fcJJfUi21Ce31M2hiz8dtkhSBCYoej7d/EH8jD87u/f2IqXMXRJfnQXIrIN9Cdd
+         5EAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797677358; x=1798282158;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9a5jwnxuv1vpTH/QxZeN8dbaf+KOi6kBJjpRe+dESSs=;
+        b=Y1tdxLyPz0j9JB7YlLn+71+xvDmByLQH7ULSMTBF6EQFmG4gI0WjcorQwwNjWovLyV
+         bYdLLrUoMTeJgIJYwFPMXiF3BoViUS1Z3VkiYe0wddbl41yeY+SY0ed8cDljmlvUXlcz
+         /k3+l1/HtiOVPhU/X5GFuYHPml+y8srv3BRKPhPOGFhJSSCzuhBgmvGpnFnnpkSVs/GX
+         P9+rrOKYaQGr/4jnGUPlEYevWxHvyOm6JRW1lQuScPeqAr6gBabOqWEVnzkOiaHhwghd
+         KU/t7JH3hO0+DT029zege/v9wYCDSGeVOnQnlI/vhXQCSJdIHhC8v09orFMttPLwHfrr
+         GBqQ==
+X-Forwarded-Encrypted: i=1; AL+hErHb8xAMGlpW34gY+y1XkReYupjlJ4O5ijExqc0y5adxzjpZRUyOSTUUEa6VcRSnkSHCfnOXD6bmZ4QY+Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKg6cWuJdEkLFk33jpg+As9OQvL73rqJJpH8Re7Dza739//FzP
+	gjjnsYsA02cG+BWhF5tSfGwT1/9Xr6DHEF/DTJ0soYVyo8bN+R8q3CpWRveKzGVpgZK+5QRdour
+	LkWb2JU0UFtmoyYfacJDCPpUDfV8RPcbLcb3RSKw=
+X-Gm-Gg: AZFdTZcRBqx8fLlI0CiGnYFpS2gTUKoyp95ZFtDcavATey2xbKI8VghoR0QzpqDp7gH
+	lkG8Wb3PsRtEeHIiqBD1cFC2HDCa+B0w1c+lM1+JNFwGS2CBvzz+jZezaJ1U8CwS/LjdRniboQY
+	xKVbJ8O9cslbYnUTeJ5YsBdlrT6jf+RAyEqyaLYhqvwOekJ8FaciuxHMkAQXEjrUfmOc02j/f+b
+	MvNn8WVemZDo24GTwv0/N8qpsa4NXUiWSPkmA7hoBt9+9RJcavRyezZECyvFswOAKl4yxIVlALG
+	WY5l2QApDVv3hcHgrzEu8eDSWUB3pLnldcH/S6rErvqxY1lmHAIqNz0HZANUEtJ3XFI4eYviWXE
+	tCip0nTp86jsw95/uv8XT6gO50/Vp55VAldKxIu2gNmugK/n3Znz5aHL3
+X-Received: by 2002:a05:690e:1446:b0:67d:d80e:bdd with SMTP id
+ 956f58d0204a3-681d9ecf9e4mr442553d50.51.1797677358048; Sat, 19 Dec 2026
+ 02:49:18 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sat, 19 Dec 2026 05:49:17 -0500
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -60,46 +103,41 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkBmDer25CVr8ZECAA--.8407S2
-X-Coremail-Antispam: 1UD129KBjvdXoW7GF1UXw43XF15XrW5tw4rAFb_yoW3uFcE9r
-	4Sgw1kKa15Grn7W3Z3Gr1DZFWUCrZrZw1kA3yrXry0y343Xa4DGF4q93sYv34Fy3yrAaya
-	9wnxZrW2ka1agjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbs8YjsxI4VW3JwAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z2
-	80aVCY1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28I
-	cVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx
-	0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY
-	1x0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8Jw
-	C20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAF
-	wI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjx
-	v20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2
-	jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43
-	ZEXa7IU8E38UUUUUU==
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAQUMBWslR4E3VgAAsk
+From: dongdongcao84@gmail.com
+Date: Sat, 19 Dec 2026 05:49:17 -0500
+X-Gm-Features: Aa3M54qV84P9wfR_Z9bYB8Q6COE61IYYYdiQo1Iq_Czpny54rw63l7x0X3VUtbU
+Message-ID: <CAL-Ay8jXD=sVEBbwZF_bbZd+3vF3WS+T22PeQrUwHJBJL0=L-A@mail.gmail.com>
+Subject: [PATCH] staging: fbtft: Align the continuation of the TinyLCD 0xE0 write
+To: Andy Shevchenko <andy@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
+	linux-staging@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 18, 2026 at 01:38:12PM +0100, Helge Deller wrote:
-> On 12/18/26 04:03, Xincheng Wang wrote:
-> > Found with syzkaller in QEMU.  Compile-tested on x86-64 with W=1; not
-> > runtime-tested on physical VIA hardware.
->
-> it would be great if somebody could test this. Until then I tink we should not
-> backport it yet... so I drop the stable tag.
+Align the second line of the 0xE0 write_reg() call in init_display()
+with the first argument. This resolves the checkpatch.pl --strict
+parenthesis alignment check without changing any register values.
 
-Hi Helge,
+OpenAI Codex helped identify the checkpatch finding, adjust the
+indentation, build fb_tinylcd.o and draft this message.
 
-Thank you for taking the time to review the patch. Dropping the
-Cc: stable tag makes complete sense, and I am completely fine with
-that.
+Signed-off-by: minyu_c <dongdongcao84@gmail.com>
+---
+ drivers/staging/fbtft/fb_tinylcd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Unfortunately, we do not have physical VIA hardware available and
-only have a QEMU virtual device environment, so we are unable to
-perform hardware testing on our side. Please let me know if you
-would prefer me to resend a v2 without the stable tag, or if
-dropping it on your side is already sufficient.
-
-Best regards,
-Xincheng
-
+diff --git a/drivers/staging/fbtft/fb_tinylcd.c
+b/drivers/staging/fbtft/fb_tinylcd.c
+index afa8f1c74..d58b12472 100644
+--- a/drivers/staging/fbtft/fb_tinylcd.c
++++ b/drivers/staging/fbtft/fb_tinylcd.c
+@@ -38,7 +38,7 @@ static int init_display(struct fbtft_par *par)
+ 	write_reg(par, 0xE5, 0x00);
+ 	write_reg(par, 0xF0, 0x36, 0xA5, 0x53);
+ 	write_reg(par, 0xE0, 0x00, 0x35, 0x33, 0x00, 0x00, 0x00,
+-		       0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
++		  0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
+ 	write_reg(par, MIPI_DCS_SET_PIXEL_FORMAT, 0x55);
+ 	write_reg(par, MIPI_DCS_EXIT_SLEEP_MODE);
+ 	fsleep(250);
+-- 
+2.43.0

@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797678789;
-	b=aeBf6Fm3MJUY156M1aFr4siPTZ8y1qFL+fhzD/CKaMcWtVAX5H0MCcc/GjNnv6uetPlg
-	 1k9rxWELyanOCO0CeBw5BeCj0xINe14YVdCX6wz7Ll7H6e5LCVVttOaGHeCZCniYz3QF4
-	 SkYTWH4eoKF+z4OUciXu8e01TJxdgM0tqRzwb4M/JNO58NB/7N7MbLoe3/SN7hdFz5xdd
-	 UrqfhQ1vbR/1VKQa9jk9tNlvywxpiSDU4egTvrEKbehwlk09Vf8Bi91QuTtRy3ZzLU6br
-	 w1oiAZPNGdnn2JCnJx5sc0GT2MW4X+T7HdDISF0Rn1shAEupQDKg80i9BEAxZ3AXgjA==
+	t=1797678791;
+	b=j5TZaga4+Q0j1G4ijU6Vwl7MZVVmGjL8r30TTYikw93gz3SljFeKQ2E2D7X1/Qz5mG0Z
+	 DVZO8tizg/7TJdfvN3cChHWla9ATc8wdFCDieJ/0BLpz9oGCTkRUYVDX4MrGWfF+Fzosx
+	 U61KyMxaE+D+GC3sKUAd3hCKvcdf+6lzuIkvBm8XENXqUubXlQCGlmfH3l3NaTHYec5EH
+	 j2fu1+f65/KE0ZeN5cVijm5DtR3b1cyuHw8BAJNWn7qXtWrqJM4wdDO+6+KcfIiOSIehW
+	 ILr51LXf3FEWcaPHdTou8/ZIg5cUToT+Gd+Qp0GlWaQxwZ12aKAYtlwxKDroZ4KqYgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797678789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797678791;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=6wgyEWnDbAFcH/Ey7bngFvIJhutQa2h4kSLM5fW7yAs=;
-	b=cmQen4KL5aOYJIGXxu48Raakf2z92vm6hny6Dev69fAvJXnUQdII7HbbbZ+8UcPked+C
-	 L97K5NIdMTdAENyIrdQM3+AzMTlMloTg4+EH1vfWN7446HWdTl83sYLADenVUhm97PE7s
-	 2TST9HGK8C+44YghBJBirvnGht9lJbFBo+byebD7HbLzLnohKULL00//FlLeNByHTo1Di
-	 RFf3Ev2Psim8B3InJ14UX1nmfpipxdgmCsbhocXM2dxJfGaeuumdXNtAiVpn9v+D2+0eA
-	 i5cmiT33F+CdyiMO4P45aXZr/dpYpL6dZB5yccjT48k1usHU43TOTnkCfLOcawyzhrQ==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=/C1m0rmL0b0kbUwtQZQ99lizv2ceixLponju04e0vnI=;
+	b=RUhQqYO+6Fgnw5tBHL6OFM6wOn8Z0aPvaTmGyMv5+NXH71rjkIG74ukGRCzrBp6RseBt
+	 mE0XWi0+621ME0MGSob2lpg1aDwAg4PCYtBYFZInIzDcsnbfDIPJMtV/4T8k8q/MYZLKX
+	 0QRtBGADo3pRaEh+U9eYNckhJ8xkUimgpBo0DDu0qdzamlkluuy3yxGdX/+M/7Y/roIb6
+	 puQjYjZirp18Q7h9zFLtkcMVyD/GymXg2h6TAercwKg+/jhd0BY/FzQhOoxnsBSley0+Y
+	 eUb3nCK6vJza/E4XiVn1C3ID7kM90sWb6KCEGzYYWVm1dR8SLanyiLHhT7/KOY92xaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BGoYqgec;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LLh3EdVl;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MmJjtu1V;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HVB9O6Ab;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C742C606A332
-	for <linux-fbdev@vger.kernel.org>; Sat, 19 Dec 2026 11:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C742C606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA7B606A696
+	for <linux-fbdev@vger.kernel.org>; Sat, 19 Dec 2026 11:13:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AA7B606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BGoYqgec;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LLh3EdVl
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ6txWM2071372
-	for <linux-fbdev@vger.kernel.org>; Sat, 19 Dec 2026 11:13:08 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MmJjtu1V;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HVB9O6Ab
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ6u7kC427402
+	for <linux-fbdev@vger.kernel.org>; Sat, 19 Dec 2026 11:13:10 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	6wgyEWnDbAFcH/Ey7bngFvIJhutQa2h4kSLM5fW7yAs=; b=BGoYqgecBbD7wBQj
-	uOIVUtifmEmNn261w05jgeROolqpdXH2tIthwBEBRpDOcxBbH50opT6BHYi+8uZ1
-	0L0XjXMba8t8NLrwvbwbpAQ4WR19vxpr4RdFGWftWsVOiKoTbo6RK9VKyUmZ35Qc
-	3n9XFDjkVk8al4UOYgCD+Wk2MTHvdybG48iLJDRu+O6zew38IXMx/bizwGARtuQl
-	TkQKPi/jAXgepHzOuL+vrOsc+4r6uW9QtAj/RM0MApjTZk6UVL7X6ubeDmMQP2TP
-	CBWLRj4Tt19DKaF3cpmD4IdKwWH5p5Eh/ctEiqYpoFoGzBelUZv5oj9b2CFWpZJ7
-	GRzNJw==
+	/C1m0rmL0b0kbUwtQZQ99lizv2ceixLponju04e0vnI=; b=MmJjtu1VJElm2Mpl
+	y4cjBLajprXtPQmXcfTbgZ9kVVwK85ACrNp5eTmsIB/9mTv1fvjgpO+iA/I8wl3R
+	SHJsvrmtPfBecIWGKhSLgbZVTDynzBRrudGY5JRxU8kjEYicEGjXgZKqcGQiwFqg
+	zs1y9tgBPuQ7k+IsC7bRImqGXuWBvmp5pRmDPcCjndbamNIn8t8ak3o8aRMJx6Bu
+	0HulAmeeORxk0XuhOJh2NGtQnPOqlUF3sKyEm39/4KIQreKgOqrK1FTjE1sikAwW
+	DR0nunTY/ONgLkKRoB4H3DTXOxfDsh+G/Mnheii02SOxLJxPKYvFSIUPGu0M9OyM
+	f9sZIw==
 Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnk3k0mg6-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jngvrry3j-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-fbdev@vger.kernel.org>; Sat, 19 Dec 2026 11:13:08 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94a37bdbae0so582268285a.0
-        for <linux-fbdev@vger.kernel.org>; Sat, 19 Dec 2026 03:13:08 -0800 (PST)
+	for <linux-fbdev@vger.kernel.org>; Sat, 19 Dec 2026 11:13:10 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9524f0b3854so56107785a.1
+        for <linux-fbdev@vger.kernel.org>; Sat, 19 Dec 2026 03:13:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797678787; x=1798283587; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797678790; x=1798283590; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6wgyEWnDbAFcH/Ey7bngFvIJhutQa2h4kSLM5fW7yAs=;
-        b=LLh3EdVlihBxHw43Is78pcBNKaqclADZ2qwSeFJBY8CQH6RsqqRaXOqvvnGN3Zg1We
-         g2bvnofb9mzjOBqLNjFfSpDqeMzEuiE1AfV4jhxSjpoQyn0JU0N+Jdmf8UDqEsnyqnUB
-         gLH4duyVtQ9Nkbf+maVyOJAsPXieT6mj35o3PiztZsg/hItwb+ZbMPpXmr4BROXUK5nj
-         7Zb1J5t8EuoaciA+BImIMo8XnKlf66kCNrtK14zjbwmMYhi4Ivc7cCurp15Ko6EEcZLN
-         rlnJoro/5LOko3Pl0K+mE7b8yNl+c61Ty2yf/64irrQwp4X4EzlF3WSH2q8Jd69P2aR7
-         gBAg==
+        bh=/C1m0rmL0b0kbUwtQZQ99lizv2ceixLponju04e0vnI=;
+        b=HVB9O6AbcKu9ZpHhFekCmKNrqWYWuk4+nO7xhdNXGRPtqBrCNp4PX9s2Ktip2dGctI
+         hBAsrU0NmwiUBH6vDYW2WIr2HJJB99diFLffmltzUBBasxyB0UApskoVGz3jc2seJo3W
+         jMkIW7XG/yC0DyJ4AOL33quxUu+P+eeOFl9T+KSR9SesHt52Q1Jl5oIfj+vNxSCD/GN2
+         cN7cik5P9NHqZ5laVn/Bx8yJNeEfAx99cKhghlWvYz+67WBDgHDlvKFSgZXUPh9J3ARq
+         eRj9ktAHhVOVCHLqamS/wbfVXwQjX/tGLeqkkZ/GCBDxpc8tYfBgU9Wi4KLCl0wYi6bR
+         hBXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797678787; x=1798283587;
+        d=1e100.net; s=20260707; t=1797678790; x=1798283590;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6wgyEWnDbAFcH/Ey7bngFvIJhutQa2h4kSLM5fW7yAs=;
-        b=q/O6Sjt37KCypRRm1bNse7+VMtIugYCu82PyfyhXeOxozREjpKRPF7TikfcJ1s16ZD
-         YC4koxjlzs7fIXGWphZaMRnAT8dEx2MKWNP/SO689pdssjiqgCVZTLmSTjxphbpATSLZ
-         oO+nc9TRiIJ46hY1iaGWK9KQH1k9Ei9SQcvB25ojCzG/FlnzdCFJ5RFuFe+sO3t0Cg1L
-         v6xZ10qhtELrTn+3hORKRNQyH31aG8/mlcmnBZToOS54ecR9qSvdKaMEMLOw3+J376VF
-         XkacJeqpuvEln3a/JexEZTXNfcPvJ2hW4jjYzxg/7gYcNiKWeh49YY7I0WyNT40/ZJY3
-         zNVA==
-X-Forwarded-Encrypted: i=1; AL+hErGXvNgfGkpbPlLeeHu2ix8J1GQHccD1nCTteKHEW9UOlcANXI8Ff5LGy7JJGsp7lcwzPcDqrX5CkZJBpg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFW8a4jV1lK8MfabclDYrdI1i7MOLt0elNo3AhbDYlcGoEVLImI
-	JEdSURPfVPHEnb0DzK9nswm5QZ4v4at+v4F6IwC0Tlut/4jd+YQ4W0+pTfZw3l/cUYsLFZpC8bL
-	MwltOSB2GJcIAKUCGo89G/1oNk9F8NwI72xP5FNZxsfkxcx8Qs5S1Afq6Gt+nJ+cQSA==
-X-Gm-Gg: AZFdTZdP6OTxo0eWfcKeaIg5hDSKrCAofD6+kD3J+FEVON1U2mnns+tYq1RiidfJAbj
-	P19KajkW+Gr9xRW+28/ZvUhSagDHDH+JIiv+93kRTsrsf8+IY61uIwP9A4ILcZ2bK2gJ2EfcdE4
-	r5WZOyRISEKR5catFTB23GUSaeKLZJfcUKoK45M1u753ZZdWXzfS6DvS48UNganql+6tZ803ywk
-	2vV/LCRzQeDo2mNDYQqgtlYW3EHz8JKzeh7tTHFsLkn3BBbOqohHUfe6P9Ac3colMexyR8tRjow
-	eaQ7RU5d8Rpt/4NlXIUMxykjF5Kjo0p5Xg2OFCmq2rkxjW48ogrw0o0JKo+yH7q1fqbgV37Qp1c
-	AfQRVg0vNJlMEmzMUATdZAIWWQrSefJlD0J4d/1kYJi7cu44I7VRadZkjvPOO0jBE1fB3NC0LFD
-	/rf8/YwRVHTq12Mc80OCXP42jSkFvPppgE0tpbFuiHYk3oQVR6X9VEXtDJde26CUlb7VCCe6Yl
-X-Received: by 2002:a05:620a:2a0c:b0:949:5e61:97f with SMTP id af79cd13be357-951dea5f6e6mr250044585a.69.1797678786918;
-        Sat, 19 Dec 2026 03:13:06 -0800 (PST)
-X-Received: by 2002:a05:620a:2a0c:b0:949:5e61:97f with SMTP id af79cd13be357-951dea5f6e6mr250041285a.69.1797678786395;
-        Sat, 19 Dec 2026 03:13:06 -0800 (PST)
+        bh=/C1m0rmL0b0kbUwtQZQ99lizv2ceixLponju04e0vnI=;
+        b=bLmkQE/3DAO+umIgJ/46BdoU3tI6yus/+d2fnO2MJ/YgjnWqtQtuawmQeGxKXC2bBG
+         rRf4Hki/vEDBHvUyosVOvIXq/VGjSiVxNIFmDq+H5+idmr5yNezLXJZtb1qaet3N2X0c
+         tDYDe25fcMETJcoPDAcTtHE9vpwGxJtigDBR9Ow9YY0pLZWu1/tThbHEJnHnmrsvTwnC
+         0dRc3UJV+7ZckbHl148UMVI6JvfEikgBafUNNKgOF9Z8likjwk0epV+oar05zM65qbwq
+         3JYL7vhAJIUoUTFNmoMUJaK3eL42oMy1pOIRoIyJqN6cKdGmFulqY8K0wZE/SGcm1ynm
+         oluQ==
+X-Forwarded-Encrypted: i=1; AL+hErEmgoYvNxbLLI9NPDcuUypPRCYcroyWI/VQDNSDAtSccHrf2FTJQxVkTrrfUZBCRBu8N7xhOlBqC/ox9Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQoLQPFrPw5GlPIuY0QWvMZ+YJJf+ILfPJEhqPphHSYs6e1xrI
+	zHx4VZ18vtdxk0POWDNVPJx6merphW7neBKjWi/9SXZ7+f2QVh1Hys445VgyVxwGqA7q5MvMNxq
+	Kf1E5IJfZG++aLtBPkN2LfL9rJUPvZBYtVq3pv3FSytdxeeGdYCveZeaIQ6w4T+bUA3CSBVQAnw
+	==
+X-Gm-Gg: AZFdTZeoUYPCsGB86XvakQiGQEZEYgOgUhRzkBXasYtcasNRFrvwgDItTJkW8K9Arz4
+	oF+c+0lmaCKYp5PMFy0dRz40BEVBFU/NytVLpFZomtYpHszXXZQhdKf062oMUJnveFGjQyW0eGP
+	g9lXJu+ecd1A3kFmWM1AsPdY9rGbubI08RmUALjz+RJG0SVhlUQmKHtl0daD18YH0sLxwf2Mrte
+	rZwBhA05NjJisYJcDEFlxTnJqtJEQO0Clkjm2wjD8ZrCT6O5TQ8le7l055urM8AzhChIYeKkmzu
+	DOeuyOHo0IFlb4PKT9tNaObCPH+yVdNhfC6vjtL++cLA9pwt/NKUed0Za4oaQnjFALnmxg6nPct
+	/ToMo0zxex8fXPVAKbxR+JGcuXuWAUsgUW+OM1YM81esrQukxPUTzWevsAdNlMEx3CZzAgw2kM4
+	I5XaFPF9JoDRDv5pQPkvlF/jNgxDisSEpl8xKXRpAGwWwr9rHszeDSDq2Fw/IZv6rlIza9qNOl
+X-Received: by 2002:a05:620a:f04:b0:93e:c12c:f148 with SMTP id af79cd13be357-9520c421f0fmr149571085a.82.1797678789697;
+        Sat, 19 Dec 2026 03:13:09 -0800 (PST)
+X-Received: by 2002:a05:620a:f04:b0:93e:c12c:f148 with SMTP id af79cd13be357-9520c421f0fmr149568985a.82.1797678789295;
+        Sat, 19 Dec 2026 03:13:09 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b27d11bsm4625791fa.20.2026.12.19.03.13.02
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b27d11bsm4625791fa.20.2026.12.19.03.13.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 03:13:04 -0800 (PST)
+        Sat, 19 Dec 2026 03:13:06 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 13:12:57 +0200
-Subject: [PATCH v4 1/6] backlight: qcom-wled: fix string detection
- brightness on WLED5
+Date: Sat, 19 Dec 2026 13:12:58 +0200
+Subject: [PATCH v4 2/6] dt-bindings: mfd: qcom,spmi-pmic: add LCDB
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-sm8150-display-card-v4-1-693ea967f968@oss.qualcomm.com>
+Message-Id: <20261219-sm8150-display-card-v4-2-693ea967f968@oss.qualcomm.com>
 References: <20261219-sm8150-display-card-v4-0-693ea967f968@oss.qualcomm.com>
 In-Reply-To: <20261219-sm8150-display-card-v4-0-693ea967f968@oss.qualcomm.com>
 To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
@@ -136,198 +136,71 @@ To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
         linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org,
         devicetree@vger.kernel.org, mfd@lists.linux.dev,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5210;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=941;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=oj3Vfz/s0LUp4lv3/cV9ZvgTGuyfd2NsN6+qoQCz74Q=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJma5iCItKqEgM4oPneovQY4t0Jv6QorBbgcqr
- 95tlyBwtAmJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayZmuQAKCRCLPIo+Aiko
- 1cK5CACneiUxJ0DcnKXV08eMrNKaGM1v9ryzWNRJmfh8gLCOX5nEMkNFHCL6/mQREwtkaXZxLw2
- EUqaODjYjwqn9xOnws40z7B/QtDDLeBR5m0Pr4DL+aMO8A9s3JyIfLRJai3DXvUm3u48uTRoal5
- p0uMAvpfpd7afIuWYSOftXMBbkkep3SWtm2aC2qFNGSv/Hqx0CPQ1Njk9ifgdbSeMtud/tqM0Ro
- +C+mEAR5aoZyFF8CeV9tz4bWwNWDDOxep0ek3c5PZsTNBMfFKYt5SoO+0CY/Sb5Ji3qlMr/edmI
- KAc0wPqrwfIOfoePUHwaLv63CDJpQvkk/SYSOv25tUUXVfNB
+ bh=bClCjUANdgTExybxvSVk38LxhiHJvTBw2gZJfaKrJQI=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJma6Sn/jK83ihYuovif4xL6I44n57VUMij5yq
+ DX279FTpUCJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayZmugAKCRCLPIo+Aiko
+ 1WYHB/48yxvQ2dxp83HvTZgDZvoq1MBUZ2YirMnirskmxOK5rxsUHcqk9LjNLZKTwgXHL7RgkBK
+ +OPXunhBGq3xg2nVWxXR82mQCSa6wXLTT3/34WsnH9XfQZ1OlO2TYkawP6+8ACy4bLWE6jgmUw7
+ b00+ggnxHVzt34jBXGPT8fY98whiuEbVT8ilIavnOMgaGdXMdAXzyCJmOaF+7xTuNMF90EKtMHg
+ AnwTQQKTWIdLFEnjXJNlpBl6Khn45ivSveG5pOjOg9kTWM0AcTHa7vLcw3h3axJgetXooXYrkqZ
+ EqtZRd7gpg/QedyG75q9YemV2GCWohmnwXBVGfOHsrw58ulZ
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA0NCBTYWx0ZWRfX2GbdY7jx1opB
- Wwy0NHjqfiriKWoEinMyJsjGeLjS/C7O2Jo4GjvqR4pXyU3rvGpb5dBPL/nSamkb2jPaavZPGun
- e60hsyXN4ALm9ngrtbnl67U5n2SYGgI=
-X-Authority-Analysis: v=2.4 cv=c7Q+0h9l c=1 sm=1 tr=0 ts=6b2666c4 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA0NCBTYWx0ZWRfX6pEqzRD9xm0a
+ Qd54HkikyGNVZyPVjC/q1bT3EJ4Lio+44B2cThHr8/Y6sfh40sSI5bFTB57D/BSx3QDJV+f/rRw
+ y93itGqhJq1vCXM6NbYPtK/MFTFdWAHQY5A69bDQA/WWTA5eLKe4UWUTuhFC6B88GO1kdiIWTV5
+ 62PrFPF8IA7kIQajDQJcDRyIzMWWCUGGa2EDRVj2Khw/ANgPC7hS6zNHExU0vW4DiUmFYI/poml
+ 0vyY7eE7crDzkY919jMQxqeW5bsbP6qQ6hR56aDA8ivf2XF7pQqIzqgRHWMUfOqelG4sYZSSY8q
+ M2qSy1BBC1jLXQdh+5DekGnq3On+AvpheUfoXs9DQcQRi+s2bFI3LHrk82upyBCNUwMGFff7PVU
+ VIDtubz0JaLbYVKcly1tfgpNtXAsOmLCAHzIjEKzSwfp6RZ2jP90/eKPkSKHiJcDIJms2HL5oLd
+ LaO7PmrRgoBJUSyBRTA==
+X-Proofpoint-GUID: nBqZcGhMlu5Fwhibpx-ksT9iDni-gdB6
+X-Proofpoint-ORIG-GUID: nBqZcGhMlu5Fwhibpx-ksT9iDni-gdB6
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA0NCBTYWx0ZWRfX/hbJaRRF31GQ
+ POSj2JfZEnAt9+2JcXAFZslZP1/GXbCF1WdPisKzPm8+A57ytV7wcAKiG9DJ+3MPeK3z6pFiXIh
+ YM1lIaJkJkBdsPt/+vpaBSnlz+JGCQA=
+X-Authority-Analysis: v=2.4 cv=FM2OVOos c=1 sm=1 tr=0 ts=6b2666c6 cx=c_pps
  a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
- a=MVWAueR38zFJoML1kM8A:9 a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-ORIG-GUID: dj7itReTdP-D5Mnv1_o9HfAETNv2Z1bs
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA0NCBTYWx0ZWRfX+Aj8KNo12I+T
- ZDCA1trWBdvkKxtvbTykNw9wfoJnBDf83qpkys+THko4HiFC8IYvYSqny7unkVrzf8miU11B8bB
- I9c45dvAfWhY6f9I34wYnB9a8fBaFIBG3I2ZU2xrAljOUKqz/mEzTOYppY3gubgtzkTHhwapmIw
- tgv0dSmhV/z32QAipAgE8Vkx2+KOkn9Upkxw/n8UOPGkNjZD4lHdWHw6qaUOa/N02YuDMoLfDCs
- tEWlciSRuzWBzawQnkX0rJMSdVL5uHZDrHIgMAMAPKKYFgIXnpBMIgAmY5BsNQ90P70m1cb5bdQ
- Bb4UIUotWrYyjWLtzcGA6WBL5SaT52zClEIv3911RwiDigjLjyNuvskMNyDbIY+xEZlkJrfS1+s
- iTltT3DNZl4uQhQktrPhRbmmaf7//qhNqOGqsLcPN9s8NXTk+ZkVEa7LNdBb0SBtgj+abXL61cQ
- n37YBoETYvw3mrankZQ==
-X-Proofpoint-GUID: dj7itReTdP-D5Mnv1_o9HfAETNv2Z1bs
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
+ a=h4akJDAI8n_uXVjRi4cA:9 a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-19_02,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 clxscore=1015 suspectscore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 adultscore=0 malwarescore=0 impostorscore=0 phishscore=0
+ adultscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0 spamscore=0
+ impostorscore=0 phishscore=0 malwarescore=0 clxscore=1015 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190044
 
-The string detection sets the test brightness through
-wled4_set_brightness(). On WLED5 that writes to unrelated registers and
-the detection runs with whatever brightness has been programmed before.
+Allow the LCDB regulator block as a child of the SPMI PMIC node.
 
-Use the per-version callback. A WLED5 brightness write also only takes
-effect once the module sync bit is toggled, which so far was done by
-wled_update_status() alone. Toggle it in wled5_set_brightness() instead,
-so that every caller of the callback gets the new value.
-
-The detection can run at probe and restores the brightness the driver
-keeps, which is only read from the hardware afterwards. With the sync
-toggle that would latch 0 and turn off a backlight left on by the
-bootloader. Read the brightness before the WLED5 setup.
-
-That brightness is still 0 when the module is off, and
-wled5_set_brightness() raised any value below 0.1% to that limit, so the
-module would be left lit and the backlight registered with that
-brightness instead of the default one. Clamp only non-zero values, as
-wled4_set_brightness() does.
-
-Fixes: 62a1d3f623ac ("backlight: qcom-wled: Add support for WLED5 peripheral that is present on PM8150L PMICs")
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/video/backlight/qcom-wled.c | 65 ++++++++++++++++++-------------------
- 1 file changed, 32 insertions(+), 33 deletions(-)
+ Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/video/backlight/qcom-wled.c b/drivers/video/backlight/qcom-wled.c
-index 6643ecc96576..a012ac2534a7 100644
---- a/drivers/video/backlight/qcom-wled.c
-+++ b/drivers/video/backlight/qcom-wled.c
-@@ -270,6 +270,24 @@ static int wled4_set_brightness(struct wled *wled, u16 brightness)
- 	return 0;
- }
+diff --git a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+index 7a889d888383..8f9beb283012 100644
+--- a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
++++ b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+@@ -193,6 +193,10 @@ patternProperties:
+     type: object
+     $ref: /schemas/power/reset/qcom,pon.yaml#
  
-+static int wled5_mod_sync_toggle(struct wled *wled)
-+{
-+	int rc;
-+	u8 val;
++  "^regulator@[0-9a-f]+$":
++    type: object
++    $ref: /schemas/regulator/qcom,pm8150l-lcdb.yaml#
 +
-+	rc = regmap_update_bits(wled->regmap,
-+				wled->sink_addr + WLED5_SINK_REG_MOD_SYNC_BIT,
-+				WLED5_SINK_REG_SYNC_MASK, 0);
-+	if (rc < 0)
-+		return rc;
-+
-+	val = (wled->cfg.mod_sel == MOD_A) ? WLED5_SINK_REG_SYNC_MOD_A_BIT :
-+					     WLED5_SINK_REG_SYNC_MOD_B_BIT;
-+	return regmap_update_bits(wled->regmap,
-+				  wled->sink_addr + WLED5_SINK_REG_MOD_SYNC_BIT,
-+				  WLED5_SINK_REG_SYNC_MASK, val);
-+}
-+
- static int wled5_set_brightness(struct wled *wled, u16 brightness)
- {
- 	int rc, offset;
-@@ -277,7 +295,7 @@ static int wled5_set_brightness(struct wled *wled, u16 brightness)
- 	__le16 v;
- 
- 	/* WLED5's lower limit is 0.1% */
--	if (brightness < low_limit)
-+	if (brightness > 0 && brightness < low_limit)
- 		brightness = low_limit;
- 
- 	v = cpu_to_le16(brightness & WLED5_SINK_REG_BRIGHT_MAX_15B);
-@@ -288,7 +306,10 @@ static int wled5_set_brightness(struct wled *wled, u16 brightness)
- 
- 	rc = regmap_bulk_write(wled->regmap, wled->sink_addr + offset,
- 			       &v, sizeof(v));
--	return rc;
-+	if (rc < 0)
-+		return rc;
-+
-+	return wled5_mod_sync_toggle(wled);
- }
- 
- static int wled_read_brightness(struct wled *wled)
-@@ -392,24 +413,6 @@ static int wled3_sync_toggle(struct wled *wled)
- 	return rc;
- }
- 
--static int wled5_mod_sync_toggle(struct wled *wled)
--{
--	int rc;
--	u8 val;
--
--	rc = regmap_update_bits(wled->regmap,
--				wled->sink_addr + WLED5_SINK_REG_MOD_SYNC_BIT,
--				WLED5_SINK_REG_SYNC_MASK, 0);
--	if (rc < 0)
--		return rc;
--
--	val = (wled->cfg.mod_sel == MOD_A) ? WLED5_SINK_REG_SYNC_MOD_A_BIT :
--					     WLED5_SINK_REG_SYNC_MOD_B_BIT;
--	return regmap_update_bits(wled->regmap,
--				  wled->sink_addr + WLED5_SINK_REG_MOD_SYNC_BIT,
--				  WLED5_SINK_REG_SYNC_MASK, val);
--}
--
- static int wled_ovp_fault_status(struct wled *wled, bool *fault_set)
- {
- 	int rc;
-@@ -495,17 +498,6 @@ static int wled_update_status(struct backlight_device *bl)
- 				dev_err(wled->dev, "wled sync failed rc:%d\n", rc);
- 				goto unlock_mutex;
- 			}
--		} else {
--			/*
--			 * For WLED5 toggling the MOD_SYNC_BIT updates the
--			 * brightness
--			 */
--			rc = wled5_mod_sync_toggle(wled);
--			if (rc < 0) {
--				dev_err(wled->dev, "wled mod sync failed rc:%d\n",
--					rc);
--				goto unlock_mutex;
--			}
- 		}
- 	}
- 
-@@ -652,7 +644,7 @@ static void wled_auto_string_detection(struct wled *wled)
- 	}
- 
- 	/* Set low brightness across all sinks */
--	rc = wled4_set_brightness(wled, AUTO_DETECT_BRIGHTNESS);
-+	rc = wled->wled_set_brightness(wled, AUTO_DETECT_BRIGHTNESS);
- 	if (rc < 0) {
- 		dev_err(wled->dev, "Failed to set brightness for auto detection rc=%d\n",
- 			rc);
-@@ -792,7 +784,7 @@ static void wled_auto_string_detection(struct wled *wled)
- 	}
- 
- 	/* Restore brightness */
--	rc = wled4_set_brightness(wled, wled->brightness);
-+	rc = wled->wled_set_brightness(wled, wled->brightness);
- 	if (rc < 0) {
- 		dev_err(wled->dev, "Failed to set brightness after auto detection rc=%d\n",
- 			rc);
-@@ -1783,6 +1775,13 @@ static int wled_probe(struct platform_device *pdev)
- 		if (wled->cfg.cabc_sel)
- 			wled->max_brightness = WLED5_SINK_REG_BRIGHT_MAX_12B;
- 
-+		/* The string detection in the setup restores this brightness */
-+		rc = wled_read_brightness(wled);
-+		if (rc < 0)
-+			return rc;
-+
-+		wled->brightness = rc;
-+
- 		rc = wled5_setup(wled);
- 		if (rc) {
- 			dev_err(&pdev->dev, "wled5_setup failed\n");
+   "^rtc@[0-9a-f]+$":
+     type: object
+     $ref: /schemas/rtc/qcom-pm8xxx-rtc.yaml#
 
 -- 
 2.47.3

@@ -1,64 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.250.43.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.177.127.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797768479;
-	b=lhCbYa+nOEqNyiIJ9Idc5q4oU2+K0ATu7PGpqvQOokMUc86wBE+rvBsMnlBfLjvXy8cU
-	 LgpTbtsBGAYgoxvBHn9EkMul7GvMmIqZfii3xvgSpiSgtfPlMJ0O9mwcu4/dPk7lVexKP
-	 Y8OAcLxAXmBPKgrzKD09lKvEU0rfxeFa/EvtHXJgKESJXk34blZ2Qa3KfWx3MXmmKW7B2
-	 +v1nnUCjPQe0mYKRH7nX79JIfdNXQLX2HRdi2qzDRtA7Z7fbZ66K/2vNPrsT9BRW+wnd2
-	 O7G/C53Kj27PrV6sC2nhOtFjvyZ5+a6h6UilSiOXLHsvW8Wxf+ujYdwCpm4YDr7mLXw==
+	t=1797768739;
+	b=Gsv3LnRKITqw4BA4zeS06N2JNQSIFwogmJE8NoHYPPTBLrXpWD0/4f/xhJ2kmtcR058k
+	 72BsVnzw98fDnoJuRLv5mBM0nM14NzZo8QUMkZBGxjth/mDJ6mo8PMyvtNtAOH6BnUSsm
+	 rqsbQm4GTDeV3oQeOd2uiffpPzV0Uf6IMiZyV3lTy807SrVoF/5u8ztffs1mxNr/mT2q3
+	 sIfJaI32TbfrjJs368+khcjWlnsQmmm0SeO1hA8ayhHVlFfmm4IfUOQ/dlsz76pKLyoEj
+	 k5v44XJN4gj4D/AlqdSXmZIlmpl0au5tuLjSEQppR7bLf4WerkW2omasBZsvA2OaLug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797768479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797768739;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=kQ/UwvmG3ecrJ2gDrx0PFTSRqDStG1p0ioiRfTQdYzE=;
-	b=c+ChCF0rq+v/rBrHdl3isWyT5QtifI3PlNGGmF/Ke5BOTEonaYRfWr0MQyFNbQx8Oj+2
-	 e9UlqCGLv8NBirORt1a3C48+L7jsJiMgjuVSTRW9ThO3G7skdrg72kJgUnbTxLHOaH9+D
-	 ZEL39bjO2dCMMBZ597KaLPRQjt+L/GeeeBkWa0lPnSCa2HUszbi5ti1UJqp7k7xCMq8Bm
-	 gOFfvrxWH+8ByJankaCZ02yHTfCpH32aYwfkhFXnBMArn3OTV6GFoAjJ8yEmZv8+nmrfa
-	 cj262qM+lx9tgTGjAYpmoLAtTlYmbqsBZ5Gkahf0AVm6xMiWUcHjotD2bjatWahsY8g==
+	bh=9J8YxF7yvCI4Vw4mE/I1SZMSKRPuT6HEYlyMsu9rSKU=;
+	b=086KrTsMiQkvrO8Gsxoc1H/e+SGL15yWC+Z3BIostN68lZzwhlPZC9ZIMcNqX5IMHh3B
+	 3YD/r6wuEIMorNVx/2KblDkOUtUB8tgQ5yd70XPMDeKzSwqwFge8ryjIDvC1UETCB/Np1
+	 gCIozvbHZpJfdQY3ALl3O+5+VuvwSv+uHBOAHj8I8BH91lEkJ2UUvKH2aj93on5SxJ3gP
+	 f2Fc9BH0cSQ0za93iXkUprS1PbpQu5PR0nkJf70XuNfFBSUyjSX9Yj9GvvLkGZ/nzchuk
+	 pxlCfpqowpRr5jFC0BvhWefh9vUweX6shG0dirb6Hh0X9hpLjsP18RqlIrN7Z2JBuJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ilyasm.dev;
 	spf=pass smtp.mailfrom=ilyasm.dev;
-	dkim=pass header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=D854LAJu;
-	arc=none smtp.remote-ip=63.250.43.81
-Received: from out-2uec-a81.jellyfish.systems (out-2uec-a81.jellyfish.systems [63.250.43.81])
+	dkim=pass header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=kSjrlKU9;
+	arc=none smtp.remote-ip=198.177.127.220
+Received: from out-utut-a220.jellyfish.systems (out-utut-a220.jellyfish.systems [198.177.127.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A66D606A31A
-	for <linux-fbdev@vger.kernel.org>; Sun, 20 Dec 2026 12:07:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A66D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0672D606A325
+	for <linux-fbdev@vger.kernel.org>; Sun, 20 Dec 2026 12:12:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0672D606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ilyasm.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ilyasm.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=D854LAJu
+	dkim=pass (2048-bit key) header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=kSjrlKU9
 Received: from localhost.localdomain (unknown [178.226.34.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jsgBY5fKfz8sWQ;
-	Sun, 20 Dec 2026 12:07:49 +0000 (UTC)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jsgHZ2mcqz2x98;
+	Sun, 20 Dec 2026 12:12:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ilyasm.dev;
-	s=spacemail; t=1797768470;
-	bh=kQ/UwvmG3ecrJ2gDrx0PFTSRqDStG1p0ioiRfTQdYzE=;
+	s=spacemail; t=1797768731;
+	bh=9J8YxF7yvCI4Vw4mE/I1SZMSKRPuT6HEYlyMsu9rSKU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=D854LAJu26U8NUgrkw9B2BOiF0lTbzvgqA6xLpipmDDJ68ivfupOi5NuUFcD9MVcb
-	 GoDdysmn8EkBd9uQkfsjsxJMl7Ilta1f51MQo7Xr90MHCQinvezE5OAMo0K4RsKvHI
-	 1j6b2J+B/j1IEZ9utfAN2E2faSnOi7uAgk20hqTul/BR9145la96tz8bu2172iSaH/
-	 zqREBXuHedjXXazzfDp5C/20uvSQrj6xomisXU/eflCiqlc108f77/J0gy0I2r8dXF
-	 dflwxSMdP74kyXRV+6guTuxuP0/B1eIdWNsG3Lo/FqMIZClKi81EJMYDXaxnfUo1gL
-	 WqgsCpygkGP7Q==
+	b=kSjrlKU9lpoFhLiNXa8Qv+k7cwh00rF5BrS+9L1fIUSkLEc2qPw8VWkQybNlShh1I
+	 UMXsL2eck3mAw+fl/nynP+mhwRXGQsUwa9OQA9ZhTzx/FZdGNkd0RpxtUm+TOgn9D3
+	 q+CAHa25hxjs9k9v3SRVYmxjDiBFRnHl9C9I6lR5xl6/ZCnVI1MuAYAvy26fsxygja
+	 CkcgqmWW03FNflI97yGCwifrRQar6vwqLED6L02u8e5MOg/+Iel3IgNPEkedogu+re
+	 +AKoMJATS0WKs6EzFQ6iqxYqqUwJuK+RK4dVtCeu+bHvA9va3T4G2myjIfWIYfm5Ua
+	 i0sdO9bakRoyw==
 From: Ilyas Mallah <github@ilyasm.dev>
 To: deller@gmx.de
 Cc: linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH 2/4] fbdev: pvr2fb: Parse boot options without copying them
-Date: Sun, 20 Dec 2026 13:07:37 +0100
-Message-ID: <20261220120737.10280-1-github@ilyasm.dev>
+	dri-devel@lists.freedesktop.org,
+	linux-omap@vger.kernel.org
+Subject: Re: [PATCH 1/4] fbdev: omapfb: Copy compatible strings with measured lengths
+Date: Sun, 20 Dec 2026 13:11:58 +0100
+Message-ID: <20261220121158.10516-1-github@ilyasm.dev>
 X-Mailer: git-send-email 2.46.0.windows.1
-In-Reply-To: <5a5711ab-4aed-474b-9e97-7b3fa1de2682@gmx.de>
-References: <5a5711ab-4aed-474b-9e97-7b3fa1de2682@gmx.de>
+In-Reply-To: <5f3154ec-07b0-423c-88ef-55dc25d3139c@gmx.de>
+References: <5f3154ec-07b0-423c-88ef-55dc25d3139c@gmx.de>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -71,33 +72,23 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Envelope-From: github@ilyasm.dev
 
-Hi Helge,
+On 12/20/26 11:41, Helge Deller wrote:
+> has this been runtime tested?
 
-Thanks for the review.
+No. It has not been booted or run on OMAP hardware, and I don't have a
+board. What I did: built the touched objects with W=1 on linux-next
+and on your for-next, including omap2plus_defconfig with FB_OMAP2=y and
+DRM_OMAP=n (clang 21.1.8), with empty diagnostics. A full kernel link
+and any boot were not done.
 
-On 12/20/26 Helge Deller wrote:
-> @@ -1038,24 +1038,22 @@ static void pvr2fb_pci_exit(void)
->  static int __init pvr2fb_setup(char *options)
->  {
-> +	const char *cable_arg = "";
-> +	const char *output_arg = "";
->  	char *this_opt;
-> -	char cable_arg[80];
-> -	char output_arg[80];
-> [...]
->  		} else if (!strncmp(this_opt, "cable:", 6)) {
-> -			strcpy(cable_arg, this_opt + 6);
-> +			cable_arg = this_opt + 6;
->
-> why not strscpy() ?
-
-The copies aren't needed. Both arguments are only read in the two
-lookups at the end of pvr2fb_setup(), and this_opt points into the
-options string, which outlives them.
-
-Keeping the pointers removes the two stack buffers and the truncation
-case a fixed-size copy has.
-
-If you prefer to keep the buffers, I'll send a v2 using strscpy().
+I also compiled the old and new omapdss_omapify_node() in a host
+program with stubbed OF and allocation calls. Both give the same
+installed compatible property for "panel", "panel\0encoder" and
+"panel\0", and both leave an already prefixed "omapdss,panel" alone.
+The new code installs nothing for an empty property or a NULL value, or
+when either allocation or of_update_property() fails, and frees both
+allocations. That checks the logic, not behaviour on real hardware. I
+can hold this patch until someone with OMAP hardware has tested it, or
+drop it if you prefer. Patches 2 to 4 touch other files.
 
 Ilyas

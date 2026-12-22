@@ -1,49 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946760;
-	b=TqdTMik3ilR2UtsJ/QgKlLBeaqS+4nhIm4dkLdVYrfrQ6V4p0vsOOpRykQh1wZ2Gc44W
-	 hcGDOZlN4jvvf4whBjKdUV+UU5NHhVlpzvd/7KlT3gj03WIKfjzOxN/ueW+JCqg6jGY+U
-	 ZiBAGbJvJLCfSlqB2nDDPeCGi1jWVNoRyX0ckwAWaKTRL4h38cJAEH6M2y6qo4Lf7JoyO
-	 HM/oHSI2eo+yDITt0cghcrz7N/ukVwmoGkbdAIkdnKx1r+mG8SQE3e4Lm11hmAn7Mz1RY
-	 CME9g1ULvOVUBR3Pt5PcaYhI8KXRp7JtSo4lZwYgGZUEQR4eXTzdrahTzkhNga+4R0Q==
+	t=1797981983;
+	b=1O90K57s2jt2jyjjtxcbqTZ/Q8q0Mw/9S9i4lPQUpnCc1ytdYfi9clhqKN9WasmDSLYJ
+	 RG/EfbO5VefcZdzAh9D7SrB2GUkelC3zhhmrwYg4z1PBJheYSXwxIx92OV9U+SjIVap1Q
+	 Os+Yzim8n/8NcLQ3/eLPqfzoijHXraGqQY3DflEgenLQxwR5NoY7VPZvDDQhQJ+oWPbgm
+	 gzrgEsKflEIol6cUUkE9sIxAZgO3QNDRtK4LpbtaHRKS34CT3VWdylsE4ocPXv5coitME
+	 9c9yZAWoY74Ul196biNLzSXIk7Ev1IBW4BbIk1yA58I5nzX3BhU3tGITknZsYC8r9Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946760;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PoRkQoHmrBRvFZBkgJA4gvTwxWxQkaJG825WK9pnd0M=;
-	b=qxIiKtFmJRndN6Na70F7fMy6N0QOxNcL8PbONqwSaudgREQUH1Epr/Fpqo6waqpJLOTu
-	 vC5XviAuTTUbvKEDnL/4Pxs3VYNiPosY6u8/BV5tYIQ0eWSiQ/TtkLJCDE3QUVX0AcOl3
-	 U0oZL01pfOsLYNT5I5L6S4B4ThWigw7kQO8K8Y9UJm09MD+W0xeooLKrImdwFWnEm/L11
-	 9y2zsaFUM+aHeYLhzDoRwBpjqQiF2xHlSwNMlE2aGIHFuB865mi1B+7zZ6TJ0ADJFbUg9
-	 oRNiZG9o8qk4ZJEMhcEUfkAWdLpcph8rT1DQl3I8JyniJg9K2B8LU72OW2rCk3lxZ5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797981983;
+	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=Xw31LMl3iY2efEvIjE7dcNrg4vqZBxBLNCe3m0+RLmE=;
+	b=L4AyEI5hqXN0Mak66VRIL/CCyJ2+Avbetp3N1LsaO8GnCwy3rGrj3GO05QHWt7rhqCm1
+	 /eROajo8JORs4o3BIk8gkuYMQK+SsTbed+oZJolY834hXiKX+AnElIcB9e4OAAPqZyv2x
+	 +lHCVhz6H49ocXzYDzM6ISDJZPGYS8ZCFCMhJLcmKeTBWp0aYeyjSK6cBinwrCmcmfTm2
+	 UOM3Yqju3xwtp9HkEm+fT3lFweNs3Iq6s7HOApVcLq5SzDP7nNf+EkYZWoX6aD25ReteX
+	 3IS86+W0I32vUizxWS6nancWjPiuxKW+gvP14tm484BWSx/2J4eGk1w3tzeiyE7czHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y88yffZp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cKzyZPk3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE0D3606A687;
-	Tue, 22 Dec 2026 13:39:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6568606A31A;
+	Tue, 22 Dec 2026 23:26:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y88yffZp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D16F81F000DD;
-	Tue, 22 Dec 2026 13:39:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797946760;
-	bh=PoRkQoHmrBRvFZBkgJA4gvTwxWxQkaJG825WK9pnd0M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=y88yffZp5j39fQf9CfO+oyv9JvTNaq9GEl0dkH42sI2cnNoDhnpSso9R7Ec87Fm+3
-	 ssv0bavg6m1i0zqQovFt0DWnckhTkTquJJeVTaaGtjYfeY4VlpDJl0Xu0el5/fAb/y
-	 +sZHA2L6MR0Y36P830Hplrodys0pmaX2TO3H731c=
-Date: Tue, 22 Dec 2026 14:39:56 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Lorenz Barta <lorenz.b.barta@gmail.com>
-Cc: Andy Shevchenko <andy@kernel.org>, dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: fbtft: align arguments with open parenthesis
-Message-ID: <2026122243-talcum-violin-dc65@gregkh>
-References: <20261222120516.21812-1-lorenz.b.barta@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cKzyZPk3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E01F1F000D9;
+	Tue, 22 Dec 2026 23:26:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797981983;
+	bh=Xw31LMl3iY2efEvIjE7dcNrg4vqZBxBLNCe3m0+RLmE=;
+	h=Date:From:To:Subject;
+	b=cKzyZPk3wz8wdt+0EM7EpQ5YWpY56y4NTkqw/ieEDU6RAY69tp95EKTltNMsSkalq
+	 HourikP58dTrwvIxIJE6AiVUMPqZQaKQRDAtHJcpQ1AMDn7ycvlbFG7v9rh7611FsK
+	 nYPXsdZRYmP6tw/RZvIrazLJmU4tqXgem/ka0XoEpSoNmPk6okmY3RZDVRduuXWl54
+	 Cd4XiWN8ihDzpSgdfUjr7mXjl7B+ZLR0gpo7bfRCBdNsOc9SAK+LPi/CDXIDmAmuIl
+	 xWjHF3fUrSx9h+i2IQy4CwLAQWlvFCeQili3aHMFFat2Kh7jUgXNZThqEiuQQn8BZJ
+	 eZQCAKJg45UCg==
+Date: Wed, 23 Dec 2026 00:26:18 +0100
+From: Helge Deller <deller@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>,
+	linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org,
+	dri-devel@lists.freedesktop.org
+Subject: [GIT PULL] fbdev fixes and updates for v7.5-rc1
+Message-ID: <aysHGtBaLsmqHQla@carbonx1>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -55,34 +57,247 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222120516.21812-1-lorenz.b.barta@gmail.com>
 
-On Tue, Dec 22, 2026 at 01:05:16PM +0100, Lorenz Barta wrote:
-> Fix alignment of arguments on the second line of write_reg() in
-> init_display() to match the open parenthesis and clear checkpatch.pl
-> warning.
-> 
-> Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
-> ---
->  drivers/staging/fbtft/fb_tinylcd.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/staging/fbtft/fb_tinylcd.c b/drivers/staging/fbtft/fb_tinylcd.c
-> index afa8f1c74..d58b12472 100644
-> --- a/drivers/staging/fbtft/fb_tinylcd.c
-> +++ b/drivers/staging/fbtft/fb_tinylcd.c
-> @@ -38,7 +38,7 @@ static int init_display(struct fbtft_par *par)
->  	write_reg(par, 0xE5, 0x00);
->  	write_reg(par, 0xF0, 0x36, 0xA5, 0x53);
->  	write_reg(par, 0xE0, 0x00, 0x35, 0x33, 0x00, 0x00, 0x00,
-> -		       0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
-> +		  0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
->  	write_reg(par, MIPI_DCS_SET_PIXEL_FORMAT, 0x55);
->  	write_reg(par, MIPI_DCS_EXIT_SLEEP_MODE);
->  	fsleep(250);
-> -- 
-> 2.53.0
-> 
-> 
+Dear Linus,
 
-Please look in the archives for where this keeps getting rejected :)
+please pull the fbdev fixes and updates for kernel v7.5-rc1.
+
+The xilinxfb driver has been removed, the viafb driver received some fixes and
+allows more graphics modes and the fbcon console now uses the common font code.
+All other changes fix smaller bugs and glitches like ressource freeing in the
+failure paths.
+
+Thanks!
+Helge
+
+----------------------------------------------------------------
+The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+
+  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+
+are available in the Git repository at:
+
+  http://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev.git tags/fbdev-for-7.5-rc1
+
+for you to fetch changes up to 69975cbda1533d0f89e9cfae56fa35e96fcf85e5:
+
+  fbdev: savage: Bound the I2C adapter name copy (2026-12-20 14:56:42 +0100)
+
+----------------------------------------------------------------
+fbdev fixes and cleanups for 7.5-rc1:
+
+Major changes:
+- xilinxfb: Remove this driver
+- viafb: Support more low resolution modes, fix slab-out-of-bounds reads
+
+Features:
+- Bootstrap Vodoo Banshee cards even on EFI machines
+
+Fixes:
+- kyro, fbmon: Prevent division by zero
+- cirrusfb: Fix overflow in the video memory check
+- omapfb: memory accounting fixes
+- radeonfb: Fix display mode selection
+- pvr2fb, nvidia, cirrusfb, sunxvr1000, mmpfb, atyfb, aty128fb, ssd1307fb:
+  release resources (PCI, colormap, memory, PWM) on probe failure or removal
+- s3c-fb: Fix driver unregister in failure path
+- pxafb, kyro, arkfb: various fixes and cleanups on driver unload
+- udlfb: Fix locking on mode selection and shadow buffer handling
+- xen-fbfront: Fix off-by-one in xenfb_setcolreg()
+- ssd1307fb: Free video memory with free_pages()
+- radeonfb: set pdata->rinfo before registering backlight
+- vt8500lcdfb: init waitqueue before requesting the IRQ
+- s1d13xxxfb: avoid memory corruption on resume/wakeup cycles
+
+Console:
+- vt: Skip hardware scrolling while blanked
+- vgacon: Improve console handling with VESA blanking and scrollback
+- fbmem: don't fail registration when fbcon cannot take over
+- fbcon: Use common font code
+
+Cleanups:
+- matrox: Convert to managed PCI and ioremap API
+- omapfb, pvr2fb, i810, savage: use safer string-copy functions
+- Improve logo help texts
+
+----------------------------------------------------------------
+Clemens Zangl (2):
+      fbdev: tdfxfb: Keep the strap bits when booting a card
+      fbdev: tdfxfb: Boot unbooted Banshee cards too
+
+Danila Chernetsov (1):
+      fbdev: kyro: Fix division by zero in SetOverlayViewPort()
+
+Geert Uytterhoeven (1):
+      video: logo: Improve logo help texts
+
+Guangshuo Li (1):
+      fbdev: s3c-fb: Fix potential registration corruption on probe failure
+
+Haocheng Yu (1):
+      fbdev: omapfb: account each mmap only once
+
+Haoxiang Li (2):
+      fbdev: sunxvr1000: Free color map if framebuffer fails to register
+      fbdev: mmpfb: destroy modelist on probe error handling path
+
+Ilyas Mallah (4):
+      fbdev: omapfb: Copy compatible strings with measured lengths
+      fbdev: pvr2fb: Parse boot options without copying them
+      fbdev: i810: Bound the I2C adapter name copy
+      fbdev: savage: Bound the I2C adapter name copy
+
+Jianqiang Zou (1):
+      fbdev: radeonfb: match a display mode for a zero pixel period
+
+Johann Klammer (8):
+      fbdev: viafb: add doublescan support
+      fbdev: viafb: support low clock rates
+      fbdev: viafb: fix an off-by-one in horizontal blanking register
+      fbdev: viafb: fix broken depth selection
+      fbdev: viafb: fix cursor position and size on low-res modes
+      fbdev: viafb: fix some display mode entries
+      fbdev: viafb: add low-level display modes for IGA1
+      fbdev: viafb: synchronize external and internal modelines
+
+Linlin Yang (1):
+      fbdev: fbmon: prevent division by zero in EDID parsing
+
+Matthias Goergens (3):
+      fbdev: pxafb: unregister cpufreq notifier on removal
+      fbdev: pxafb: stop the smart-panel thread
+      fbdev: pxafb: initialize IRQ completions before requesting IRQ
+
+Minwoo Choi (1):
+      fbdev: pvr2fb: release PCI resources on probe failure and removal
+
+Praneeth Balasubramanian (1):
+      fbdev: udlfb: Hold info->lock when edid_store() sets the mode
+
+Radhey Shyam Pandey (2):
+      fbdev: xilinxfb: remove the driver
+      dt-bindings: xilinx: Remove description for framebuffer IP
+
+Shuo Qin (5):
+      fbdev: kyro: Release framebuffer state from the destroy callback
+      fbdev: nvidia: Free the colormap on probe failure and removal
+      fbdev: cirrusfb: Release resources on the last framebuffer reference
+      Revert "fbdev: matrox: Convert to managed PCI and ioremap API"
+      fbdev: matrox: Balance PCI device enablement with pcim_enable_device()
+
+Stian Halseth (2):
+      fbdev: atyfb: Fix the pcim_request_region() check
+      fbdev: aty128fb: Fix the pcim_request_region() checks
+
+Suyuan Wang (1):
+      fbdev: omapfb: lcd_mipid: Fix leaks of md and the reset GPIO
+
+Syed Tayyab Farooq (1):
+      fbcon: Fix KASAN slab-out-of-bounds read in rotated font buffer
+
+Thomas Zimmermann (9):
+      fbcon: Use unsigned char for glyph data
+      fbcon: Refactor size calculation for cursor buffers
+      fbcon: Look up glyphs using the font interface
+      lib/fonts: Provide internal helpers for allocating font_data_t
+      fbcon: Handle characters with no glyph defined in a consistent way
+      lib/fonts, fbcon: Use font_data_t for rotated fonts
+      fbcon: Don't change shared blitting state for hidden consoles
+      fbcon: Provide a single implementation of fbcon_set_rotation()
+      vgacon, PCI/VGA: Remove vgacon with dedicated helper function
+
+Weidong Wang (3):
+      fbdev: cirrusfb: Fix overflow in the video memory check
+      fbdev: xen-fbfront: Fix off-by-one in xenfb_setcolreg()
+      fbdev: ssd1307fb: Free video memory with free_pages()
+
+Xincheng Wang (3):
+      fbdev: arkfb: release the DAC after unregistering the framebuffer
+      fbdev: viafb: fix slab-out-of-bounds read in hw_bitblt_{1,2}()
+      fbdev: viafb: deallocate cmap after unregistering framebuffer
+
+Yige Jiang (1):
+      fbdev: ssd1307fb: release PWM if panel initialization fails
+
+Yu Peng (3):
+      vt: Skip hardware scrolling while blanked
+      vgacon: Switch to screenbuf on direct VESA blanking
+      vgacon: Update CRTC start address when turning scrollback off
+
+YuanZhe Liu (2):
+      fbdev: fbmem: don't fail registration when fbcon cannot take over
+      fbdev: udlfb: fix shadow buffer handling when the framebuffer grows
+
+Yuanfu Xie (3):
+      fbdev: pxa3xx-gcu: set resource_mem before misc_register()
+      fbdev: radeonfb: set pdata->rinfo before registering backlight
+      fbdev: vt8500lcdfb: init waitqueue before requesting the IRQ
+
+Ziheng Wei (1):
+      fbdev: s1d13xxxfb: clear freed regs_save and disp_save pointers on resume
+
+ Documentation/devicetree/bindings/xilinx.txt       |   13 -
+ Documentation/fb/viafb.modelines                   |  152 +++
+ Documentation/fb/viafb.modes                       | 1169 ++++++--------------
+ drivers/pci/vgaarb.c                               |   48 -
+ drivers/tty/vt/vt.c                                |    7 +-
+ drivers/video/aperture.c                           |   27 +-
+ drivers/video/console/vgacon.c                     |   38 +-
+ drivers/video/fbdev/Kconfig                        |    9 -
+ drivers/video/fbdev/Makefile                       |    1 -
+ drivers/video/fbdev/arkfb.c                        |    2 +-
+ drivers/video/fbdev/aty/aty128fb.c                 |    4 +-
+ drivers/video/fbdev/aty/atyfb_base.c               |    2 +-
+ drivers/video/fbdev/aty/radeon_backlight.c         |   22 +-
+ drivers/video/fbdev/aty/radeon_base.c              |    3 -
+ drivers/video/fbdev/aty/radeon_monitor.c           |   21 +-
+ drivers/video/fbdev/cirrusfb.c                     |   46 +-
+ drivers/video/fbdev/core/bitblit.c                 |   83 +-
+ drivers/video/fbdev/core/fbcon.c                   |   69 +-
+ drivers/video/fbdev/core/fbcon.h                   |    5 +-
+ drivers/video/fbdev/core/fbcon_ccw.c               |   56 +-
+ drivers/video/fbdev/core/fbcon_cw.c                |   57 +-
+ drivers/video/fbdev/core/fbcon_rotate.c            |   19 +-
+ drivers/video/fbdev/core/fbcon_ud.c                |   77 +-
+ drivers/video/fbdev/core/fbmem.c                   |    8 +-
+ drivers/video/fbdev/core/fbmon.c                   |   23 +-
+ drivers/video/fbdev/i810/i810-i2c.c                |    2 +-
+ drivers/video/fbdev/kyro/STG4000OverlayDevice.c    |    3 +
+ drivers/video/fbdev/kyro/fbdev.c                   |    2 +-
+ drivers/video/fbdev/matrox/matroxfb_base.c         |   27 +-
+ drivers/video/fbdev/mmp/fb/mmpfb.c                 |    4 +-
+ drivers/video/fbdev/nvidia/nvidia.c                |   16 +-
+ drivers/video/fbdev/omap/lcd_mipid.c               |   13 +-
+ .../fbdev/omap2/omapfb/dss/omapdss-boot-init.c     |  105 +-
+ drivers/video/fbdev/omap2/omapfb/omapfb-main.c     |    3 -
+ drivers/video/fbdev/pvr2fb.c                       |   24 +-
+ drivers/video/fbdev/pxa3xx-gcu.c                   |    5 +-
+ drivers/video/fbdev/pxafb.c                        |   46 +-
+ drivers/video/fbdev/s1d13xxxfb.c                   |    2 +
+ drivers/video/fbdev/s3c-fb.c                       |   27 +-
+ drivers/video/fbdev/savage/savagefb-i2c.c          |    2 +-
+ drivers/video/fbdev/ssd1307fb.c                    |   12 +-
+ drivers/video/fbdev/sunxvr1000.c                   |    7 +-
+ drivers/video/fbdev/tdfxfb.c                       |   36 +-
+ drivers/video/fbdev/udlfb.c                        |   46 +-
+ drivers/video/fbdev/via/accel.c                    |   42 +-
+ drivers/video/fbdev/via/hw.c                       |   25 +-
+ drivers/video/fbdev/via/lcd.c                      |   15 +-
+ drivers/video/fbdev/via/via_modesetting.c          |   11 +-
+ drivers/video/fbdev/via/via_modesetting.h          |    1 +
+ drivers/video/fbdev/via/viafbdev.c                 |  110 +-
+ drivers/video/fbdev/via/viamode.c                  |   33 +-
+ drivers/video/fbdev/vt8500lcdfb.c                  |    4 +-
+ drivers/video/fbdev/xen-fbfront.c                  |    2 +-
+ drivers/video/fbdev/xilinxfb.c                     |  502 ---------
+ drivers/video/logo/Kconfig                         |   21 +-
+ include/linux/console.h                            |    6 +
+ include/linux/font.h                               |    5 +-
+ include/linux/vgaarb.h                             |    5 -
+ include/video/tdfx.h                               |    1 +
+ lib/fonts/font.h                                   |   12 +
+ lib/fonts/font_rotate.c                            |   39 +-
+ lib/fonts/fonts.c                                  |   63 +-
+ 62 files changed, 1362 insertions(+), 1878 deletions(-)
+ create mode 100644 Documentation/fb/viafb.modelines
+ delete mode 100644 drivers/video/fbdev/xilinxfb.c

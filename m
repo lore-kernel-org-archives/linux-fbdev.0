@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797933996;
-	b=TriRbXQBkeJa23Cy+tKfCH+0W5ZSaICyjxrcFPPUijawgnMlYIXE8HmUmYu4+a0z18W7
-	 Amwktcw9sdMPcaDuHp83suo3NASCv1Qk9SciTXR9mjR6qEyyA6RN5bkNrGHnwNxsig/4P
-	 zVKOdWcjqd5rTpj+eh6fgHs7Q9iTRYY7z1Ob/K2mKB7240p2k+60goiWNxNqTUBocCRyz
-	 c43f/0ZirIXJJkC77C4NTtr4cXrqOgroPtfLcONWlCmT3riP8bkpXqrEylN4fSbJ8i8JU
-	 CXzLvvZM+N6a0dxU3WPkvlMA86UXkeTuXWs0fYD5v0kNrhui6kiY5OJdoFanltkRt1g==
+	t=1797934229;
+	b=ZxJRWshW2ywaqTsd3SiJaply0n2xkUlqyllZKT6ajfTJrP6+bQiU5zQ19vI33glncRoo
+	 8YfMSzblhzF/3r9Bg+ktqXBbPdFGQ+LCnritBNLN3VF7QVKkVzVHl+9MkWS9Fb3uuKp+F
+	 RJbQuVu5OhbTkTIJqakv0GYv73/5NHcE+vcNhELtgNLbZWAKZ2zlodPM2+mgpAD+rVBtq
+	 HlYRhTOMWjbrT215ezh6Xg8OYMAn1qRzJ8nkV7ndi2yWrhmOyGzOiCnqcfMvcTs81/M9p
+	 UvjqlfDMlx1dokr7Sld8OQ5tmRulxd4uELOVwunLYMi/GzjJV1zunC153fKL6QYuRKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797933996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934229;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=EtMwRZfgTEwOCUxEMartDFZ0O0AEkiulIhIntpKtjVA=;
-	b=IGckqQX/HZDuLKjh16pR0ms7J44l+R1TNLzgivFodz0ucnpU5twLper5hXrNohFXgAoN
-	 QRUM+AXBRuA90UvOfe6nSz+hbiS4shSysxSYZM1j4OS3MqrZ1ov4EWLLrRqNRGYCgMISt
-	 uP755pm6USQvBfQq5FG4w11BBhLuPnv9EzTolM+G50njsMTFaxctpjqdcvqH2qvV4VWN/
-	 HMvPbROqZC8Bt7OZyNWqX6LxulsXJZBFtvWsXfHUG/wQbVKiJJ+uujjQ4b26cmn4Yly4V
-	 ecv7eY/GdN+5nc+vt6D/XCXPa9lNxxRyjrxFGpii9naONuW8k+xxH68zQjc11ynQWGw==
+	bh=YWV0Ka3SYeOIKBZVHictOduk7Sp8fd8Iqw24LRZcq4o=;
+	b=N2kn4NDtSCQqWJFABftM2oEHAMu0aHkNmqDNImmSAayIEzhYkcnInXajyNVLZqT3vxcD
+	 0MA9t8zv6yoMdA2D1tACZPXD8ChyLkTiIRWsHJV86cTi+uWzQfNds6lWXUfNAxa0ZH0dR
+	 ZJwy3vctSBcWNiKiMoIwrTmaw5+ZZ5KuSHQ49by9oGOPyGth8Tf7OPqHOE5HH5Q6jHYS3
+	 4e9tZdamd8dYB3vNzaR4YUIlDS8dYrtI2CLOF58xSusY20+t169oqXQMOH2N5tbADCVA2
+	 69trrRGR4IRaW9Tnh8KFPtwntFfvCKrmni0rSLKMjO27RkMIhG2QDyIIp3RoQRkYPQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eA2UCVwp;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2rPQZAR;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA44606A334
-	for <linux-fbdev@vger.kernel.org>; Tue, 22 Dec 2026 10:06:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFA44606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571C8606A336
+	for <linux-fbdev@vger.kernel.org>; Tue, 22 Dec 2026 10:10:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 571C8606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eA2UCVwp
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4efce28383aso355297f8f.1
-        for <linux-fbdev@vger.kernel.org>; Tue, 22 Dec 2026 02:06:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2rPQZAR
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4eeeb4fbd5aso321880f8f.0
+        for <linux-fbdev@vger.kernel.org>; Tue, 22 Dec 2026 02:10:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797933994; x=1798538794; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797934228; x=1798539028; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EtMwRZfgTEwOCUxEMartDFZ0O0AEkiulIhIntpKtjVA=;
-        b=eA2UCVwpB15g31jSHBGWH8Si0HmVhGMOfajvqMgjUPlpWdjZvifaTQwqyn9GuYEhq/
-         cbwChOk7cRhDqBpLtiz1glc3mHw+Gjauz51eXsVhnYoneg7KPXO/AU/JnyaEHqski1mq
-         dwibN4jQ2ddJFuYiKpSbebSs1VrN//pqJ1jSnMI4tOG3AkbFvzDNAT6JWxpWLFWbfugR
-         qyX3GMSe7m4cUtyf9YZG+8I/WjaNoyFtwGssY8yPXTGbb48LUW3Txv4vmHLparVJOdwY
-         eAW1ESIt7X0z1KO2y4/BcnsnvaQ6VqVxUut4ekBSSatXrnQHfNHbGATeA6ua/NNvyohO
-         OoCQ==
+        bh=YWV0Ka3SYeOIKBZVHictOduk7Sp8fd8Iqw24LRZcq4o=;
+        b=g2rPQZARR9sJZ5TdufFpExyOc3OCL1u4gN3DwZQbVnWAUTnWjHxozT3Gqn/v2pte6+
+         uwqdHmqTTKGMIUMeWiGloXr9PFGzVHBIbzvN8M9YyVbcZfHVkAJ8+wRHswrJcBY4/JY6
+         SmzeYg15lmhSZvnTtiFMfb7tJ+ISLypt1pqPx1F5j6Sqx62HxnkyuAq2dS1CEJmn9djj
+         v57dsb8O60s2eXBYyXoXsdapj3bPSnNMpaoeuBsNbLWxRGHPqXsSo0WAJLpivYJmlfq6
+         KTim0nG0tvh+m89yw5Fbw2XoCm/QozD4oNokQb1qzUrJh7t1201zRYwRb9nus6VxFctK
+         7yHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797933994; x=1798538794;
+        d=1e100.net; s=20260707; t=1797934228; x=1798539028;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EtMwRZfgTEwOCUxEMartDFZ0O0AEkiulIhIntpKtjVA=;
-        b=2kq+R5OFc6bU0+gjG/lBFTURDiBcojsWOE2OHE0MI78UcbOd1uNakxptJCfvF9mC3f
-         gtWKBiNWyJAoDLWPIdMYMfSFL94wxx7QF+XoJSd2D0G7w3OqnYDPFVbcLQttgpCXKbcd
-         62NHeAETSQNIAcFU3SiNKM+Fp66t3J1UlKstFEf7LVU/uv+Vn8SNkrqWKieyv0Nic32Y
-         Abf3qIFVYg3ZU8d+uFRXqpPbcgq+KgHvlHFExUYFCfnT/TZ4KWzPmhLvu3/njiwSYFpP
-         23m6b7VAmIvLsM8Kqub3M5mkgh2942Uw925OUZdW67XHQqUbarBQw4yiFgcvWFXym1C1
-         5b3A==
-X-Forwarded-Encrypted: i=1; AL+hErH5pC3B3XGcLFp7z1w/m57H+g0WSqv7D2D5F8BUSNAFAoYw0jN9484QmG1esmfbdJ8mWv7VMn8vyc1A6w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHveOUTxZwgVSt1JXENBCaqCMi80HJZa3GxA0GiPb+m8qSm/DK0
-	deWvQysn5asC4jmua+u11Rtij7eKtSXw1ntrWQWS/2c6J+vjgQYpb38Q
-X-Gm-Gg: AZFdTZf6pqi69waBuHbaGhPq8i7EdfdipDhRNtnqfW+g1+dGtaRg98AjlkRt2BxDM40
-	uItrc4U1UYvUhHgZLfOUlsN5D6jgMceVBkTLLaUEtjbBMTb01I2WWjXH0SoTo1QhFfweoKjsgJi
-	xWwIBmvMvtru0p1zCNf+cnI1EG2jRAXd9mGYBFt5H9bEFyZf6i3m3XdQOB9Z30Tf5Q47RGQ97Se
-	5lf0NyeaOG9emywoBUrlhW9KF0dT+8apAcIUfBIPRoyiXa2fGfNSCMpWatqxEyJVhAIJrHaPN3V
-	vamj/zdNlgmbFjOf4Db2RhjzTpeqkOf69IvMVQD15FjXIjAu2qMDG5ESjAEDDLRQHQ+1zwbNH/5
-	CRvhXXnE52zj7eNlfpw7PH1jj4UfQguqHeUlvEPsWRyVTIuE1inU9SJdB0D0MfFNxRDIxyxyMeG
-	GMs1R0VvpI7ug4DoQ61Rs4q4ocXwqvl1r7itUe7nY7Fn18sGnerOKQ9CIAzDSb0K78WT+epIiws
-	WtSr7GEgVM2hGr1BRUGI8hGin/6u0sQOpRA4wD5i3cEQFeQWey95/Vcl3/Dq9z3W1k2cUc0S5hM
-	83gl5IhYpJuDCTN+542M/ucFnuxTJl2C0p4imxjPhjLQ7TrbrEycbjwS2PqdE3usw7wiwczmNw=
+        bh=YWV0Ka3SYeOIKBZVHictOduk7Sp8fd8Iqw24LRZcq4o=;
+        b=wOvoOeLwEyd7eCEj4NdWllKTTM5dUTYnvgcfHoEjdL/MqeCWI2Ms+k2J29gT2WGHVE
+         Jy09W1zp+FkutKwqMDaN+OD5vPCPF/WFF8sNM52enI5NQrow/gXYp7ouElhY2/ehpzJ6
+         ZrHKdyUvfVMPp4LGHCB8CVxbb4XsKLjsbxmJbYmypyjd7whPExsp1RjsasCnh7+2X95d
+         aB1PT06zwEf5qm1R6kh2+6ZCy2C0V3oVcoFouaLwHTxN9/C1IPwbP+MTEi9i5kJ1qZlT
+         LQymmCErKysr2R9lbm9VCMKj01JLpodl0/ujQih2SfrhpQi6nx6OIxs+CuVmhoGnnrIW
+         +gQQ==
+X-Forwarded-Encrypted: i=1; AL+hErFEAvjtI1Ap2KoTcRebNkKH7ZLsxajqpbuWzWnX+usG1UWveOkH6EZubloBN6ftjQr8mUGmNbxfaOhOGA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBKnl3f2LYiJ2wFuGhU+BPbH76iEKH9CWQ/A1CBg222K6wHoyM
+	eSKlfiqowAI92w0bj1vxOJVBzmaCK47+zFfP/ubIbQDbTR7MAWAfBFqQ
+X-Gm-Gg: AZFdTZdO5b0lDjfibF0pe/1XlkO24XjOeQhHqKe+4hh1MDAu1Fr3EuOeVWBtbn+HEOn
+	WzwFa8Ti8bVEllL+27pf+DniyJrKytzRsAG5o9NPAVwpLQ93tU52nxysPbn3gwClJZ+sEb2b/9K
+	F9ssRScsbpCkeQG2LyIEilUTKLVtZ1GB/fzWXdxZcCDEtc9P1vw2mf/dNr0Ectif/CcGISZyi40
+	1DXjNdp0MTDK+NEcuv4JNGfoDHf43+iHXzMMZm6A1z7+O6rxP8LDJClHC6O4h5AUWTOOh0o65Wa
+	YaERBJF7eh8AqPp/5qXI7JHnmByuYY3u04yrqZOiXzS8kbzKWhUXeeRhQsUgo4opNqngrkNNUKJ
+	329YdzyKGpICvYWuztMY88yoUmjEvfOxTLMbhAbN7FCHfDHguMj3/BIg7K21KgVjtpK9iQ8V00p
+	Krcx2zFlxfpwKdRKk5HcmdkUHvdPCwmMX9QSZRbzxsZo9FjumMgOwiWs+Bs50M+WzCWNWZmpkqL
+	HEGmFIKeqiRxb73p4IBqHizgupAQZlLDbP/CFEvwC+Z82rhQKyyG/NamN0zrFiTw5h1roZhvczc
+	+oJNAefcl+2RkqOwCR3kfqfCmS8E4NY5HN4vjh0idHpJ+OJh6YY3aH5TSQgT7uKRaQmEYIIl6g=
 	=
-X-Received: by 2002:a05:6000:40ce:b0:4ef:efa0:d023 with SMTP id ffacd0b85a97d-4f00dc051bemr2756519f8f.41.1797933994206;
-        Tue, 22 Dec 2026 02:06:34 -0800 (PST)
+X-Received: by 2002:a05:6000:2210:b0:4e2:b959:d45 with SMTP id ffacd0b85a97d-4effe7bd249mr2891831f8f.29.1797934227504;
+        Tue, 22 Dec 2026 02:10:27 -0800 (PST)
 Received: from mimi-cachy-NB.fritz.box ([147.78.241.59])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19de66esm22142964f8f.39.2026.12.22.02.06.33
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0307sm22415707f8f.43.2026.12.22.02.10.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:06:33 -0800 (PST)
+        Tue, 22 Dec 2026 02:10:27 -0800 (PST)
 From: Mia Kehl <miasophie.kehl@gmail.com>
 To: gregkh@linuxfoundation.org
 Cc: sudipm.mukherjee@gmail.com,
@@ -85,9 +85,9 @@ Cc: sudipm.mukherjee@gmail.com,
 	linux-fbdev@vger.kernel.org,
 	linux-staging@lists.linux.dev,
 	Mia Kehl <miasophie.kehl@gmail.com>
-Subject: [PATCH] staging: sm750fb: remove unused VGA PLL clock types
-Date: Tue, 22 Dec 2026 11:06:19 +0100
-Message-ID: <20261222100619.19269-1-miasophie.kehl@gmail.com>
+Subject: [PATCH] staging: sm750fb: clear old address when panning the display
+Date: Tue, 22 Dec 2026 11:10:15 +0100
+Message-ID: <20261222101015.21416-1-miasophie.kehl@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
@@ -100,31 +100,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-VGA0_PLL and VGA1_PLL are not used anywhere in the driver. They are the
-last two entries of enum clock_type, so removing them does not change
-the values of the remaining entries.
+hw_sm750_pan_display() ORs the new start address into the value read
+back from the framebuffer address register without clearing the old
+address first. Bits from the previous position stay set, so panning
+ends up at a wrong address. Panning back to offset 0 has no effect.
 
-The unused entries were found, removed and compile-tested with the help
-of Claude Code. Not tested on hardware.
+The FIELD_VALUE() macro used to clear the address field. This was lost
+when the macro was replaced by open-coded register accesses. Clear the
+field again before setting the new address.
 
+This was found by code review with the help of Claude Code, which also
+wrote the fix. Compile-tested only.
+
+Fixes: 4463690afc06 ("staging: sm750fb: change definition of PANEL_FB_ADDRESS fields")
+Fixes: 7ea833df30ad ("staging: sm750fb: change definition of CRT_FB_ADDRESS fields")
 Signed-off-by: Mia Kehl <miasophie.kehl@gmail.com>
 ---
- drivers/staging/sm750fb/ddk750_chip.h | 2 --
- 1 file changed, 2 deletions(-)
+ drivers/staging/sm750fb/sm750_hw.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/staging/sm750fb/ddk750_chip.h b/drivers/staging/sm750fb/ddk750_chip.h
-index 685fde67c2b5..c47f7b289382 100644
---- a/drivers/staging/sm750fb/ddk750_chip.h
-+++ b/drivers/staging/sm750fb/ddk750_chip.h
-@@ -35,8 +35,6 @@ enum clock_type {
- 	MXCLK_PLL,
- 	PRIMARY_PLL,
- 	SECONDARY_PLL,
--	VGA0_PLL,
--	VGA1_PLL,
- };
- 
- struct pll_value {
+diff --git a/drivers/staging/sm750fb/sm750_hw.c b/drivers/staging/sm750fb/sm750_hw.c
+index 4dfa1cb6b352..468ae39673bc 100644
+--- a/drivers/staging/sm750fb/sm750_hw.c
++++ b/drivers/staging/sm750fb/sm750_hw.c
+@@ -518,11 +518,13 @@ int hw_sm750_pan_display(struct lynxfb_crtc *crtc,
+ 	total += crtc->o_screen;
+ 	if (crtc->channel == sm750_primary) {
+ 		poke32(PANEL_FB_ADDRESS,
+-		       peek32(PANEL_FB_ADDRESS) |
++		       (peek32(PANEL_FB_ADDRESS) &
++			~PANEL_FB_ADDRESS_ADDRESS_MASK) |
+ 			       (total & PANEL_FB_ADDRESS_ADDRESS_MASK));
+ 	} else {
+ 		poke32(CRT_FB_ADDRESS,
+-		       peek32(CRT_FB_ADDRESS) |
++		       (peek32(CRT_FB_ADDRESS) &
++			~CRT_FB_ADDRESS_ADDRESS_MASK) |
+ 			       (total & CRT_FB_ADDRESS_ADDRESS_MASK));
+ 	}
+ 	return 0;
 -- 
 2.56.1
 

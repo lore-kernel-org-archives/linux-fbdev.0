@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798049715;
-	b=Msh6dpxzKh7SjOhEl1geTNBMWoaIZoDxINvMb0sc0nGcC22pItzh3Ywzxf4OoOdIJY49
-	 T0ezHWr+KfuzQzU3k9WMKbit1mBuQWrPm59TTwdIi5sGITB7ei1mdw1P+ilua06wNG5zt
-	 bMvmKPkVo2W7Wtrb78rgE3KswiJ85whl8iuvclAqkQy2T4RAouaCTUSiepNQdoNmFeKHc
-	 9roi4he/L5n4WTmvyuLVJSMbocjkD/c+KxDdZM6u2JREldr615HG7yyr2Z2fj7mPDM5sY
-	 HDGwsJ/pUEkOCHwJeOfU+jJhKlnVBrpXGZBee/A+T9pZixZUOHUOjfo6KwMwjiZVT+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798049715;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qYCMXYceGo41cplbyk7cj+a0E5HMrENSz0d84O7xFLM=;
-	b=oNRTQZf20KQg9uWEhGevXNtyq5pWdT6MX17h3w9TwGfSnjh0Fg8sXA6LsejFs6+tBXp1
-	 bpiIwPhtYpkFsqow65nXjoQAdHggRylFpmRXHI+EOrF3uvKz11IbKnfUH0nN160GTNr1p
-	 Pq56sA2urWTnI1P+r+Z8Vy2FMfRnwmR09TbbNOp6R2BFsKfl8/+WG6uuYEDRezqzyFK6s
-	 aCvz1lAv6qc3DN2zntWqsftAKblT8fqlg9jKg8zO5YpGBALeQ3ycn9CVYEg3XYQeOAnWV
-	 DdvCNRCltnsxX5969ddADM7sRdlbHV279MMwDZP5odRdZf4lj6x6s1u70gNovLD3QGg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJuh6SZV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F3B606A31A
-	for <linux-fbdev@vger.kernel.org>; Wed, 23 Dec 2026 18:15:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJuh6SZV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798049715;
-	b=DvW2BKcl+QPKQJYGFd7V1HwW0uys46o63ZAH9hI51KcFhSi9WZG4YFWQ1tHlETs6hdIx
-	 SUlVe0F8nz2GLiqEgU0MJCXrf+2RIwabYkgN3FoEyt1PQduKw5YwrRNwKQaHvg9IFwfi+
-	 mbGovDy3f8mzrwzi5Qz1HzZzITEWH6M0EHsa/hPQy6/Do0W6xXsJa+ngjHTt7d9gZp/LU
-	 i2cAzonDkoUCgJakGhfuUulrGoV24sTwRzLJLTdWdmyskKTsL5SJfapNDvEL/KWx+Lr1l
-	 kqwIc/7VfPUXjehHfy+Qvs6/wyXoovWZtIfCP+Y6Ov0L8tSHN1tmGCMhRZnixH1cdug==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798049715;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qYCMXYceGo41cplbyk7cj+a0E5HMrENSz0d84O7xFLM=;
-	b=W2Tam7ZsVgW/a86GvJcf3L/XTz6nbJhIeA2sT4OxJ24vfAE3SHe4nVdSQun39CrQqgC7
-	 fWdhRDiLDp8LZaUSvnyTm9tQ/1VUO/HVVF8zJ9gZdI7ESb+B2FFBoShC62DIv7QABOk9A
-	 S4lUSaaPJPYJ13FlJAv5q3KuAUQYFcuUUKuRwlWFsrXcojEpkkoSvI72XF7V1csHcuii7
-	 3bv7PMFw3rlbWnITFZq61KjojyY1x984Gwmz9z+qaEmF6lafgqBeFEhd7FjJjxitW9h57
-	 oP/HZlcCGV0s7EHZY/p4MXB73/3hQt8lARFH/c3jkJJaveglnLHRusF/FZdtUC9pgyA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798052521;
+	b=XNrNg3f3A2fwoAhiqEOBuZPvke1agXsbpNSa667hwjoG95XYFZ44m+Wvhpl2X5G2JCPt
+	 AvqRsNSJMr2S/kw+OH+ShGUHxWYYxAI7fhW8Rd2gdDfamFI9Se3D/RszMifTHZBqaV7DJ
+	 f6uNIdTZaxYtCvOHU3ocD88r6/bFqzMY2tzO9KrUvpxa7Ee1hN0Xe1NcX43ni2b0kUBY1
+	 W7S5zNyNF4FA7UjlWWRYh6abJfsJ5JSMC03fdVqjzFxeDUOFlTqm8MWbwZfCfHavetY9+
+	 OdULINWUvcaB5TXGzmK63UxURbyam/97lWWsUzk4clClGW2xfFgcHjoaeJ2FW1UMcoQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798052521;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=nTjYOoq5v4gv7lczArKkpaCztpC1CnBKSYCXwTH4hRE=;
+	b=0947HSBw5UZzBhMdrhn/9TgXBdbUd693mroNxsdo47xFQ+Q5luTq+IEdfPIGG7gpQQlN
+	 Bqtx6kAHu55XAVK5MUpEOg9wbV5iBoYb1DCuN0+91Z/Lmqeqg7ljHFIdFfRZ5sYbEV2kW
+	 VUbqVJCidS0SNpnPhF0gqgF136ZG+kius9pOj4ZQr91IQbpABwVKiYPe0a+T1Lfbi1mn3
+	 rhVLnvrMj4o/ZtP9j8HWCu4+8Q8tQemOgxgPFpdYJRIBDbiftWwId291f164pZXafAtNr
+	 M3nEfMjw4kjElPkDjiaNQoMarO4yEAw3/4HedWSypfFK4FE+tU3Lpvrnj7Uno8ylnIA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lm9ADjBb;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3CCEE1F000DB;
-	Wed, 23 Dec 2026 18:15:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798049715;
-	bh=qYCMXYceGo41cplbyk7cj+a0E5HMrENSz0d84O7xFLM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QJuh6SZVCu97ADFV7vMW18+bb6I869JfFxBgwgZjrbLLAch5Wi7LM7BqsC6XDwT/V
-	 o0w5NJyYk2Cls89go+h1El6tfxNuH+3l9GnYRQ9wb5Ea/pdBHIn7OfGX0qxQVbEiyD
-	 35C6aFEhp2t8LHR6iZXJIJOVo3KQrt3DUdvq/E7E87buGpXHMMM4qyYcQlEuYwTr17
-	 3KY0JyOyBz6XrVcVZYBgfo3UqOgadwlhRMtQ9JW6CdEktkHgbRsOR9CrZJ07+c3jUc
-	 6EACRHvJ7yIFdpfAJTVe9wgP8b4zEIaNH6hZPZeHhFNdZm7S5G8prVuGzLXST16erv
-	 eYdNGB02njYyg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BA9DD570DE;
-	Wed, 23 Dec 2026 18:15:13 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Wed, 23 Dec 2026 12:15:11 -0600
-Subject: [PATCH 2/2] fbdev: au1200fb: Fix off-by-one in setcolreg palette
- check
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7EA0606A31A
+	for <linux-fbdev@vger.kernel.org>; Wed, 23 Dec 2026 19:02:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7EA0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lm9ADjBb
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3bb70a29d57so1638671a91.0
+        for <linux-fbdev@vger.kernel.org>; Wed, 23 Dec 2026 11:02:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798052520; x=1798657320; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nTjYOoq5v4gv7lczArKkpaCztpC1CnBKSYCXwTH4hRE=;
+        b=lm9ADjBbTx+g/ipXsUFth9j55yKkJCSYhjZBgYhVg9pWPExPdkSnEeHvOZeaI+H2uP
+         alLX6HhbBRTFTlefhVJrdrS0+HJZVJ+jfTLnN4mYbKgZlVjHD9n/UVY0tJ2TzP5/ILjv
+         pQkekvc7PUVHgo3N1kEF+NtDcANaZc36OobACNP58dE10WYJRgzilypFYoWf7gCp2mrM
+         QuTgGj9GohAOhMZy6DLziXRk34wy1S5D44kVrFaJ3c9HoFi0X6ACMTU9seGogd1CVzRT
+         E+4GbaxGY4dmEaHVOXJTZWy5DU5zCGOm7Qt/eVh0f471T/sBJ6fvyBSpa1PwWVUP9Wfu
+         kP8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798052520; x=1798657320;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nTjYOoq5v4gv7lczArKkpaCztpC1CnBKSYCXwTH4hRE=;
+        b=Ge/JbeB2d1uZ0mqVAwYWa6nnTYGcwOaSTKtwx3Q0veQPbhVoF16Hae496RtU24sIZ4
+         6MMKeIrNdxvNeZ0yBw9vy11661VT50/q3RGaGriaQEne+Eesm8r6f+OO4/W8mrLgghYO
+         LdDw/WRr2pxf1AFZjMkPMbOOrc3z6QWxpPzNgHTpjVdJ9fQewDpAa2eWA9njwTpu4OME
+         gkZVVQS/+xjOy67939tT8miX/3jdvYNiDoRJ8PvrRO+e1reYuQtwRDeyQpdt0Jfegrp0
+         8OR7bxBTe3EWqbYmFCHwgeAD3PoxfBMCxBi/4MaECCPdbfBXGVrYqSKNQSNJcsl0N7Pz
+         9+3g==
+X-Gm-Message-State: AB4q+uG71WvhIRabPTa+V4uh/QPWe8moEcVSCX+7xGwnMLUDxRDZJl7R
+	dPbQT0A7dEvFY/fS78Pe1V7sw8jpcnpWYSrOgPkcWPi6e/zWb/UTuhw5
+X-Gm-Gg: AZFdTZfctwVCrwqjIa/CR49GqoOPik1HXZLNuIbOTtiNSnQI84ejkq2J0UqIYVwCssO
+	jIpvzEoSCMRmPmLKf1T/cnbDfj3ogzWnLCrfYKHQvTtzD8EtHcmPeIZXs6KF63Ao5wNAXx4RlLD
+	0Y1IJbga4PGVfox0eUs2w/duhrwVvfF2w0+7nUdItynLXmD0+tBYD10H5djazslCRmqvQxQrhaM
+	97etfdVTbAxDw65/Ytzyaw1w/tU8Za4HHQI2COWJlEU9Y13AwRXRbQGZDHL8mJDEo4S8zLa+uOy
+	wRlI96mW26mA3L2ZaTTxc95PmNbz6dcndn2BQ3DRghO8ZEPFUHGlGI/4ooWQuysolRxZ6TdhiTV
+	wEu9+LuUlIjVckyzudUHkYPqgG7IV5Uc/gYe10Yr6jf3RT/7aritMge5quLhEI9dPXvC3sIxABI
+	/cJBuO/KB+NSte/7eTNUmTXCxxQeKjyYVNH9WiLRUDNo1AwMm+HGNzUS2ZEyEXwEwyUgOKAmze9
+	q2kgN01oJNwpuah2CjaJaLnSzasAWzDITqgrx+tztV9D2HMtGo84FB5+rwrfAOUFZwP0odu9YbV
+	jiZaayTSZOUOcV1/FExp3wIIr+ImYZ2P49UQKvAZoi+sy9IIuNHpWcYfIIambAB5OMow+FgkIWk
+	zU2mv
+X-Received: by 2002:a05:6300:218d:b0:42f:2fca:38c4 with SMTP id adf61e73a8af0-430de5e70a0mr6276380637.70.1798052520062;
+        Wed, 23 Dec 2026 11:02:00 -0800 (PST)
+Received: from MacBook-Air ([2401:4900:1c07:41b9:9d44:6cc3:4457:3955])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143aa9sm12182019a12.13.2026.12.23.11.01.56
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 11:01:59 -0800 (PST)
+From: Damian <contribd@gmail.com>
+To: sudipm.mukherjee@gmail.com,
+	teddy.wang@siliconmotion.com,
+	gregkh@linuxfoundation.org
+Cc: linux-fbdev@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	Damian <contribd@gmail.com>
+Subject: [PATCH] staging: sm750fb: Document drawing engine operations and return values
+Date: Thu, 24 Dec 2026 00:30:11 +0530
+Message-ID: <20261223190011.77151-1-contribd@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -83,57 +96,104 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-kbug-l3937-v1-2-2e213ff2821f@illinois.edu>
-References: <20261223-kbug-l3937-v1-0-2e213ff2821f@illinois.edu>
-In-Reply-To: <20261223-kbug-l3937-v1-0-2e213ff2821f@illinois.edu>
-To: Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798049712; l=1000;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=QGCNnL0FB19s9EmFIeBysm0m/lbxBIC1HHSg1GtuZyg=;
- b=Mv2uQtMi8SDhGjDMaJuTes2FQRzxDoqhJdxQC3Oc58zVRsPGLlGPM9x8DFwEYsUTlWBQhbOJX
- XuWX7rcDCxBDWFm8BTlYDFCc37xnzMxXfO+GNXxuAaPY7AF1CoSh4Sq
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Weidong Wang <weidongw@illinois.edu>
+The kernel-doc comments for sm750_hw_copyarea() and
+sm750_hw_imageblit() lack short descriptions and return value
+documentation in both sm750_accel.c and sm750_accel.h.
 
-In truecolor mode au1200fb_fb_setcolreg() rejects only regno > 16, but
-the pseudo palette has 16 entries. An FBIOPUTCMAP ioctl that sets color
-register 16 writes one u32 past the end of the palette. Reject
-regno >= 16.
+Add short descriptions and document the return values for successful
+operations and drawing engine timeouts.
 
-Found by a static analysis tool.
+This resolves eight distinct warnings reported by scripts/kernel-doc
+-Wall. No functional changes.
 
-Fixes: f95ec3c6df27 ("[PATCH] au1200fb: Alchemy Au1200 framebuffer driver")
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+Signed-off-by: Damian <contribd@gmail.com>
 ---
- drivers/video/fbdev/au1200fb.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/staging/sm750fb/sm750_accel.c | 8 ++++++--
+ drivers/staging/sm750fb/sm750_accel.h | 8 ++++++--
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/video/fbdev/au1200fb.c b/drivers/video/fbdev/au1200fb.c
-index 685e629e7e16..1d2d920ccd54 100644
---- a/drivers/video/fbdev/au1200fb.c
-+++ b/drivers/video/fbdev/au1200fb.c
-@@ -1159,7 +1159,7 @@ static int au1200fb_fb_setcolreg(unsigned regno, unsigned red, unsigned green,
+diff --git a/drivers/staging/sm750fb/sm750_accel.c b/drivers/staging/sm750fb/sm750_accel.c
+index bac9a209899..493ca375ee7 100644
+--- a/drivers/staging/sm750fb/sm750_accel.c
++++ b/drivers/staging/sm750fb/sm750_accel.c
+@@ -117,7 +117,7 @@ int sm750_hw_fillrect(struct lynx_accel *accel,
+ }
  
- 	if (fbi->fix.visual == FB_VISUAL_TRUECOLOR) {
- 		/* Place color in the pseudopalette */
--		if (regno > 16)
-+		if (regno >= 16)
- 			return -EINVAL;
+ /**
+- * sm750_hw_copyarea
++ * sm750_hw_copyarea() - Copy a rectangle within the framebuffer
+  * @accel: Acceleration device data
+  * @source_base: Address of source: offset in frame buffer
+  * @source_pitch: Pitch value of source surface in BYTE
+@@ -131,6 +131,8 @@ int sm750_hw_fillrect(struct lynx_accel *accel,
+  * @width: width of rectangle in pixel value
+  * @height: height of rectangle in pixel value
+  * @rop2: ROP value
++ *
++ * Return: 0 on success or -ETIMEDOUT if the drawing engine stays busy.
+  */
+ int sm750_hw_copyarea(struct lynx_accel *accel,
+ 		      unsigned int source_base, unsigned int source_pitch,
+@@ -285,7 +287,7 @@ static unsigned int de_get_transparency(struct lynx_accel *accel)
+ }
  
- 		palette = (u32*) fbi->pseudo_palette;
-
+ /**
+- * sm750_hw_imageblit
++ * sm750_hw_imageblit() - Draw a monochrome bitmap in the framebuffer
+  * @accel: Acceleration device data
+  * @src_buf: pointer to start of source buffer in system memory
+  * @start_bit: Mono data can start at any bit in a byte, this value should be
+@@ -300,6 +302,8 @@ static unsigned int de_get_transparency(struct lynx_accel *accel)
+  * @fg_color: Foreground color (corresponding to a 1 in the monochrome data
+  * @bg_color: Background color (corresponding to a 0 in the monochrome data
+  * @rop2: ROP value
++ *
++ * Return: 0 on success or -ETIMEDOUT if the drawing engine stays busy.
+  */
+ int sm750_hw_imageblit(struct lynx_accel *accel, const char *src_buf,
+ 		       u32 start_bit, u32 dest_base, u32 dest_pitch,
+diff --git a/drivers/staging/sm750fb/sm750_accel.h b/drivers/staging/sm750fb/sm750_accel.h
+index a0fda56d955..cd3e3b8204c 100644
+--- a/drivers/staging/sm750fb/sm750_accel.h
++++ b/drivers/staging/sm750fb/sm750_accel.h
+@@ -195,7 +195,7 @@ int sm750_hw_fillrect(struct lynx_accel *accel,
+ 		      u32 color, u32 rop);
+ 
+ /**
+- * sm750_hw_copyarea
++ * sm750_hw_copyarea() - Copy a rectangle within the framebuffer
+  * @accel: Acceleration device data
+  * @source_base: Address of source: offset in frame buffer
+  * @source_pitch: Pitch value of source surface in BYTE
+@@ -209,6 +209,8 @@ int sm750_hw_fillrect(struct lynx_accel *accel,
+  * @width: width of rectangle in pixel value
+  * @height: height of rectangle in pixel value
+  * @rop2: ROP value
++ *
++ * Return: 0 on success or -ETIMEDOUT if the drawing engine stays busy.
+  */
+ int sm750_hw_copyarea(struct lynx_accel *accel,
+ 		      unsigned int source_base, unsigned int source_pitch,
+@@ -219,7 +221,7 @@ int sm750_hw_copyarea(struct lynx_accel *accel,
+ 		      unsigned int rop2);
+ 
+ /**
+- * sm750_hw_imageblit
++ * sm750_hw_imageblit() - Draw a monochrome bitmap in the framebuffer
+  * @accel: Acceleration device data
+  * @src_buf: pointer to start of source buffer in system memory
+  * @start_bit: Mono data can start at any bit in a byte, this value should be
+@@ -234,6 +236,8 @@ int sm750_hw_copyarea(struct lynx_accel *accel,
+  * @fg_color: Foreground color (corresponding to a 1 in the monochrome data)
+  * @bg_color: Background color (corresponding to a 0 in the monochrome data)
+  * @rop2: ROP value
++ *
++ * Return: 0 on success or -ETIMEDOUT if the drawing engine stays busy.
+  */
+ int sm750_hw_imageblit(struct lynx_accel *accel, const char *src_buf,
+ 		       u32 start_bit, u32 dest_base, u32 dest_pitch,
 -- 
 2.56.1
-
 

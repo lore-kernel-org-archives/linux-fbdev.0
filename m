@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029542;
-	b=Tyz/8HQPuGybv6IadVaoBs6Dm6W50FZwcRKv+MaTTiCflcPOjnywQCzzdVqTOqrUcKLg
-	 nBdlq2mtGGtlEyghQJy6J81eXEn0ihRjQOTJAVoXog5nKN9jfFV7WCV3jQa5NGqDQhbWp
-	 gzLqtuVYvc1tBUICqQNMvQfVPVNxBQnSBuMAdge9zLEZ59RmmowFFKEUOpPGwiX1xFfZ4
-	 pLATSlBd1j/EgmgxMn4GBLKot1hrBv3eKaZP+GWLXWpI/8RpbgLPlHs248KGmqjUyyqTe
-	 3Nq1c0igqzGpNq6/cOWSrKkuGqeVLJzEriAyhGkZRY7gJFXbF/JUMVWY9m9RqN2jEow==
+	t=1798029543;
+	b=eAtBy3qwRCAVoja4kyYSsNbdYpdRWGaVfnQ30zlL/CQmVRe6jIu356Pc5ttqYJbDq0m9
+	 9MRUnMqlUBaF012Nb1/bK2muS6Bjrj9l2Yq7HrXpbWPkAKI9XXZtp/8CNftRdrCYr9cPq
+	 WtTz8f/fq8XWAztDMwkTT2eitjPrcL5CiBGbI/cxizK1dCKeKol9D4qfHCxWctgxhMUKR
+	 RUWv+IFSIxjMRi4m1y/a87YhlZHLW2sUstPtP8QG62Zp3bT/p7VuAiIX6T9cktZP48sUc
+	 stH5QiMiHY090kFvHL46Gj4QLO2sc41UK9Gp4ctAGwxSFFvepCsWaw0mSJ6IHZOJrGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029543;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=3ZMAaMA26IpVh2Seg1VvK8dVZJoIAiQSGFcF8ZR0Klg=;
-	b=nbtw1j3f9G4fThrgS2iLA64qKHIuQSzMbieC/DzXvgbP0gjBrZouzikp1v+Mt53DbMD2
-	 HYStVfEt7PvmVciGqCQVgHSq9JNFqnKW6VJ6PiprBnBTIy3yl20DqZhsbfeHP9xfOVOJs
-	 WI5Bam36GUhw4w7T0BvY0JDkhL8UWUj5SEzsOxzvmJRIcm6D96Vv2hJsSIfmnYeFdnwlq
-	 xpO0qJtbAJ5lF1fjiAkq9NR1GesgOpZ0nhTWKWJsqFCHxux8fnGhoyd5ORI+WgmKQNvZw
-	 boRNImE3oWdYxD0kqhYdqX1Ca/g9QJ/xhUwpkFwJ8DjI6nnpuRaCr0RiERycl+YGDhg==
+	bh=hKnYxcz2Hf6nsk3Zhr14rO4wqq6/9mPKzf3ZXRybQvM=;
+	b=qSCOHi9UzrSTqEUYnbVB8g6tRkfvmR+jB4agRzy/O/U5O/PID4TXtVy2o7Q79osHzZ7o
+	 cIq2mDLCJ2iDPWE2V+J5bhGSM2lx05JBfoFNT8egq7VLfqpo6RdmkEogE5DR4xu9iXfW/
+	 HmvPMs6jpPuicGsNg0f4YVfcflc7jFnbNJR/WNoCgqZDqxJpyCeYs4oh+Opcr9ZwRmBzP
+	 VKMRt2UN2n9smN/+eltWq8/szCQCCv3RnnAt5+UUJAPV7yXToOrZ6XA8IATAP6oGszzMX
+	 fFspyognS8Z87zjMChZ0/ayZX1OCh/+ET9oyIwTgzX9PBoedj6eNqvp0iHWOVJAvBZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=le5zNUbM;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=c52KqvLA;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6920C60A6F6A;
-	Wed, 23 Dec 2026 12:39:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6920C60A6F6A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4294660A2624;
+	Wed, 23 Dec 2026 12:39:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4294660A2624
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=le5zNUbM
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=c52KqvLA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
 	s=mail; t=1798029540;
-	bh=yMmBnEENw+/gG6U4sf8MYrwM428Lv+7MV19xNxjUhb4=;
+	bh=h9LO2n1e9jubxJerDqldBJKnHdkg16n1AF70kAQbjBk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=le5zNUbMDOzBvBS9NbIgxdJYaHkUhyBFcxEuEoEbTzN8afgOeSU2LssPEl3pByAuq
-	 2tVoAUewxplUocjOW0uWc3LKc4HAMvBwyP6/jEMYbbXFby4q+94Jo14T9LXzgFFPGx
-	 fFbwqmrTuxClA+sO9bwmfpBIim+9RE8UDg6aWv1cXI96qogvN1HUPXZhpUov2wW/9c
-	 TOkzrQPPw3vZw1B6oAEN/ZYEHzPpczkJinM9qFATDllRNntebVvXjBBO719CIAqYNU
-	 2xlRdNCH9Ab5H240hUwDvP8CsNgh2J0T9Rus9EENS/JqE50IvJwJWsPwlll3ROumLt
-	 7MZ5qx/2u9rvQ==
+	b=c52KqvLAfC9Qk2rA0O0isfwLq/N/0c8WYQXbKmiYXPtbEzPfdJwg6q4RkkcgmJqdm
+	 nFmjeiGA+JFUAsUZUe/QBHZIz4FqtrR60TiR/1cgFnF0VBclfMlM8CbynnenaLYoA8
+	 TiPL77qTIqU6tR9wg7dHejJtU3mjoRF9mkAsMwkZuCk0QXF61BwBVlu0sITUiLlhhb
+	 KGHwv5z9KMbatY9CjzNUV1TWqv5rWdJjsy1ytl/Q6n+nHSnXD+G80Ml2WsNTdBXNe9
+	 fpGOLcW/Qys9G1WOvvyz5pLVz31c2OmqShjqzAyC58K3MrjXpWMnVCyqmdHd0/QdEo
+	 bG1AyXy6EAHMQ==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id D9E1B17E3CCB;
-	Wed, 23 Dec 2026 13:38:59 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 99E8517E3CCD;
+	Wed, 23 Dec 2026 13:39:00 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:52 +0200
-Subject: [PATCH 24/27] drm/tests: connector: Add HDMI 2.1 FRL init coverage
+Date: Wed, 23 Dec 2026 14:38:53 +0200
+Subject: [PATCH 25/27] drm/tests: hdmi_frl: Add coverage for the HDMI 2.1
+ FRL helpers
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -64,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-24-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-25-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -83,413 +84,384 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 
-Add KUnit tests for the FRL validation performed by
-drmm_connector_hdmi_init():
+The FRL related helpers are pure computations over the small set of
+configurations the HDMI 2.1+ specification defines, which makes them
+straightforward to cover directly rather than only through the DRM
+connector side.
 
-- All .frl_* callbacks are mandatory when HDMI 2.1 is advertised, so
-  exercise each of them individually.
-- The FRL rate/lane limits are inferred from the specification version
-  unless the driver provides its own, which are then only accepted when
-  describing valid combinations, and only for HDMI 2.1+ connectors.
-- A maximum TxFFE level and the callback used to apply it are only
-  accepted together, within the specification limit, and only for HDMI
-  2.1+ connectors.
+Add a test suite checking that:
+
+- every configuration defined by the specification is accepted and its
+  total bandwidth decomposes back into it, while combinations built out
+  of otherwise valid rate and lane values are rejected
+
+- a bandwidth not matching any configuration is rejected without
+  touching the outputs
+
+- the bandwidth range required to carry a mode is the lowest sufficient
+  configuration paired with the highest one both ends allow, that the
+  source and sink limits actually narrow it down, and that a mode
+  exceeding the highest configuration or an empty capability window is
+  reported as an error
+
+- the SCDC rate fallback steps down to the next lower configuration, and
+  fails for the lowest, invalid or unsupported ones
+
+- the ACR N and CTS values in FRL mode match the recommended ones, and
+  fall back to the optimal N value for unsupported FRL or sample rates
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_connector_test.c | 365 +++++++++++++++++++++++++++++
- 1 file changed, 365 insertions(+)
+ drivers/gpu/drm/tests/Makefile            |   1 +
+ drivers/gpu/drm/tests/drm_hdmi_frl_test.c | 328 ++++++++++++++++++++++++++++++
+ 2 files changed, 329 insertions(+)
 
-diff --git a/drivers/gpu/drm/tests/drm_connector_test.c b/drivers/gpu/drm/tests/drm_connector_test.c
-index c4f18b7aa5e3..9649c1c13bc9 100644
---- a/drivers/gpu/drm/tests/drm_connector_test.c
-+++ b/drivers/gpu/drm/tests/drm_connector_test.c
-@@ -109,6 +109,11 @@ static int accept_frl_fallback_tmds(struct drm_connector *connector)
- 	return 0;
- }
- 
-+static int accept_frl_set_ffe_level(struct drm_connector *connector, u8 ffe_level)
-+{
-+	return 0;
-+}
+diff --git a/drivers/gpu/drm/tests/Makefile b/drivers/gpu/drm/tests/Makefile
+index 42207df1d1c8..ee2f9b74276f 100644
+--- a/drivers/gpu/drm/tests/Makefile
++++ b/drivers/gpu/drm/tests/Makefile
+@@ -16,6 +16,7 @@ obj-$(CONFIG_DRM_KUNIT_TEST) += \
+ 	drm_format_test.o \
+ 	drm_framebuffer_test.o \
+ 	drm_gem_shmem_test.o \
++	drm_hdmi_frl_test.o \
+ 	drm_hdmi_state_helper_test.o \
+ 	drm_managed_test.o \
+ 	drm_mm_test.o \
+diff --git a/drivers/gpu/drm/tests/drm_hdmi_frl_test.c b/drivers/gpu/drm/tests/drm_hdmi_frl_test.c
+new file mode 100644
+index 000000000000..944315d97d75
+--- /dev/null
++++ b/drivers/gpu/drm/tests/drm_hdmi_frl_test.c
+@@ -0,0 +1,328 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * KUnit tests for the HDMI 2.1 FRL helpers
++ */
 +
- static const struct drm_connector_hdmi_funcs dummy_hdmi_funcs_frl = {
- 	.vendor = "Vendor",
- 	.product = "Product",
-@@ -1604,6 +1609,353 @@ KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_scrambler_missing_cb,
- 		  drm_connector_hdmi_init_scrambler_missing_cb_tests,
- 		  drm_connector_hdmi_init_scrambler_missing_cb_desc);
- 
-+struct drm_connector_hdmi_init_frl_valid_case {
-+	const char *desc;
-+	enum hdmi_version ver;
-+	u8 max_rate_per_lane;
++#include <linux/hdmi.h>
++
++#include <drm/display/drm_hdmi_helper.h>
++#include <drm/display/drm_scdc_helper.h>
++
++#include <kunit/test.h>
++
++/*
++ * The FRL configurations defined by the HDMI 2.1+ specification, and the
++ * total bandwidth each of them provides.
++ */
++static const struct {
++	u8 rate_per_lane;
++	u8 lanes;
++	u32 gbps;
++} hdmi_frl_valid_configs[] = {
++	{  3, 3,  9 },
++	{  6, 3, 18 },
++	{  6, 4, 24 },
++	{  8, 4, 32 },
++	{ 10, 4, 40 },
++	{ 12, 4, 48 },
++	{ 16, 4, 64 },
++	{ 20, 4, 80 },
++	{ 24, 4, 96 },
 +};
 +
 +/*
-+ * Test that the registration of an HDMI connector advertising HDMI 2.1+
-+ * support succeeds when all the .frl_* callbacks are provided, and that the
-+ * FRL rate/lane limits are inferred from the HDMI specification version.
++ * Test that every rate/lane combination the specification defines is
++ * recognised, and that its bandwidth decomposes back into it.
 + */
-+static void drm_test_connector_hdmi_init_frl_valid(struct kunit *test)
++static void drm_test_hdmi_frl_config_roundtrip(struct kunit *test)
 +{
-+	const struct drm_connector_hdmi_init_frl_valid_case *params = test->param_value;
-+	struct drm_connector_init_priv *priv = test->priv;
-+	struct drm_connector_hdmi *hdmi = &priv->connector.hdmi;
-+	int ret;
++	int i;
 +
-+	priv->hdmi_funcs = dummy_hdmi_funcs_frl;
-+	priv->hdmi_funcs.supported_hdmi_ver = params->ver;
++	for (i = 0; i < ARRAY_SIZE(hdmi_frl_valid_configs); i++) {
++		u8 expected_rate = hdmi_frl_valid_configs[i].rate_per_lane;
++		u8 expected_lanes = hdmi_frl_valid_configs[i].lanes;
++		u32 gbps = hdmi_frl_valid_configs[i].gbps;
++		u8 rate_per_lane, lanes;
++		int ret;
 +
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_TRUE(test, drm_connector_hdmi_frl_supported(&priv->connector));
++		KUNIT_EXPECT_TRUE_MSG(test,
++				      hdmi_is_valid_frl_config(expected_rate, expected_lanes),
++				      "%u Gbps x %u lanes rejected",
++				      expected_rate, expected_lanes);
 +
-+	KUNIT_EXPECT_EQ(test, hdmi->max_frl_rate_per_lane, params->max_rate_per_lane);
-+	KUNIT_EXPECT_EQ(test, hdmi->max_frl_lanes, HDMI_2_1_FRL_LANE_COUNT_MAX);
-+}
-+
-+static const struct drm_connector_hdmi_init_frl_valid_case
-+drm_connector_hdmi_init_frl_valid_tests[] = {
-+	{ "2.1", HDMI_VERSION_2_1, HDMI_2_1_FRL_LANE_RATE_MAX_GBPS },
-+	{ "2.2", HDMI_VERSION_2_2, HDMI_2_2_FRL_LANE_RATE_MAX_GBPS },
-+};
-+
-+static void
-+drm_connector_hdmi_init_frl_valid_desc(const struct drm_connector_hdmi_init_frl_valid_case *t,
-+				       char *desc)
-+{
-+	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_frl_valid,
-+		  drm_connector_hdmi_init_frl_valid_tests,
-+		  drm_connector_hdmi_init_frl_valid_desc);
-+
-+/*
-+ * Test that the registration of an HDMI connector not advertising HDMI 2.1
-+ * support succeeds, and the connector is not reported as FRL capable.
-+ */
-+static void drm_test_connector_hdmi_init_frl_unsupported(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &dummy_hdmi_funcs_scrambler,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_FALSE(test, drm_connector_hdmi_frl_supported(&priv->connector));
-+}
-+
-+enum drm_connector_hdmi_frl_callback {
-+	FRL_CALLBACK_CONFIGURE,
-+	FRL_CALLBACK_SET_LTP,
-+	FRL_CALLBACK_TX_START,
-+	FRL_CALLBACK_TX_STOP,
-+	FRL_CALLBACK_FALLBACK_TMDS,
-+	FRL_CALLBACK_ALL,
-+};
-+
-+struct drm_connector_hdmi_init_frl_callback_case {
-+	const char *desc;
-+	enum drm_connector_hdmi_frl_callback cb;
-+};
-+
-+/*
-+ * Test that the registration of an HDMI connector advertising HDMI 2.1 support
-+ * fails when any single .frl_* callback is missing.
-+ */
-+static void drm_test_connector_hdmi_init_frl_missing_callback(struct kunit *test)
-+{
-+	const struct drm_connector_hdmi_init_frl_callback_case *params = test->param_value;
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_frl;
-+
-+	switch (params->cb) {
-+	case FRL_CALLBACK_CONFIGURE:
-+		priv->hdmi_funcs.frl_configure = NULL;
-+		break;
-+	case FRL_CALLBACK_SET_LTP:
-+		priv->hdmi_funcs.frl_set_ltp = NULL;
-+		break;
-+	case FRL_CALLBACK_TX_START:
-+		priv->hdmi_funcs.frl_tx_start = NULL;
-+		break;
-+	case FRL_CALLBACK_TX_STOP:
-+		priv->hdmi_funcs.frl_tx_stop = NULL;
-+		break;
-+	case FRL_CALLBACK_FALLBACK_TMDS:
-+		priv->hdmi_funcs.frl_fallback_tmds = NULL;
-+		break;
-+	case FRL_CALLBACK_ALL:
-+		priv->hdmi_funcs.frl_configure = NULL;
-+		priv->hdmi_funcs.frl_set_ltp = NULL;
-+		priv->hdmi_funcs.frl_tx_start = NULL;
-+		priv->hdmi_funcs.frl_tx_stop = NULL;
-+		priv->hdmi_funcs.frl_fallback_tmds = NULL;
-+		break;
++		ret = hdmi_frl_config_from_bandwidth(gbps, &rate_per_lane, &lanes);
++		KUNIT_EXPECT_EQ_MSG(test, ret, 0, "%u Gbps not decomposed", gbps);
++		KUNIT_EXPECT_EQ(test, rate_per_lane, expected_rate);
++		KUNIT_EXPECT_EQ(test, lanes, expected_lanes);
 +	}
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_LT(test, ret, 0);
 +}
 +
-+static const struct drm_connector_hdmi_init_frl_callback_case
-+drm_connector_hdmi_init_frl_callback_tests[] = {
-+	{ "frl_configure",	FRL_CALLBACK_CONFIGURE },
-+	{ "frl_set_ltp",	FRL_CALLBACK_SET_LTP },
-+	{ "frl_tx_start",	FRL_CALLBACK_TX_START },
-+	{ "frl_tx_stop",	FRL_CALLBACK_TX_STOP },
-+	{ "frl_fallback_tmds",	FRL_CALLBACK_FALLBACK_TMDS },
-+	{ "frl_*",		FRL_CALLBACK_ALL },
-+};
-+
-+static void
-+drm_connector_hdmi_init_frl_callback_desc(const struct drm_connector_hdmi_init_frl_callback_case *t,
-+					  char *desc)
-+{
-+	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_frl_missing_callback,
-+		  drm_connector_hdmi_init_frl_callback_tests,
-+		  drm_connector_hdmi_init_frl_callback_desc);
-+
-+/*
-+ * Test that the registration of an HDMI connector providing its own FRL
-+ * rate/lane limits succeeds, and those limits are left untouched.
-+ */
-+static void drm_test_connector_hdmi_init_frl_limits_override(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	struct drm_connector_hdmi *hdmi = &priv->connector.hdmi;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_frl;
-+	priv->hdmi_funcs.supported_frl_rate_per_lane = 10;
-+	priv->hdmi_funcs.supported_frl_lanes = 4;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+
-+	KUNIT_EXPECT_EQ(test, hdmi->max_frl_rate_per_lane, 10);
-+	KUNIT_EXPECT_EQ(test, hdmi->max_frl_lanes, 4);
-+}
-+
-+struct drm_connector_hdmi_init_frl_limits_case {
++struct hdmi_frl_config_case {
 +	const char *desc;
-+	u8 max_rate_per_lane;
-+	u8 max_lanes;
++	u8 rate_per_lane;
++	u8 lanes;
 +};
 +
 +/*
-+ * Test that the registration of an HDMI connector providing FRL rate/lane
-+ * limits fails when those do not describe a valid capability window.
++ * Test that rate/lane combinations outside the ones defined by the
++ * specification are rejected, even when both values are individually within
++ * the allowed range.
 + */
-+static void drm_test_connector_hdmi_init_frl_limits_invalid(struct kunit *test)
++static void drm_test_hdmi_is_valid_frl_config_invalid(struct kunit *test)
 +{
-+	const struct drm_connector_hdmi_init_frl_limits_case *params = test->param_value;
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
++	const struct hdmi_frl_config_case *params = test->param_value;
 +
-+	priv->hdmi_funcs = dummy_hdmi_funcs_frl;
-+	priv->hdmi_funcs.supported_frl_rate_per_lane = params->max_rate_per_lane;
-+	priv->hdmi_funcs.supported_frl_lanes = params->max_lanes;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_LT(test, ret, 0);
++	KUNIT_EXPECT_FALSE(test,
++			   hdmi_is_valid_frl_config(params->rate_per_lane, params->lanes));
 +}
 +
-+static const struct drm_connector_hdmi_init_frl_limits_case
-+drm_connector_hdmi_init_frl_limits_invalid_tests[] = {
-+	{ "rate-limit-below-min",
-+	  HDMI_2_1_FRL_LANE_RATE_MIN_GBPS - 1, HDMI_2_1_FRL_LANE_COUNT_MIN },
-+	{ "lanes-limit-below-min",
-+	  HDMI_2_1_FRL_LANE_RATE_MIN_GBPS, HDMI_2_1_FRL_LANE_COUNT_MIN - 1 },
-+	{ "both-limits-below-min",
-+	  HDMI_2_1_FRL_LANE_RATE_MIN_GBPS - 1, HDMI_2_1_FRL_LANE_COUNT_MIN - 1 },
-+	{ "rate-limit-above-max",
-+	  HDMI_2_1_FRL_LANE_RATE_MAX_GBPS + 1, HDMI_2_1_FRL_LANE_COUNT_MAX },
-+	{ "lanes-limit-above-max",
-+	  HDMI_2_1_FRL_LANE_RATE_MAX_GBPS, HDMI_2_1_FRL_LANE_COUNT_MAX + 1 },
-+	{ "both-limits-above-max",
-+	  HDMI_2_1_FRL_LANE_RATE_MAX_GBPS + 1, HDMI_2_1_FRL_LANE_COUNT_MAX + 1 },
-+	/* 3 Gbps per lane is only valid with 3 lanes */
-+	{ "invalid-combination", 3, 4 },
-+	{ "rate-not-in-spec", 5, 4 },
-+	/* Inferred 12 Gbps per lane is only valid with 4 lanes */
-+	{ "lanes-override-invalid-combination", 0, 3 },
++static const struct hdmi_frl_config_case hdmi_frl_config_invalid_tests[] = {
++	{ "zero",		 0,  0 },
++	{ "no-lanes",		 6,  0 },
++	{ "no-rate",		 0,  4 },
++	{ "3gbps-4lanes",	 3,  4 },
++	{ "8gbps-3lanes",	 8,  3 },
++	{ "12gbps-3lanes",	12,  3 },
++	{ "5gbps-4lanes",	 5,  4 },
++	{ "24gbps-3lanes",	24,  3 },
++	{ "above-max-rate",	32,  4 },
++	{ "above-max-lanes",	 6,  5 },
 +};
 +
-+static void
-+drm_connector_hdmi_init_frl_limits_desc(const struct drm_connector_hdmi_init_frl_limits_case *t,
-+					char *desc)
++static void hdmi_frl_config_desc(const struct hdmi_frl_config_case *t, char *desc)
 +{
 +	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
 +}
 +
-+KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_frl_limits_invalid,
-+		  drm_connector_hdmi_init_frl_limits_invalid_tests,
-+		  drm_connector_hdmi_init_frl_limits_desc);
++KUNIT_ARRAY_PARAM(hdmi_frl_config_invalid, hdmi_frl_config_invalid_tests,
++		  hdmi_frl_config_desc);
 +
-+/*
-+ * Test that the registration of an HDMI connector advertising FRL support
-+ * succeeds when a maximum TxFFE level is paired with the callback used to
-+ * apply it.
-+ */
-+static void drm_test_connector_hdmi_init_frl_ffe_level_valid(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_frl;
-+	priv->hdmi_funcs.frl_set_ffe_level = accept_frl_set_ffe_level;
-+	priv->hdmi_funcs.supported_ffe_level = HDMI_2_1_FRL_FFE_LEVEL_MAX;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+}
-+
-+/*
-+ * Test that the registration of an HDMI connector advertising FRL support
-+ * fails when a maximum TxFFE level is provided without the callback used to
-+ * apply it.
-+ */
-+static void drm_test_connector_hdmi_init_frl_ffe_level_no_callback(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_frl;
-+	priv->hdmi_funcs.supported_ffe_level = 3;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_LT(test, ret, 0);
-+}
-+
-+/*
-+ * Test that the registration of an HDMI connector advertising FRL support
-+ * fails when the TxFFE callback is provided with an invalid level.
-+ */
-+static void drm_test_connector_hdmi_init_frl_ffe_level_above_max(struct kunit *test)
-+{
-+	struct drm_connector_init_priv *priv = test->priv;
-+	int ret;
-+
-+	priv->hdmi_funcs = dummy_hdmi_funcs_frl;
-+	priv->hdmi_funcs.frl_set_ffe_level = accept_frl_set_ffe_level;
-+	priv->hdmi_funcs.supported_ffe_level = HDMI_2_1_FRL_FFE_LEVEL_MAX + 1;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_LT(test, ret, 0);
-+}
-+
-+struct drm_connector_hdmi_init_frl_pre21_case {
++struct hdmi_frl_bandwidth_case {
 +	const char *desc;
-+	u8 max_rate_per_lane;
-+	u8 max_lanes;
-+	u8 max_ffe_level;
++	u32 gbps;
 +};
 +
 +/*
-+ * Test that the registration of an HDMI connector not advertising HDMI 2.1
-+ * support fails when FRL rate/lane limits or a maximum TxFFE level are
-+ * provided.
++ * Test that a total bandwidth not matching any of the configurations defined
++ * by the specification is rejected, and the outputs are left untouched.
 + */
-+static void drm_test_connector_hdmi_init_frl_pre_hdmi21(struct kunit *test)
++static void drm_test_hdmi_frl_config_from_bandwidth_invalid(struct kunit *test)
 +{
-+	const struct drm_connector_hdmi_init_frl_pre21_case *params = test->param_value;
-+	struct drm_connector_init_priv *priv = test->priv;
++	const struct hdmi_frl_bandwidth_case *params = test->param_value;
++	u8 rate_per_lane = 0xff, lanes = 0xff;
 +	int ret;
 +
-+	priv->hdmi_funcs = dummy_hdmi_funcs_scrambler;
-+	priv->hdmi_funcs.frl_set_ffe_level = accept_frl_set_ffe_level;
-+	priv->hdmi_funcs.supported_frl_rate_per_lane = params->max_rate_per_lane;
-+	priv->hdmi_funcs.supported_frl_lanes = params->max_lanes;
-+	priv->hdmi_funcs.supported_ffe_level = params->max_ffe_level;
-+
-+	ret = drmm_connector_hdmi_init(&priv->drm, &priv->connector,
-+				       &dummy_funcs,
-+				       &priv->hdmi_funcs,
-+				       DRM_MODE_CONNECTOR_HDMIA,
-+				       &priv->ddc);
-+	KUNIT_EXPECT_LT(test, ret, 0);
++	ret = hdmi_frl_config_from_bandwidth(params->gbps, &rate_per_lane, &lanes);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++	KUNIT_EXPECT_EQ(test, rate_per_lane, 0xff);
++	KUNIT_EXPECT_EQ(test, lanes, 0xff);
 +}
 +
-+static const struct drm_connector_hdmi_init_frl_pre21_case
-+drm_connector_hdmi_init_frl_pre_hdmi21_tests[] = {
-+	{ "rate-limit", HDMI_2_1_FRL_LANE_RATE_MIN_GBPS, 0, 0 },
-+	{ "lanes-limit", 0, HDMI_2_1_FRL_LANE_COUNT_MIN, 0 },
-+	{ "ffe-level", 0, 0, HDMI_2_1_FRL_FFE_LEVEL_MAX },
++static const struct hdmi_frl_bandwidth_case hdmi_frl_bandwidth_invalid_tests[] = {
++	{ "zero",		0 },
++	{ "below-min",		8 },
++	{ "between-9-18",	12 },
++	{ "between-24-32",	25 },
++	{ "between-48-64",	56 },
++	{ "above-max",		100 },
 +};
 +
-+static void
-+drm_connector_hdmi_init_frl_pre_hdmi21_desc(const struct drm_connector_hdmi_init_frl_pre21_case *t,
-+					    char *desc)
++static void hdmi_frl_bandwidth_desc(const struct hdmi_frl_bandwidth_case *t, char *desc)
 +{
 +	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
 +}
 +
-+KUNIT_ARRAY_PARAM(drm_connector_hdmi_init_frl_pre_hdmi21,
-+		  drm_connector_hdmi_init_frl_pre_hdmi21_tests,
-+		  drm_connector_hdmi_init_frl_pre_hdmi21_desc);
++KUNIT_ARRAY_PARAM(hdmi_frl_bandwidth_invalid, hdmi_frl_bandwidth_invalid_tests,
++		  hdmi_frl_bandwidth_desc);
 +
- static struct kunit_case drmm_connector_hdmi_init_tests[] = {
- 	KUNIT_CASE(drm_test_connector_hdmi_init_valid),
- 	KUNIT_CASE(drm_test_connector_hdmi_init_bpc_8),
-@@ -1641,6 +1993,19 @@ static struct kunit_case drmm_connector_hdmi_init_tests[] = {
- 	KUNIT_CASE(drm_test_connector_hdmi_init_scrambler_cb_ignored),
- 	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_scrambler_missing_cb,
- 			 drm_connector_hdmi_init_scrambler_missing_cb_gen_params),
-+	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_frl_valid,
-+			 drm_connector_hdmi_init_frl_valid_gen_params),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_frl_unsupported),
-+	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_frl_missing_callback,
-+			 drm_connector_hdmi_init_frl_missing_callback_gen_params),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_frl_limits_override),
-+	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_frl_limits_invalid,
-+			 drm_connector_hdmi_init_frl_limits_invalid_gen_params),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_frl_ffe_level_valid),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_frl_ffe_level_no_callback),
-+	KUNIT_CASE(drm_test_connector_hdmi_init_frl_ffe_level_above_max),
-+	KUNIT_CASE_PARAM(drm_test_connector_hdmi_init_frl_pre_hdmi21,
-+			 drm_connector_hdmi_init_frl_pre_hdmi21_gen_params),
- 	{ }
- };
- 
++struct hdmi_frl_range_case {
++	const char *desc;
++	unsigned long long clock;
++	unsigned int source_max_gbps;
++	unsigned int sink_max_gbps;
++	int expected_ret;
++	unsigned int expected_min_gbps;
++	unsigned int expected_max_gbps;
++};
++
++/*
++ * Test that the FRL bandwidth range required to carry a mode is the lowest
++ * sufficient configuration paired with the highest one the source and the
++ * sink both allow, and that an unusable capability window is reported as
++ * such.
++ */
++static void drm_test_hdmi_frl_bandwidth_range_from_clock(struct kunit *test)
++{
++	const struct hdmi_frl_range_case *params = test->param_value;
++	unsigned int min_gbps = 0, max_gbps = 0;
++	int ret;
++
++	ret = hdmi_frl_bandwidth_range_from_clock(params->clock,
++						  params->source_max_gbps,
++						  params->sink_max_gbps,
++						  &min_gbps, &max_gbps);
++	KUNIT_EXPECT_EQ(test, ret, params->expected_ret);
++
++	if (params->expected_ret)
++		return;
++
++	KUNIT_EXPECT_EQ(test, min_gbps, params->expected_min_gbps);
++	KUNIT_EXPECT_EQ(test, max_gbps, params->expected_max_gbps);
++	KUNIT_EXPECT_LE(test, min_gbps, max_gbps);
++}
++
++/*
++ * 4K@60Hz has a 594 MHz pixel clock, which yields a 594 MHz TMDS character
++ * rate at 8 bpc and 891 MHz at 12 bpc.  The FRL bandwidth needed to carry
++ * those is 16.038 Gbps and 24.057 Gbps respectively.
++ */
++static const struct hdmi_frl_range_case hdmi_frl_range_tests[] = {
++	{ "4k60-8bpc",		594000000,  48, 48, 0, 18, 48 },
++	{ "4k60-12bpc",		891000000,  48, 48, 0, 32, 48 },
++	{ "sink-capped",	594000000,  48, 24, 0, 18, 24 },
++	{ "source-capped",	594000000,  24, 48, 0, 18, 24 },
++	{ "exact-fit",		666666666,  48, 48, 0, 18, 48 },
++	{ "just-above-fit",	666666667,  48, 48, 0, 24, 48 },
++	{ "mode-too-demanding",	891000000,  24, 24, -EINVAL },
++	{ "empty-window",	594000000,   8, 48, -EINVAL },
++	{ "beyond-max-config",	4000000000, 96, 96, -EINVAL },
++};
++
++static void hdmi_frl_range_desc(const struct hdmi_frl_range_case *t, char *desc)
++{
++	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(hdmi_frl_range, hdmi_frl_range_tests, hdmi_frl_range_desc);
++
++struct drm_scdc_lower_frl_case {
++	const char *desc;
++	u8 rate_per_lane;
++	u8 lanes;
++	bool expected_ret;
++	u8 expected_rate_per_lane;
++	u8 expected_lanes;
++};
++
++/*
++ * Test that the FRL rate fallback steps down to the next lower HDMI 2.1 FRL
++ * configuration, and that it fails for the lowest one, as well as for the
++ * invalid or unsupported configurations.
++ */
++static void drm_test_scdc_calc_lower_frl(struct kunit *test)
++{
++	const struct drm_scdc_lower_frl_case *params = test->param_value;
++	u8 rate_per_lane = 0, lanes = 0;
++	bool ret;
++
++	ret = drm_scdc_calc_lower_frl(params->rate_per_lane, params->lanes,
++				      &rate_per_lane, &lanes);
++	KUNIT_EXPECT_EQ(test, ret, params->expected_ret);
++
++	if (!params->expected_ret)
++		return;
++
++	KUNIT_EXPECT_EQ(test, rate_per_lane, params->expected_rate_per_lane);
++	KUNIT_EXPECT_EQ(test, lanes, params->expected_lanes);
++}
++
++static const struct drm_scdc_lower_frl_case drm_scdc_lower_frl_tests[] = {
++	{ "12x4",		12, 4, true, 10, 4 },
++	{ "10x4",		10, 4, true,  8, 4 },
++	{ "8x4",		 8, 4, true,  6, 4 },
++	{ "6x4",		 6, 4, true,  6, 3 },
++	{ "6x3",		 6, 3, true,  3, 3 },
++	{ "lowest",		 3, 3, false },
++	{ "off",		 0, 0, false },
++	{ "invalid-8x3",	 8, 3, false },
++	{ "invalid-12x0",	12, 0, false },
++	{ "unsupported-16x4",	16, 4, false },
++};
++
++static void drm_scdc_lower_frl_desc(const struct drm_scdc_lower_frl_case *t, char *desc)
++{
++	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(drm_scdc_lower_frl, drm_scdc_lower_frl_tests,
++		  drm_scdc_lower_frl_desc);
++
++struct drm_hdmi_acr_frl_case {
++	const char *desc;
++	u8 frl_rate_per_lane;
++	unsigned int sample_rate;
++	unsigned int expected_n;
++	unsigned int expected_cts;
++};
++
++/*
++ * Test that the ACR N and CTS values in FRL mode match the recommended N and
++ * expected CTS values, including for the sample rate multiples, and that the
++ * recommended optimal N value is used for unsupported FRL or sample rates.
++ */
++static void drm_test_hdmi_acr_get_frl_n_cts(struct kunit *test)
++{
++	const struct drm_hdmi_acr_frl_case *params = test->param_value;
++	unsigned int n, cts;
++
++	drm_hdmi_acr_get_frl_n_cts(params->frl_rate_per_lane, params->sample_rate,
++				   &n, &cts);
++	KUNIT_EXPECT_EQ(test, n, params->expected_n);
++	KUNIT_EXPECT_EQ(test, cts, params->expected_cts);
++}
++
++static const struct drm_hdmi_acr_frl_case drm_hdmi_acr_frl_tests[] = {
++	{ "3gbps-32k",		 3,  32000, 4224, 171875 },
++	{ "3gbps-44k1",		 3,  44100, 5292, 156250 },
++	{ "3gbps-48k",		 3,  48000, 5760, 156250 },
++	{ "6gbps-32k",		 6,  32000, 4032, 328125 },
++	{ "6gbps-44k1",		 6,  44100, 5292, 312500 },
++	{ "6gbps-48k",		 6,  48000, 6048, 328125 },
++	{ "8gbps-32k",		 8,  32000, 4032, 437500 },
++	{ "8gbps-44k1",		 8,  44100, 3969, 312500 },
++	{ "8gbps-48k",		 8,  48000, 6048, 437500 },
++	{ "10gbps-32k",		10,  32000, 3456, 468750 },
++	{ "10gbps-44k1",	10,  44100, 3969, 390625 },
++	{ "10gbps-48k",		10,  48000, 5184, 468750 },
++	{ "12gbps-32k",		12,  32000, 3072, 500000 },
++	{ "12gbps-44k1",	12,  44100, 3969, 468750 },
++	{ "12gbps-48k",		12,  48000, 4752, 515625 },
++	{ "3gbps-88k2",		 3,  88200, 10584, 156250 },
++	{ "12gbps-192k",	12, 192000, 19008, 515625 },
++	{ "unlisted-rate",	16,  48000, 6144, 888889 },
++	{ "unlisted-fs",	 3,  22050, 2822, 166643 },
++};
++
++static void drm_hdmi_acr_frl_desc(const struct drm_hdmi_acr_frl_case *t, char *desc)
++{
++	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(drm_hdmi_acr_frl, drm_hdmi_acr_frl_tests,
++		  drm_hdmi_acr_frl_desc);
++
++static struct kunit_case hdmi_frl_tests[] = {
++	KUNIT_CASE(drm_test_hdmi_frl_config_roundtrip),
++	KUNIT_CASE_PARAM(drm_test_hdmi_is_valid_frl_config_invalid,
++			 hdmi_frl_config_invalid_gen_params),
++	KUNIT_CASE_PARAM(drm_test_hdmi_frl_config_from_bandwidth_invalid,
++			 hdmi_frl_bandwidth_invalid_gen_params),
++	KUNIT_CASE_PARAM(drm_test_hdmi_frl_bandwidth_range_from_clock,
++			 hdmi_frl_range_gen_params),
++	KUNIT_CASE_PARAM(drm_test_scdc_calc_lower_frl,
++			 drm_scdc_lower_frl_gen_params),
++	KUNIT_CASE_PARAM(drm_test_hdmi_acr_get_frl_n_cts,
++			 drm_hdmi_acr_frl_gen_params),
++	{ }
++};
++
++static struct kunit_suite hdmi_frl_test_suite = {
++	.name		= "drm_hdmi_frl",
++	.test_cases	= hdmi_frl_tests,
++};
++
++kunit_test_suite(hdmi_frl_test_suite);
++
++MODULE_AUTHOR("Cristian Ciocaltea <cristian.ciocaltea@collabora.com>");
++MODULE_DESCRIPTION("KUnit test for the HDMI 2.1 FRL helpers");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.0

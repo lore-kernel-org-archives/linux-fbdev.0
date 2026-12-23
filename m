@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798028089;
-	b=mmv/n/20x2BZgj+y3Hy7rW3M50uCTXy+0wPJRNnkYyWiWxvJrszlsLxYSAcaeAfi8X9p
-	 bfQFuXK/OpkMrMzTgBFQQtalXN4PheAkX9uvI/1AiBuZFnazZb/BXOzKqfOkjKlRyHQYY
-	 rCc33WQ0C+yRSTmVpw0folq4UIOUddcoF8gK4p7s7sBFPeSxNHF5OPzpLGuN3NXEBWcTS
-	 2RGN5ej17x/s30yqGAignDKUQ/Vi2jHSkc2Q3XKnUR/QXX0X/vRUG+wmy6RWDLE5Kpykw
-	 W8Gm4K0rWxx0CGYj18qvO9mcIJE+apVM88ynJE8x68ZLQWlfkUTlRXXynQ4MGK/kW+A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028089;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DtfsnfImAx/YMt5iso+4S1JAlfSsRd/N7tdNZQPHbU8=;
-	b=FQDNru055t5il9RWg/QGNlDeGYspvLahjPkTz/SYvac4vhLXj4rsP9LCipWmmJwMfhyN
-	 SMcJ5KZy6S7UT8DKlXhf3hyBc441EMpusaLLQ5F77kbABjb+cBOcVljEdc6BVZqGYoDAu
-	 EyPFGWZIkZYWrif3xm8p/QtF8sYROi7LbIh61q2q3XTMuDXhfn6+rbRHrjbw/R5D3RllD
-	 dR0TuKkQ7pS/LBMztu8yqpzHV09BgAp597mMUJQiUZPyfy3SKdGNG4fXixonS1M+XZFEj
-	 rw/yDv1UR4MxZHZ1RAlLJrbPhvZ05Ukf/l2ho+5J63JgZwpPC2APkYH8EYGu1ENDkxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxSB1mkS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D95606A333;
-	Wed, 23 Dec 2026 12:14:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxSB1mkS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798028088;
-	b=hzQEVUHiEYfW+RXgsyumIotx6dpCRIZ3uQm6EYlPDiHdbcSWUbOw79v++wBOVdXRp1u7
-	 rqI5aWeEfJdUb7E5Y9ZTcd9i4m6gBN1/4a2DqJzCXswmpVb+itP6enkIYWtRszfPmsqfp
-	 Se9apU+F90+RpFUOHdO5UegibvC95UhbIuvW9zzwUXnrimLmB4gN/jLb+a1ixHrRdt4Ql
-	 0o0SpwgK/iNs8svTw33F2r5bi0LdkvM1zZxQPf6nUCgUfKLZjuRDxKhaMGzyIn4MTIJ2V
-	 UK/mA01g5Yb1+BGFt8es5Ej1RgAq9m8gtqBejcF2SPih0af8Fsfm4OAadyjqsJ/9Y3A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798028088;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DtfsnfImAx/YMt5iso+4S1JAlfSsRd/N7tdNZQPHbU8=;
-	b=KHaECXBQ3G1eD6QQxoxVqvuwNFzRpgYFn4NXT/yT7ZOwNRWvdER1kSL1uoZmsKfcrGuL
-	 i7bQapu0vkU1NmFd6dRw0VkuVI8zA+3GJ+i5bD6V6yGV1YgJu9YgA0l3cVYe43uDP2SN9
-	 oS3iMTXVwD3NPKxn/uKGBqXqg/T59Of8LkktK1w1x6PGp1A597gS1+dB7YHeESckPzTQE
-	 2dcxpfeZdrt3c+64KpfTn6daits/FQYwRNJHRz+YHg/vQWUeVSFtFDi4h8xXn6NDDACo1
-	 aqF3VwfnmKf7yCPYo9oshJDYE+qiCbYYImFeNR3DXCZDXmWNSYyKyGZb2AHWkkv20Hw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798029524;
+	b=GPFsUgRA4piWeB+eDjALEP3jLZl+evFXP5RR/UtdMfe+RNU+1FzgyfvH6qXqqupeMSFC
+	 eZbIzf0wJw33NW5eAt5ql1ugif5ZiNnok4m/nQPTjBygN8CLhbVVoVYoPjPhvMiEHWjh2
+	 Cscx02CEocVnKqfCSQNxu0BMxvhSzKLXlbiythUaiHfNIIPBgkMSY1AU0gS0wMvC8Vmyc
+	 JAkRxGG2XnZUebAbsDzZRN2gYTPn964tfNCgFIY+GxIHs8Lxr7gUzzlqacTFwh0GoRHjM
+	 +uSeSGzxMURMfCiXW13SkOWG0vFTYQLsZWNupO6wz4rUBaRxLRCCdLnIbSAjqsxezZw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029524;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=l0YY/OuKzdP0QXtuXupfuIGd8hvspxbw66vOqhXYa04=;
+	b=oYlOy/RPGzZhtSA04kbMsQBCaGDlhc26r0BkQhrRlAWm88QiIrWBAhllX6C7ZWPH+/18
+	 1TO6FVxE7CsBuqRvS4unRrNoAYsE/m64BNyxkSwJAkS8Q+jlGMrc3Nveq1Lre3xUaiBcK
+	 +lw9IovlnuHlELTCz555CxbyzjVkTaJsHiprnhgRNmY5ld/NqzUM+nG5Y8EOJ0QyR2Osg
+	 7oZ7BkclUJUxeRO9NM3mPO9w//MmEAivFx8umcEQxvnxeZs/n+9Rf1IheOsvr4hozwAF2
+	 EGHcGuUy1kuTgzMDbohrsR1bBPmGoA8S4O8SKdM1BtSfGy+Pd6s4iOM7QN/4IXCJ8Eg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gD0pARGA;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 645BA1F000D9;
-	Wed, 23 Dec 2026 12:14:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798028088;
-	bh=DtfsnfImAx/YMt5iso+4S1JAlfSsRd/N7tdNZQPHbU8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RxSB1mkStrGVC8/Mx16klyBq0HFMxA5xGvR5N/+O9wZAkpGLFq2Lma3r1NAD+pCsE
-	 GebLV5PpEfZ8FawaIjkjWGpGOc4hUeMW7IUBtJaRVYiEvkH69B6B+zev58I+/am9dY
-	 qtCHGhtAJgRf/HMPnCnMF3MzNKKvetz76FElU70+1zsgzsiDEB3Bgi3etCGp0IHN6H
-	 tpPEkhBTYm3HDAunoS2tOp3tVzknKsgURHHEw/8teAkUa3y4XVM9wEJozDoE0kdLEb
-	 hiXqMsc9x869OFxLjtNdunZ8vhcbiVSDmv5TPghx+zI2tWfxTZ7NgOlzHLJy1bhw/A
-	 WMFfZa1YrhoOA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E5FCD56F93;
-	Wed, 23 Dec 2026 12:14:47 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Wed, 23 Dec 2026 12:14:47 +0000
-Subject: [PATCH] fbdev: udlfb: make the edid attribute writable only by
- root
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 431FA606A31A;
+	Wed, 23 Dec 2026 12:38:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 431FA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gD0pARGA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1798029522;
+	bh=Yh/BXFl6Nk3mNsh+ek4opdGlFR1vY9emqgU4J70ttmg=;
+	h=From:Subject:Date:To:Cc:From;
+	b=gD0pARGAQZDk8SjaxCgUCuet+UUFbKBlXw5srzzSYK3BWP6Q11FGtTgwFJgNcEb88
+	 BtpLQPfoAquvF9wzmAnpAc24V15OBAAQJ3o6PhTgXbtYsSB9rXWMo2k8NM6wY1T0jW
+	 7VsnBzaDpSlqW6jJiPoXFZVRhM16noZPtoJKLbUhvkti0+fH80leTV1lWsVuvB3Iyw
+	 NVkYOr8qdukoIHZWGoR9tWaCahJ2MWhdFanbEXwTQBsp9vq3WSrJNdu4dByLRXJSFa
+	 vcWl0IKjlujWiEV15+wCKtUXFPJmqLvjbdz7P4PMT0BpIhdPSNdv6zHAs77Ybfkms2
+	 XnAVfKXROIpnQ==
+Received: from localhost (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1CF3F17E0522;
+	Wed, 23 Dec 2026 13:38:42 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Subject: [PATCH 00/27] drm: Add initial HDMI 2.1 FRL support
+Date: Wed, 23 Dec 2026 14:38:28 +0200
+Message-Id: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -84,75 +64,205 @@ List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-udlfb-edid-perm-v1-1-5b0d277e11c1@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqEMAxA4atI1gY0ZbR4FXFhbaoR/2hVBsS7T
- 0eX3+K9CwJ74QBVcoHnU4KsS0SeJtAN7dIzio0GyqjIiRQednIG2YrFjf2MpXZKlR/SpA3EavP
- s5Psc6+Z1OMzI3f7fwH3/AFR/BP5zAAAA
-X-Change-ID: 20261223-udlfb-edid-perm-78f33752828b
-To: Bernie Thompson <bernie@plugable.com>, Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798028087; l=1779;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=Q1KCkNWLqnFzXdbPtUXLooHRB4v/QrnYxl7Mj8QfxJU=;
- b=0jBf25GPVR1CRLkJgPMPVTERcciNp1YPYEJqgLxtdxB958rhXWTta9G2HWri4ty9FVmwkV99/
- sCZ8bmWiD2JC65hQBJsPxnbPPTSRDkUnSyEG3YZ9WuciAoe0rvsnLwb
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02OQW6DMBBFr4K87qTYxiRh1XtUWdjjIXGFDbUBo
+ Ua5ew00ajaj+dK8/+bOEkVHiTXFnUWaXXJ9yIG/FQxvOlwJnM2ZiVLUXAgJN+ud4NDGDkRJEmt
+ 51IZaloEhUuuWrezzsuc0mS/CcW34u4j0PWXLuJ/9S5piU/Cy2hSQ0GIeUXsDWyscVakqpYWsS
+ 9nMnL2++KR5BTZ6wD6EvQY70mEawJ7tucITt0immdUKe0pJv9Ii20/qqPiBC6lyFYfol+GnMx9
+ Xr113wN6voNGJssJ7NzbFqvMu4ftzgUDLyC6Pxy9QFG4uXAEAAA==
+X-Change-ID: 20261223-hdmi21-frl-20e3c637abef
+To: Helge Deller <deller@gmx.de>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>
+Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.15.2
 
-From: James Sawyer <james@jamessawyer.co.uk>
+This series adds HDMI 2.1 Fixed Rate Link (FRL) support to the DRM HDMI
+connector framework, and enables it for the Synopsys DesignWare HDMI QP
+TX controller found on Rockchip RK3576 and RK3588 SoCs.
 
-The edid sysfs attribute of a DisplayLink framebuffer is mode 0666.
-Writing 128 bytes to it makes edid_store() call dlfb_setup_modes(),
-which throws away the mode list, re-reads the EDID from the display
-over USB and rebuilds the list. If the display does not return a usable
-EDID, the written one is parsed instead and, once accepted, the display
-is reprogrammed with dlfb_ops_set_par(). The write is refused only
-while the framebuffer is open.
+FRL replaces TMDS for modes whose bandwidth exceeds the 600 MHz TMDS
+character rate limit, e.g. 4K@120Hz at 8/10 bpc.  The source-agnostic
+parts, i.e. the FRL mode validation, the SCDC-based link training (FLT)
+state machine and the TxFFE level handling, are implemented as generic
+helpers, so that drivers only need to provide the IP and PHY specific
+programming via a set of connector or bridge callbacks.
 
-So any local user can make the driver rebuild its mode list at will
-and, when the display has no readable EDID, pick the video mode and
-feed the EDID parser data of their choosing. Supplying a backup EDID
-is an administrator's job: make the attribute 0644, like metrics_reset
-beside it, which is already S_IWUSR.
+Known limitations
+=================
 
-Fixes: 8ef8cc4fca4a ("staging: udlfb: support for writing backup EDID to sysfs file")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+- Only the HDMI 2.1 FRL rates (up to 12 Gbps/lane) are supported, as the
+  SCDC encoding of the HDMI 2.2-specific ones is not handled yet.
+
+- DSC over FRL is not supported.
+
+- The FRL bandwidth required by a mode is estimated from its TMDS
+  character rate and the 16b/18b encoding only, hence the highest rate
+  allowed by both ends is used by default.
+
+- A link training failure makes the link fall back to TMDS, but it is
+  not yet reported to userspace via the link-status property.
+
+Patch series structure
+======================
+
+Patch 1 adds the HDMI 2.1+ FRL limits and helpers validating rate/lane
+combinations and computing the FRL bandwidth range required by a mode.
+
+Patch 2 extends the HDMI connector with the FRL callbacks, capability
+limits and state, which are validated by drmm_connector_hdmi_init().
+
+Patches 3-5 convert the SCDC bit-field macros to BIT()/GENMASK(), add
+the register definitions required by the link training and provide the
+SCDC-side primitives to set the FRL rate, read the per-lane LTP requests
+and compute the rate fallback.
+
+Patches 6-7 extend hdmi_clock_valid() to validate modes exceeding the
+TMDS limits against the FRL capabilities of both ends, and add the
+optional .frl_rate_valid() hook allowing drivers to apply further
+constraints and select a preferred rate.
+
+Patch 8 implements the generic FRL link training state machine, running
+from the existing SCDC work item and controlled via the new
+drm_connector_hdmi_{enable,disable}_frl() helpers.
+
+Patch 9 adds the counterpart to drm_hdmi_acr_get_n_cts() for computing
+the Audio Clock Regeneration parameters in FRL mode.
+
+Patches 10-12 add the source-side FRL bridge ops and wire them up,
+together with the rate validation, in the bridge connector.
+
+Patches 13-17 implement FRL support in the DW HDMI QP bridge and the
+Rockchip platform driver, scale the RK3588 VOP2 ACLK up for FRL modes,
+and finally advertise HDMI 2.1 when the PHY supports FRL.
+
+Patches 18-22 add the optional TxFFE level control to the connector,
+bridge connector, link training helper, DW HDMI QP bridge and Rockchip
+platform driver.
+
+Patches 23-27 add a 4K@60Hz EDID advertising 48 Gbps FRL, and KUnit
+coverage for the connector initialization, the FRL-related helpers and
+the FRL mode validation and rate negotiation in the HDMI state helper.
+
+Testing
+=======
+
+The series has been verified on Radxa ROCK 5B (RK3588) and Radxa ROCK 4D
+(RK3576), using an Acer XV275K P3 display.
+
+I've been able to exercise modes up to 3840x2160@160Hz 8 bpc and
+3840x2160@144Hz 10 bpc, including 3840x2160@120Hz 10 bpc.
+
+Screen flickering has been observed at higher rates (>= 10 Gbps/lane) on
+the Radxa ROCK 5B v1.42 board, when using the HDMI0 port (HDMI1 is not
+affected). Depending on the testing environment (e.g. HDMI cable
+quality, display hardware), the following workarounds can help:
+
+- Limiting the link rate to 10 Gbps or below
+- Forcing the minimum TxFFE level to 2 or 3
+
+For now this requires patching the code; I'll consider providing a way
+to override these FRL parameters in a follow-up.
+
+Dependencies
+============
+
+This series is based on the following patchsets:
+
+- "[PATCH 0/3] drm/display: hdmi: Fix SCDC scrambling corner cases" [1],
+  which has already landed in drm-misc-fixes
+
+- "[PATCH v5 0/5] drm: HDMI connector API cleanup and HDMI 2.0 test
+  coverage" [2], which now only contains a few remaining unit tests, as
+  all the other patches have been applied to drm-misc-next
+
+- "[PATCH v9] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks
+  with PHY enable/disable" [3], addressing some ALSA/DRM races
+
+[1] https://lore.kernel.org/all/20261104-hdmi-scdc-scramb-fixes-v1-0-16a9bb3d64a6@collabora.com/
+[2] https://lore.kernel.org/all/20261223-drm-conn-hdmi-cleanup-v5-0-542723c217b7@collabora.com/
+[3] https://lore.kernel.org/all/20261211085751.123514-1-rmxpzlb@gmail.com/
+
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
-Found while auditing other-writable kernel interfaces with LLM
-assistance; verified by reading the source.
+Cristian Ciocaltea (27):
+      video/hdmi: Add HDMI 2.1+ FRL constants and helpers
+      drm/connector: Add HDMI 2.1 FRL infrastructure
+      drm/display: scdc: Convert bit-field macros to use BIT() and GENMASK()
+      drm/display: scdc: Add missing HDMI 2.1 FRL register definitions
+      drm/display: scdc-helper: Add FRL link training control functions
+      drm/display: hdmi-state-helper: Support HDMI 2.1 FRL mode validation
+      drm/connector: hdmi: Add custom hook to filter FRL rates
+      drm/display: hdmi: Add FRL link training helpers
+      drm/display: hdmi: Add helper for ACR params in FRL mode
+      drm/bridge: Add bridge ops for source-side HDMI 2.1 FRL
+      drm/display: bridge-connector: Wire up HDMI 2.1 FRL bridge ops
+      drm/display: bridge-connector: Wire up FRL rate validation
+      drm/bridge: dw-hdmi-qp: Add HDMI 2.1 FRL support
+      drm/rockchip: vop2: Scale ACLK rate up for RK3588 FRL display modes
+      drm/rockchip: dw_hdmi_qp: Switch to .atomic_enable() encoder hook
+      drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode
+      drm/bridge: dw-hdmi-qp: Advertise HDMI 2.1 support
+      drm/connector: Add optional HDMI 2.1 TxFFE level control
+      drm/display: bridge-connector: Wire up HDMI 2.1 TxFFE level control
+      drm/display: hdmi: Add TxFFE level control to FRL helper
+      drm/bridge: dw-hdmi-qp: Add TxFFE level control support
+      drm/rockchip: dw_hdmi_qp: Wire up TxFFE level control
+      drm/tests: edid: Add 4K@60Hz EDID with 48Gbps FRL
+      drm/tests: connector: Add HDMI 2.1 FRL init coverage
+      drm/tests: hdmi_frl: Add coverage for the HDMI 2.1 FRL helpers
+      drm/tests: hdmi_state_helper: Add HDMI 2.1 FRL mode validation coverage
+      drm/tests: hdmi_state_helper: Cover HDMI 2.1 FRL rate negotiation
+
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c       | 211 +++++-
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.h       |   3 +
+ drivers/gpu/drm/display/drm_bridge_connector.c     | 143 +++-
+ drivers/gpu/drm/display/drm_hdmi_helper.c          | 820 ++++++++++++++++++++-
+ drivers/gpu/drm/display/drm_hdmi_state_helper.c    |  84 ++-
+ drivers/gpu/drm/display/drm_scdc_helper.c          | 142 ++++
+ drivers/gpu/drm/drm_connector.c                    |  71 +-
+ drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c     | 133 +++-
+ drivers/gpu/drm/rockchip/rockchip_drm_drv.h        |   1 +
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c       |  47 ++
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.h       |   3 +
+ drivers/gpu/drm/tests/Makefile                     |   1 +
+ drivers/gpu/drm/tests/drm_connector_test.c         | 424 ++++++++++-
+ drivers/gpu/drm/tests/drm_hdmi_frl_test.c          | 328 +++++++++
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 709 ++++++++++++++++++
+ drivers/gpu/drm/tests/drm_kunit_edid.c             | 134 ++++
+ drivers/gpu/drm/tests/drm_kunit_edid.h             |   1 +
+ drivers/video/hdmi.c                               | 140 ++++
+ include/drm/bridge/dw_hdmi_qp.h                    |  12 +-
+ include/drm/display/drm_hdmi_helper.h              |   9 +
+ include/drm/display/drm_scdc.h                     | 123 ++--
+ include/drm/display/drm_scdc_helper.h              |   7 +
+ include/drm/drm_bridge.h                           | 159 ++++
+ include/drm/drm_connector.h                        | 279 ++++++-
+ include/linux/hdmi.h                               |  54 ++
+ 25 files changed, 3902 insertions(+), 136 deletions(-)
 ---
- drivers/video/fbdev/udlfb.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/video/fbdev/udlfb.c b/drivers/video/fbdev/udlfb.c
-index 8b7b4bdac4fb..685c82de4895 100644
---- a/drivers/video/fbdev/udlfb.c
-+++ b/drivers/video/fbdev/udlfb.c
-@@ -1520,7 +1520,7 @@ static ssize_t metrics_reset_store(struct device *fbdev,
- 
- static const struct bin_attribute edid_attr = {
- 	.attr.name = "edid",
--	.attr.mode = 0666,
-+	.attr.mode = 0644,
- 	.size = EDID_LENGTH,
- 	.read = edid_show,
- 	.write = edid_store
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261223-udlfb-edid-perm-78f33752828b
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
+base-commit: a1759ac578acbc52d6ad1513bb5caee47387b114
+change-id: 20261223-hdmi21-frl-20e3c637abef
+prerequisite-change-id: 20261104-hdmi-scdc-scramb-fixes-750545a23603:v1
+prerequisite-patch-id: acfccd9b8cd0a20c56afa2a8f6fa48a82078ea87
+prerequisite-patch-id: fee8a647b129c5f7e8e5d193c24904853c7caad3
+prerequisite-patch-id: 0b96a56fb3874c7912914d8fb5f31a12819dfa02
+prerequisite-change-id: 20261114-drm-conn-hdmi-cleanup-d9d94c81dceb:v5
+prerequisite-patch-id: c075029922ca6c0214628f24c95b3a955ddeeb1f
+prerequisite-patch-id: 00c3cb8daa9848bd75c399b67ff2521fd370a837
+prerequisite-patch-id: 45650b3e9143814938bd78c8b25b5868d731b090
+prerequisite-patch-id: 25c8fe632dc7af34f04ecc1f0f28225352468913
+prerequisite-patch-id: a33b3d3b8c7608dcf5c122d241f1e06948abf01b
+prerequisite-message-id: 20261211085751.123514-1-rmxpzlb@gmail.com
+prerequisite-patch-id: 256a6aa0f115aecf5d79f9fcfa54d3c72d58dc71
 

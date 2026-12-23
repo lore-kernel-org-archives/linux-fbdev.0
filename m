@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798029531;
-	b=GUBx+Fh0RS3lfNFaibD2E0UfwoU+VsG17eJYJ/s9GohKyGlL2Y4c9JxkslZwmP9MnQfR
-	 2EJxkRhUGEy2Z9sAYENEAyccuM675HftWsXXfKhxvngxDL22JVLTTcua9cuh/fmQtt/Hp
-	 DNjd72SBuA6qjH6lkTTAInwLtIUfEZyFwIVqhExB1GdIO2NfVMFsZQRGDD9CO3Y4IGQyU
-	 h09Kmin5VYyUQxxMO6gmyDzkziaLi1+UKqI+KfjDEMXChllJoP/wToWu4DDPGsB8ZIsPv
-	 JxjfisbmDHCmxC0/JVLBvE0REFqubzUGVrh6+Xv/8sepsDDyuX07RmGNfd2PDz+ufKA==
+	b=RtxBVQkvlIi4J7pvJTzfas2ylF8L96s1K/4OfUXRJvtF6ySP0UvFi/c2E9tCXzYKlVFA
+	 JpBciAG8hnB+XsFrVoF4Fxh9+dTVVX8ebU7RQbR6pbfi5rdx/D4rkhbY/yPewHb7zH1J4
+	 IOXevShnsfE4ZT6Bj1pOau7ucvjIccVv7ynsoIujV7UkrKJentImrJPXtFsGjvhXrVJRy
+	 rbIFDGwj4dPAfAB4KHC3pXR2OwlC4Z/WQjEnTVB+JNpOGTnjxmhKbq33gFhnmj8mGOcs4
+	 tEryp0Uj7lppP86c/jaT3XSsGgD7ofVf1eNsvsgN9E7yzk2henTWy8YgB2Y1ggXPmow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798029531;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=TQC22evjL1vm236L1l7mLOyuAQXX79CuS0Gu3KRrqE8=;
-	b=RGTa2/CaVI/RZHON0Mbc+6n5T9Q8KSTrqGdOQ/xdQou9AtMppnx/uPEYNt7AN+ZeRXJJ
-	 ZhJ2oRlF9G8xTXwqRy34ZIa0sDnVsC/Lj2Dh7K0kqppZaL28S5BEu9Y/8YvZXo1yyYaXI
-	 R0j3JCngxrnquogKYzP0UVWxlpBJcEKs3H44tgXwL2OfZhbw8zzFcoBgmEXeSAzATcTAM
-	 mAEN8aD3h4phbVzxsWcxL3mNH7QI0wSC+p7X8t/JpiM5BWvGOLZ9xNskB34iPvQwnkEgl
-	 0O87FDByypHLEiDanrZNLqqWlsgb1K94sdcBaynZkI2oPxGfCzw5t8z5Osv7dKo0DYg==
+	bh=FJjcg46UpmGyOPq85eskkL+jFLsaMiHwc/7yeohfAhY=;
+	b=fshTCRhAffiUAqnBwOtlJbyM1KR2egjoWWyllYMGILNIJqAfe+NG+0ryDsI8YfyCWv9e
+	 MKhdCmBsOCPPMXN+kzeEuAXzjHDhKItLznCptBY++FE/BAUNyVKMSDOd+Lrzsvoup7cy3
+	 qZDGKCBm0Od70gqP0u5TVyKJMsqU5B17kphBSj983znslqT9OIql9tTomOcMqttpVBY4F
+	 rxPrpYyXEg+l1ScpS4Imjbl0+V3AaL8FCIKfUdG320h7BFcp5NYSJeXAHUxfmSc25qyu4
+	 9r51yYu8kAu+7XAh9PG69o/uxCcJMt5YeBNgp8nCMYkL5tAXtTyp0gmx99YqkUFcx4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=BpDeL+KG;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=GecHe1Dr;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CAC560A2615;
-	Wed, 23 Dec 2026 12:38:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CAC560A2615
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4594460A261F;
+	Wed, 23 Dec 2026 12:38:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4594460A261F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=BpDeL+KG
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=GecHe1Dr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798029528;
-	bh=ZymmOnkN98eYPkUOxPW3VcqApotl+YQT49qhxKlk00U=;
+	s=mail; t=1798029529;
+	bh=AeCmfC7cGW4tHsL428CgiCfFXSorckwXnYLlljMgeQU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=BpDeL+KG/CfL8iU+5oMq1pCCGrlZ6viHP9IlF4+Aqt1R54AIWyKsu3UaTCpETuFPG
-	 U/zcnWWvvycTNWbCQsVfPSlgo1ULSGSM+SUpgByOX2C6ZGmvF+D6rpYCoYdgkoAYfa
-	 Vf18Ug/6pCyWbPL7PnVa3F62m8CFreRUGmEtajpkXW5ixezogi3TUjzEgj4CVR4Ljp
-	 U0GTuQcfS8fvs3Kk3LVnPkJxAIsTfjZfd/hBoofNIo2wG+gQK37vqKluOTs40TdKdZ
-	 Jryuma2mJtE5i17eNkk3rEgyhtiE0sSIlBNeDvsqG+nVgx+OKKKfMKP8Oan06U8lIe
-	 3izAaFEeVgTLw==
+	b=GecHe1Drj92W1woKlLpe6sXooTrcrnUWk6/sfXiJK2Lk8tte685p9W+7lH78+vMg4
+	 v97p4vSYsstQ3i8fNiERgspcpuI+6rGqeF1yr0g7SxNDrNfK8KprJmROxVVdTB2OTn
+	 HxD7CBB8xnaX4lDEvrwWHZjkR7aBE0VY/rvDMssKdhB4Crti5A+gnELGiQrzTRQTsH
+	 DhLANcw2MMesNHU0QOXxtc9CYAeejYlx++mn2FcrPnTWM9JqFTTW5EjoCacoYQiLHA
+	 3ul5I3o4HRvZNfQwFCRz7W6UNK04Ok9cQskLgHPQ58GdM6KQFIE/V20KMUYAudwXPa
+	 qkyb/cm+JiqjA==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id BB8FC17E3C74;
-	Wed, 23 Dec 2026 13:38:48 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7E09F17E3C8C;
+	Wed, 23 Dec 2026 13:38:49 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:37 +0200
-Subject: [PATCH 09/27] drm/display: hdmi: Add helper for ACR params in FRL
- mode
+Date: Wed, 23 Dec 2026 14:38:38 +0200
+Subject: [PATCH 10/27] drm/bridge: Add bridge ops for source-side HDMI 2.1
+ FRL
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-9-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-10-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -84,127 +84,151 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 
-Commit fec450ca15af ("drm/display: hdmi: provide central data authority
-for ACR params") introduced drm_hdmi_acr_get_n_cts() as the generic
-helper for the Audio Clock Regeneration N and CTS values, but it only
-covers TMDS operation, where the reference clock is the TMDS character
-rate.
+Allow HDMI bridges advertising HDMI 2.1 to support Fixed Rate Link (FRL)
+by introducing the max_frl_{rate_per_lane,lanes} capability fields and
+the following callbacks, covering the source-side programming only, as
+the sink-side SCDC handshake is handled by the HDMI connector helpers:
 
-Introduce the drm_hdmi_acr_get_frl_n_cts() companion helper for FRL
-mode, where the recommended N values are keyed by the FRL rate per lane,
-while the expected CTS is derived from the FRL character rate, i.e. the
-FRL rate / 18.
+- hdmi_frl_configure() to switch the PHY to a given FRL rate and lane
+  count, when starting the link training and on each rate fallback
+- hdmi_frl_set_ltp() to apply the per-lane Link Training Patterns
+  requested by the sink
+- hdmi_frl_tx_{start,stop}() to resume and quiesce the video
+  transmission around the link training
+- hdmi_frl_fallback_tmds() to switch the link to TMDS mode when FRL is
+  not required or the link training failed
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/display/drm_hdmi_helper.c | 76 +++++++++++++++++++++++++++++++
- include/drm/display/drm_hdmi_helper.h     |  6 +++
- 2 files changed, 82 insertions(+)
+ include/drm/drm_bridge.h | 108 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 108 insertions(+)
 
-diff --git a/drivers/gpu/drm/display/drm_hdmi_helper.c b/drivers/gpu/drm/display/drm_hdmi_helper.c
-index 44f7cf542cbc..2b8230fabe4c 100644
---- a/drivers/gpu/drm/display/drm_hdmi_helper.c
-+++ b/drivers/gpu/drm/display/drm_hdmi_helper.c
-@@ -442,6 +442,82 @@ drm_hdmi_acr_get_n_cts(unsigned long long tmds_char_rate,
- }
- EXPORT_SYMBOL(drm_hdmi_acr_get_n_cts);
+diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
+index a22a0bdf3251..4cd4d61843a7 100644
+--- a/include/drm/drm_bridge.h
++++ b/include/drm/drm_bridge.h
+@@ -596,6 +596,98 @@ struct drm_bridge_funcs {
+ 	 */
+ 	int (*hdmi_scrambler_disable)(struct drm_bridge *bridge);
  
-+struct drm_hdmi_acr_frl_n_entry {
-+	u8 frl_rate_per_lane;
-+	u16 n_32k;
-+	u16 n_44k1;
-+	u16 n_48k;
-+};
++	/**
++	 * @hdmi_frl_configure:
++	 *
++	 * Configure the bridge / source PHY for the given HDMI 2.1 Fixed
++	 * Rate Link (FRL) operating point, i.e. the per-lane rate in Gbps
++	 * and the number of lanes (3 or 4).
++	 *
++	 * Called by the FRL helpers when starting the link training and on
++	 * every rate fallback requested by the sink.
++	 *
++	 * Note that all the FRL callbacks are invoked from the FRL link
++	 * training work item, asynchronously to the atomic enable/disable
++	 * paths, hence implementations must serialize against those.
++	 *
++	 * Mandatory for bridges that set the DRM_BRIDGE_OP_HDMI flag in their
++	 * &drm_bridge->ops and advertise HDMI_VERSION_2_1 or later via
++	 * &drm_bridge->supported_hdmi_ver; unused otherwise.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_configure)(struct drm_bridge *bridge,
++				  u8 rate_per_lane, u8 lanes);
 +
-+static const struct drm_hdmi_acr_frl_n_entry hdmi_acr_frl_n[] = {
-+	{ .frl_rate_per_lane = 3,  .n_32k = 4224, .n_44k1 = 5292, .n_48k = 5760, },
-+	{ .frl_rate_per_lane = 6,  .n_32k = 4032, .n_44k1 = 5292, .n_48k = 6048, },
-+	{ .frl_rate_per_lane = 8,  .n_32k = 4032, .n_44k1 = 3969, .n_48k = 6048, },
-+	{ .frl_rate_per_lane = 10, .n_32k = 3456, .n_44k1 = 3969, .n_48k = 5184, },
-+	{ .frl_rate_per_lane = 12, .n_32k = 3072, .n_44k1 = 3969, .n_48k = 4752, },
-+};
++	/**
++	 * @hdmi_frl_set_ltp:
++	 *
++	 * Apply the per-lane Link Training Pattern (LTP) requested by the sink.
++	 *
++	 * The four arguments are the raw request values read from SCDC, with
++	 * @ln3 only being meaningful in 4-lane mode. The bridge is expected to
++	 * translate them into the IP-specific lane training register format
++	 * and write them to hardware.
++	 *
++	 * Mandatory under the same conditions as @hdmi_frl_configure.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_set_ltp)(struct drm_bridge *bridge,
++				u8 ln0, u8 ln1, u8 ln2, u8 ln3);
 +
-+/**
-+ * drm_hdmi_acr_get_frl_n_cts() - get N and CTS values for ACR in FRL mode
-+ *
-+ * @frl_rate_per_lane: FRL bit rate per lane (Gbps) as used by the HDMI connector
-+ * @sample_rate: audio sample rate
-+ * @out_n: a pointer to write the N value
-+ * @out_cts: a pointer to write the CTS value
-+ *
-+ * Get the N and CTS values when the link operates in Fixed Rate Link (FRL)
-+ * mode, following the recommended N and expected CTS values defined by the
-+ * HDMI 2.1 specification. @sample_rate corresponds to the Fs value, see HDMI
-+ * 1.4b sections 7.2.4 - 7.2.6 on how to select Fs for non-L-PCM formats.
-+ *
-+ * Note that only the HDMI 2.1 FRL rates are currently supported, for any
-+ * other @frl_rate_per_lane the recommended optimal N value is used instead.
-+ */
-+void
-+drm_hdmi_acr_get_frl_n_cts(u8 frl_rate_per_lane,
-+			   unsigned int sample_rate,
-+			   unsigned int *out_n,
-+			   unsigned int *out_cts)
-+{
-+	const struct drm_hdmi_acr_frl_n_entry *entry = NULL;
-+	unsigned int n = 0, mult = 1;
-+	int i;
++	/**
++	 * @hdmi_frl_tx_start:
++	 *
++	 * Resume the video pipeline once the sink signals FRL_START, i.e.
++	 * when FRL link training completes in LTS:P.
++	 *
++	 * Implementations are expected to unmute AV and start the control
++	 * packets transmission.
++	 *
++	 * Mandatory under the same conditions as @hdmi_frl_configure.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_tx_start)(struct drm_bridge *bridge);
 +
-+	for (i = 0; i < ARRAY_SIZE(hdmi_acr_frl_n); i++) {
-+		if (hdmi_acr_frl_n[i].frl_rate_per_lane == frl_rate_per_lane) {
-+			entry = &hdmi_acr_frl_n[i];
-+			break;
-+		}
-+	}
++	/**
++	 * @hdmi_frl_tx_stop:
++	 *
++	 * Quiesce the bridge video pipeline during FRL link training.
++	 *
++	 * Implementations are expected to mute AV and stop the control
++	 * packets transmission.
++	 *
++	 * Mandatory under the same conditions as @hdmi_frl_configure.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_tx_stop)(struct drm_bridge *bridge);
 +
-+	if (entry) {
-+		/*
-+		 * Don't change the order, 192 kHz is divisible by 48k and 32k,
-+		 * but it should use 48k entry.
-+		 */
-+		if (sample_rate % 48000 == 0) {
-+			n = entry->n_48k;
-+			mult = sample_rate / 48000;
-+		} else if (sample_rate % 44100 == 0) {
-+			n = entry->n_44k1;
-+			mult = sample_rate / 44100;
-+		} else if (sample_rate % 32000 == 0) {
-+			n = entry->n_32k;
-+			mult = sample_rate / 32000;
-+		}
-+	}
++	/**
++	 * @hdmi_frl_fallback_tmds:
++	 *
++	 * Fall back the link operation mode to TMDS when FRL is not supported
++	 * by the sink, not required for the current mode, or when FRL link
++	 * training has failed.
++	 *
++	 * Implementations are expected to program the PHY for the TMDS
++	 * character rate of the current mode and leave the link ready to
++	 * transmit video. This callback may be invoked when TMDS operation
++	 * is already active and must be idempotent.
++	 *
++	 * Mandatory under the same conditions as @hdmi_frl_configure.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_fallback_tmds)(struct drm_bridge *bridge);
 +
-+	if (n)
-+		n *= mult;
-+	else /* Recommended optimal value, HDMI 1.4b, Section 7.2.1 */
-+		n = 128 * sample_rate / 1000;
-+
-+	*out_n = n;
-+	*out_cts = DIV_ROUND_CLOSEST_ULL(frl_rate_per_lane * 1000000000ULL * n,
-+					 18ULL * 128 * sample_rate);
-+}
-+EXPORT_SYMBOL(drm_hdmi_acr_get_frl_n_cts);
-+
- /**
-  * drm_hdmi_mode_needs_scrambling() - Check if an HDMI mode requires scrambling
-  * @mode: Display mode to check
-diff --git a/include/drm/display/drm_hdmi_helper.h b/include/drm/display/drm_hdmi_helper.h
-index 0b88e4dc08c6..282799d0ad4b 100644
---- a/include/drm/display/drm_hdmi_helper.h
-+++ b/include/drm/display/drm_hdmi_helper.h
-@@ -36,6 +36,12 @@ drm_hdmi_acr_get_n_cts(unsigned long long tmds_char_rate,
- 		       unsigned int *out_n,
- 		       unsigned int *out_cts);
+ 	/**
+ 	 * @hdmi_clear_avi_infoframe:
+ 	 *
+@@ -1139,6 +1231,22 @@ struct drm_bridge {
+ 	 */
+ 	unsigned long long max_tmds_char_rate;
  
-+void
-+drm_hdmi_acr_get_frl_n_cts(u8 frl_rate_per_lane,
-+			   unsigned int sample_rate,
-+			   unsigned int *out_n,
-+			   unsigned int *out_cts);
++	/**
++	 * @max_frl_rate_per_lane: Maximum FRL rate per lane, in Gbps, the
++	 * HDMI bridge supports. A value of 0 means the core should use the
++	 * default limit implied by @supported_hdmi_ver. This is only relevant
++	 * if @DRM_BRIDGE_OP_HDMI is set.
++	 */
++	u8 max_frl_rate_per_lane;
 +
- bool
- drm_hdmi_mode_needs_scrambling(const struct drm_display_mode *mode,
- 			       unsigned int bpc, enum drm_output_color_format fmt);
++	/**
++	 * @max_frl_lanes: Maximum FRL lane count the HDMI bridge supports.
++	 * A value of 0 means the core should use the default limit implied
++	 * by @supported_hdmi_ver. This is only relevant if @DRM_BRIDGE_OP_HDMI
++	 * is set.
++	 */
++	u8 max_frl_lanes;
++
+ 	/**
+ 	 * @max_bpc: Maximum bits per char the HDMI bridge supports. Allowed
+ 	 * values are 8, 10 and 12. This is only relevant if
 
 -- 
 2.56.0

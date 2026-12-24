@@ -1,50 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798113607;
-	b=dotlcK+2tUQ4ba/9G1qzUIJPX1sOYC3OuUt0SjqOzP2/RsdMhS4QqOR7IJQcawIMi2TG
-	 aegPc88ALZZONlvbqk+nAe1wxtZA8bxsIY9SaJIHnP6klvhHQ+E1dzznh8iR2rz1QytgG
-	 cuDk8wvZI9HuEC0ClC7fAacuFwFeGvBwq4YTUO7Lx0ztCA2KgL3dIN3HpBN18mxD7QamZ
-	 sKbRtBeKO571v/fPK2DGM+40MluXxmC2oxItm5uu/ycsI3zYl0VTBvMU+Lyol6it8dtji
-	 J9J8CtdDN9u6M0VOTE6mqtbJgY8NGHYZxkeJKXFttMjJws8WMnC+5n72/sTfSKkHqtQ==
+	t=1798139175;
+	b=w0gq2JQpqf2VK1Ex7j3Y31+0K5xImwI9KAg9+4/VLtoatWacl4+99DdlnFW2rf0GTOLL
+	 rxBToGXtVVMvw+CgHu6Dcc+t0gtJSQNsB0IA0qRVlgozh3n0q/h3Un4yPTWxYgH0hOuzL
+	 q9kf9TD7PXDxcid6HzMsPCkbmzuoFx/OL8I1sQ+o9f3ckKnyEFV4uAGqIGdEabVQ/huYs
+	 /a3Gstosg8YxXYDf9i+fDX/MN3K5lcXi2bJ2hAFYEuj4RVTFm0WZDGn81ocmKxqT79r04
+	 77Oz2XSbRMWaU5QolMMlJL1smQYH/KzDFlpfZ/EHCIY/lJnoLXsAWGztpffl0RGMczQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798113607;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mSQfGwPkYFxReGUVFAQgTHbp79uCsQwrAW0Ea8ob2uw=;
-	b=bxUFqdPUdJe3TgNBP7EtBSApn/Y2hZCBXcHM2Lhvsqcgwl5fO6rmZBXccM4lwD+Oc31H
-	 fzCyyyZxup6KLt6gZUgb4ad7Thg0Xn1dcIUqw4n5fYT8mqBXAeSoct6/HNEhacxde6/Qo
-	 T2zmMcrjv+qJ6qRzm2eeSXZ2WWwf0Vt/vu/myn0JAjRCVuozbBnKOxZvccbt+OCM/Y5J1
-	 V7DV+zBoTqvOVy1lQtWo8hfADIKL+uFKeY7fgz3C803vMh43BIEr0zfX7ILQVqtR52sGA
-	 REb75ip5LlNkJxNFJ/v98bN6mUMk8tD4GhVVY+CwQvWxqDd5NIXhc75tD2AytT/w0Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798139175;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 Date:Message-ID:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=G2lRPGir/7zo/5C4cJ1rySpB9W+KLvSOaKdXB3qQHRI=;
+	b=GWtXL1fY98tpDbUfMmxkOHPH0JQ3xfLMbuvafnfYGgJo/sC0ItT26Gr/7IgiGOh2v8/3
+	 BYKPFGINIDfepoWCNu8H7pXs/3ul3h/m1gqxefGI/j6/6wOBdnUHigsxydeIymKoXmGVs
+	 f9exbrEVCQnJdY6BFqzhvdfH/xz4B/gSZ2fW16op0CKKmCpU75sHM6+p0tD9vIpheAQcH
+	 5RhwXrX3Yr3raafvOAoSS4wowD3WqSP8bpFfl6LxGiDGy1xp2TZK6+tDi+UXVZ7k0GP5D
+	 DzAI0HIN2JUfjv6SSCMJFsdHolvYAUOi1UPTlzdSWU9HZVZXMZfARk1yWXKB74yB4Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hGy8hpC6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gnu.org;
+	spf=pass smtp.mailfrom=gnu.org;
+	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=JeeRI1xB;
+	arc=none smtp.remote-ip=209.51.188.92
+Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56557606A33D;
-	Thu, 24 Dec 2026 12:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E3E606A31A;
+	Thu, 24 Dec 2026 19:06:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78E3E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hGy8hpC6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57C9E1F000DD;
-	Thu, 24 Dec 2026 12:00:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798113606;
-	bh=mSQfGwPkYFxReGUVFAQgTHbp79uCsQwrAW0Ea8ob2uw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hGy8hpC637aggUkhRwb8tkh9ptwXZCUuCLYdGqG1gOzfAniyyIcf9MCwZ89GDOsG/
-	 Elw4/QILfU7umvAcsEoZbvw49zjoOWWzXTBhHzbdx1nlTH9+FDqUsMcDlK4+ADY2QE
-	 D2+J0POEwqK9TZHO5sdmc+SdklIP8kgBFHCcWIM4=
-Date: Thu, 24 Dec 2026 11:26:09 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Petr Nemecek <petr.nemec11111@gmail.com>
-Cc: Sudip Mukherjee <sudipm.mukherjee@gmail.com>,
-	Teddy Wang <teddy.wang@siliconmotion.com>,
-	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: sm750fb: simplify sm750_set_current_gate()
-Message-ID: <2026122429-stimulate-shed-235d@gregkh>
-References: <20261224095239.46766-1-petr.nemec11111@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=JeeRI1xB
+Received: from fencepost.gnu.org ([2001:470:142:3::e])
+	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.90_1)
+	(envelope-from <j@gnu.org>)
+	id 1xgo8f-0005Z2-IF; Thu, 24 Dec 2026 14:06:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
+	s=fencepost-gnu-org; h=MIME-Version:References:Date:In-Reply-To:Subject:To:
+	From; bh=G2lRPGir/7zo/5C4cJ1rySpB9W+KLvSOaKdXB3qQHRI=; b=JeeRI1xBAI3fE83DXM4i
+	MXMjWdCOwb0wNfkOmqui8+8SPL8hqHtSdFSJeJoC+cyKT3jy/o+y5pn7uJ7Vtwg4yyIf31n3ZaFKj
+	otpmrvZvNk+wP4eXM4wAnQyoGRM9DQ6G7zh9ihC5ZJzEnvwb5SV00iF7bbNXT5vrIU7GI0xptRYpW
+	LAKmuAdnztsV6XMVQSxeVrdKFr+6dooDJWhPyaRm7JOUI8BIykp/sqXPJcWEel34zFybRwyH+sSCT
+	w/CVtSxBwG/L6tzaC8BfX4K36klIA4l4hZbOvTDito1kHmVpKuHLu8DqUjpNJk0KBSHuxviDnRfMm
+	O51pudo82tJaSg==;
+From: Anush V <j@gnu.org>
+To: John Mehawej <john.mehawej@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,  Maxime Ripard
+ <mripard@kernel.org>,  Thomas Zimmermann <tzimmermann@suse.de>,  Helge
+ Deller <deller@gmx.de>,  David Airlie <airlied@gmail.com>,  Simona Vetter
+ <simona@ffwll.ch>,  Rob Clark <robin.clark@oss.qualcomm.com>,  Scott Wells
+ <gscottwells@protonmail.com>,  dri-devel@lists.freedesktop.org,
+  linux-fbdev@vger.kernel.org,  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 0/3] drm/fb-helper: Keep blanked outputs off across
+ restores and pans
+In-Reply-To: <CAEdMny6Uonw-scd-vHecywKqhJYrD2tp4T9PerxumzyE7PtWcw@mail.gmail.com>
+Date: Fri, 25 Dec 2026 00:28:42 +0530
+Message-ID: <87cxqqbj4t.fsf@gnu.org>
+References: <CAEdMny6Uonw-scd-vHecywKqhJYrD2tp4T9PerxumzyE7PtWcw@mail.gmail.com>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -54,44 +69,27 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224095239.46766-1-petr.nemec11111@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 24, 2026 at 10:52:39AM +0100, Petr Nemecek wrote:
-> Both branches call poke32() with the same value and differ only in
-> the register. Use a conditional operator to select the register and
-> remove the duplicated call.
-> 
-> No functional change intended.
-> 
-> Signed-off-by: Petr Nemecek <petr.nemec11111@gmail.com>
-> ---
->  drivers/staging/sm750fb/ddk750_power.c | 5 +----
->  1 file changed, 1 insertion(+), 4 deletions(-)
-> 
-> diff --git a/drivers/staging/sm750fb/ddk750_power.c b/drivers/staging/sm750fb/ddk750_power.c
-> index cd63f43283f7..01ac0ae5fe82 100644
-> --- a/drivers/staging/sm750fb/ddk750_power.c
-> +++ b/drivers/staging/sm750fb/ddk750_power.c
-> @@ -74,10 +74,7 @@ void sm750_set_power_mode(unsigned int mode)
->  
->  void sm750_set_current_gate(unsigned int gate)
->  {
-> -	if (get_power_mode() == POWER_MODE_CTRL_MODE_MODE1)
-> -		poke32(MODE1_GATE, gate);
-> -	else
-> -		poke32(MODE0_GATE, gate);
-> +	poke32(get_power_mode() == POWER_MODE_CTRL_MODE_MODE1 ? MODE1_GATE : MODE0_GATE, gate);
+> From: John Mehawej <john.mehawej@gmail.com>
+> Date: Mon, 21 Dec 2026 11:29:23 -0600
+>
+> I tested the v4 version of this series, backported to 6.18, on real
+> hardware.
+[...]
+> I have not tested the v5 split itself, including the
+> fbcon blank-state patch and the oops_in_progress check.
 
-Ick, no, please no.
+Thank you for testing on i915. Patch 2 preserves the last close
+behavior you tested. I=E2=80=99ll carry your Tested-by there and note in the
+cover letter that you tested v4 on 6.18.68.
 
-? : should almost never be used.
+> One request: please consider Cc: stable.
 
-We write code for people first, compilers second.  And in this case, the
-compiler should be creating the same code either way, so there's no
-benifit in this change at all, sorry.
+I=E2=80=99ll tag all three patches for stable. Patch 2 needs patch 1, and
+patch 3 needs patch 2. A backport to 6.18 needs adjustments beyond
+the file moves.
 
-thanks,
-
-greg k-h
+Regards,
+Anush Veeranala

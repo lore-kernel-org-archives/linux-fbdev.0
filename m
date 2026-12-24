@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798140058;
-	b=ueDu6xiC7qb430hv2XKXBBeSOmjRU7p87I51K2maZaW0WhGZ+ZjscHGBF2nBehvUnYVh
-	 fWbAmW5QEn2aZ5EKQdyMLyc4dOuawYDq8CyCVAnCuUsTNayJyb5skMbr3u7rw61jEWord
-	 BcujRkPqn0TU54JueWdw2lZI3G4QhKGNjMLr63L7ODK9KN3HavxAwKb0haOJp4jU+UwGJ
-	 JfY4L0YOihH0i01B14/rQ1dGFcYqV0AvrD01tgnXugGcDYEuQxZeJbtn2Yjycoy/L+i/O
-	 xhN8ZJdD8zMX8f3Srvy0cwt9Dhyw96c46Hpqv2QtwoGaxq7N86Mr1bO3cJ7Lt26Vvow==
+	t=1798140240;
+	b=ixZFfmEAewb3nVlRbHi/28uZLKrL0KLu3m+U7jNySzeRQqQkwWC6yq0OIbv3vvUzq0Rk
+	 UftWMetgQzOcQnBQAbedRAJ8Fe2R+sm/hKW225W0nfdazNYZPQSGvAiWqnw0SWQ/82Ona
+	 8HK9543XxWhXxi7lZIMBRk3XcJm4Hj3SqIWZEg0+ATYyfoRLopEMA2IGoBHYYgRA1xd1Q
+	 sUIh1B3v0MzmqomGgfGUTazVguM6uEEJhuKbkIYEdzfx8azsqabr6PK7MXcWGd7mhym4G
+	 izLoJI6eAbAEAq8LYb53EnwqWvJzPyiQbXEE4Axvl9iYSzqXGEWwloZw5SIvwvdIG6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798140058;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 Date:User-Agent:MIME-Version:Content-Type;
-	bh=U45m6ygC/iqCRwYo+O4UUEj8rhSF91zQ4gRBa8DJ0GQ=;
-	b=1XFp6nGTjKaXcFxItN8iHSPqOyNX4tv2kFD0N/vulZsMslIlW5uDZQ3dsjm+6SiW1jZ6
-	 JxR8OTPLU/Kkp/NU8QNsjbyfnzqUdRACv9JyC94CkOahH3piOMg9cr9d+gSBxFGLvo5lD
-	 XzhHkH0izl6eJSB+xo5Eaepq+tF3K7Qqx+6ALewfJU4jsdn+WcbaJjhy5n4We9SvUJ8ln
-	 nYDmKriMHju3Ck4TAnQFLtBZ/kAp62xOUzazjJwcVO7B4Wb8+2A8cdW3u9Lkal5Z8/kNw
-	 YevJAOdMzxwVoSja65vj87ziRLLNvB6aahsf8n/KMOcQ3r0bF75NmJhaP2IPdizOzcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798140240;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 Date:Message-ID:References:User-Agent:MIME-Version:Content-Type;
+	bh=3HqTvWinoy1n8buX/zlN5VwSez8fXIq0dfJ66IHdYXU=;
+	b=Cf+mpOzN9tVoEIfs2M40t+7KLytWYkc/s61mBp+uyFDy5BeLrO42oFvZDePRtk82i51g
+	 vItB2tvX9SxnPF4WNEWS5lkq3tv5YkTKNnD+R8exlLt0yMzrMUG5xE/maq45e8UP2Hcqj
+	 wM2sx5Rhx7OPWBci8WjEKiNbU33yh0HQUoY0Xssk/EjGSAhmL83b0E71D/tOYDxrQK3Wr
+	 0EpDMQGloWDKp0w+NqTfPdaoi4IjzylgfStlO0DH2ZGCUW/Wl8K934i+BEUPTaA3M4J64
+	 M7K29E5BhzVSR7ZymUSLN5P+6AVi2sA22VYPh1mwF6GCgHGxJUCv8ZTQGf9KpWN2Dkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gnu.org;
 	spf=pass smtp.mailfrom=gnu.org;
-	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=bJPnXAFC;
+	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=MWp271Vk;
 	arc=none smtp.remote-ip=209.51.188.92
 Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE726606A31A;
-	Thu, 24 Dec 2026 19:20:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE726606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C292E606A687;
+	Thu, 24 Dec 2026 19:23:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C292E606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=bJPnXAFC
+	dkim=pass (2048-bit key) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=MWp271Vk
 Received: from fencepost.gnu.org ([2001:470:142:3::e])
 	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
 	(Exim 4.90_1)
 	(envelope-from <j@gnu.org>)
-	id 1xgoMv-0001uW-CF; Thu, 24 Dec 2026 14:20:53 -0500
+	id 1xgoPr-0000sS-Tg; Thu, 24 Dec 2026 14:23:55 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
-	s=fencepost-gnu-org; h=MIME-Version:Date:Subject:To:From:in-reply-to:
-	references; bh=U45m6ygC/iqCRwYo+O4UUEj8rhSF91zQ4gRBa8DJ0GQ=; b=bJPnXAFCkRq2mk
-	nzkcXf2i0TBh5o5pLz9SEmCB16RqI+L457R8NfrtaWpOOyK0SubwRbKZf6bQV5Mnyen5dZ0fyRUb4
-	Q0+LijzYevZQldVaMCF0ZwY0iEHl2iLDe+OyBAVVBe4PIAHZFz5Z3rAxkiPH4/lpI4MwhZaoAFffB
-	MjW6Wmvu9xqeOFc8favvvymNgG7xcz+CxzUXUkCTwpkPxKrt3C+Ah+gfGQ946vystX/iodq2z+dk0
-	pg3m1ypvfyqr9M5K+dVRaxHUM7EpBScpmyjMiECVCncLzQJw0rF2oqMBW4evhHNke9bRP8J1S57/I
-	/NZWmLEgA3GSW4sDPH6w==;
+	s=fencepost-gnu-org; h=MIME-Version:References:Date:In-Reply-To:Subject:To:
+	From; bh=3HqTvWinoy1n8buX/zlN5VwSez8fXIq0dfJ66IHdYXU=; b=MWp271VkpZ0zm3WDERR8
+	d19mpOY8ONX36IYSulZEJEqm3OnsRwYUfQgZQvlimicUy96jWNigLvT9gwMzTp/z0gYqfklTT4JUg
+	wQ1TmQftieT/FtKAJamHG1ZjXg84wo2C5Sq3oBnvDmARatbuqbBSMa6Xo9Bfxrf9ITtSe5rwhsRVK
+	pjP6t8GN4VXfvqE/tzr+eb2dJLOPIIl09+XgGGQDpWr8BhjHCLgZ9gbmABz2QqF1g0EtXpo2T5UEJ
+	qcabsAHLDiR7gzU1RwZq8t7pTgqXhBHyL/rSaaEIglVKGtdLT7+G2kAww/f3HBqf7WU3FJeic1VRz
+	su0KF6HWLM5EpQ==;
 From: Anush Veeranala <j@gnu.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
     Maxime Ripard <mripard@kernel.org>,
@@ -58,10 +58,12 @@ Cc: David Airlie <airlied@gmail.com>,
     dri-devel@lists.freedesktop.org,
     linux-fbdev@vger.kernel.org,
     linux-kernel@vger.kernel.org
-Subject: [PATCH v6 0/3] drm/fb-helper: Keep blanked outputs off across
- restores and pans
-Message-ID: <cover.1798137943.git.j@gnu.org>
-Date: Fri, 25 Dec 2026 00:50:41 +0530
+Subject: [PATCH v6 1/3] fbcon: Keep a framebuffer's blank state in step with
+ the console
+In-Reply-To: <cover.1798137943.git.j@gnu.org>
+Date: Fri, 25 Dec 2026 00:52:00 +0530
+Message-ID: <4924a756bbd3b382e621958fa224a0f2dcf5b38f.1798137943.git.j@gnu.org>
+References: <cover.1798137943.git.j@gnu.org>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
@@ -74,96 +76,174 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-A blanked fbdev's outputs come back on without fbcon knowing when the
-DRM device's last user closes it, on a hotplug, and on a pan, so a
-blanked console's display stays lit until a key is pressed. Patch 2
-keeps them off across restores, patch 3 across pans.
+fbcon blanks and unblanks only the framebuffer of the console in front,
+in text mode, and doesn't act on a blank of any other made through sysfs
+or FBIOBLANK. So a framebuffer can stay blanked under an unblanked
+console: after an unblank while another framebuffer's console is in
+front or while the framebuffer is suspended, after such a blank, or
+after fbcon gives the framebuffer up and takes it back. Neither a switch
+to its console nor a key press unblanks it.
 
-Patch 1 fixes fbcon, which can leave a framebuffer blanked under an
-unblanked console. Until now a restore or a pan happened to light such
-a framebuffer; with patches 2 and 3 alone it would stay dark.
+On atomic DRM drivers, the switch's fb_set_par() and pan light it
+anyway, but in the first case fbcon still counts it blanked and skips
+it at the next blank, so it stays lit.
 
-Scott Wells hit the restore case on an NVIDIA GTX 1060 with nvidia-drm's
-fbdev, blanked through sysfs, Craig Andrews on amdgpu, when a
-render-node client closed the device's last open file, and John
-Mehawej on i915:
-https://lore.kernel.org/r/jxSZB-mm5RDRBSJ5T_QZQ8fpytL0-9CGfU5YvGulxWrGAzaMem1KF_NacZXs49bsxONzoAZYNecuH4CEno9hFmQ3iqXnT1CCN4gs0vVUv_Q=@protonmail.com
-https://lore.kernel.org/r/20261219004622.269963-1-candrews@integralblue.com
+Record in fbcon's state each blank and unblank that fb_blank() applies
+to a framebuffer fbcon isn't drawing on, and have fbcon_switch() unblank
+a framebuffer that state says is blanked while the console isn't. Keep
+the state in a new fb_info field while fbcon isn't using the
+framebuffer, rather than in fb_info's blank, which
+register_framebuffer() sets to powered down for a driver with fb_blank.
+With fbcon on only some VTs (fbcon=vc:), the VT it last drew on can be
+deallocated while another is in front: record a blank made then too,
+rather than dereferencing that VT's NULL vc_data.
 
-Changes in v6:
-- Patch 1: Keep fbcon's blank state for a framebuffer it isn't using in
-  a new fb_info field, rather than reading fb_info's blank, which
-  register_framebuffer() sets to FB_BLANK_POWERDOWN for a driver with
-  fb_blank: Sashiko found v5's patch called fb_blank() at every
-  takeover. Record only the blanks and unblanks fb_blank() applies, and
-  don't read a deallocated VT's vc_data.
-- Patch 2: Remember the DPMS mode during an oops too, marking its
-  accesses as the oops writes it without the lock, and set it back to
-  on only when a forced restore commits.
-- Patch 2: Add Craig's Reported-by, and John's Tested-by, given for v4
-  backported to 6.18.68. The last-close behavior he tested is unchanged.
-- Cc stable, as John asked.
-- Rebase onto drm-misc-next at 5eb3613c6c87.
+Claude Code (Claude Opus 5.5) helped me write this patch and its
+description.
 
-v5: https://lore.kernel.org/r/cover.1797587418.git.j@gnu.org
-v4: https://lore.kernel.org/r/87y0a1vbsx.fsf@gnu.org
-v3: https://lore.kernel.org/r/877bhm3wyi.fsf@gnu.org
-v2: https://lore.kernel.org/r/87fqwbit6c.fsf@gnu.org
-v1: https://lore.kernel.org/r/875wx7rfwp.fsf@gnu.org
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Anush Veeranala <j@gnu.org>
+---
+ drivers/video/fbdev/core/fbcon.c | 44 ++++++++++++++++++++++++--------
+ drivers/video/fbdev/core/fbcon.h |  5 ++--
+ drivers/video/fbdev/core/fbmem.c |  2 +-
+ include/linux/fb.h               |  2 ++
+ 4 files changed, 40 insertions(+), 13 deletions(-)
 
-I tested each patch on drm-misc-next, at the base-commit below, in QEMU
-with qxl and PROVE_LOCKING, reading each CRTC's active from debugfs and
-counting fb_blank() calls with kprobes, and with vfb for a framebuffer
-without fb_blank. Closing the device, a hotplug, a switch between text
-consoles, and a pan or a mode set of /dev/fb0 light a blanked console's
-CRTCs in drm-misc-next and leave them off with the series. With consoles
-on two qxl devices, or across a suspend and resume, drm-misc-next can
-leave fb0 lit after a blank, and the series turns it off. With the
-series, a blank through sysfs of a framebuffer no console is on, as in
-Scott's report, lasts across a close too. Registering and rebinding a
-framebuffer make no fb_blank() call with the series, as on
-drm-misc-next, and taking one over makes one only to unblank a
-framebuffer blanked before it; v5's patch 1 made one at each
-registration. With fbcon=vc:2-63, a blank through sysfs after VT 2 was
-deallocated oopses in fbcon_fb_blanked() on drm-misc-next, and not with
-the series. Not tested: legacy DRM drivers, other fbdev drivers, and
-real hardware.
-
-Two visible changes. When a program holding the device blanks /dev/fb0
-with FBIOBLANK and dies in graphics mode under VT_PROCESS, the series
-turns the display off at its exit, where drm-misc-next leaves it lit.
-On both, fbcon then draws nothing there until a newly allocated VT
-comes to the front, as reset_vc() doesn't unblank; that vt bug is left
-alone here. And when fbcon is unbound while the console is blanked, the
-series keeps the display off until fbcon is bound again, where
-drm-misc-next lights it at the device's next close.
-
-To reproduce, from a serial console or SSH once the console has blanked
-(a key press on the console would unblank it):
-
-  s=/sys/kernel/debug/dri/0/state
-  grep -E '^[[:space:]]*(enable|active)=' $s   # enable=1, active=0
-  : <> /dev/dri/card0                          # open and close it
-  grep -E '^[[:space:]]*(enable|active)=' $s   # enable=1, active=1
-
-Claude Code also helped me write this cover letter and the program
-I used for testing.
-
-Anush Veeranala (3):
-  fbcon: Keep a framebuffer's blank state in step with the console
-  drm/fb-helper: Keep blanked outputs off across restores
-  drm/fb-helper: Keep blanked outputs off across pans
-
- drivers/gpu/drm/clients/drm_fbdev_helper.c | 82 ++++++++++++++++++----
- drivers/video/fbdev/core/fbcon.c           | 44 +++++++++---
- drivers/video/fbdev/core/fbcon.h           |  5 +-
- drivers/video/fbdev/core/fbmem.c           |  2 +-
- include/drm/clients/drm_fbdev_helper.h     | 13 ++++
- include/linux/fb.h                         |  2 +
- 6 files changed, 121 insertions(+), 27 deletions(-)
-
-
-base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+diff --git a/drivers/video/fbdev/core/fbcon.c b/drivers/video/fbdev/core/fbcon.c
+index 7720dfc80..55f3f0acf 100644
+--- a/drivers/video/fbdev/core/fbcon.c
++++ b/drivers/video/fbdev/core/fbcon.c
+@@ -765,6 +765,7 @@ static void fbcon_release(struct fb_info *info)
+ 	if (info->fbcon_par) {
+ 		struct fbcon_par *par = info->fbcon_par;
+ 
++		info->fbcon_blank_state = par->blank_state;
+ 		fbcon_del_cursor_work(info);
+ 		kfree(par->cursor_state.mask);
+ 		kfree(par->cursor_data);
+@@ -801,6 +802,7 @@ static int fbcon_open(struct fb_info *info)
+ 
+ 	INIT_DELAYED_WORK(&par->cursor_work, fb_flashcursor);
+ 	par->info = info;
++	par->blank_state = info->fbcon_blank_state;
+ 	info->fbcon_par = par;
+ 	par->cur_blink_jiffies = HZ / 5;
+ 
+@@ -2189,6 +2191,19 @@ static bool fbcon_switch(struct vc_data *vc)
+ 			fbcon_del_cursor_work(old_info);
+ 	}
+ 
++	/*
++	 * fbcon blanks and unblanks only the framebuffer of the console in
++	 * front, so this one can be blanked while the console isn't. Where
++	 * fb_blank() failed, fbcon blanked it in software, which the switch's
++	 * redraw undoes, so it counts as unblanked either way, as in
++	 * fbcon_unblank().
++	 */
++	if (!console_blanked && fbcon_is_active(vc, info) &&
++	    par->blank_state != FB_BLANK_UNBLANK) {
++		par->blank_state = FB_BLANK_UNBLANK;
++		fb_blank(info, FB_BLANK_UNBLANK);
++	}
++
+ 	if (!fbcon_is_active(vc, info) || par->blank_state != FB_BLANK_UNBLANK)
+ 		fbcon_del_cursor_work(info);
+ 	else
+@@ -3080,24 +3095,33 @@ int fbcon_fb_registered(struct fb_info *info)
+ 	return ret;
+ }
+ 
+-void fbcon_fb_blanked(struct fb_info *info, int blank)
++void fbcon_fb_blanked(struct fb_info *info, int blank, int ret)
+ {
+ 	struct fbcon_par *par = info->fbcon_par;
+ 	struct vc_data *vc;
+ 
+-	if (!par || par->currcon < 0)
++	/*
++	 * Record what fb_blank() applied to a framebuffer fbcon isn't drawing
++	 * on, which fbcon_open(), fbcon_switch() and fbcon_unblank() go by.
++	 */
++	if (!par) {
++		if (!ret)
++			info->fbcon_blank_state = info->blank;
+ 		return;
++	}
+ 
+-	vc = vc_cons[par->currcon].d;
+-	if (vc->vc_mode != KD_TEXT || fbcon_info_from_console(par->currcon) != info)
++	vc = par->currcon < 0 ? NULL : vc_cons[par->currcon].d;
++	if (!vc || vc->vc_mode != KD_TEXT || !con_is_visible(vc) ||
++	    fbcon_info_from_console(par->currcon) != info) {
++		if (!ret)
++			par->blank_state = info->blank;
+ 		return;
+-
+-	if (con_is_visible(vc)) {
+-		if (blank)
+-			do_blank_screen(0);
+-		else
+-			do_unblank_screen(0);
+ 	}
++
++	if (blank)
++		do_blank_screen(0);
++	else
++		do_unblank_screen(0);
+ 	par->blank_state = blank;
+ }
+ 
+diff --git a/drivers/video/fbdev/core/fbcon.h b/drivers/video/fbdev/core/fbcon.h
+index d93a89877..6c3a5d977 100644
+--- a/drivers/video/fbdev/core/fbcon.h
++++ b/drivers/video/fbdev/core/fbcon.h
+@@ -260,7 +260,7 @@ void fbcon_delete_modelist(struct list_head *head);
+ void fbcon_new_modelist(struct fb_info *info);
+ void fbcon_get_requirement(struct fb_info *info,
+ 			   struct fb_blit_caps *caps);
+-void fbcon_fb_blanked(struct fb_info *info, int blank);
++void fbcon_fb_blanked(struct fb_info *info, int blank, int ret);
+ int  fbcon_modechange_possible(struct fb_info *info,
+ 			       struct fb_var_screeninfo *var);
+ void fbcon_update_vcs(struct fb_info *info, bool all);
+@@ -281,7 +281,8 @@ static inline void fbcon_delete_modelist(struct list_head *head) {}
+ static inline void fbcon_new_modelist(struct fb_info *info) {}
+ static inline void fbcon_get_requirement(struct fb_info *info,
+ 					 struct fb_blit_caps *caps) {}
+-static inline void fbcon_fb_blanked(struct fb_info *info, int blank) {}
++static inline void fbcon_fb_blanked(struct fb_info *info, int blank,
++				    int ret) {}
+ static inline int  fbcon_modechange_possible(struct fb_info *info,
+ 				struct fb_var_screeninfo *var) { return 0; }
+ static inline void fbcon_update_vcs(struct fb_info *info, bool all) {}
+diff --git a/drivers/video/fbdev/core/fbmem.c b/drivers/video/fbdev/core/fbmem.c
+index c8aa163b0..44c46b510 100644
+--- a/drivers/video/fbdev/core/fbmem.c
++++ b/drivers/video/fbdev/core/fbmem.c
+@@ -430,7 +430,7 @@ int fb_blank_from_user(struct fb_info *info, int blank)
+ 	int ret = fb_blank(info, blank);
+ 
+ 	/* might again call into fb_blank */
+-	fbcon_fb_blanked(info, blank);
++	fbcon_fb_blanked(info, blank, ret);
+ 
+ 	return ret;
+ }
+diff --git a/include/linux/fb.h b/include/linux/fb.h
+index e9a26e823..50e3fb960 100644
+--- a/include/linux/fb.h
++++ b/include/linux/fb.h
+@@ -503,6 +503,8 @@ struct fb_info {
+ #define FBINFO_STATE_RUNNING	0
+ #define FBINFO_STATE_SUSPENDED	1
+ 	u32 state;			/* Hardware state i.e suspend */
++	/* fbcon use-only: blank state while fbcon_par is NULL */
++	int fbcon_blank_state;
+ 	struct fbcon_par *fbcon_par;    /* fbcon use-only private area */
+ 	/* From here on everything is device dependent */
+ 	void *par;
 -- 
 2.47.3
 

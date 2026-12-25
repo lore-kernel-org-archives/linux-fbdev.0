@@ -1,69 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=208.79.240.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798140259;
-	b=oXxov4Yau7yI4+C2umTpCz3+sAmKuRmjA/EyXOVrgUYrmpawOc6FzuLiIakXq+JvS2gH
-	 sW19L7Uw20GCGER7H+xDNQtf8KGmIheHDoVpwwAE8oHUsuFztisYXI9UkE7SGjojMOIfW
-	 Pxskqn6i93YziFI1TF+AtNT2L566kLRPdWN6W52ssjAqC9TT2Nxwmj0eWmQb/LrsgUhw4
-	 cv+IsQLscmr3UNcg4vk2FjJNjAz9IJzhSojmglE3W5VF+gaMF6qF/j2Yqchy/M7crJi6/
-	 6rCw9q1PIu03zOE+fonlr3VHAhpDr5TtaPPc46lD1Gttk9Fo+NsIt++odESoMAHg+Jw==
+	t=1798168859;
+	b=dJ0qn7P9b6ws1p60GVIJzQDCk1VKq/iGq0sNv78FcldvFRfQ4fMRFkUCI02qU5hbffVq
+	 fPCtqaRQwRDWiTXXL18HJyUqCwh1cCpuoT17g2Gi9bKQm1MEwS1kJCO1jNoASQFbut968
+	 +9O+yDMPhJZxNjuIQ4IcWJb1Ei2lJ6yIWuhi49CcoQAwNcdcP8o98142Z/N1XUb/ZE4RC
+	 kW2PgjFKLzHdLD0/DqGYDC0lpZzy8O7WZh/mtMCfj7xNfv5bqOmlQxbAO5TSA+nZ/Zk8y
+	 y58Bo6BddWfs8Asb9sui54uYm1lBeJqzGvnbMAn6ZOVvfRIkIsCqjBY6YSSV06m1ygw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798140259;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 Date:Message-ID:References:User-Agent:MIME-Version:Content-Type;
-	bh=Jn0K+fudUzjIPf+5yoLgDWOqHPfQRm5RoumGBl07X0c=;
-	b=wM4oJKQnEB+4Ek6FXz6EXQsApl3Gj8l02nt4MOoMV0dQ8I08ghnzprTYObXvTq5ehu06
-	 xZWrGsYu1qaw+kStQDvjE2pedBYfc/V6zSp7yTs60Uv44wGHaHfyBUjbQGGNS6+PcEsTt
-	 HeFQYEFGedeLnLKjpQHKPgSjTOdhewej3EhKATr96xmdbNhOeqhDDfn0saRJge3R1oR5R
-	 i3u3zCf+87PCtHQd5kZQEeQr5BUh1+drpKn+TKYUhyu5HXRjQvQbPQiyp6ZNWJl1G2bzg
-	 Cvp3jRR2mWArXiairZ9qVBITO/E/I+4Pf/wMiBRUauF2bzozTFbwFqv0CrIb8kIwMfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798168859;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rollernet-Abuse:X-Rollernet-Submit;
+	bh=2t99VqP2Geo6TkO72WpVKAoi3bWTcvtxWAu1sDzSPfw=;
+	b=Z5UGFX8Ismx45/8LvmRcgtMBPZofdtscD6+yQIVpnFbzIMMIEcPTWxR/XDd1DjD4uVTh
+	 iQ2ztJYXuTa1nu2JrWcC7IDVNf3zyR3P9udTmlSc4Eip/Pe8OrNNJvCL7dmYrmf/3MyZU
+	 vSqlyXnGQlPGMasW7xxHqXRXSOg22LEQnt5rIZLREq06XONpofDBsqYEL+qf9X2/j/Kt5
+	 B8DimYHQEUzXfX8nC97yuW87vf6OZWrhNH8JXi6cjAlnBPXuVW92Kj1f4pj7JFwEHei4G
+	 2FPv4mfzX0eOQai0016aA4cD8Ucnr0XNo09zMW77kvNetReMn30ZfCDZVH6MhYMgDmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gnu.org;
-	spf=pass smtp.mailfrom=gnu.org;
-	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=d+iCLsJL;
-	arc=none smtp.remote-ip=209.51.188.92
-Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=integralblue.com;
+	spf=pass smtp.mailfrom=integralblue.com;
+	dkim=pass header.d=integralblue.com header.i=@integralblue.com header.a=rsa-sha256 header.s=s202612 header.b="lGea8V/2";
+	arc=none smtp.remote-ip=208.79.240.5
+Received: from smtpauth.rollernet.us (smtpauth.rollernet.us [208.79.240.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB254606A31F;
-	Thu, 24 Dec 2026 19:24:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB254606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC65606A31A;
+	Fri, 25 Dec 2026 03:20:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EC65606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=integralblue.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=integralblue.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=d+iCLsJL
-Received: from fencepost.gnu.org ([2001:470:142:3::e])
-	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.90_1)
-	(envelope-from <j@gnu.org>)
-	id 1xgoQD-0003d7-GK; Thu, 24 Dec 2026 14:24:17 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
-	s=fencepost-gnu-org; h=MIME-Version:References:Date:In-Reply-To:Subject:To:
-	From; bh=Jn0K+fudUzjIPf+5yoLgDWOqHPfQRm5RoumGBl07X0c=; b=d+iCLsJLVS3p/WM6BbMK
-	utFu9FQv5g5qieA3v1UhqTPkesqKw1kEhVqhN/nKYSISDzHSeiJEP/W3NtDCfT2Wa9M6moEwOMDSa
-	Sq2qdSaO9iJC6G+vnnTLKGAgSwgk1JYrJyOG0I4ry3Fnii8UldhZ50qGl3xDxkgh6OYYB4unJqeL2
-	NYVbmPYd8LHbOk9HOJTPr2bdw75Lt3uCUGmeLEL9ZGgHHHNBk6qJAhHaIJrhXqZgCCGe0J+I+0w9q
-	egNEy+/qX/9nG5c31NX23lYUdjbU7VTvfMwKT7NYpTOWNiv4vnHT+q3qtGpyjohSV4AeWmuymkYhS
-	4e1B4FbSHzKkdw==;
-From: Anush Veeranala <j@gnu.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-    Maxime Ripard <mripard@kernel.org>,
-    Thomas Zimmermann <tzimmermann@suse.de>,
-    Helge Deller <deller@gmx.de>
-Cc: David Airlie <airlied@gmail.com>,
-    Simona Vetter <simona@ffwll.ch>,
-    Rob Clark <robin.clark@oss.qualcomm.com>,
-    Scott Wells <gscottwells@protonmail.com>,
-    Craig Andrews <candrews@integralblue.com>,
-    John Mehawej <john.mehawej@gmail.com>,
-    dri-devel@lists.freedesktop.org,
-    linux-fbdev@vger.kernel.org,
-    linux-kernel@vger.kernel.org
-Subject: [PATCH v6 3/3] drm/fb-helper: Keep blanked outputs off across pans
+	dkim=pass (4096-bit key, unprotected) header.d=integralblue.com header.i=@integralblue.com header.a=rsa-sha256 header.s=s202612 header.b=lGea8V/2
+Received: from smtpauth.rollernet.us (localhost [127.0.0.1])
+	by smtpauth.rollernet.us (Postfix) with ESMTP id A1FF52800C2E;
+	Thu, 24 Dec 2026 19:20:39 -0800 (PST)
+Received: from irrational.integralblue.com (pool-173-76-3-207.bstnma.fios.verizon.net [173.76.3.207])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by smtpauth.rollernet.us (Postfix) with ESMTPSA;
+	Thu, 24 Dec 2026 19:20:39 -0800 (PST)
+Received: by irrational.integralblue.com (Postfix, from userid 1000)
+	id CA21467160D; Thu, 24 Dec 2026 22:20:03 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=integralblue.com;
+	s=s202612; t=1798168803;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2t99VqP2Geo6TkO72WpVKAoi3bWTcvtxWAu1sDzSPfw=;
+	b=lGea8V/2CYxdDCT5rKH3ywmK3RC21uSibEYQRS770Tdr8YMn8m4XzF0Y8NZJEMW8JmPmAl
+	SL8c2zJAD7ey89LA7/HhtdcwxALQAwMLQcmNvqsxJ4++zIwUPlKGIkvBQfN/4Iccb3vmLj
+	uCpHqgflDcF3aWEwsh9mlG+e1/LGXOPr2Nb+rB6AFiUMQbu/QoMbM5q0OXFitr7r2U+/y0
+	H/g4xVxY6yyAjnxfr3W+QwDcsibLS2gqJSQCxhG0SkpI3KexXX2YESLF5c+i3DEZiavgLA
+	MToWGneVav+FmpMORng5DM/MMVGn/SH6ANpJZjUTTUUvry8r7PFK0mPMhlAVNB+fqwt4eQ
+	v6SdaM03rrCcX4DpWLuWwh4RbXuLQ2GovGPMNiUEDnDylt1voyCZtVXNtZ7CFKMkKraVcc
+	E+T8R/0Y0/dBM1MWy7UhdESgoZCmO0tJ+cyOYaA/SoJswFsjIc+K9rl3DBkRYj3nDweMSL
+	NIXaXmOS3w8r4gxsyr4s9+qA+2wVb8tptVvx+MFFSuWSOgPOblO9UjXVBWBgoDlczbDuRk
+	09AwipmuD9kAKKxULvwe+rxOk9RXPkzHDE0RMrvclrasfSTiinlNdwxrPH9OY+wRTAJdV0
+	qd7/pESeXv2WC2mX9+xe3N5Fg/5ziB31NLpmH2aoRP+eAovAXlsno=
+From: Craig Andrews <candrews@integralblue.com>
+To: Anush Veeranala <j@gnu.org>
+Cc: Craig Andrews <candrews@integralblue.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Helge Deller <deller@gmx.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Scott Wells <gscottwells@protonmail.com>,
+	John Mehawej <john.mehawej@gmail.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-fbdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 0/3] drm/fb-helper: Keep blanked outputs off across restores and pans
+Date: Thu, 24 Dec 2026 22:20:03 -0500
+Message-ID: <20261225032003.117431-1-candrews@integralblue.com>
+X-Mailer: git-send-email 2.98.0
 In-Reply-To: <cover.1798137943.git.j@gnu.org>
-Date: Fri, 25 Dec 2026 00:53:27 +0530
-Message-ID: <25758dd64b9ea382357863a8bb40499a023e2334.1798137943.git.j@gnu.org>
 References: <cover.1798137943.git.j@gnu.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -73,83 +91,48 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+X-Rollernet-Abuse: mailto:abuse@rollernet.us https://www.rollernet.us/policy
+X-Rollernet-Submit: Submit ID 1e1576.6b2de107.900ab.0
 
-On atomic drivers, a pan commits the fbdev client's modeset with the
-CRTCs active, which lights a blanked fbdev's outputs without telling
-fbcon. fbcon pans on a switch between text consoles, which doesn't
-unblank the console, and fb_set_var() pans after each mode set, so
-running chvt is enough to light a blanked display until a key is
-pressed.
+On Fri, 25 Dec 2026 00:50:41 +0530, Anush Veeranala wrote:
+> Not tested: legacy DRM drivers, other fbdev drivers, and
+> real hardware.
 
-While fb_helper->dpms_mode isn't on, check the new offsets with
-drm_client_modeset_check(), so that offsets a CRTC can't show are still
-refused, and skip the commit, leaving the offsets stored in the
-client's modesets. Committing them with the CRTCs inactive would need a
-drm_client_modeset_dpms() for callers that hold the master lock, as
-drm_fb_helper_pan_display() does.
+Thanks for the series. I tested it on real hardware and it fixes the
+problem I reported.
 
-Claude Code (Claude Opus 5.5) helped me identify the cause and write
-this patch and its description, in a session I started to find out why
-a blanked laptop panel stayed lit.
+Hardware: Radeon RX 580 (Polaris 10, DCE 11.2) with amdgpu, two monitors
+(DisplayPort 1920x1080 and HDMI 1920x1200), text console only.
 
-Fixes: 1edf0269f02d ("drm/fb-helper: atomic pan_display()..")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anush Veeranala <j@gnu.org>
----
- drivers/gpu/drm/clients/drm_fbdev_helper.c | 14 +++++++++++++-
- include/drm/clients/drm_fbdev_helper.h     |  6 +++---
- 2 files changed, 16 insertions(+), 4 deletions(-)
+Kernel: 7.4.0 (Gentoo) with all three patches backported. The only
+change needed was context in patch 1: 7.4 calls
+fbcon_del_cursor_work_sync() in fbcon_release().
 
-diff --git a/drivers/gpu/drm/clients/drm_fbdev_helper.c b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-index 003609aa9..8dcabfbd4 100644
---- a/drivers/gpu/drm/clients/drm_fbdev_helper.c
-+++ b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-@@ -1285,7 +1285,16 @@ static int pan_display_atomic(struct fb_var_screeninfo *var,
- 	dy = var->yoffset - info->var.yoffset;
- 	pan_set(fb_helper, dx, dy);
- 
--	ret = drm_client_modeset_commit_locked(&fb_helper->client);
-+	/*
-+	 * Keep blanked outputs off, leaving the new offsets stored in the
-+	 * client's modesets. Check them now, so that offsets a CRTC can't show
-+	 * are refused here, as a commit refuses them, rather than making the
-+	 * unblank's commit fail and leaving the outputs off.
-+	 */
-+	if (READ_ONCE(fb_helper->dpms_mode) == DRM_MODE_DPMS_ON)
-+		ret = drm_client_modeset_commit_locked(&fb_helper->client);
-+	else
-+		ret = drm_client_modeset_check(&fb_helper->client);
- 	if (!ret) {
- 		info->var.xoffset = var->xoffset;
- 		info->var.yoffset = var->yoffset;
-@@ -1327,6 +1336,9 @@ static int pan_display_legacy(struct fb_var_screeninfo *var,
-  * drm_fb_helper_pan_display - implementation for &fb_ops.fb_pan_display
-  * @var: updated screen information
-  * @info: fbdev registered by the helper
-+ *
-+ * On atomic drivers, the outputs of a blanked fbdev stay off, and the new
-+ * offsets are stored without a commit.
-  */
- int drm_fb_helper_pan_display(struct fb_var_screeninfo *var,
- 			      struct fb_info *info)
-diff --git a/include/drm/clients/drm_fbdev_helper.h b/include/drm/clients/drm_fbdev_helper.h
-index 5debf6a4e..6826cbe37 100644
---- a/include/drm/clients/drm_fbdev_helper.h
-+++ b/include/drm/clients/drm_fbdev_helper.h
-@@ -191,9 +191,9 @@ struct drm_fb_helper {
- 	 * @dpms_mode:
- 	 *
- 	 * DPMS mode of the last blank request, or %DRM_MODE_DPMS_ON after a
--	 * forced restore that committed. On atomic drivers, restores that
--	 * aren't forced keep the outputs in this mode, as nothing tells fbcon
--	 * that they turned them on.
-+	 * forced restore that committed. On atomic drivers, pans and restores
-+	 * that aren't forced keep the outputs in this mode, as nothing tells
-+	 * fbcon that they turned them on.
- 	 *
- 	 * Protected by @lock, but written without it during an oops, so read
- 	 * with READ_ONCE() and written with WRITE_ONCE().
--- 
-2.47.3
+I read the connectors' DPMS state and the CRTCs' active from debugfs,
+with drm.debug=0x17 and no other DRM clients open:
 
+- Console blanked, then renderD128 opened and closed (the case I
+  reported): the lastclose restore runs, both CRTCs stay inactive and
+  the monitors stay off.
+- Console blanked, then chvt to another VT and back: the monitors stay
+  off. The log shows the check-only commits from patch 3, and no
+  dc_commit_streams.
+- Unblank through /sys/class/graphics/fb0/blank: both monitors turn on.
+- Console unblanked, then renderD128 opened and closed: the restore
+  runs and the monitors stay on.
+
+The normal consoleblank=300 timeout also turns both monitors off. GPU
+power then drops from about 28 W to 7.6 W.
+
+For the series, as backported to 7.4.0:
+
+Tested-by: Craig Andrews <candrews@integralblue.com>
+
+Please disregard the patch I sent with my report; this series replaces
+it. Mine read fb_info->blank, which stays FB_BLANK_POWERDOWN from
+register_framebuffer() until the first blank or unblank, so from reading
+the code, a restore before then could turn off an unblanked console.
+
+Thanks,
+Craig

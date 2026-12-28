@@ -1,97 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798445822;
-	b=1Drx0/clU0Nf+NA4m8AMi+Y+iRWOaqo9Kw/8u16y1nnWsWZbD1iI7I/pYuSZGrYXYszG
-	 2S3VaTDQqFWNN65gV4+Cz+qmktQyrgYY5Xt36j0ziYQfLSq7sHKLTIKgZPynPSuQMgO4i
-	 IYdhWr9gZf7IsHBU9GVrrf4hp1MPwLPxY2jEaxrqGSXdYAMzs+67kWIHwxbctSNLspRgI
-	 IpNgFmSZEmlfRhVWqFX6I2RTtuRe6AT0fayAgoYJ9HBN3710FI4o8qelg74ymWkmkJ/n8
-	 e2TJosERGbqiy7D8Cu6hKn9n20eASFA7BPcmhFp9c08vqKvGan+sZVFnH/GvYBIMDIw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798445822;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798448468;
+	b=JioJPyUp6LIyx4vWUvEQEJOwdPyCQlCXIPQrQ/nXiKoOVs1qeTGD5zlEGFcUsKl6mx5W
+	 dd08KPBrSuZIWt5MSEci5UUOOinwy6JLuy8uDblQN3xxU3Huil0GlFo58y5o3YgU0WO6l
+	 alusT0b8/viZ02qazJxtC9eTQMusxmRm6ABQOnCltMtQ+79A7laqlACM4gkp0ckPyXTR2
+	 EDwpNCaF1c6rA29hSm7MlR+XL5w9Q3zZXIqNCgFkHbC0eAs6cgVr9CDrxRf/526DX5p/x
+	 FTL7MwKVBK/aF4MudfplPRcSRpUZPZOLXGtLvtNqgveOSK46+fJqYd4RYMXFGWTnRww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798448468;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=587ahsgUWTMxU/K4B/GHxP8oUbOXdRxwr856pBTE65E=;
-	b=oqmVW6828srwyHGi9ibKTGMCaRzXuFhDgDeg3/nKdrIR6fx8k0rrp+SKP3QlozE8y/+l
-	 h2jyGpFpZE0DtI7+R67KdlMX4oTGsS/S9LPa8cQYHxwKK5kTeN4TSDYTAtO0hGAqiWM0O
-	 pdr/qFmx+wwfKtFL/3N4XQUntbrniGRgtt7SesYmvhbsvfWv6U7XWvSyUgUO75V+sotgh
-	 MiATFiWxR0WgZmdKdUL1NbPyZyPXlxMHhz24NMeNV9LhYyf7Gz4bj6IvR1Lz8Wwxxaqz7
-	 mwB38Jawzvwcj1gw/Xo16OCxCI1wIUMg/3VF+BSL3nvBZCggyh94dzYRV3aJYLHOsoQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0adgO6V4f1VrNKsdAD4KGWYNZqwK7w0NJYreS/V4e3M=;
+	b=Qd91GJJHWblpbDpsTH4ALMb2lJCM1AcBodHcK2Q8Y3Vbvi30hDo/6LO8VCMTgPrf/YMf
+	 rUTbwSEsZt1ZSr3MxtewU3XNzaD0gPhHe6AiE4ZHlrbCrpQrUqS2vxCC4rxtfTqdM2jN9
+	 BRPh8j5eekkgn6UHzaMtaGJunXnBfw7HjoZk9odKfTGhF6TpeJ6zyIwTzmS97QaPyQZdi
+	 dAjPEfTo/6v8IVwPsPbAg1n37O0KrFU3A2wRq0xHsd7EjshTa7cDE+gwTMs+2WIZygbT+
+	 ohazrBLyJfjK4VcHKMiKSDOtn2CmBMe/OsTD5qkHlcHR2vvFP19sNfawuq+Zaco6E7g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pSjC/DjO";
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YU2BLC3b;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8389606A682
-	for <linux-fbdev@vger.kernel.org>; Mon, 28 Dec 2026 08:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8389606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51FD7606A6A3
+	for <linux-fbdev@vger.kernel.org>; Mon, 28 Dec 2026 09:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51FD7606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSjC/DjO
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8f23caebb97so3324758b3a.3
-        for <linux-fbdev@vger.kernel.org>; Mon, 28 Dec 2026 00:17:01 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YU2BLC3b
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b7e7436bbeso40086937b3.2
+        for <linux-fbdev@vger.kernel.org>; Mon, 28 Dec 2026 01:01:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798448467; cv=none;
+        d=google.com; s=arc-20260327;
+        b=el9JmlF6ZQxAwq5fSSeZRo8aNvrwu/M5eiM5C2glurKHKHDuryTkMukNf1YPjnT6fo
+         34J2XH+3/hmzZKk+B7PpUcedYET5b/5r+ySYpc4OEhRP10A9ESD0ouoz+3GhJviskqYA
+         PL4HRyqRU6mnOtEF1JjHl0FI+hfAG6Yh2uT/kNALJOmU4B4HdoFiQzlqTnr7NkLvgSkO
+         sdksCcxkqYZpUtX5GNIk+Kfeomk0cnBWROPROU2yytj+xujCCqrdQW46P8yv1qJFii1/
+         Eh2sN7H8cQWm3CpoTS0HpcaMFCw/MwU5nOrqr4yl0rQw4wpBIfYK3bpDRAn0/ltbBj7M
+         i7Cw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0adgO6V4f1VrNKsdAD4KGWYNZqwK7w0NJYreS/V4e3M=;
+        fh=5PTcdHZE21GUX9w14vIcmgF4+6mb6Z0zwma0elH7C5U=;
+        b=XrPyIIo/UiS5fT2agI0+r2oJug0Tnx9Jum7WuA5ONZcC/RupHnA5aohbmHwFiUObom
+         m0CTykuHhOp/571ffmQhnhkmpQ5IJL5JYaW+RRA2Cq2UkjNkY2yY6OIA4p7VgprwiAno
+         Am9IrrmXElLCBEutWR0QqPs+ABPRJoAPYV+XEPI9q+uSpDOEthGQ17A0uVrV1a2Tmcqa
+         y3zbKhjHEomfNwv19seVke4W/kLVPLFnZBztEZgGFtz9A+2J2Vx64/ucP80Ctb0q32FE
+         oQgKKxLEqeSZ98MLq3RupF+u9PEIFodw6wBTqItwsSaw43iZf6+LlSjv/vTifEPSJYvt
+         EGBw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798445821; x=1799050621; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=587ahsgUWTMxU/K4B/GHxP8oUbOXdRxwr856pBTE65E=;
-        b=pSjC/DjOMCSE2zMSsw9XFqriJABHIqH6Z1AZSEYp4gHwrQ+oFLOsve7HUXvUtJyuAU
-         dt1lUoOZdsNQ+ktsoZwD6eB4ZqVh7RCkTk3Q3vL8scG0enfXJHqpSA0N3vT7RIKkW2M6
-         XF1v22vMWI26MqjcPsXZOcLoNu4BcuImOmfPhxhYORVdqsdInNvVRxCj62rBzqZoriSe
-         gGItdWjKMz35SZyy3DJSmbSJq8doivybAvDE/MHWJ0SkjxGpw6jOEqqsA2YMRgyO9Wc8
-         pVK0CyL1MLuwKqNu4oMXRJwcPQBqw+xurz39e4+fsnijgiefBuNVZXW4od2+RBnTGzk7
-         5oEw==
+        d=gmail.com; s=20260707; t=1798448467; x=1799053267; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0adgO6V4f1VrNKsdAD4KGWYNZqwK7w0NJYreS/V4e3M=;
+        b=YU2BLC3bGTqcfyBo1VuRJ3j2/RxE/2X9NVWkDkwgUP3jtlDFyjt+0k20e8weDpQ9d2
+         9flmHunQubbOH341RNC8oXr0TCZMxRaLwpsRK99S1Ur0oyg2OWxHIGQaikiZR1O7XS7D
+         fo6l4sc2RfyFNaRC1uxOj+1tahKLIzmOBh/8ign8Vobs2VMN8ohSXwSbJIP9XirXe5Sz
+         3SEwwFcjD99RZ7Htk6f3nJ3g00ja1h2y/fooBGAYHTrbL8mleTnr3Wh/3uYhAITr8N6b
+         dzCD6IdS2jenTaF4WALdR4TsSww+3wOi5TlkjzQoi0hryPxZTWDUZo1A89sB0efH5kEo
+         Sqrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798445821; x=1799050621;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=587ahsgUWTMxU/K4B/GHxP8oUbOXdRxwr856pBTE65E=;
-        b=M06ddRS9vCigFjx61BGmok9R2fwkOcyYEaAhDMLGGQ6myZhmWwO8rp4S9bJ8YRnmGP
-         2lv00moq/u7OHjYyOO2TJHBbdnccK09+CDX/oKERkISrdpW9rfitMIsylR9aCBrn/qSZ
-         I6IUGpfWfAC3jN1snHdgeRIemwaW5OEfQ/SQw6Bt7rcEGiC78gQmf2fEWwTwsMNqTRXW
-         yLAU+77Bp7h8oUHai7VgJE0X9fWOCEQomJSd9LU7yOaIaAlNgbmEDpoxgM/Y21SQuZE+
-         FqGJEsmPmsn95KLKabkjIfb/d8uLve5e5tLjf9ua2iYE3l/V2p63hnhfOhHVh/JPcFL3
-         XWIA==
-X-Forwarded-Encrypted: i=1; AL+hErFvmvtRXPpnyvNez22Ec4gWclyOTFbVCLyRiH+FJNudCAHR6vH00u9GcelMq8iI3wEYjZh7qbdlzS/wwA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHghr1gPZZPGO+9CcpEyxxQiFaHpysRuLyXoYLmNxl2fwfSsfZV
-	eds1vM6UYJD9YRL2LqLTAnSq7QISs5QLurYdtbie+YjhTYyn5lw6drhl
-X-Gm-Gg: AZFdTZdkjscmaA+nXcP+1HOa6X9I8LEBfOWPvmjG4BV8HibxL3FQtskST6veeDbRiko
-	PolEcjBWcAB8tQrou/CquKTd2NeVH6NhLPBvjVZMQbAqDVJRzwDMYokoJvv4HuPCCAlGjXGw1Hk
-	BNFVfg0op36H5pE4WujFUU1jgFErhW/j4SLxtORzR/cPjweLqB4eMUqWGOMFqlIWoii4FmGu9MF
-	6ehZUB4qQRnYuvFIMCQdVCGi6HbVJ0gO0cI9RmC8wj6IdbkVxDNyCPFpGwdSQATMSDLyWzQIbgI
-	jGt0+kXti9y0l7qU5GGDRekdIUdn9lD+dXXvop9pU2Je2Ny3QTZiO5OHyAllcjOLWgcapMtarH8
-	3j3RhMWjUSIdenFbU4ubCiBSeMOfA/+Rm5D06dEtisHWyuWkYVdA70w7LH5N6Mv46Lx2gm/vp6J
-	g28MXO2S3TbE8/T5T0f1dWwsrubeVz1tI0N/LGZIIcyubhCl52rkSTXG0JfZ6/nqHhWPSpR22sc
-	ILFX9m6TOFYyyV6EUa7zn4xz0hsfOZRUlTQAz+xN++Eh5ibuZ05K8TzO77esom0zMqnXcz60xuO
-	anaYJtyoDnJ4lt2qBOqSa3qy4KAXp+fQVCdCnPy/WufPT17eoRNdxSBZAO9maxMNCs9eyTaxHyt
-	PfHrotAP0R1gzxR3hSWAsYqjFi6r8ZjgirB5tXYZDNBRm+W+MYE1NytkqHgUUj5wngZ39rG8jxx
-	MzMxw+wKPQ6YtiTxB6L+HWcg==
-X-Received: by 2002:a05:6a00:2190:b0:89e:37b0:d1bc with SMTP id d2e1a72fcca58-8f274e02541mr14747651b3a.28.1798445820861;
-        Mon, 28 Dec 2026 00:17:00 -0800 (PST)
-Received: from james-kubuntu.localdomain (n58-110-95-24.mas4.nsw.optusnet.com.au. [58.110.95.24])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm20096019b3a.37.2026.12.28.00.16.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 00:17:00 -0800 (PST)
-Sender: James Poulos <jamespoulos113@gmail.com>
-From: James Poulos <supernitsuasnowpee@gmail.com>
-To: deller@gmx.de
-Cc: tzimmermann@suse.de,
-	linux-fbdev@vger.kernel.org,
-	linux-omap@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	James Poulos <supernitsuasnowpee@gmail.com>
-Subject: [PATCH] fbdev: omapfb: Request memory regions for DISPC, DSS and VENC
-Date: Mon, 28 Dec 2026 19:16:52 +1100
-Message-ID: <20261228081652.222726-1-supernitsuasnowpee@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1798448467; x=1799053267;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0adgO6V4f1VrNKsdAD4KGWYNZqwK7w0NJYreS/V4e3M=;
+        b=dyFlTVvaun+Lqa6+vDPIfQdxJjy/7ySWNsCmRQv/VscVnG74J8nl2UbjDwg+3IWqS6
+         ie3+loROonL/XWlWLIzn56EJFA4itJ+DSYTcM8BwbInxHHLrtg6qpzZenkOHi+tZ/g1r
+         jMLp8kSGGga4kB64QuTGILiH/+Z1+o7ZlJ+N0A01s9WkzLZdqNUEdgs1XGaSmBxIB/XS
+         DVv2Prx7Y6iR5gQ7M+/qBEZrbr/MwB1zOK0hX3HcXzcnaFUIGXcgiSr3OBwKrfXx1nvV
+         PhZ6k2h37sevg6keiy71dgFJeHpc085el+d2G40+rEljgFGlUIi/8y1OzclQZBvmM7X+
+         xLew==
+X-Forwarded-Encrypted: i=1; AL+hErEhZzV+A0Mt8EBNudRpyh8D6fooZ8TT0HWmQ9akvfwN0tS8XsUjjrXQ49L5ghxdT7N3TkDRr4WJvuHu6A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE56bHit8h2uAxsqcQvDG6W28BdJaNqwAI0iXWJEgS8Q+PPmuDX
+	UnB6IEmBIjITba8WqB/+9PwbAt5qGYSbE+3vMGtzttEu0YVS32HaSGFbR7oImdtRkC3FfCp1dA1
+	muqRYaGQxuz519ixJHkX7CUwLEajIk88=
+X-Gm-Gg: AZFdTZdUS58+b7JXvNC4z71VrAzBhwW2/vt/ecvr/ylfmLEbCncHXvQSGnaiYJQenGC
+	wEFg1NCgOfGDCGA6vNe3Oiy0bm7EWTAbbq+56/afHMjqAk/JvdgdSx5hResWhl9rEaCBADjUEce
+	QJG+2vSySJahTeQO5rEwsuDUFVk9vRX1upxU6h1qUKXZMCHloh2rgDGRQ8ohWtZDM3JBvs1dPAH
+	Rt3MtLqZfdJr1sgcimqKJdKSBAtq/P47geWNVBbxCJf3ksMsp7xCMJlInqdA69PUPRRK8GHrqFx
+	ENMexLytYf0igev7psu9Rfy9+E8u5z+xXCfzaIzJ2vwTiL5uSGHVwRrB7VSbvdqBTeSBKoDnTB7
+	zl8BcMtdgKjbeBqHI/0WQmmOCr4rLjYMblzGUgaQu1Myr2WkoGpNIAmlFf3U8pH/1RESoPnfenN
+	FmXoJz9femJEiIU+z+vgzoGq1zhkXEOAncFLztv0jhUGe6bcDt7Y4izjm41raULHeGDfKh7V9lv
+	Hnj/soi8w737lnZYKs2o1UcSve2TYNlhxXWuU9oprUg2g8eF2G4MLOvOnWy5YGPKP4msbljOQmM
+	/XVS5Cwk0w0w7WQ+rM8=
+X-Received: by 2002:a05:690c:d87:b0:8b9:3e98:ef02 with SMTP id
+ 00721157ae682-8b93e98f05fmr24433117b3.96.1798448467186; Mon, 28 Dec 2026
+ 01:01:07 -0800 (PST)
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -101,140 +107,40 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <CAMB3tSm_CWkPYEh143Nd0KvVSw=TjYCGSOwib6-YNp84b-VdDw@mail.gmail.com>
+In-Reply-To: <CAMB3tSm_CWkPYEh143Nd0KvVSw=TjYCGSOwib6-YNp84b-VdDw@mail.gmail.com>
+From: Andy Shevchenko <andy.shevchenko@gmail.com>
+Date: Mon, 28 Dec 2026 11:00:31 +0200
+X-Gm-Features: Aa3M54rVHl7vnvcuWpwypcwshUhf0yV94Y1L17roHQX8y5mL4hYMDVjpe5mImJk
+Message-ID: <CAHp75Vfs=mJyT1cfUChafhupogcsGDxMt6+=U-a1MwWO4OFU=A@mail.gmail.com>
+Subject: Re: [PATCH RESEND] staging: fbtft: zero-init init sequence sentinel
+To: Yash Dodia <yashdodia.work@gmail.com>
+Cc: andy@kernel.org, gregkh@linuxfoundation.org, linux-staging@lists.linux.dev, 
+	linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The DISPC, DSS and VENC drivers map their registers with devm_ioremap()
-without requesting the memory regions first. The ranges are therefore
-not marked as busy in /proc/iomem, and a conflicting driver that maps
-the same registers is not detected.
+On Sun, Dec 27, 2026 at 4:29=E2=80=AFPM Yash Dodia <yashdodia.work@gmail.co=
+m> wrote:
+>
+> Resending as plain text. The first attempt was rejected by
+> linux-staging and linux-fbdev for containing HTML.
+>
+> fbtft_init_display_from_property() allocates count + 1 elements so
+> that the pre-increment reads at the end of the init sequence stay in
+> bounds. Only count elements are filled from the device property, so
+> the extra sentinel element is uninitialized when it is read into val
+> after the last command or delay entry.
+>
+> Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as
+> zero, which is neither a command nor a delay marker, and the loops
+> terminate on the index check without consuming uninitialized memory.
+>
+> Build tested with CONFIG_FB_TFT=3Dm on x86_64 defconfig; no hardware test=
+.
 
-Use devm_platform_ioremap_resource(), which requests the region before
-mapping it. The mappings were already device-managed, so their lifetime
-does not change. The component framework releases them on unbind, which
-allows the regions to be requested again on a later bind.
+Why do you resend it? Where is the changelog?
 
-The register ranges of these blocks do not overlap in the omap3, omap4,
-omap5, dra7 and am437x device trees. The omapdrm driver already uses the
-same helper for the same blocks.
-
-Remove the DSSERR() messages, as the helper reports errors itself.
-
-This addresses part of the "Request memory regions in all fbdev drivers"
-item in Documentation/gpu/todo.rst.
-
-The code and this changelog were generated with Claude Code (Claude Opus
-5.6), which was prompted with the text of that TODO item. Compile-tested
-only, on x86 with COMPILE_TEST. Not tested on OMAP hardware.
-
-Signed-off-by: James Poulos <supernitsuasnowpee@gmail.com>
----
- drivers/video/fbdev/omap2/omapfb/dss/dispc.c | 16 +++-------------
- drivers/video/fbdev/omap2/omapfb/dss/dss.c   | 16 +++-------------
- drivers/video/fbdev/omap2/omapfb/dss/venc.c  | 16 +++-------------
- 3 files changed, 9 insertions(+), 39 deletions(-)
-
-diff --git a/drivers/video/fbdev/omap2/omapfb/dss/dispc.c b/drivers/video/fbdev/omap2/omapfb/dss/dispc.c
-index cbe3cc545131..3c2c0c3423f3 100644
---- a/drivers/video/fbdev/omap2/omapfb/dss/dispc.c
-+++ b/drivers/video/fbdev/omap2/omapfb/dss/dispc.c
-@@ -3902,7 +3902,6 @@ static int dispc_bind(struct device *dev, struct device *master, void *data)
- 	struct platform_device *pdev = to_platform_device(dev);
- 	u32 rev;
- 	int r = 0;
--	struct resource *dispc_mem;
- 	struct device_node *np = pdev->dev.of_node;
- 
- 	dispc.pdev = pdev;
-@@ -3913,18 +3912,9 @@ static int dispc_bind(struct device *dev, struct device *master, void *data)
- 	if (!dispc.feat)
- 		return -ENODEV;
- 
--	dispc_mem = platform_get_resource(dispc.pdev, IORESOURCE_MEM, 0);
--	if (!dispc_mem) {
--		DSSERR("can't get IORESOURCE_MEM DISPC\n");
--		return -EINVAL;
--	}
--
--	dispc.base = devm_ioremap(&pdev->dev, dispc_mem->start,
--				  resource_size(dispc_mem));
--	if (!dispc.base) {
--		DSSERR("can't ioremap DISPC\n");
--		return -ENOMEM;
--	}
-+	dispc.base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(dispc.base))
-+		return PTR_ERR(dispc.base);
- 
- 	dispc.irq = platform_get_irq(dispc.pdev, 0);
- 	if (dispc.irq < 0) {
-diff --git a/drivers/video/fbdev/omap2/omapfb/dss/dss.c b/drivers/video/fbdev/omap2/omapfb/dss/dss.c
-index 3624a7fbdca8..172298a3cff2 100644
---- a/drivers/video/fbdev/omap2/omapfb/dss/dss.c
-+++ b/drivers/video/fbdev/omap2/omapfb/dss/dss.c
-@@ -1066,7 +1066,6 @@ static int dss_video_pll_probe(struct platform_device *pdev)
- static int dss_bind(struct device *dev)
- {
- 	struct platform_device *pdev = to_platform_device(dev);
--	struct resource *dss_mem;
- 	u32 rev;
- 	int r;
- 
-@@ -1076,18 +1075,9 @@ static int dss_bind(struct device *dev)
- 	if (!dss.feat)
- 		return -ENODEV;
- 
--	dss_mem = platform_get_resource(dss.pdev, IORESOURCE_MEM, 0);
--	if (!dss_mem) {
--		DSSERR("can't get IORESOURCE_MEM DSS\n");
--		return -EINVAL;
--	}
--
--	dss.base = devm_ioremap(&pdev->dev, dss_mem->start,
--				resource_size(dss_mem));
--	if (!dss.base) {
--		DSSERR("can't ioremap DSS\n");
--		return -ENOMEM;
--	}
-+	dss.base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(dss.base))
-+		return PTR_ERR(dss.base);
- 
- 	r = dss_get_clocks();
- 	if (r)
-diff --git a/drivers/video/fbdev/omap2/omapfb/dss/venc.c b/drivers/video/fbdev/omap2/omapfb/dss/venc.c
-index ed283029ad95..c9082689cd44 100644
---- a/drivers/video/fbdev/omap2/omapfb/dss/venc.c
-+++ b/drivers/video/fbdev/omap2/omapfb/dss/venc.c
-@@ -806,7 +806,6 @@ static int venc_bind(struct device *dev, struct device *master, void *data)
- {
- 	struct platform_device *pdev = to_platform_device(dev);
- 	u8 rev_id;
--	struct resource *venc_mem;
- 	int r;
- 
- 	venc.pdev = pdev;
-@@ -815,18 +814,9 @@ static int venc_bind(struct device *dev, struct device *master, void *data)
- 
- 	venc.wss_data = 0;
- 
--	venc_mem = platform_get_resource(venc.pdev, IORESOURCE_MEM, 0);
--	if (!venc_mem) {
--		DSSERR("can't get IORESOURCE_MEM VENC\n");
--		return -EINVAL;
--	}
--
--	venc.base = devm_ioremap(&pdev->dev, venc_mem->start,
--				 resource_size(venc_mem));
--	if (!venc.base) {
--		DSSERR("can't ioremap VENC\n");
--		return -ENOMEM;
--	}
-+	venc.base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(venc.base))
-+		return PTR_ERR(venc.base);
- 
- 	r = venc_get_clocks(pdev);
- 	if (r)
--- 
-2.53.0
-
+--=20
+With Best Regards,
+Andy Shevchenko

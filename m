@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798539519;
-	b=gV4dBO/ozd/rQtCGLGSbT7XqjTe/ZCgN+V7PM4Pt60YD9uMcLC5OMbJSi6+eO1bWsqDu
-	 2wMN3lOXUVsnzTNYgE3W+eRnLha+GHy8BX6fkyabt4NjE2pzSJ7s77se7beJstsLNnNPD
-	 PrfvrJKak9ndCms3gD1HTEpfke0oSrh8QBJ7Pw79fMrSowWcKOomvZQGVF7seknrQS9Zd
-	 34EWykE+7P96SsiyYhS2hFrGeEqNPFBe1T5He+ns3BsXPIeo+6dVc7Vs7Sp1z0NxQaeja
-	 dZKPdpAcy2vDu7ZunDX/eGsFu6Wh+UzpcQOxlzJLAxhHrvOtQVMgclBQWf5+F3LkStQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798539519;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DHnxpEyVehtLTvpYjpwpWuH4JwhUnqfV+GHSNyJW1Wk=;
-	b=fhdQGpljDjZAtOkdX0t5PzWsD1BLzI1htPe1/0mk/vLDxHxKe4ySmDeVbkmrjUBrG7E3
-	 xxjyTSFc0L6GJAh8M5ZLp2DOL6dgEXXWI2aNH0R45i5garlWrj7cze2nLpFNb+Jy8xW5J
-	 UxjLG/w6vzG4rv/qzWUwzMH3IW/aQPj2VD2+n9NJuE+QMNf2uBnSTDSEQXwMKGtW1QSJD
-	 vwIzXDXC18MR9NihTKOsliKbcBTdAMPSphz/S2J2q0407cAhLFCYL0tHv/bnTb6RzoKjt
-	 TIqT33U3zKtR8L5E2urx65DRLZQ0zBMwFb6IfYWJc0ktDCKEGUQHdfJS+3Bvrw+PRPQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/EkP6Kw";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798539826;
+	b=HTyMTnOP28BBw3GDOUmBBoqjVfOxXjEUPPu4CD6p/U42Xg6244Nng7usXJQODnFrTfgB
+	 8s0v9DPKrjQxfr33tC5MFxkHEr5qm8wlk/BagwQv3yKDXyQGeK2zWYAJxgEOSArkw+odQ
+	 chDd/rYQEcG5wY6D2785sP+NCLQiNsphvVc0S8Vgn+1CWDmTf/yXevnHnEWkEbE34NMYL
+	 IJo6pFsnCR0V+NtDmipJIsoA9VtxXfMgyYq946/xMJ5cGIhYSBVp8ywiSBfMk7p6W/dfe
+	 9YjFynJAfb9nMfJs8CumrcvHDMbGfkuXNsqdpP6NW0ZLj362tX48GNl7DIzlaKApIOA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798539826;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=SXkoS2AUjPrHW36yVa0Gf1iVXb6+vIVRnjaf26Pct3E=;
+	b=red2Yh39Cdv67FFKd/DbA19WHVDTxTzHkWVRnqtEJMXElZrNNhOmcj6JS8asOOMMy3Ge
+	 1icH58QDr8JgYnFuY8ylPt9MboWgLhMsagIejsl0JnW07SViagl5TVO/LMkFN0PP/P/+u
+	 VKYPnYL5c461kFF5Zg7K3XLzOK5vyLYU+jVnIXIA8gD2Hi4eNnuLv4N90Gih5QZeGVnYS
+	 CDCJrkEd+/b7tjrDqK1bZuJwaHrSb06yeO7Cx7DAqXyQ1Vydw8Fv5dhfo3zRxv8nAdaBi
+	 QCWK5u2rkWvNpSGpPvtyvw9w6eVUq2IVIz4rdG6g2LyF6FigQ3AptwmDvBvvfnU4aTg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nPYOs+1r;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1109B606A31F;
-	Tue, 29 Dec 2026 10:18:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3049606A31F
+	for <linux-fbdev@vger.kernel.org>; Tue, 29 Dec 2026 10:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3049606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/EkP6Kw
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798539518;
-	b=HXrOQ2SN9Zv5WAJAPOX2bCBu1y6EU+6aSvZJ/kiw6TvNxpVVvzOlenZa29Jkrop6sU+4
-	 1ASzaUNOOQPAvNKxU9JonG4mlOlQPwFtEE31eXVJDB/2w49+pv4Z54rJ2kxcImdsAGuef
-	 oTHKQ+Wkvjm5Ep9sKA4tNK/KUvBZvE6YuP+hwXIH7UX4tJR8X85YKFJwp4wcdAVW6z/I1
-	 Is5OsXHlotxxqY/tjjAg7YG6Ne9PUoWyZLL2Y91EPjnz141H+tqKJn27Kl+Rl5/qK7T6E
-	 Hm0N7+tVzIbe54jPpwu31AYYgXAm643mZeFCbwmvmwNAyeVIC6AMdr3nVu6p8yhb+1Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798539518;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DHnxpEyVehtLTvpYjpwpWuH4JwhUnqfV+GHSNyJW1Wk=;
-	b=G8oTQUkWNYEctlFkehosngb1cj7Yr1Hh/vrsMEvXQpX1IvPIXjMJSYaEc9662Nx6IhE9
-	 Y4SwzZFcuWdBoWRVXExF90KDDwM46l7psA0UU84mK8UnO6PFSV0LURCFpuZAHxX5dnWjd
-	 QzO5vC/Jqaz6UgfN7jPshTLoM7WSYvyzlg0m9T0EUxt6hlavE1ReSCXw8NMOYU+QF1+10
-	 drecqt4gTAfKoeiav2D30Vqdj5aBMYWctRBL5Ydk8yfyoqBqGqL//Yg1LkFTKfXgfge0z
-	 jUE+LOsnqOsOQYRZgq+9oaSUW1qL/+rNdHDpRhDyFnB3d5iu+KsleIuyt1BYEWW2FOg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 284D61F000D9;
-	Tue, 29 Dec 2026 10:18:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798539518;
-	bh=DHnxpEyVehtLTvpYjpwpWuH4JwhUnqfV+GHSNyJW1Wk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=a/EkP6KwfaMw5NBYKTauO8+tusyJWEbXIM3RC3wD7xDtzD0/M7yCMAwGG2dFgn/FI
-	 VroLjkmVmYwxy/1K69jf1iMO0giAI8K56MzTeiUGI71mt7r63uTO7tLLpbEb/RP5P5
-	 eoTEV+36e2z+yFi134MqcY++VBrITOajOW65DLEaFviUCq7yz1d5x1N82KPJmwOYk+
-	 Mqz0iGWox45JyheALYUV7W2o9F232ig9wGrhC4q1bVVgvoPwOcBTVo/CASHsIc0b1+
-	 OzjTeDYUyHh6nqKCzxSUWORIP3WbBC8G/ai6EB8vGfgGipvKApQrObL2MfmJzHDtsr
-	 9CxBjpthxBRAQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7C19F585F6;
-	Tue, 29 Dec 2026 10:18:37 +0000 (UTC)
-From: Yash Dodia via B4 Relay <devnull+yashdodia.work.gmail.com@kernel.org>
-Date: Tue, 29 Dec 2026 15:48:30 +0530
-Subject: [PATCH RESEND] staging: fbtft: zero-init init sequence sentinel
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nPYOs+1r
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798539826; x=1830075826;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=SXkoS2AUjPrHW36yVa0Gf1iVXb6+vIVRnjaf26Pct3E=;
+  b=nPYOs+1rChDip0/daP5c4chu1Z2Dai5Y7RQXH13q4S5KCZ7XNJbf8zoW
+   nRHvWpt42oogV9P7GOBQ568y6OkjKpY6aXSkDP/dbi8xE9EQGw/Saw1g1
+   RkO0cfz2GjxIFTWn2718uTSJ6q4gvclFAPCPcV5bEXHUdmUbHGZNoe5HS
+   kB9+RjIpob7udKVkr7oS7YQpKd9nAkUgUGoekYWQZpH+I96wxUKiQ/lyT
+   pfTBsk7yRFsPjkrBLB4YDDMQ8VcZD65Brtw1GFcdkYwWWXMDRuKNA6Kqg
+   /8rdG5u+H/xkMRgSqbVsaNpM6VpsB2+u+8UWui7VzMeTG1iauU/uau/7/
+   A==;
+X-CSE-ConnectionGUID: LLWHoJmwRrKRZaaEG5iaOg==
+X-CSE-MsgGUID: jx5ya85YQTy4IK8dR+NiiQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7430790"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7430790"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:23:46 -0800
+X-CSE-ConnectionGUID: UuuclP2UTRuk62o2X2h+ig==
+X-CSE-MsgGUID: CdK9Z565SsC5kwyUuhrLQQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="17092596"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:23:43 -0800
+Date: Tue, 29 Dec 2026 12:23:41 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Nikita Rusakov <nrusakov079@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
+	linux-staging@lists.linux.dev
+Subject: Re: [PATCH] staging: fbtft: drop unused argument from
+ FBTFT_SPI_DRIVER()
+Message-ID: <azOKLU4mbMNXglNx@ashevche-desk.local>
+References: <d2356544-c1b9-43ba-8d0f-8fd0304ffe40@gmail.com>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -82,78 +81,26 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-staging-fbtft-init-sentinel-v1-1-eecafa1a58ab@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAPaIM2sC/yXMsQoCMQyA4Vc5MhuwFZRz9lYHHcWhvaY1IlGaK
- MJx727V8f+HbwKlyqSw7Sao9GLlu7Rwiw7GS5BCyKk1+KVfO+97VAuFpWCOlg1Z2FBJjIVu6Fx
- OIaxy7DcJmvColPn9009wGI7Dfgfn/9dnvNJoXxrm+QNKTEI2hwAAAA==
-X-Change-ID: 20261229-staging-fbtft-init-sentinel-11fdaa3fb97d
-To: andy@kernel.org, gregkh@linuxfoundation.org
-Cc: linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev, 
- dri-devel@lists.freedesktop.org, Yash Dodia <yashdodia.work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798539516; l=1800;
- i=yashdodia.work@gmail.com; s=20261229; h=from:subject:message-id;
- bh=jQ2UazSh5o+xxVaUX/vgYJFyvter1cXJN5o9zg7+C/0=;
- b=/6v1WyJGoZLzCFSXj/dpqSHTKwM33cLhhbKIcUVQFz/a39GjpGAmQwlGJeRK7HAovyXTp5pkI
- TgHer9OH2GaAO8VJEcflO+GcBK0DKxs/QIYkkNkrv60iozD6GzDQPfd
-X-Developer-Key: i=yashdodia.work@gmail.com; a=ed25519;
- pk=vnRHepKlVkbf85YE5Ezl7sOt3v1G+La7pLheK41pop8=
-X-Endpoint-Received: by B4 Relay for yashdodia.work@gmail.com/20261229 with
- auth_id=2037
-X-Original-From: Yash Dodia <yashdodia.work@gmail.com>
-Reply-To: yashdodia.work@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d2356544-c1b9-43ba-8d0f-8fd0304ffe40@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-From: Yash Dodia <yashdodia.work@gmail.com>
+On Sun, Dec 27, 2026 at 07:02:06PM +0500, Nikita Rusakov wrote:
+> The _compatible argument of the FBTFT_SPI_DRIVER() macro is never
+> referenced in its body, because the OF device ID table is defined
+> separately by FBTFT_DT_TABLE() in both callers.
+> 
+> Remove the unused parameter from the macro definition and its two
+> call sites (FBTFT_REGISTER_DRIVER() and FBTFT_REGISTER_SPI_DRIVER())
+> to simplify the interface and resolve the checkpatch.pl warning about
+> an unused macro argument.
 
-fbtft_init_display_from_property() allocates count + 1 elements so
-that the pre-increment reads at the end of the init sequence stay in
-bounds. Only count elements are filled from the device property, so
-the extra sentinel element is uninitialized when it is read into val
-after the last command or delay entry.
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 
-Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as
-zero, which is neither a command nor a delay marker, and the loops
-terminate on the index check without consuming uninitialized memory.
-
-Build tested with CONFIG_FB_TFT=m on x86_64 defconfig; no hardware test.
-
-Fixes: 4bcd9eae7310 ("fbtft: Fix the initialization from property algorithm")
-Signed-off-by: Yash Dodia <yashdodia.work@gmail.com>
----
-Resend with no code change. Previous mail was mangled by Gmail.
-Sending via b4 relay as Andy suggested.
-
-To: Andy Shevchenko <andy@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-staging@lists.linux.dev
-Cc: linux-fbdev@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org
----
- drivers/staging/fbtft/fbtft-core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/staging/fbtft/fbtft-core.c b/drivers/staging/fbtft/fbtft-core.c
-index c69ba12d4..d0281168f 100644
---- a/drivers/staging/fbtft/fbtft-core.c
-+++ b/drivers/staging/fbtft/fbtft-core.c
-@@ -849,7 +849,7 @@ static int fbtft_init_display_from_property(struct fbtft_par *par)
- 	if (count == 0)
- 		return -EINVAL;
- 
--	values = kmalloc_objs(*values, count + 1);
-+	values = kzalloc_objs(*values, count + 1);
- 	if (!values)
- 		return -ENOMEM;
- 
-
----
-base-commit: 56a798102047d888d67c291556c659daff140593
-change-id: 20261229-staging-fbtft-init-sentinel-11fdaa3fb97d
-
-Best regards,
---  
-Yash Dodia <yashdodia.work@gmail.com>
+-- 
+With Best Regards,
+Andy Shevchenko
 
 

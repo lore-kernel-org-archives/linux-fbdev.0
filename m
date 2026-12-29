@@ -1,77 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534597;
-	b=hdTd4riPhSdd/H4VRhRMi2HE8DwttMgQPdWPK87bhBHqyYK7NQdl58nPbOv766qOUIJT
-	 OdsSKtAiKuK7wEAh8ZifhwAiDiPi0uU5XkTmNV57M9J+PXG6oJcYRNzwzGT/eyUF2e3BE
-	 I1cREn2lDvgM7UmcVhxGg3chpQ98Miraf0zVGpQld7lzeiX9HoICxhF50ki93IUiQtQV6
-	 PqrDGPFWAqlT63QQ/3MDk21Z3301EcofGz6G6mnLei/n1Vwa5tYSmqjhmdK8DI/aj2tCi
-	 THbNLGvzOG7jJBYcrKIXqQl1MGZlfwEqhd8dH9RpaO0ORsJEIopYYf18/ccuuNL3k9Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534597;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=fTk1WHH5gbdI/cY6rl6jR2a9X3vwIS+OebAi/acs3P4=;
-	b=2qzvbTbBVn9z3Fnrjp8b8GgwH7XRc1mqhiJpxBs6HMahWs8BzZPAby7F2i21BX981ztY
-	 i/xJ8lGdgxY4kDdf+y0wRp2TsHwv+TgQDRd5uhfOvlg2X3WS7s/QmsLloqsNnJEEsIXZf
-	 iTlHGWtl96jxsc2wpKoEvKxPt5+JAPqzufXyoNf5JfzowuQsb6JJ0Rid5ZRFg/XCV4vXb
-	 gHGuPp9nv4Chlird6VSlS1c0+qNLY0lqeHDWZ4qa0cBfi9jopvqmzjzPaY0Ed8S0MCuaF
-	 M19xRlmI0l1oKZ8y3+18Q2Faxmx6BmL+KB8oQ9GHM2YqvetqecxoI07DdM8VKl2uCyg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DoyPHWpb;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798539519;
+	b=gV4dBO/ozd/rQtCGLGSbT7XqjTe/ZCgN+V7PM4Pt60YD9uMcLC5OMbJSi6+eO1bWsqDu
+	 2wMN3lOXUVsnzTNYgE3W+eRnLha+GHy8BX6fkyabt4NjE2pzSJ7s77se7beJstsLNnNPD
+	 PrfvrJKak9ndCms3gD1HTEpfke0oSrh8QBJ7Pw79fMrSowWcKOomvZQGVF7seknrQS9Zd
+	 34EWykE+7P96SsiyYhS2hFrGeEqNPFBe1T5He+ns3BsXPIeo+6dVc7Vs7Sp1z0NxQaeja
+	 dZKPdpAcy2vDu7ZunDX/eGsFu6Wh+UzpcQOxlzJLAxhHrvOtQVMgclBQWf5+F3LkStQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798539519;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DHnxpEyVehtLTvpYjpwpWuH4JwhUnqfV+GHSNyJW1Wk=;
+	b=fhdQGpljDjZAtOkdX0t5PzWsD1BLzI1htPe1/0mk/vLDxHxKe4ySmDeVbkmrjUBrG7E3
+	 xxjyTSFc0L6GJAh8M5ZLp2DOL6dgEXXWI2aNH0R45i5garlWrj7cze2nLpFNb+Jy8xW5J
+	 UxjLG/w6vzG4rv/qzWUwzMH3IW/aQPj2VD2+n9NJuE+QMNf2uBnSTDSEQXwMKGtW1QSJD
+	 vwIzXDXC18MR9NihTKOsliKbcBTdAMPSphz/S2J2q0407cAhLFCYL0tHv/bnTb6RzoKjt
+	 TIqT33U3zKtR8L5E2urx65DRLZQ0zBMwFb6IfYWJc0ktDCKEGUQHdfJS+3Bvrw+PRPQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/EkP6Kw";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0C1606A330
-	for <linux-fbdev@vger.kernel.org>; Tue, 29 Dec 2026 08:56:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF0C1606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1109B606A31F;
+	Tue, 29 Dec 2026 10:18:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DoyPHWpb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798534597; x=1830070597;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=fTk1WHH5gbdI/cY6rl6jR2a9X3vwIS+OebAi/acs3P4=;
-  b=DoyPHWpbfrHBu7yfg7fWHw5DLtBPWV83AC+G7SoL4rioik5x0lNxilxq
-   NXwnQcuDNd6l9MZvt5OdD1Ah9SlpvVIrbdCnYVeYSZAmRl04LpZxN5xgp
-   JKCk/XVCwRvdj6X7IrZkUcUvdHAhcEEupR8W3UFqLy6R+nPT4SJAeZj9S
-   H62kTp3X4AP4N1gGd8j7v8A2r7dg/DCf6RVa6sy+KinIDQOxxGYac9/oZ
-   LCtB8hGjWuwZPihPGS/snJsm+I+FLraEbpF1gHyeOWK8LDSntxR7iadYp
-   bxY4K3qiocXDVJyYyHRI2HnD5rMimSFrc5ms0fSU43k64sUXljkHpFKtz
-   Q==;
-X-CSE-ConnectionGUID: +fUOKxWDSYu/z1w2Jhcc2w==
-X-CSE-MsgGUID: fAujC2EuRPqQvnP7C74DOA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7526483"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7526483"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 00:56:36 -0800
-X-CSE-ConnectionGUID: BVK9sYGKSoi9htEJHmcNjg==
-X-CSE-MsgGUID: Vb88Pv/WTEiNZKj+mxR87g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="17232383"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 00:56:35 -0800
-Date: Tue, 29 Dec 2026 10:56:31 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Yash Dodia <yashdodia.work@gmail.com>
-Cc: Andy Shevchenko <andy.shevchenko@gmail.com>, andy@kernel.org,
-	gregkh@linuxfoundation.org, linux-staging@lists.linux.dev,
-	linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH RESEND] staging: fbtft: zero-init init sequence sentinel
-Message-ID: <azN1v4dFV_YGLZt3@ashevche-desk.local>
-References: <CAMB3tSm_CWkPYEh143Nd0KvVSw=TjYCGSOwib6-YNp84b-VdDw@mail.gmail.com>
- <CAHp75Vfs=mJyT1cfUChafhupogcsGDxMt6+=U-a1MwWO4OFU=A@mail.gmail.com>
- <CAMB3tSmidmoHUT5es3Bu3og7sY05b2ewU01Q9BU90B6Uzg7ZZg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/EkP6Kw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798539518;
+	b=HXrOQ2SN9Zv5WAJAPOX2bCBu1y6EU+6aSvZJ/kiw6TvNxpVVvzOlenZa29Jkrop6sU+4
+	 1ASzaUNOOQPAvNKxU9JonG4mlOlQPwFtEE31eXVJDB/2w49+pv4Z54rJ2kxcImdsAGuef
+	 oTHKQ+Wkvjm5Ep9sKA4tNK/KUvBZvE6YuP+hwXIH7UX4tJR8X85YKFJwp4wcdAVW6z/I1
+	 Is5OsXHlotxxqY/tjjAg7YG6Ne9PUoWyZLL2Y91EPjnz141H+tqKJn27Kl+Rl5/qK7T6E
+	 Hm0N7+tVzIbe54jPpwu31AYYgXAm643mZeFCbwmvmwNAyeVIC6AMdr3nVu6p8yhb+1Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798539518;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DHnxpEyVehtLTvpYjpwpWuH4JwhUnqfV+GHSNyJW1Wk=;
+	b=G8oTQUkWNYEctlFkehosngb1cj7Yr1Hh/vrsMEvXQpX1IvPIXjMJSYaEc9662Nx6IhE9
+	 Y4SwzZFcuWdBoWRVXExF90KDDwM46l7psA0UU84mK8UnO6PFSV0LURCFpuZAHxX5dnWjd
+	 QzO5vC/Jqaz6UgfN7jPshTLoM7WSYvyzlg0m9T0EUxt6hlavE1ReSCXw8NMOYU+QF1+10
+	 drecqt4gTAfKoeiav2D30Vqdj5aBMYWctRBL5Ydk8yfyoqBqGqL//Yg1LkFTKfXgfge0z
+	 jUE+LOsnqOsOQYRZgq+9oaSUW1qL/+rNdHDpRhDyFnB3d5iu+KsleIuyt1BYEWW2FOg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 284D61F000D9;
+	Tue, 29 Dec 2026 10:18:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798539518;
+	bh=DHnxpEyVehtLTvpYjpwpWuH4JwhUnqfV+GHSNyJW1Wk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=a/EkP6KwfaMw5NBYKTauO8+tusyJWEbXIM3RC3wD7xDtzD0/M7yCMAwGG2dFgn/FI
+	 VroLjkmVmYwxy/1K69jf1iMO0giAI8K56MzTeiUGI71mt7r63uTO7tLLpbEb/RP5P5
+	 eoTEV+36e2z+yFi134MqcY++VBrITOajOW65DLEaFviUCq7yz1d5x1N82KPJmwOYk+
+	 Mqz0iGWox45JyheALYUV7W2o9F232ig9wGrhC4q1bVVgvoPwOcBTVo/CASHsIc0b1+
+	 OzjTeDYUyHh6nqKCzxSUWORIP3WbBC8G/ai6EB8vGfgGipvKApQrObL2MfmJzHDtsr
+	 9CxBjpthxBRAQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7C19F585F6;
+	Tue, 29 Dec 2026 10:18:37 +0000 (UTC)
+From: Yash Dodia via B4 Relay <devnull+yashdodia.work.gmail.com@kernel.org>
+Date: Tue, 29 Dec 2026 15:48:30 +0530
+Subject: [PATCH RESEND] staging: fbtft: zero-init init sequence sentinel
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -81,25 +82,78 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAMB3tSmidmoHUT5es3Bu3og7sY05b2ewU01Q9BU90B6Uzg7ZZg@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-staging-fbtft-init-sentinel-v1-1-eecafa1a58ab@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAPaIM2sC/yXMsQoCMQyA4Vc5MhuwFZRz9lYHHcWhvaY1IlGaK
+ MJx727V8f+HbwKlyqSw7Sao9GLlu7Rwiw7GS5BCyKk1+KVfO+97VAuFpWCOlg1Z2FBJjIVu6Fx
+ OIaxy7DcJmvColPn9009wGI7Dfgfn/9dnvNJoXxrm+QNKTEI2hwAAAA==
+X-Change-ID: 20261229-staging-fbtft-init-sentinel-11fdaa3fb97d
+To: andy@kernel.org, gregkh@linuxfoundation.org
+Cc: linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev, 
+ dri-devel@lists.freedesktop.org, Yash Dodia <yashdodia.work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798539516; l=1800;
+ i=yashdodia.work@gmail.com; s=20261229; h=from:subject:message-id;
+ bh=jQ2UazSh5o+xxVaUX/vgYJFyvter1cXJN5o9zg7+C/0=;
+ b=/6v1WyJGoZLzCFSXj/dpqSHTKwM33cLhhbKIcUVQFz/a39GjpGAmQwlGJeRK7HAovyXTp5pkI
+ TgHer9OH2GaAO8VJEcflO+GcBK0DKxs/QIYkkNkrv60iozD6GzDQPfd
+X-Developer-Key: i=yashdodia.work@gmail.com; a=ed25519;
+ pk=vnRHepKlVkbf85YE5Ezl7sOt3v1G+La7pLheK41pop8=
+X-Endpoint-Received: by B4 Relay for yashdodia.work@gmail.com/20261229 with
+ auth_id=2037
+X-Original-From: Yash Dodia <yashdodia.work@gmail.com>
+Reply-To: yashdodia.work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 28, 2026 at 04:39:56PM +0530, Yash Dodia wrote:
-> 
-> Sorry about that. The first mail was rejected by the staging and fbdev
-> lists because it had HTML in it. I sent the same patch again in plain
-> text so the lists would take it. There is no code change in the
-> resend. I should have written this clearly in the resend mail.
+From: Yash Dodia <yashdodia.work@gmail.com>
 
-Yes, and besides that your patch is mangled, so you need to use a better tools
-or mail gateways. `b4 relay` is usually the way how to send mails to the LKML
-without being mangled.
+fbtft_init_display_from_property() allocates count + 1 elements so
+that the pre-increment reads at the end of the init sequence stay in
+bounds. Only count elements are filled from the device property, so
+the extra sentinel element is uninitialized when it is read into val
+after the last command or delay entry.
 
--- 
-With Best Regards,
-Andy Shevchenko
+Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as
+zero, which is neither a command nor a delay marker, and the loops
+terminate on the index check without consuming uninitialized memory.
+
+Build tested with CONFIG_FB_TFT=m on x86_64 defconfig; no hardware test.
+
+Fixes: 4bcd9eae7310 ("fbtft: Fix the initialization from property algorithm")
+Signed-off-by: Yash Dodia <yashdodia.work@gmail.com>
+---
+Resend with no code change. Previous mail was mangled by Gmail.
+Sending via b4 relay as Andy suggested.
+
+To: Andy Shevchenko <andy@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-staging@lists.linux.dev
+Cc: linux-fbdev@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+---
+ drivers/staging/fbtft/fbtft-core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/staging/fbtft/fbtft-core.c b/drivers/staging/fbtft/fbtft-core.c
+index c69ba12d4..d0281168f 100644
+--- a/drivers/staging/fbtft/fbtft-core.c
++++ b/drivers/staging/fbtft/fbtft-core.c
+@@ -849,7 +849,7 @@ static int fbtft_init_display_from_property(struct fbtft_par *par)
+ 	if (count == 0)
+ 		return -EINVAL;
+ 
+-	values = kmalloc_objs(*values, count + 1);
++	values = kzalloc_objs(*values, count + 1);
+ 	if (!values)
+ 		return -ENOMEM;
+ 
+
+---
+base-commit: 56a798102047d888d67c291556c659daff140593
+change-id: 20261229-staging-fbtft-init-sentinel-11fdaa3fb97d
+
+Best regards,
+--  
+Yash Dodia <yashdodia.work@gmail.com>
 
 

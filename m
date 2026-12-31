@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798679726;
-	b=A0k/TJmU5+7az9wH6VXeGrloKsjT0aGJM/gSmNunoNYZLvAGrcfQjeHGj7lhIAJti4zI
-	 Ka0s1fsXUwq6dLcCnKDjbcoNy85v0IcfHtFm/IUgDkyjZLRFZS/+yeZa7GiShRjYEyCbs
-	 r2QFTmumN8Sf/qe8tw7V4mAdoOQjRWGMytQy+/EDxFJdaxAlp+YIS0o1/oyyFpMnGB0Cg
-	 /sFhcyExORI1y5UzoRL8ceSyZDob5c9H9CLIdzSNaKtxwWjRYTB/VH3kXnnjmzKXkjEdx
-	 MsXEZeOUGPH7P7Bdhv5jupiyeNqhdBeE4LMFMsaZo+qQV5hukRmM1wrNco53axbgvzg==
+	t=1798679727;
+	b=2+Fx2iz4KQwGJSy4qEfqAxPc/Md189qFlMJBPR9pJ7VLNK5ffjgdCJL62net+F6uB9d7
+	 VIef0i2PQuX0u1c9bzSSj52OqPh4kA3XtSIcDD/iGcJK6lc9lQeVujJfOKhlalIfSEHaW
+	 xmm/I1yY2gGh8WJMn5pq3fYm6t4CjPHugsYKy6UWQRSP31YVZJ9MF24D974sQb0QQ+0q0
+	 puZItYjz/tZP2JsAgTlBDEP0Y70PQ6ezJYaEnk6SOodZRk6TzSgMfMNNnZ31DrJh0kM+6
+	 RlD1g4HTihGGglljFbIIFtOY92LwHm8kk7Lx1L51XHOcRrAJJkAFsMBIHE+0PbJe3dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798679726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798679727;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=VYKYCVCXb/QZw7P1X3ElCQmTo/Fx1B14ueGBeDysGyI=;
-	b=KwKJX2hBjYFMN7QmZVQwBlmZrV/rhDZJCiYij/NYe31Wu4vmqSMK9IltBHGKltYIZJda
-	 f20dTdG7uKLr1Zi9HVC7Ign5xso+H8rDAnpmjyxK4dpnGZmPf0c0Ugn8absuA3zeA2VUK
-	 Hf1K9C+4Xluu7a46DFw4ciBW4rNMovpshN/4UlaVYtA/zLG/CNDeSuQIpFDlS9h18sBjx
-	 qTtQr9SkqQ1BtbCkMJcD7ieo9I6o9zRaWelQIa6G05Cv0/Gx1rve46rC8neEw2mKsTztP
-	 Xb0uDj1uhbmEjD4XDFDnUaO1PjrwKtl4n4pC18LobiC9IIZVodAFJmvpA/ePO5tg2ew==
+	bh=ah0y5RSA2voPbirhxXeQoyLG1vf9eqcGlKX6zUsN3Pc=;
+	b=G3+DJXbodUAhBoeZ+pFQmxI6VUj4dTVJLp8tGeRgHXu+w+OKUoVKZDhHmjvrD3e5j7Sy
+	 oJolOcQN/iJpyChh5Rgwo19h9XnV3XMwa4b9GvBrx5a30A3fLGD91owz2Ep4mw06BK2VW
+	 iGGSWby6UmfYWCQj8qA/icUx5ShVix9DoEuqjXFBuEQ0VU3e9OeyiS7UWukAKkcTcrVjR
+	 oO1xw+2aJQh8yXh8qtgxJt7a7UEuxbHaLiXI3Nx2CtuyGuJ5vuvMSi/eMmE44AARBNvCn
+	 UiiZhoY7h+gObdw/sZPvbuntf0MFntDC6XAnsTcZM9dmqRWKlqqQrExkaiL80qQvVTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=mHJ2xdFt;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=l8JbeE7M;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE91606A6B1;
-	Thu, 31 Dec 2026 01:15:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EE91606A6B1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8DD60A262A;
+	Thu, 31 Dec 2026 01:15:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C8DD60A262A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=mHJ2xdFt
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=l8JbeE7M
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798679720;
-	bh=jPyWd0ha4CAHGoLDWsyrj3JdDkoHulOrVKp9HJccaY0=;
+	s=mail; t=1798679723;
+	bh=buiYtF6ynypUKbyBmuiJVa4XhYMOprGEjCZ1bXnmLnM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=mHJ2xdFtMOSGDEuNkFcm8x8D2LYGLY96ekxC4U8XrIj5UAchWYX23xI5YqXA6oxj5
-	 t3P6AVkXNMdA9BhSlHl5jnjlhySD0WtOA5Jwj+tv+85OiZQ8x68hCyWIwfxfbJ4I+j
-	 BA37am3tEJ7HNspm1z2uKmaUJ+oAfYdXixkCqr84kXhyoBBbO/Hzo7dksDXgrV6JTP
-	 MV/deIj90G0AXyOUNivnXj90Pa6Bdf9pxNLfV+FDcIxKQ/30vaFpslQONUjFCYhMl8
-	 RW53hgkEqZsaK9FamvqL5ENsM+BXv15YV3P8QmRpaDI5GJhqP/gHLXx4Ffx2lkgwFj
-	 ZmFqU1wYOvbeA==
+	b=l8JbeE7Mz1CH4rvD2QgZKm8NN4Brgn3+mzS5MaSgsaaEE7MSwhejy11sO5+BYscDI
+	 x0YDjxJ0orOx5lkg0/f7U2f8mkN1z79WTwzdA073nQzhSGoMa2OrZpZ/0BknvwEgTl
+	 rh/i7vf/S+Pldjdnuem3HFlCv6qZIMPU7F1vQpEFCsjHFTPkH3/U0eqWNTyyPTIC3B
+	 x5z0Oid0RpGQCcch8wTJpEJSQ/+1t+C51zUyN2gmZ2E3hLnd9Hd3HMPBy58Q1Qx9bU
+	 Q6kAhMCFZ7Mj8aUNeq2HpA5B60aeYXNegfSWzCUYWE29TAHfBBLblJ9j38QF75tq43
+	 DInFGi5kH9qtA==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1554B17E0FB8;
-	Thu, 31 Dec 2026 02:15:20 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3C17917E0FE4;
+	Thu, 31 Dec 2026 02:15:23 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 31 Dec 2026 03:14:18 +0200
-Subject: [PATCH 07/11] video/hdmi: Unpack HF-VSIF in
- hdmi_infoframe_unpack()
+Date: Thu, 31 Dec 2026 03:14:22 +0200
+Subject: [PATCH 11/11] drm/tests: bridge: Check allm_mode property exposure
+ on HDMI bridges
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-hdmi21-allm-v1-7-e7318ba37732@collabora.com>
+Message-Id: <20261231-hdmi21-allm-v1-11-e7318ba37732@collabora.com>
 References: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
 In-Reply-To: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -80,245 +80,141 @@ Cc: Daniel Stone <daniel.stone@collabora.com>,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Extend hdmi_vendor_any_infoframe_unpack() so it recognises the HDMI
-Forum OUI (0xc45dd8) in addition to the HDMI Licensing OUI (0x000c03),
-validates the HF-VSIF version, and decodes all HF-VSIF fields (CCBPC,
-ALLM, the variable-length 3D payload with its 3D_Ext_Data, 3D_AddInfo,
-disparity data and metadata sections).  Any trailing padding beyond the
-decoded HF-VSIF payload is ignored.
+Verify that HDMI bridge connectors expose the "allm_mode" property,
+defaulting to "Auto", only when the bridge supports HDMI 2.0 or later.
 
-To keep the dispatcher readable, factor the existing legacy HDMI VSIF
-decoding into hdmi_vendor_infoframe_unpack_payload() and add a parallel
-hdmi_forum_vendor_infoframe_unpack_payload() helper.  The top-level
-checksum/header validation is unchanged; only the maximum declared
-length is now bounded by HDMI_MAX_INFOFRAME_SIZE instead of the legacy
-4/5/6 byte values, so HF-VSIF lengths up to 27 are accepted.
-
-Besides providing a complete round-trip for HF-VSIF together with the
-matching pack helper, this allows HDMI receiver drivers relying on
-hdmi_infoframe_unpack() to decode HF-VSIFs sent by sources, which were
-rejected so far.
+To allow that, add drm_test_bridge_hdmi_init_ver(), a variant of
+drm_test_bridge_hdmi_init() taking the supported HDMI version, along
+with a set of bridge funcs providing the scrambler callbacks required by
+HDMI 2.0 bridges.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/video/hdmi.c | 194 +++++++++++++++++++++++++++++++++++++++------------
- 1 file changed, 149 insertions(+), 45 deletions(-)
+ drivers/gpu/drm/tests/drm_bridge_test.c | 79 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 77 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/video/hdmi.c b/drivers/video/hdmi.c
-index 874ad6a045a0..1b0b31df6ec1 100644
---- a/drivers/video/hdmi.c
-+++ b/drivers/video/hdmi.c
-@@ -2006,54 +2006,12 @@ static int hdmi_audio_infoframe_unpack(struct hdmi_audio_infoframe *frame,
- 	return 0;
- }
+diff --git a/drivers/gpu/drm/tests/drm_bridge_test.c b/drivers/gpu/drm/tests/drm_bridge_test.c
+index 92f8be8c65dc..e095c756b146 100644
+--- a/drivers/gpu/drm/tests/drm_bridge_test.c
++++ b/drivers/gpu/drm/tests/drm_bridge_test.c
+@@ -152,6 +152,24 @@ static const struct drm_bridge_funcs drm_test_bridge_bus_fmts_funcs = {
+ 	.hdmi_clear_hdmi_infoframe	= dummy_clear_infoframe,
+ };
  
--/**
-- * hdmi_vendor_any_infoframe_unpack() - unpack binary buffer to a HDMI
-- * 	vendor infoframe
-- * @frame: HDMI Vendor infoframe
-- * @buffer: source buffer
-- * @size: size of buffer
-- *
-- * Unpacks the information contained in binary @buffer into a structured
-- * @frame of the HDMI Vendor information frame.
-- * Also verifies the checksum as required by section 5.3.5 of the HDMI 1.4
-- * specification.
-- *
-- * Returns 0 on success or a negative error code on failure.
-- */
- static int
--hdmi_vendor_any_infoframe_unpack(union hdmi_vendor_any_infoframe *frame,
--				 const void *buffer, size_t size)
-+hdmi_vendor_infoframe_unpack_payload(struct hdmi_vendor_infoframe *hvf,
-+				     const u8 *ptr, size_t length)
- {
--	const u8 *ptr = buffer;
--	size_t length;
--	int ret;
- 	u8 hdmi_video_format;
--	struct hdmi_vendor_infoframe *hvf = &frame->hdmi;
--
--	if (size < HDMI_INFOFRAME_HEADER_SIZE)
--		return -EINVAL;
--
--	if (ptr[0] != HDMI_INFOFRAME_TYPE_VENDOR ||
--	    ptr[1] != 1 ||
--	    (ptr[2] != 4 && ptr[2] != 5 && ptr[2] != 6))
--		return -EINVAL;
--
--	length = ptr[2];
--
--	if (size < HDMI_INFOFRAME_HEADER_SIZE + length)
--		return -EINVAL;
--
--	if (hdmi_infoframe_checksum(buffer,
--				    HDMI_INFOFRAME_HEADER_SIZE + length) != 0)
--		return -EINVAL;
--
--	ptr += HDMI_INFOFRAME_HEADER_SIZE;
--
--	/* HDMI OUI */
--	if ((ptr[0] != 0x03) ||
--	    (ptr[1] != 0x0c) ||
--	    (ptr[2] != 0x00))
--		return -EINVAL;
-+	int ret;
- 
- 	hdmi_video_format = ptr[3] >> 5;
- 
-@@ -2087,6 +2045,152 @@ hdmi_vendor_any_infoframe_unpack(union hdmi_vendor_any_infoframe *frame,
- 	return 0;
- }
- 
-+static int
-+hdmi_forum_vendor_infoframe_unpack_payload(struct hdmi_forum_vendor_infoframe *hfvf,
-+					   const u8 *ptr, size_t length)
++static int dummy_scrambler(struct drm_bridge *bridge)
 +{
-+	size_t consumed = HDMI_FORUM_VENDOR_INFOFRAME_SIZE;
-+	int ret;
-+
-+	/*
-+	 * Minimum HF-VSIF payload is 5 bytes: OUI (3) + HF_VSIF_Version (1)
-+	 * + PB5 carrying CCBPC, ALLM and 3D_Valid (1).
-+	 */
-+	if (length < consumed)
-+		return -EINVAL;
-+
-+	if (ptr[3] != 1)
-+		return -EINVAL;
-+
-+	ret = hdmi_forum_vendor_infoframe_init(hfvf);
-+	if (ret)
-+		return ret;
-+
-+	hfvf->ccbpc = (ptr[4] >> 4) & 0xf;
-+	hfvf->allm = !!(ptr[4] & BIT(1));
-+	hfvf->s3d_valid = !!(ptr[4] & BIT(0));
-+
-+	if (!hfvf->s3d_valid)
-+		return 0;
-+
-+	if (length < consumed + 1)
-+		return -EINVAL;
-+
-+	hfvf->s3d_f_struct = (ptr[5] >> 4) & 0xf;
-+	hfvf->s3d_addinfo_present = !!(ptr[5] & BIT(3));
-+	hfvf->s3d_dispdata_present = !!(ptr[5] & BIT(2));
-+	hfvf->s3d_metadata_present = !!(ptr[5] & BIT(1));
-+	consumed++;
-+
-+	if (hfvf->s3d_f_struct >= HDMI_3D_STRUCTURE_SIDE_BY_SIDE_HALF) {
-+		if (length < consumed + 1)
-+			return -EINVAL;
-+		hfvf->s3d_f_ext_data = (ptr[consumed] >> 4) & 0xf;
-+		consumed++;
-+	}
-+
-+	if (hfvf->s3d_addinfo_present) {
-+		if (length < consumed + 1)
-+			return -EINVAL;
-+		hfvf->s3d_dualview = !!(ptr[consumed] & BIT(4));
-+		hfvf->s3d_view_depend = (ptr[consumed] >> 2) & 0x3;
-+		hfvf->s3d_pref_2d_view = ptr[consumed] & 0x3;
-+		consumed++;
-+	}
-+
-+	if (hfvf->s3d_dispdata_present) {
-+		u8 dlen;
-+
-+		if (length < consumed + 1)
-+			return -EINVAL;
-+		hfvf->s3d_dispdata_version = (ptr[consumed] >> 5) & 0x7;
-+		dlen = ptr[consumed] & 0x1f;
-+		hfvf->s3d_dispdata_length = dlen;
-+		consumed++;
-+		if (!dlen || length < consumed + dlen ||
-+		    dlen > sizeof(hfvf->s3d_data))
-+			return -EINVAL;
-+		memcpy(hfvf->s3d_data, ptr + consumed, dlen);
-+		consumed += dlen;
-+	}
-+
-+	if (hfvf->s3d_metadata_present) {
-+		u8 doff = hfvf->s3d_dispdata_length;
-+		u8 mlen;
-+
-+		if (length < consumed + 1)
-+			return -EINVAL;
-+		hfvf->s3d_metadata_type = (ptr[consumed] >> 5) & 0x7;
-+		mlen = ptr[consumed] & 0x1f;
-+		hfvf->s3d_metadata_length = mlen;
-+		consumed++;
-+		if (!mlen || length < consumed + mlen ||
-+		    doff + mlen > sizeof(hfvf->s3d_data))
-+			return -EINVAL;
-+		memcpy(hfvf->s3d_data + doff, ptr + consumed, mlen);
-+		consumed += mlen;
-+	}
-+
-+	/* Ignore any trailing padding beyond the decoded payload */
-+	hfvf->length = consumed;
-+
 +	return 0;
 +}
 +
-+/**
-+ * hdmi_vendor_any_infoframe_unpack() - unpack binary buffer to a HDMI
-+ *                                      vendor infoframe
-+ * @frame: HDMI Vendor infoframe
-+ * @buffer: source buffer
-+ * @size: size of buffer
-+ *
-+ * Unpacks the information contained in binary @buffer into a structured
-+ * @frame of the HDMI Vendor information frame.
-+ * Also verifies the checksum as required by section 5.3.5 of the HDMI 1.4
-+ * specification.
-+ *
-+ * Returns 0 on success or a negative error code on failure.
-+ */
-+static int
-+hdmi_vendor_any_infoframe_unpack(union hdmi_vendor_any_infoframe *frame,
-+				 const void *buffer, size_t size)
-+{
-+	const u8 *ptr = buffer;
-+	size_t length;
-+	unsigned int oui;
-+
-+	if (size < HDMI_INFOFRAME_HEADER_SIZE)
-+		return -EINVAL;
-+
-+	if (ptr[0] != HDMI_INFOFRAME_TYPE_VENDOR ||
-+	    ptr[1] != 1 ||
-+	    ptr[2] < 4 || ptr[2] > HDMI_MAX_INFOFRAME_SIZE)
-+		return -EINVAL;
-+
-+	length = ptr[2];
-+
-+	if (size < HDMI_INFOFRAME_HEADER_SIZE + length)
-+		return -EINVAL;
-+
-+	if (hdmi_infoframe_checksum(buffer,
-+				    HDMI_INFOFRAME_HEADER_SIZE + length) != 0)
-+		return -EINVAL;
-+
-+	ptr += HDMI_INFOFRAME_HEADER_SIZE;
-+
-+	oui = (u32)ptr[2] << 16 | (u32)ptr[1] << 8 | ptr[0];
-+
-+	if (oui == HDMI_IEEE_OUI)
-+		return hdmi_vendor_infoframe_unpack_payload(&frame->hdmi,
-+							    ptr, length);
-+
-+	if (oui == HDMI_FORUM_IEEE_OUI)
-+		return hdmi_forum_vendor_infoframe_unpack_payload(&frame->hdmi_forum,
-+								  ptr, length);
-+
-+	return -EINVAL;
-+}
++static const struct drm_bridge_funcs drm_test_bridge_hdmi_2_0_funcs = {
++	.atomic_get_output_bus_fmts	= drm_atomic_helper_bridge_get_hdmi_output_bus_fmts,
++	.atomic_destroy_state		= drm_atomic_helper_bridge_destroy_state,
++	.atomic_duplicate_state		= drm_atomic_helper_bridge_duplicate_state,
++	.atomic_create_state		= drm_atomic_helper_bridge_create_state,
++	.hdmi_write_avi_infoframe	= dummy_write_infoframe,
++	.hdmi_write_hdmi_infoframe	= dummy_write_infoframe,
++	.hdmi_clear_avi_infoframe	= dummy_clear_infoframe,
++	.hdmi_clear_hdmi_infoframe	= dummy_clear_infoframe,
++	.hdmi_scrambler_enable		= dummy_scrambler,
++	.hdmi_scrambler_disable		= dummy_scrambler,
++};
 +
  /**
-  * hdmi_drm_infoframe_unpack_only() - unpack binary buffer of CTA-861-G DRM
-  *                                    infoframe DataBytes to a HDMI DRM
+  * struct fmt_tuple - a tuple of input/output MEDIA_BUS_FMT_*
+  */
+@@ -578,8 +596,10 @@ drm_test_bridge_chain_init(struct kunit *test, unsigned int num_bridges,
+ }
+ 
+ static struct drm_bridge_init_priv *
+-drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
+-			  unsigned int supported_formats, int max_bpc)
++drm_test_bridge_hdmi_init_ver(struct kunit *test,
++			      const struct drm_bridge_funcs *funcs,
++			      unsigned int supported_formats, int max_bpc,
++			      enum hdmi_version supported_hdmi_ver)
+ {
+ 	struct drm_bridge_init_priv *priv;
+ 	struct drm_encoder *enc;
+@@ -629,6 +649,7 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
+ 
+ 	bridge = &priv->test_bridge->bridge;
+ 	bridge->type = DRM_MODE_CONNECTOR_HDMIA;
++	bridge->supported_hdmi_ver = supported_hdmi_ver;
+ 	bridge->supported_formats = supported_formats;
+ 	bridge->max_bpc = max_bpc;
+ 	bridge->ops |= DRM_BRIDGE_OP_HDMI;
+@@ -656,6 +677,14 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
+ 	return priv;
+ }
+ 
++static struct drm_bridge_init_priv *
++drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
++			  unsigned int supported_formats, int max_bpc)
++{
++	return drm_test_bridge_hdmi_init_ver(test, funcs, supported_formats,
++					     max_bpc, HDMI_VERSION_UNKNOWN);
++}
++
+ /*
+  * Test that drm_bridge_get_current_state() returns the last committed
+  * state for an atomic bridge.
+@@ -903,10 +932,56 @@ static void drm_test_drm_bridge_helper_hdmi_output_bus_fmts(struct kunit *test)
+ 	kfree(out_bus_fmts);
+ }
+ 
++/*
++ * Test that an HDMI 2.0 bridge connector, initialised through
++ * drmm_connector_hdmi_init(), exposes the "allm_mode" property, defaulting
++ * to "Auto".
++ */
++static void drm_test_drm_bridge_helper_hdmi_allm_property(struct kunit *test)
++{
++	struct drm_bridge_init_priv *priv;
++	struct drm_property *prop;
++	u64 val;
++	int ret;
++
++	priv = drm_test_bridge_hdmi_init_ver(test, &drm_test_bridge_hdmi_2_0_funcs,
++					     BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
++					     HDMI_VERSION_2_0);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
++
++	prop = priv->connector->allm_mode_property;
++	KUNIT_ASSERT_NOT_NULL(test, prop);
++
++	ret = drm_object_property_get_default_value(&priv->connector->base,
++						    prop, &val);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, val, DRM_ALLM_MODE_AUTO);
++	KUNIT_EXPECT_EQ(test, priv->connector->state->allm_mode,
++			DRM_ALLM_MODE_AUTO);
++}
++
++/*
++ * Test that an HDMI 1.4 bridge connector doesn't expose the "allm_mode"
++ * property.
++ */
++static void drm_test_drm_bridge_helper_hdmi_1_4_no_allm_property(struct kunit *test)
++{
++	struct drm_bridge_init_priv *priv;
++
++	priv = drm_test_bridge_hdmi_init_ver(test, &drm_test_bridge_bus_fmts_funcs,
++					     BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
++					     HDMI_VERSION_1_4);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
++
++	KUNIT_EXPECT_NULL(test, priv->connector->allm_mode_property);
++}
++
+ static struct kunit_case drm_bridge_helper_reset_crtc_tests[] = {
+ 	KUNIT_CASE(drm_test_drm_bridge_helper_reset_crtc_atomic),
+ 	KUNIT_CASE(drm_test_drm_bridge_helper_reset_crtc_atomic_disabled),
+ 	KUNIT_CASE(drm_test_drm_bridge_helper_hdmi_output_bus_fmts),
++	KUNIT_CASE(drm_test_drm_bridge_helper_hdmi_allm_property),
++	KUNIT_CASE(drm_test_drm_bridge_helper_hdmi_1_4_no_allm_property),
+ 	{ }
+ };
+ 
 
 -- 
 2.56.0

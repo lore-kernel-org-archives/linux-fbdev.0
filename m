@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798679727;
-	b=2+Fx2iz4KQwGJSy4qEfqAxPc/Md189qFlMJBPR9pJ7VLNK5ffjgdCJL62net+F6uB9d7
-	 VIef0i2PQuX0u1c9bzSSj52OqPh4kA3XtSIcDD/iGcJK6lc9lQeVujJfOKhlalIfSEHaW
-	 xmm/I1yY2gGh8WJMn5pq3fYm6t4CjPHugsYKy6UWQRSP31YVZJ9MF24D974sQb0QQ+0q0
-	 puZItYjz/tZP2JsAgTlBDEP0Y70PQ6ezJYaEnk6SOodZRk6TzSgMfMNNnZ31DrJh0kM+6
-	 RlD1g4HTihGGglljFbIIFtOY92LwHm8kk7Lx1L51XHOcRrAJJkAFsMBIHE+0PbJe3dg==
+	t=1798679723;
+	b=E+IGb9dkdazpt/QoRg7MPAxpatg4OBkttjwEYfY2KWHJmtU2NLXo8U3Z4HBkiXA2M7GS
+	 CLif0Vcif9tXfNb4Fm4VlVrenhWsH/x4HeS3C+JIjuZF62fcgqmatiAGR3qNgoS0/k/8X
+	 hmOvFZ84dips/E4Ov0/iLqn7Ur97dBPl1638beZyUOuprdoUo/Ow+zPTiA0i0VHOI2X8A
+	 ljHZB/eVLWxXXsZOvlOx9t24JOUeHaN8MWGI0J9oatvfboUDyq8BpPplOxixpMN029M1q
+	 UuGe3BtNptVKKRl6IeSPn2Ok5JhISuCeDtTuayHO6pKbBhl3M+Gn86VjJWRFldTpgKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798679727;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=ah0y5RSA2voPbirhxXeQoyLG1vf9eqcGlKX6zUsN3Pc=;
-	b=G3+DJXbodUAhBoeZ+pFQmxI6VUj4dTVJLp8tGeRgHXu+w+OKUoVKZDhHmjvrD3e5j7Sy
-	 oJolOcQN/iJpyChh5Rgwo19h9XnV3XMwa4b9GvBrx5a30A3fLGD91owz2Ep4mw06BK2VW
-	 iGGSWby6UmfYWCQj8qA/icUx5ShVix9DoEuqjXFBuEQ0VU3e9OeyiS7UWukAKkcTcrVjR
-	 oO1xw+2aJQh8yXh8qtgxJt7a7UEuxbHaLiXI3Nx2CtuyGuJ5vuvMSi/eMmE44AARBNvCn
-	 UiiZhoY7h+gObdw/sZPvbuntf0MFntDC6XAnsTcZM9dmqRWKlqqQrExkaiL80qQvVTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798679723;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=JKgiXbWAnDlhC6lBy892E0tJu50tF1AoD4KS4aNFCjE=;
+	b=tawgRcuVpLtJiUiufbhIJH8tx0Pvs9pwhmkBiU+98ZSvrYe+2zsVLm6KZQEHQ30UBYHo
+	 xpd/EiuJrJsArvIwxZ2NiHmQ/CpI6XvBhRZ3aJQAiUUFoRNo+iAHBVvxqDfEiqGo+L2QI
+	 ZEap0xFJsYG1GtZpR7e5zu+PK/nNDnXmc7cusgg6WSmjhA1gnXKZKTYhVTyoJBrZUtTy4
+	 TUXIE+u5D9Ikif9MEqcsK9X7L4Wvg1GSdLcFpADgqhq4dvCaqF7qHwD5tVgWNRtsVBEF5
+	 YX0mrCGNvRPdGM9FYyS3EmPoLGjBt2WcsOD+66BzUY+Re/ljkUk88T2syiM1yt8z5Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=l8JbeE7M;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eSMNTRBU;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8DD60A262A;
-	Thu, 31 Dec 2026 01:15:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C8DD60A262A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F150F606A31F;
+	Thu, 31 Dec 2026 01:15:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F150F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=l8JbeE7M
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eSMNTRBU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798679723;
-	bh=buiYtF6ynypUKbyBmuiJVa4XhYMOprGEjCZ1bXnmLnM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=l8JbeE7Mz1CH4rvD2QgZKm8NN4Brgn3+mzS5MaSgsaaEE7MSwhejy11sO5+BYscDI
-	 x0YDjxJ0orOx5lkg0/f7U2f8mkN1z79WTwzdA073nQzhSGoMa2OrZpZ/0BknvwEgTl
-	 rh/i7vf/S+Pldjdnuem3HFlCv6qZIMPU7F1vQpEFCsjHFTPkH3/U0eqWNTyyPTIC3B
-	 x5z0Oid0RpGQCcch8wTJpEJSQ/+1t+C51zUyN2gmZ2E3hLnd9Hd3HMPBy58Q1Qx9bU
-	 Q6kAhMCFZ7Mj8aUNeq2HpA5B60aeYXNegfSWzCUYWE29TAHfBBLblJ9j38QF75tq43
-	 DInFGi5kH9qtA==
+	s=mail; t=1798679714;
+	bh=kzyoFCYUNwbsMcCq0OEJxdy13Qc1IHAPGfYavnf9AiE=;
+	h=From:Subject:Date:To:Cc:From;
+	b=eSMNTRBUjN0d+9Sm5kHlRq330ghqdj1lGYDOcdYcj3O229v32xBP8p94dJ6yqZWNu
+	 SB67TQ5mrCnr3EgJLGkgwvYz5AKh9ApYC+S2Z9ihlDDuid4d8+znjA6OIqsotnuMAo
+	 NPeFeuXy85Ftd7PlF20yubokxNWRKTnHbuZNZimqK9ezoRbEgx14aSMjmgVYeGWXTr
+	 HhIO7X+rng5J4CbHJpTIPHY1bSajYvgmgT/UrcnsWljMLe+D78Uwhg83YhEd/zAJpK
+	 iJZ6DvWDi7VjbCeZDYccBJ0v2kNg5RlCyS3Xz4luqVSbJW50UCHYZMPOZ7P5Kii/IZ
+	 jfYYUXpuuDLpA==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3C17917E0FE4;
-	Thu, 31 Dec 2026 02:15:23 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 951C417E04D0;
+	Thu, 31 Dec 2026 02:15:14 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 31 Dec 2026 03:14:22 +0200
-Subject: [PATCH 11/11] drm/tests: bridge: Check allm_mode property exposure
- on HDMI bridges
+Subject: [PATCH 00/11] drm: Add HDMI Auto Low-Latency Mode (ALLM) support
+Date: Thu, 31 Dec 2026 03:14:11 +0200
+Message-Id: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -65,9 +65,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-hdmi21-allm-v1-11-e7318ba37732@collabora.com>
-References: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
-In-Reply-To: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBBA0V+RWWui4xV+RSxapox4pUUk4t8Vy
+ 7O49wJHlslBGVxg6WDHy+whwwCaXs0dCW69ASPMJGIh+nZilEKN4ySMLrRO4yQ3uQRfrJYMn9+
+ tqn+7XQ/UbO8C7vsBu9k1SW8AAAA=
+X-Change-ID: 20261229-hdmi21-allm-fb9bb5347f71
 To: Helge Deller <deller@gmx.de>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -80,142 +81,181 @@ Cc: Daniel Stone <daniel.stone@collabora.com>,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Verify that HDMI bridge connectors expose the "allm_mode" property,
-defaulting to "Auto", only when the bridge supports HDMI 2.0 or later.
+This series adds support for the HDMI Auto Low-Latency Mode (ALLM) to
+the DRM HDMI connector framework, allowing the source to request the
+sink's low-latency presentation mode, commonly labelled "Game Mode" on
+TVs.
 
-To allow that, add drm_test_bridge_hdmi_init_ver(), a variant of
-drm_test_bridge_hdmi_init() taking the supported HDMI version, along
-with a set of bridge funcs providing the scrambler callbacks required by
-HDMI 2.0 bridges.
+ALLM is signalled via the HDMI Forum Vendor Specific InfoFrame
+(HF-VSIF), introduced in HDMI 2.0 and extended by HDMI 2.1.  Since the
+HDMI infoframe library had no HF-VSIF support so far, the series starts
+by adding the related pack, unpack and logging helpers.
+
+Userspace controls ALLM via a new "allm_mode" connector property,
+automatically attached by drmm_connector_hdmi_init() for controllers
+supporting HDMI 2.0 or later.  The supported values are:
+
+- "Auto" (default): follow Gaming VRR, as required by the HDMI 2.1 spec
+- "Disabled": never signal ALLM; may be rejected while Gaming VRR is
+  enabled
+- "Enabled": always signal ALLM
+
+ALLM is only signalled to sinks advertising support for it in their
+EDID.  When enabled, the HF-VSIF replaces the legacy HDMI VSIF, hence
+the AVI InfoFrame carries the equivalent CTA-861-G VIC for the HDMI 1.4b
+4Kx2K modes, which cannot be identified via an HDMI VIC in that case.
+
+Relation to other work
+======================
+
+The uAPI is modelled on the "allm_mode" property proposed for amdgpu
+[1], but with different values and semantics: "Auto" follows the HDMI
+2.1 Gaming VRR requirement rather than the content type hint, and no
+separate "allm_capable" property is exposed, as sink support can be
+determined from the EDID.
+
+The "Auto" mode is meant to be coupled with HDMI Gaming VRR, i.e. the
+VRR_EN signalling via the VTEM, as being introduced for drivers using
+the HDMI state helper by the VRR target rate limiter series [2].  Until
+such support lands, "Auto" doesn't signal ALLM and "Disabled" is never
+rejected.
+
+Although the ALLM bit was only defined in HDMI 2.1, it is carried by the
+HF-VSIF introduced in HDMI 2.0.  Therefore, this series doesn't depend
+on any of the FRL support patches [3].
+
+Weston gained ALLM support via a dedicated merge request [4], which
+allows enabling ALLM when the client sets the content type to game, i.e.
+by configuring 'allm-mode=game-content-type'.  Additionally, it can be
+forced to 'enabled' or 'disabled'.
+
+Known limitations
+=================
+
+The HDMI state helper cannot update infoframes without a full modeset,
+as drivers only reprogram them from their enable path.  Since userspace
+doesn't expect "allm_mode" changes to require a modeset, the updated
+HF-VSIF only reaches the sink on the next modeset, as it is already the
+case for HDR output metadata changes.  The VTEM handling in [2] is
+subject to the same limitation.
+
+Patch series structure
+======================
+
+Patch 1 adds the HF-VSIF data structures and the init/check/pack helpers
+to the HDMI infoframe library, routing the HDMI Forum OUI through the
+generic vendor infoframe helpers.
+
+Patch 2 adds a DRM helper to build an HF-VSIF from a display mode.
+
+Patch 3 adds the "allm_mode" connector property, attached by
+drmm_connector_hdmi_init() for HDMI 2.0+ controllers.
+
+Patch 4 adds a helper to map the HDMI 1.4b 4Kx2K modes to their
+equivalent CTA-861-G VICs.
+
+Patch 5 resolves the ALLM state in the HDMI state helper and emits the
+HF-VSIF accordingly, including the AVI VIC override.
+
+Patches 6-7 extend the infoframe logging and unpacking helpers to handle
+HF-VSIF, allowing e.g. HDMI receiver drivers to decode them.
+
+Patches 8-11 add KUnit coverage for the HF-VSIF helpers, a 4K@60Hz EDID
+with HDMI 1.4b VICs, ALLM and VRR, and tests for the ALLM handling and
+AVI VIC override in the HDMI state helper and bridge connector.
+
+Testing
+=======
+
+The series provides DRM KUnit tests, which include coverage for the new
+HF-VSIF, ALLM and AVI VIC override.
+
+I also validated this on my Radxa ROCK 5B (RK3588) board with an
+ALLM-capable display, the Acer XV275K P3.  Unfortunately, the monitor
+cannot show the current ALLM status via its OSD, nor does it provide any
+sort of game mode indicator, so I resorted to edid-decode to check the
+generated infoframe.
+
+- Using modetest
+
+This is a quick method to set the allm_mode property.  In the example
+below, 86 is the connector ID and 2 is the 'Enabled' value of the DRM
+property:
+
+  $ modetest -M rockchip -w 86:allm_mode:2
+  $ edid-decode -c -I /sys/kernel/debug/dri/1/HDMI-A-1/infoframes/hdmi
+
+  edid-decode InfoFrame (hex):
+
+  81 01 05 7d d8 5d c4 01 02
+
+  ----------------
+
+  HDMI InfoFrame Checksum: 0x7d
+
+  Vendor-Specific InfoFrame (HDMI Forum), OUI C4-5D-D8
+    Version: 1
+    Length: 5
+    Color Content Bits Per Component: No Indication
+    Auto Low-Latency Mode: Yes
+
+  ----------------
+
+  edid-decode 1.33.0
+
+  Vendor-Specific InfoFrame (HDMI Forum), OUI C4-5D-D8 conformity: PASS
+
+- Using Weston
+
+As mentioned above, the MR [4] exposes an 'allm-mode' setting that
+allows controlling the related DRM property, e.g.:
+
+  [output]
+  allm-mode=enabled
+
+Those patches are a bit outdated, though, and require a fixup [5] to
+sync with the current allm_mode property values.
+
+[1] https://lore.kernel.org/all/20260216164516.36803-26-tomasz.pakula.oficjalny@gmail.com/
+[2] https://lore.kernel.org/all/20261105-vrr-limiter-uapi-v2-0-55f4215be2c2@collabora.com/
+[3] https://lore.kernel.org/all/20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com/
+[4] https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/2189
+[5] https://gitlab.freedesktop.org/cristicc/weston/-/commits/allm
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/tests/drm_bridge_test.c | 79 ++++++++++++++++++++++++++++++++-
- 1 file changed, 77 insertions(+), 2 deletions(-)
+Cristian Ciocaltea (11):
+      video/hdmi: Add HDMI Forum Vendor Specific InfoFrame (HF-VSIF) support
+      drm/edid: Add helper to build HF-VSIF from display mode
+      drm/connector: Add allm_mode property for HDMI Auto Low-Latency Mode
+      drm/edid: Add helper to map HDMI 1.4b 4Kx2K modes to CTA-861-G VIC
+      drm/display/hdmi: Emit HF-VSIF when ALLM is enabled
+      video/hdmi: Decode HF-VSIF in hdmi_infoframe_log()
+      video/hdmi: Unpack HF-VSIF in hdmi_infoframe_unpack()
+      drm/tests: Add KUnit tests for HF-VSIF helpers
+      drm/tests: edid: Add 4K@60Hz EDID with HDMI 1.4b VICs, ALLM and VRR
+      drm/tests: hdmi: Add ALLM and AVI VIC override coverage
+      drm/tests: bridge: Check allm_mode property exposure on HDMI bridges
 
-diff --git a/drivers/gpu/drm/tests/drm_bridge_test.c b/drivers/gpu/drm/tests/drm_bridge_test.c
-index 92f8be8c65dc..e095c756b146 100644
---- a/drivers/gpu/drm/tests/drm_bridge_test.c
-+++ b/drivers/gpu/drm/tests/drm_bridge_test.c
-@@ -152,6 +152,24 @@ static const struct drm_bridge_funcs drm_test_bridge_bus_fmts_funcs = {
- 	.hdmi_clear_hdmi_infoframe	= dummy_clear_infoframe,
- };
- 
-+static int dummy_scrambler(struct drm_bridge *bridge)
-+{
-+	return 0;
-+}
-+
-+static const struct drm_bridge_funcs drm_test_bridge_hdmi_2_0_funcs = {
-+	.atomic_get_output_bus_fmts	= drm_atomic_helper_bridge_get_hdmi_output_bus_fmts,
-+	.atomic_destroy_state		= drm_atomic_helper_bridge_destroy_state,
-+	.atomic_duplicate_state		= drm_atomic_helper_bridge_duplicate_state,
-+	.atomic_create_state		= drm_atomic_helper_bridge_create_state,
-+	.hdmi_write_avi_infoframe	= dummy_write_infoframe,
-+	.hdmi_write_hdmi_infoframe	= dummy_write_infoframe,
-+	.hdmi_clear_avi_infoframe	= dummy_clear_infoframe,
-+	.hdmi_clear_hdmi_infoframe	= dummy_clear_infoframe,
-+	.hdmi_scrambler_enable		= dummy_scrambler,
-+	.hdmi_scrambler_disable		= dummy_scrambler,
-+};
-+
- /**
-  * struct fmt_tuple - a tuple of input/output MEDIA_BUS_FMT_*
-  */
-@@ -578,8 +596,10 @@ drm_test_bridge_chain_init(struct kunit *test, unsigned int num_bridges,
- }
- 
- static struct drm_bridge_init_priv *
--drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
--			  unsigned int supported_formats, int max_bpc)
-+drm_test_bridge_hdmi_init_ver(struct kunit *test,
-+			      const struct drm_bridge_funcs *funcs,
-+			      unsigned int supported_formats, int max_bpc,
-+			      enum hdmi_version supported_hdmi_ver)
- {
- 	struct drm_bridge_init_priv *priv;
- 	struct drm_encoder *enc;
-@@ -629,6 +649,7 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
- 
- 	bridge = &priv->test_bridge->bridge;
- 	bridge->type = DRM_MODE_CONNECTOR_HDMIA;
-+	bridge->supported_hdmi_ver = supported_hdmi_ver;
- 	bridge->supported_formats = supported_formats;
- 	bridge->max_bpc = max_bpc;
- 	bridge->ops |= DRM_BRIDGE_OP_HDMI;
-@@ -656,6 +677,14 @@ drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *fun
- 	return priv;
- }
- 
-+static struct drm_bridge_init_priv *
-+drm_test_bridge_hdmi_init(struct kunit *test, const struct drm_bridge_funcs *funcs,
-+			  unsigned int supported_formats, int max_bpc)
-+{
-+	return drm_test_bridge_hdmi_init_ver(test, funcs, supported_formats,
-+					     max_bpc, HDMI_VERSION_UNKNOWN);
-+}
-+
- /*
-  * Test that drm_bridge_get_current_state() returns the last committed
-  * state for an atomic bridge.
-@@ -903,10 +932,56 @@ static void drm_test_drm_bridge_helper_hdmi_output_bus_fmts(struct kunit *test)
- 	kfree(out_bus_fmts);
- }
- 
-+/*
-+ * Test that an HDMI 2.0 bridge connector, initialised through
-+ * drmm_connector_hdmi_init(), exposes the "allm_mode" property, defaulting
-+ * to "Auto".
-+ */
-+static void drm_test_drm_bridge_helper_hdmi_allm_property(struct kunit *test)
-+{
-+	struct drm_bridge_init_priv *priv;
-+	struct drm_property *prop;
-+	u64 val;
-+	int ret;
-+
-+	priv = drm_test_bridge_hdmi_init_ver(test, &drm_test_bridge_hdmi_2_0_funcs,
-+					     BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					     HDMI_VERSION_2_0);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
-+
-+	prop = priv->connector->allm_mode_property;
-+	KUNIT_ASSERT_NOT_NULL(test, prop);
-+
-+	ret = drm_object_property_get_default_value(&priv->connector->base,
-+						    prop, &val);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, val, DRM_ALLM_MODE_AUTO);
-+	KUNIT_EXPECT_EQ(test, priv->connector->state->allm_mode,
-+			DRM_ALLM_MODE_AUTO);
-+}
-+
-+/*
-+ * Test that an HDMI 1.4 bridge connector doesn't expose the "allm_mode"
-+ * property.
-+ */
-+static void drm_test_drm_bridge_helper_hdmi_1_4_no_allm_property(struct kunit *test)
-+{
-+	struct drm_bridge_init_priv *priv;
-+
-+	priv = drm_test_bridge_hdmi_init_ver(test, &drm_test_bridge_bus_fmts_funcs,
-+					     BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444), 8,
-+					     HDMI_VERSION_1_4);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, priv);
-+
-+	KUNIT_EXPECT_NULL(test, priv->connector->allm_mode_property);
-+}
-+
- static struct kunit_case drm_bridge_helper_reset_crtc_tests[] = {
- 	KUNIT_CASE(drm_test_drm_bridge_helper_reset_crtc_atomic),
- 	KUNIT_CASE(drm_test_drm_bridge_helper_reset_crtc_atomic_disabled),
- 	KUNIT_CASE(drm_test_drm_bridge_helper_hdmi_output_bus_fmts),
-+	KUNIT_CASE(drm_test_drm_bridge_helper_hdmi_allm_property),
-+	KUNIT_CASE(drm_test_drm_bridge_helper_hdmi_1_4_no_allm_property),
- 	{ }
- };
- 
-
--- 
-2.56.0
+ Documentation/gpu/drm-kms.rst                      |   6 +
+ drivers/gpu/drm/display/drm_hdmi_state_helper.c    | 104 ++++-
+ drivers/gpu/drm/drm_atomic.c                       |   3 +
+ drivers/gpu/drm/drm_atomic_uapi.c                  |   4 +
+ drivers/gpu/drm/drm_connector.c                    | 117 +++++
+ drivers/gpu/drm/drm_crtc_internal.h                |   2 +
+ drivers/gpu/drm/drm_edid.c                         |  72 +++
+ drivers/gpu/drm/tests/Makefile                     |   1 +
+ drivers/gpu/drm/tests/drm_bridge_test.c            |  79 +++-
+ drivers/gpu/drm/tests/drm_hdmi_infoframe_test.c    | 353 ++++++++++++++
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 482 +++++++++++++++++++
+ drivers/gpu/drm/tests/drm_kunit_edid.c             | 142 ++++++
+ drivers/gpu/drm/tests/drm_kunit_edid.h             |   1 +
+ drivers/video/hdmi.c                               | 510 ++++++++++++++++++---
+ include/drm/drm_connector.h                        |  49 ++
+ include/drm/drm_edid.h                             |   6 +
+ include/linux/hdmi.h                               |  88 ++++
+ 17 files changed, 1959 insertions(+), 60 deletions(-)
+---
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+change-id: 20261229-hdmi21-allm-fb9bb5347f71
 

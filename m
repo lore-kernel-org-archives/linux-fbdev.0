@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798679723;
-	b=E+IGb9dkdazpt/QoRg7MPAxpatg4OBkttjwEYfY2KWHJmtU2NLXo8U3Z4HBkiXA2M7GS
-	 CLif0Vcif9tXfNb4Fm4VlVrenhWsH/x4HeS3C+JIjuZF62fcgqmatiAGR3qNgoS0/k/8X
-	 hmOvFZ84dips/E4Ov0/iLqn7Ur97dBPl1638beZyUOuprdoUo/Ow+zPTiA0i0VHOI2X8A
-	 ljHZB/eVLWxXXsZOvlOx9t24JOUeHaN8MWGI0J9oatvfboUDyq8BpPplOxixpMN029M1q
-	 UuGe3BtNptVKKRl6IeSPn2Ok5JhISuCeDtTuayHO6pKbBhl3M+Gn86VjJWRFldTpgKw==
+	b=fr00OrAscTNIGmu6FAOX+CRAPPjT/+AePinaxhG+Mec1VQk0V6ZoWha0TDnTlw4CC53u
+	 /zEpHs0EUU6xx4R2DIvyzUFR3AHkQfmiDZVvOkPKKtdoKiMtv2BbqGWZpubyFsr0/VlNk
+	 Z02YLQX7cSPc1LsZ2ExcoTpYJ37hESYPusCKj5LEB67ebeUP4Hxpnt61Bj9m4ScpKglFB
+	 +lx0f2PEDLpbo5c4d0vu260motMGZH4sq6h+fiyTn5QASQ80SH8gu4s6ffh2Gs/iPq29F
+	 g2uqpyabXx4ApmBy9SfMTEsyNd+qKL1R2HRxt3zLxqY3VpSGRWtsgc+8vP2QP3z3iiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798679723;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=JKgiXbWAnDlhC6lBy892E0tJu50tF1AoD4KS4aNFCjE=;
-	b=tawgRcuVpLtJiUiufbhIJH8tx0Pvs9pwhmkBiU+98ZSvrYe+2zsVLm6KZQEHQ30UBYHo
-	 xpd/EiuJrJsArvIwxZ2NiHmQ/CpI6XvBhRZ3aJQAiUUFoRNo+iAHBVvxqDfEiqGo+L2QI
-	 ZEap0xFJsYG1GtZpR7e5zu+PK/nNDnXmc7cusgg6WSmjhA1gnXKZKTYhVTyoJBrZUtTy4
-	 TUXIE+u5D9Ikif9MEqcsK9X7L4Wvg1GSdLcFpADgqhq4dvCaqF7qHwD5tVgWNRtsVBEF5
-	 YX0mrCGNvRPdGM9FYyS3EmPoLGjBt2WcsOD+66BzUY+Re/ljkUk88T2syiM1yt8z5Lg==
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=vKWc1Eq4kXCa4phDr8EPXBd1Mj8Mxiy8IIJUHgNyrO4=;
+	b=smwDsihjx14C/p1BYFuOZWWrksWcIRBVkMnPJNRiHK7bQyxI5dIctnUFiu1au/k9aiTD
+	 U4ufuqVSb+/JOWYlefbTJHUrqwmXjH6qmPpXIYq+vhcEOQaTf0s7O6poeTVsBm6jVvlq1
+	 GYp9Ce/WO1evD+iKKMXTURUwTL+0DkLZI8qZ9jd0R+gXN7CRWYP4s0ZH4x7FPvUeTXf7X
+	 VEMNAvsc+nNYnBwpBb5fHQluRfESS/DI46BJWMAVgFQinAk56PDdFp42O45l26TkJDaUd
+	 5aSMnCa4QHMPTEjmG6+jnClEq2FfQkMUMdp7ap7EanlqF6BLMfxdgkYZLdUXKmuQAWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eSMNTRBU;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qX5a0QhV;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F150F606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1586606A683;
 	Thu, 31 Dec 2026 01:15:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F150F606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1586606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eSMNTRBU
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qX5a0QhV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798679714;
-	bh=kzyoFCYUNwbsMcCq0OEJxdy13Qc1IHAPGfYavnf9AiE=;
-	h=From:Subject:Date:To:Cc:From;
-	b=eSMNTRBUjN0d+9Sm5kHlRq330ghqdj1lGYDOcdYcj3O229v32xBP8p94dJ6yqZWNu
-	 SB67TQ5mrCnr3EgJLGkgwvYz5AKh9ApYC+S2Z9ihlDDuid4d8+znjA6OIqsotnuMAo
-	 NPeFeuXy85Ftd7PlF20yubokxNWRKTnHbuZNZimqK9ezoRbEgx14aSMjmgVYeGWXTr
-	 HhIO7X+rng5J4CbHJpTIPHY1bSajYvgmgT/UrcnsWljMLe+D78Uwhg83YhEd/zAJpK
-	 iJZ6DvWDi7VjbCeZDYccBJ0v2kNg5RlCyS3Xz4luqVSbJW50UCHYZMPOZ7P5Kii/IZ
-	 jfYYUXpuuDLpA==
+	s=mail; t=1798679715;
+	bh=d38mfs3Lu/jHprvAOz/f1hdkgSXAKJLXgI4+gAQWgYQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=qX5a0QhVuEf9ijuwnPj3BwoiQ/xs41xbic2E2tRigtSP7pMEgfxm47PgVEUIdYYFS
+	 g88bcllOM66QrCgJf4MnyY5VNFBWLUYeYOHzLHyhgji+YyhfzRoLG1VftcfJvVLVBQ
+	 V+Rf9wJd8X5PHm91yKRV+uP2BgEJjyuX9T3c0mQpPUXugccvwwYL3cjxpfXnDj3BNc
+	 EG0kH9U4fHr8+gHL9+seE2cLfnP2tg+b09frKsLse3MzENbvhVBMFJUzaLKD/Td7u+
+	 OsM16wRdGfIC9wjtQR71q/zWOSokqJBPPVuwvqkc3/NqjuAWN5is9+5UT728cZRlf4
+	 0I/C951b8lZ3g==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 951C417E04D0;
-	Thu, 31 Dec 2026 02:15:14 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 61AC317E0E6F;
+	Thu, 31 Dec 2026 02:15:15 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Subject: [PATCH 00/11] drm: Add HDMI Auto Low-Latency Mode (ALLM) support
-Date: Thu, 31 Dec 2026 03:14:11 +0200
-Message-Id: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
+Date: Thu, 31 Dec 2026 03:14:12 +0200
+Subject: [PATCH 01/11] video/hdmi: Add HDMI Forum Vendor Specific InfoFrame
+ (HF-VSIF) support
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -65,10 +65,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBBA0V+RWWui4xV+RSxapox4pUUk4t8Vy
- 7O49wJHlslBGVxg6WDHy+whwwCaXs0dCW69ASPMJGIh+nZilEKN4ySMLrRO4yQ3uQRfrJYMn9+
- tqn+7XQ/UbO8C7vsBu9k1SW8AAAA=
-X-Change-ID: 20261229-hdmi21-allm-fb9bb5347f71
+Message-Id: <20261231-hdmi21-allm-v1-1-e7318ba37732@collabora.com>
+References: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
+In-Reply-To: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -81,181 +80,436 @@ Cc: Daniel Stone <daniel.stone@collabora.com>,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-This series adds support for the HDMI Auto Low-Latency Mode (ALLM) to
-the DRM HDMI connector framework, allowing the source to request the
-sink's low-latency presentation mode, commonly labelled "Game Mode" on
-TVs.
+Provide support for the HDMI Forum Vendor Specific InfoFrame (HF-VSIF)
+introduced in HDMI 2.0 and extended by HDMI 2.1, which is required to
+signal features such as Auto Low-Latency Mode (ALLM), colour content bit
+depth (CCBPC) and extended 3D structures.
 
-ALLM is signalled via the HDMI Forum Vendor Specific InfoFrame
-(HF-VSIF), introduced in HDMI 2.0 and extended by HDMI 2.1.  Since the
-HDMI infoframe library had no HF-VSIF support so far, the series starts
-by adding the related pack, unpack and logging helpers.
+Add the corresponding data structures, enums and the init/check/pack
+helpers, mirroring the existing hdmi_vendor_infoframe API.  The new HDMI
+Forum OUI is routed through hdmi_vendor_any_infoframe_check() and
+hdmi_vendor_any_infoframe_pack_only() so that callers can transparently
+emit either the legacy HDMI VSIF or the HF-VSIF.
 
-Userspace controls ALLM via a new "allm_mode" connector property,
-automatically attached by drmm_connector_hdmi_init() for controllers
-supporting HDMI 2.0 or later.  The supported values are:
-
-- "Auto" (default): follow Gaming VRR, as required by the HDMI 2.1 spec
-- "Disabled": never signal ALLM; may be rejected while Gaming VRR is
-  enabled
-- "Enabled": always signal ALLM
-
-ALLM is only signalled to sinks advertising support for it in their
-EDID.  When enabled, the HF-VSIF replaces the legacy HDMI VSIF, hence
-the AVI InfoFrame carries the equivalent CTA-861-G VIC for the HDMI 1.4b
-4Kx2K modes, which cannot be identified via an HDMI VIC in that case.
-
-Relation to other work
-======================
-
-The uAPI is modelled on the "allm_mode" property proposed for amdgpu
-[1], but with different values and semantics: "Auto" follows the HDMI
-2.1 Gaming VRR requirement rather than the content type hint, and no
-separate "allm_capable" property is exposed, as sink support can be
-determined from the EDID.
-
-The "Auto" mode is meant to be coupled with HDMI Gaming VRR, i.e. the
-VRR_EN signalling via the VTEM, as being introduced for drivers using
-the HDMI state helper by the VRR target rate limiter series [2].  Until
-such support lands, "Auto" doesn't signal ALLM and "Disabled" is never
-rejected.
-
-Although the ALLM bit was only defined in HDMI 2.1, it is carried by the
-HF-VSIF introduced in HDMI 2.0.  Therefore, this series doesn't depend
-on any of the FRL support patches [3].
-
-Weston gained ALLM support via a dedicated merge request [4], which
-allows enabling ALLM when the client sets the content type to game, i.e.
-by configuring 'allm-mode=game-content-type'.  Additionally, it can be
-forced to 'enabled' or 'disabled'.
-
-Known limitations
-=================
-
-The HDMI state helper cannot update infoframes without a full modeset,
-as drivers only reprogram them from their enable path.  Since userspace
-doesn't expect "allm_mode" changes to require a modeset, the updated
-HF-VSIF only reaches the sink on the next modeset, as it is already the
-case for HDR output metadata changes.  The VTEM handling in [2] is
-subject to the same limitation.
-
-Patch series structure
-======================
-
-Patch 1 adds the HF-VSIF data structures and the init/check/pack helpers
-to the HDMI infoframe library, routing the HDMI Forum OUI through the
-generic vendor infoframe helpers.
-
-Patch 2 adds a DRM helper to build an HF-VSIF from a display mode.
-
-Patch 3 adds the "allm_mode" connector property, attached by
-drmm_connector_hdmi_init() for HDMI 2.0+ controllers.
-
-Patch 4 adds a helper to map the HDMI 1.4b 4Kx2K modes to their
-equivalent CTA-861-G VICs.
-
-Patch 5 resolves the ALLM state in the HDMI state helper and emits the
-HF-VSIF accordingly, including the AVI VIC override.
-
-Patches 6-7 extend the infoframe logging and unpacking helpers to handle
-HF-VSIF, allowing e.g. HDMI receiver drivers to decode them.
-
-Patches 8-11 add KUnit coverage for the HF-VSIF helpers, a 4K@60Hz EDID
-with HDMI 1.4b VICs, ALLM and VRR, and tests for the ALLM handling and
-AVI VIC override in the HDMI state helper and bridge connector.
-
-Testing
-=======
-
-The series provides DRM KUnit tests, which include coverage for the new
-HF-VSIF, ALLM and AVI VIC override.
-
-I also validated this on my Radxa ROCK 5B (RK3588) board with an
-ALLM-capable display, the Acer XV275K P3.  Unfortunately, the monitor
-cannot show the current ALLM status via its OSD, nor does it provide any
-sort of game mode indicator, so I resorted to edid-decode to check the
-generated infoframe.
-
-- Using modetest
-
-This is a quick method to set the allm_mode property.  In the example
-below, 86 is the connector ID and 2 is the 'Enabled' value of the DRM
-property:
-
-  $ modetest -M rockchip -w 86:allm_mode:2
-  $ edid-decode -c -I /sys/kernel/debug/dri/1/HDMI-A-1/infoframes/hdmi
-
-  edid-decode InfoFrame (hex):
-
-  81 01 05 7d d8 5d c4 01 02
-
-  ----------------
-
-  HDMI InfoFrame Checksum: 0x7d
-
-  Vendor-Specific InfoFrame (HDMI Forum), OUI C4-5D-D8
-    Version: 1
-    Length: 5
-    Color Content Bits Per Component: No Indication
-    Auto Low-Latency Mode: Yes
-
-  ----------------
-
-  edid-decode 1.33.0
-
-  Vendor-Specific InfoFrame (HDMI Forum), OUI C4-5D-D8 conformity: PASS
-
-- Using Weston
-
-As mentioned above, the MR [4] exposes an 'allm-mode' setting that
-allows controlling the related DRM property, e.g.:
-
-  [output]
-  allm-mode=enabled
-
-Those patches are a bit outdated, though, and require a fixup [5] to
-sync with the current allm_mode property values.
-
-[1] https://lore.kernel.org/all/20260216164516.36803-26-tomasz.pakula.oficjalny@gmail.com/
-[2] https://lore.kernel.org/all/20261105-vrr-limiter-uapi-v2-0-55f4215be2c2@collabora.com/
-[3] https://lore.kernel.org/all/20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com/
-[4] https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/2189
-[5] https://gitlab.freedesktop.org/cristicc/weston/-/commits/allm
+The infoframe log and unpack helpers do not yet decode HF-VSIF content;
+this is handled in subsequent patches.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
-Cristian Ciocaltea (11):
-      video/hdmi: Add HDMI Forum Vendor Specific InfoFrame (HF-VSIF) support
-      drm/edid: Add helper to build HF-VSIF from display mode
-      drm/connector: Add allm_mode property for HDMI Auto Low-Latency Mode
-      drm/edid: Add helper to map HDMI 1.4b 4Kx2K modes to CTA-861-G VIC
-      drm/display/hdmi: Emit HF-VSIF when ALLM is enabled
-      video/hdmi: Decode HF-VSIF in hdmi_infoframe_log()
-      video/hdmi: Unpack HF-VSIF in hdmi_infoframe_unpack()
-      drm/tests: Add KUnit tests for HF-VSIF helpers
-      drm/tests: edid: Add 4K@60Hz EDID with HDMI 1.4b VICs, ALLM and VRR
-      drm/tests: hdmi: Add ALLM and AVI VIC override coverage
-      drm/tests: bridge: Check allm_mode property exposure on HDMI bridges
+ drivers/video/hdmi.c | 248 +++++++++++++++++++++++++++++++++++++++++++++++++--
+ include/linux/hdmi.h |  88 ++++++++++++++++++
+ 2 files changed, 328 insertions(+), 8 deletions(-)
 
- Documentation/gpu/drm-kms.rst                      |   6 +
- drivers/gpu/drm/display/drm_hdmi_state_helper.c    | 104 ++++-
- drivers/gpu/drm/drm_atomic.c                       |   3 +
- drivers/gpu/drm/drm_atomic_uapi.c                  |   4 +
- drivers/gpu/drm/drm_connector.c                    | 117 +++++
- drivers/gpu/drm/drm_crtc_internal.h                |   2 +
- drivers/gpu/drm/drm_edid.c                         |  72 +++
- drivers/gpu/drm/tests/Makefile                     |   1 +
- drivers/gpu/drm/tests/drm_bridge_test.c            |  79 +++-
- drivers/gpu/drm/tests/drm_hdmi_infoframe_test.c    | 353 ++++++++++++++
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 482 +++++++++++++++++++
- drivers/gpu/drm/tests/drm_kunit_edid.c             | 142 ++++++
- drivers/gpu/drm/tests/drm_kunit_edid.h             |   1 +
- drivers/video/hdmi.c                               | 510 ++++++++++++++++++---
- include/drm/drm_connector.h                        |  49 ++
- include/drm/drm_edid.h                             |   6 +
- include/linux/hdmi.h                               |  88 ++++
- 17 files changed, 1959 insertions(+), 60 deletions(-)
----
-base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
-change-id: 20261229-hdmi21-allm-fb9bb5347f71
+diff --git a/drivers/video/hdmi.c b/drivers/video/hdmi.c
+index 7eeadac2de69..72ee7411df84 100644
+--- a/drivers/video/hdmi.c
++++ b/drivers/video/hdmi.c
+@@ -685,6 +685,233 @@ ssize_t hdmi_vendor_infoframe_pack(struct hdmi_vendor_infoframe *frame,
+ }
+ EXPORT_SYMBOL(hdmi_vendor_infoframe_pack);
+ 
++/**
++ * hdmi_forum_vendor_infoframe_init() - initialize an HDMI Forum Vendor
++ *                                      Specific InfoFrame (HF-VSIF)
++ * @frame: HDMI Forum Vendor InfoFrame
++ *
++ * Initializes @frame to the minimal valid HF-VSIF, as defined by the
++ * HDMI 2.1 specification. The caller is expected to fill in the
++ * feature-specific fields (e.g. @allm, @ccbpc or the 3D fields)
++ * before passing the frame to hdmi_forum_vendor_infoframe_pack().
++ *
++ * Return: 0 on success or a negative error code on failure.
++ */
++int hdmi_forum_vendor_infoframe_init(struct hdmi_forum_vendor_infoframe *frame)
++{
++	memset(frame, 0, sizeof(*frame));
++
++	frame->type = HDMI_INFOFRAME_TYPE_VENDOR;
++	frame->version = 1;
++
++	frame->oui = HDMI_FORUM_IEEE_OUI;
++	frame->hf_vsif_ver = 1;
++
++	frame->s3d_f_struct = HDMI_3D_STRUCTURE_INVALID;
++	frame->length = HDMI_FORUM_VENDOR_INFOFRAME_SIZE;
++
++	return 0;
++}
++EXPORT_SYMBOL(hdmi_forum_vendor_infoframe_init);
++
++static size_t hdmi_forum_vendor_infoframe_length(const struct hdmi_forum_vendor_infoframe *frame)
++{
++	size_t length = HDMI_FORUM_VENDOR_INFOFRAME_SIZE;
++
++	if (!frame->s3d_valid)
++		return length;
++
++	length++;
++
++	/* For side by side (half) we also need to provide 3D_Ext_Data */
++	if (frame->s3d_f_struct >= HDMI_3D_STRUCTURE_SIDE_BY_SIDE_HALF)
++		length++;
++
++	if (frame->s3d_addinfo_present)
++		length++;
++
++	if (frame->s3d_dispdata_present)
++		length += frame->s3d_dispdata_length + 1;
++
++	if (frame->s3d_metadata_present)
++		length += frame->s3d_metadata_length + 1;
++
++	return length;
++}
++
++static int hdmi_forum_vendor_infoframe_check_only(const struct hdmi_forum_vendor_infoframe *frame)
++{
++	if (frame->type != HDMI_INFOFRAME_TYPE_VENDOR ||
++	    frame->version != 1 ||
++	    frame->oui != HDMI_FORUM_IEEE_OUI ||
++	    frame->hf_vsif_ver != 1)
++		return -EINVAL;
++
++	/* CCBPC values above 9 (16 bpc) are reserved */
++	if (frame->ccbpc > 9)
++		return -EINVAL;
++
++	if (frame->s3d_valid) {
++		size_t data_len = 0;
++
++		if (frame->s3d_f_struct == HDMI_3D_STRUCTURE_INVALID)
++			return -EINVAL;
++		if (frame->s3d_dispdata_present) {
++			if (!frame->s3d_dispdata_length)
++				return -EINVAL;
++			data_len += frame->s3d_dispdata_length;
++		}
++		if (frame->s3d_metadata_present) {
++			if (!frame->s3d_metadata_length)
++				return -EINVAL;
++			data_len += frame->s3d_metadata_length;
++		}
++		if (data_len > sizeof(frame->s3d_data))
++			return -EINVAL;
++	}
++
++	if (frame->length != hdmi_forum_vendor_infoframe_length(frame) ||
++	    frame->length > HDMI_MAX_INFOFRAME_SIZE)
++		return -EINVAL;
++
++	return 0;
++}
++
++/**
++ * hdmi_forum_vendor_infoframe_check() - check a HF-VSIF
++ * @frame: HDMI Forum Vendor InfoFrame
++ *
++ * Validates that the infoframe is consistent and updates derived fields
++ * (e.g. length) based on other fields.
++ *
++ * Return: 0 on success or a negative error code on failure.
++ */
++int hdmi_forum_vendor_infoframe_check(struct hdmi_forum_vendor_infoframe *frame)
++{
++	frame->length = hdmi_forum_vendor_infoframe_length(frame);
++
++	return hdmi_forum_vendor_infoframe_check_only(frame);
++}
++EXPORT_SYMBOL(hdmi_forum_vendor_infoframe_check);
++
++/**
++ * hdmi_forum_vendor_infoframe_pack_only() - write an HF-VSIF to binary buffer
++ * @frame: HDMI Forum Vendor InfoFrame
++ * @buffer: destination buffer
++ * @size: size of buffer
++ *
++ * Packs the information contained in the @frame structure into a binary
++ * representation that can be written into the corresponding controller
++ * registers. Also computes the checksum as required by section 5.3.5 of the
++ * HDMI 1.4 specification, which is preserved for the HF-VSIF by HDMI 2.1
++ * specification.
++ *
++ * Return: the number of bytes packed into the binary buffer or a negative
++ * error code on failure.
++ */
++ssize_t hdmi_forum_vendor_infoframe_pack_only(const struct hdmi_forum_vendor_infoframe *frame,
++					      void *buffer, size_t size)
++{
++	u8 *ptr = buffer;
++	size_t length;
++	int ret;
++
++	ret = hdmi_forum_vendor_infoframe_check_only(frame);
++	if (ret)
++		return ret;
++
++	length = HDMI_INFOFRAME_HEADER_SIZE + frame->length;
++
++	if (size < length)
++		return -ENOSPC;
++
++	memset(buffer, 0, size);
++
++	ptr[0] = frame->type;
++	ptr[1] = frame->version;
++	ptr[2] = frame->length;
++	ptr[3] = 0; /* checksum */
++
++	/* HDMI Forum OUI */
++	ptr[4] = 0xd8;
++	ptr[5] = 0x5d;
++	ptr[6] = 0xc4;
++
++	ptr[7] = frame->hf_vsif_ver;
++
++	ptr[8] = ((frame->ccbpc & 0xf) << 4) | (frame->allm << 1) | frame->s3d_valid;
++
++	if (frame->s3d_valid) {
++		ptr[9] = ((frame->s3d_f_struct & 0xf) << 4) |
++			 (frame->s3d_addinfo_present << 3) |
++			 (frame->s3d_dispdata_present << 2) |
++			 (frame->s3d_metadata_present << 1);
++
++		ptr += 10;
++		if (frame->s3d_f_struct >= HDMI_3D_STRUCTURE_SIDE_BY_SIDE_HALF)
++			*ptr++ = (frame->s3d_f_ext_data & 0xf) << 4;
++
++		if (frame->s3d_addinfo_present)
++			*ptr++ = (frame->s3d_dualview << 4) |
++				 ((frame->s3d_view_depend & 0x3) << 2) |
++				 (frame->s3d_pref_2d_view & 0x3);
++
++		if (frame->s3d_dispdata_present) {
++			*ptr++ = ((frame->s3d_dispdata_version & 0x7) << 5) |
++				 (frame->s3d_dispdata_length & 0x1f);
++			memcpy(ptr, frame->s3d_data, frame->s3d_dispdata_length);
++			ptr += frame->s3d_dispdata_length;
++		}
++
++		if (frame->s3d_metadata_present) {
++			const u8 *meta = frame->s3d_data;
++
++			if (frame->s3d_dispdata_present)
++				meta += frame->s3d_dispdata_length;
++
++			*ptr++ = ((frame->s3d_metadata_type & 0x7) << 5) |
++				 (frame->s3d_metadata_length & 0x1f);
++			memcpy(ptr, meta, frame->s3d_metadata_length);
++		}
++	}
++
++	hdmi_infoframe_set_checksum(buffer, length);
++
++	return length;
++}
++EXPORT_SYMBOL(hdmi_forum_vendor_infoframe_pack_only);
++
++/**
++ * hdmi_forum_vendor_infoframe_pack() - check an HF-VSIF and write it to
++ *                                      binary buffer
++ * @frame: HDMI Forum Vendor infoframe
++ * @buffer: destination buffer
++ * @size: size of buffer
++ *
++ * Validates that the infoframe is consistent and updates derived fields
++ * (e.g. length) based on other fields, after which it packs the information
++ * contained in the @frame structure into a binary representation that can be
++ * written into the corresponding controller registers. This function also
++ * computes the checksum as required by section 5.3.5 of the HDMI 1.4
++ * specification, which is preserved for the HF-VSIF by the HDMI 2.1
++ * specification.
++ *
++ * Return: the number of bytes packed into the binary buffer or a negative
++ * error code on failure.
++ */
++ssize_t hdmi_forum_vendor_infoframe_pack(struct hdmi_forum_vendor_infoframe *frame,
++					 void *buffer, size_t size)
++{
++	int ret;
++
++	ret = hdmi_forum_vendor_infoframe_check(frame);
++	if (ret)
++		return ret;
++
++	return hdmi_forum_vendor_infoframe_pack_only(frame, buffer, size);
++}
++EXPORT_SYMBOL(hdmi_forum_vendor_infoframe_pack);
++
+ static int
+ hdmi_vendor_any_infoframe_check_only(const union hdmi_vendor_any_infoframe *frame)
+ {
+@@ -851,11 +1078,13 @@ hdmi_vendor_any_infoframe_check(union hdmi_vendor_any_infoframe *frame)
+ 	if (ret)
+ 		return ret;
+ 
+-	/* we only know about HDMI vendor infoframes */
+-	if (frame->any.oui != HDMI_IEEE_OUI)
+-		return -EINVAL;
++	if (frame->any.oui == HDMI_IEEE_OUI)
++		return hdmi_vendor_infoframe_check(&frame->hdmi);
+ 
+-	return hdmi_vendor_infoframe_check(&frame->hdmi);
++	if (frame->any.oui == HDMI_FORUM_IEEE_OUI)
++		return hdmi_forum_vendor_infoframe_check(&frame->hdmi_forum);
++
++	return -EINVAL;
+ }
+ 
+ /*
+@@ -871,11 +1100,14 @@ hdmi_vendor_any_infoframe_pack_only(const union hdmi_vendor_any_infoframe *frame
+ 	if (ret)
+ 		return ret;
+ 
+-	/* we only know about HDMI vendor infoframes */
+-	if (frame->any.oui != HDMI_IEEE_OUI)
+-		return -EINVAL;
++	if (frame->any.oui == HDMI_IEEE_OUI)
++		return hdmi_vendor_infoframe_pack_only(&frame->hdmi, buffer, size);
+ 
+-	return hdmi_vendor_infoframe_pack_only(&frame->hdmi, buffer, size);
++	if (frame->any.oui == HDMI_FORUM_IEEE_OUI)
++		return hdmi_forum_vendor_infoframe_pack_only(&frame->hdmi_forum,
++							     buffer, size);
++
++	return -EINVAL;
+ }
+ 
+ /*
+diff --git a/include/linux/hdmi.h b/include/linux/hdmi.h
+index 7d96821b486d..489dbd9720ff 100644
+--- a/include/linux/hdmi.h
++++ b/include/linux/hdmi.h
+@@ -76,6 +76,7 @@ enum hdmi_infoframe_type {
+ #define HDMI_AUDIO_INFOFRAME_SIZE  10
+ #define HDMI_DRM_INFOFRAME_SIZE    26
+ #define HDMI_VENDOR_INFOFRAME_SIZE  4
++#define HDMI_FORUM_VENDOR_INFOFRAME_SIZE 5
+ 
+ /*
+  * HDMI 1.3a table 5-14 states that the largest InfoFrame_length is 27,
+@@ -86,6 +87,14 @@ enum hdmi_infoframe_type {
+  */
+ #define HDMI_MAX_INFOFRAME_SIZE    27
+ 
++/*
++ * Upper bound for the combined HF-VSIF 3D disparity data and metadata
++ * content: the maximum payload minus the fixed HF-VSIF fields (PB1-PB5),
++ * the 3D flags byte (PB6) and at least one disparity/metadata header byte.
++ */
++#define HDMI_FORUM_VENDOR_3D_DATA_SIZE \
++	(HDMI_MAX_INFOFRAME_SIZE - HDMI_FORUM_VENDOR_INFOFRAME_SIZE - 2)
++
+ #define HDMI_INFOFRAME_SIZE(type)	\
+ 	(HDMI_INFOFRAME_HEADER_SIZE + HDMI_ ## type ## _INFOFRAME_SIZE)
+ 
+@@ -385,6 +394,21 @@ enum hdmi_3d_structure {
+ 	HDMI_3D_STRUCTURE_SIDE_BY_SIDE_HALF = 8,
+ };
+ 
++/* Preferred 2D view for HF-VSIF 3D content */
++enum hdmi_3d_pref_2d_view {
++	HDMI_3D_PREF_2D_VIEW_NONE = 0,
++	HDMI_3D_PREF_2D_VIEW_RIGHT,
++	HDMI_3D_PREF_2D_VIEW_LEFT,
++	HDMI_3D_PREF_2D_VIEW_ANY,
++};
++
++/* View-dependent 2D rendering for HF-VSIF 3D content */
++enum hdmi_3d_view_depend {
++	HDMI_3D_VIEW_DEPEND_NONE = 0,
++	HDMI_3D_VIEW_DEPEND_RIGHT,
++	HDMI_3D_VIEW_DEPEND_LEFT,
++	HDMI_3D_VIEW_DEPEND_BOTH,
++};
+ 
+ struct hdmi_vendor_infoframe {
+ 	enum hdmi_infoframe_type type;
+@@ -396,6 +420,62 @@ struct hdmi_vendor_infoframe {
+ 	unsigned int s3d_ext_data;
+ };
+ 
++/**
++ * struct hdmi_forum_vendor_infoframe - HDMI Forum Vendor Specific InfoFrame
++ *
++ * Represents an HF-VSIF as defined by the HDMI 2.1 specification. The HF-VSIF
++ * is used to signal HDMI 2.1 features (e.g. Auto Low-Latency Mode, colour
++ * content bit depth) and the extended 3D structures introduced in HDMI 2.0.
++ *
++ * @type: infoframe type, always %HDMI_INFOFRAME_TYPE_VENDOR
++ * @version: infoframe version, always 1
++ * @length: payload length in bytes, computed by
++ *	hdmi_forum_vendor_infoframe_check()
++ * @oui: vendor IEEE OUI, always %HDMI_FORUM_IEEE_OUI
++ * @hf_vsif_ver: HF-VSIF version (currently 1)
++ * @s3d_valid: %true if the 3D fields are valid
++ * @allm: %true to request Auto Low-Latency Mode on the sink
++ * @ccbpc: colour content bits per component, encoded as the number of
++ *	meaningful bits per component minus 7, or 0 if not indicated
++ * @s3d_metadata_present: %true if 3D metadata is appended
++ * @s3d_dispdata_present: %true if 3D disparity data is appended
++ * @s3d_addinfo_present: %true if 3D additional info is appended
++ * @s3d_f_struct: extended 3D transmission format
++ * @s3d_f_ext_data: 3D_Ext_Data field, only for side-by-side (half)
++ * @s3d_pref_2d_view: preferred 2D view when rendering 3D as 2D
++ * @s3d_view_depend: which views are view-dependent
++ * @s3d_dualview: %true for dual-view content
++ * @s3d_dispdata_length: length of disparity data in @s3d_data
++ * @s3d_dispdata_version: disparity data version
++ * @s3d_metadata_length: length of metadata in @s3d_data
++ * @s3d_metadata_type: 3D metadata type
++ * @s3d_data: storage for the disparity data, if present, immediately
++ *	followed by the 3D metadata content, if present
++ */
++struct hdmi_forum_vendor_infoframe {
++	enum hdmi_infoframe_type type;
++	unsigned char version;
++	unsigned char length;
++	unsigned int oui;
++	unsigned char hf_vsif_ver;
++	bool s3d_valid;
++	bool allm;
++	unsigned char ccbpc;
++	bool s3d_metadata_present;
++	bool s3d_dispdata_present;
++	bool s3d_addinfo_present;
++	enum hdmi_3d_structure s3d_f_struct;
++	unsigned int s3d_f_ext_data;
++	enum hdmi_3d_pref_2d_view s3d_pref_2d_view;
++	enum hdmi_3d_view_depend s3d_view_depend;
++	bool s3d_dualview;
++	unsigned char s3d_dispdata_length;
++	unsigned char s3d_dispdata_version;
++	unsigned char s3d_metadata_length;
++	unsigned char s3d_metadata_type;
++	unsigned char s3d_data[HDMI_FORUM_VENDOR_3D_DATA_SIZE];
++};
++
+ /* HDR Metadata as per 861.G spec */
+ struct hdr_static_metadata {
+ 	__u8 eotf;
+@@ -430,6 +510,13 @@ ssize_t hdmi_vendor_infoframe_pack_only(const struct hdmi_vendor_infoframe *fram
+ 					void *buffer, size_t size);
+ int hdmi_vendor_infoframe_check(struct hdmi_vendor_infoframe *frame);
+ 
++int hdmi_forum_vendor_infoframe_init(struct hdmi_forum_vendor_infoframe *frame);
++ssize_t hdmi_forum_vendor_infoframe_pack(struct hdmi_forum_vendor_infoframe *frame,
++					 void *buffer, size_t size);
++ssize_t hdmi_forum_vendor_infoframe_pack_only(const struct hdmi_forum_vendor_infoframe *frame,
++					      void *buffer, size_t size);
++int hdmi_forum_vendor_infoframe_check(struct hdmi_forum_vendor_infoframe *frame);
++
+ union hdmi_vendor_any_infoframe {
+ 	struct {
+ 		enum hdmi_infoframe_type type;
+@@ -438,6 +525,7 @@ union hdmi_vendor_any_infoframe {
+ 		unsigned int oui;
+ 	} any;
+ 	struct hdmi_vendor_infoframe hdmi;
++	struct hdmi_forum_vendor_infoframe hdmi_forum;
+ };
+ 
+ /**
+
+-- 
+2.56.0
 

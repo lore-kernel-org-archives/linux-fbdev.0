@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798814546;
-	b=yDcFAJH+wO456yIvceXkS3K2yDMd2XCH5AYNymnMF/dgrbCbY6oYUKMvtuiP/+YANxfa
-	 7yauychRQnZxJba+RbhVG+m/v0zz1E75wyMix+DWxlAOtwlgw3+TAAK5pSXYCrVxYrZDJ
-	 qVYDwhcF4u4S1WSQxR71bRrSqP2fEwhMx56Eu72bt0EWnPTfe6XZgzYd/7zC/bSRtswUd
-	 6U73obMR5DSW8O9BACbUFl+LTXy9CxIQnWzUGHIkMqXCuBCcXB+5bs6v5LW7IWj2avz/p
-	 NcwPGzQP7AhmR/xighM4S89WlICGxIYaoKwCNjDELlV3YVobU89xKwoHBrbTsOSF+Qw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798814546;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=yf62B27mTkg3VjSKdysskLVm/FD2L0vOgkVguTIMLrY=;
-	b=Th2efrB6S47ADyFXzSu0VNMKzRbqONEE9Y0ihPOlnuAyz7CN9dQzA9sKgK4xch5svxHG
-	 alGrqJAh5/0AW74eKEYU3OVydP1of/Ye3C6fyP7IaJzgW7KxjmJnc6HLiX8tMnK5MMqvw
-	 0JvI+oufPnVYRB2Yz8GSSRVnlxTkFTwh3WEaJWQIzXVIEFvfQTSObPI6RBBJ0+eJqJ6FD
-	 c60t+lFpB6qVX9omRVgLuIrWOvzHA1bKqj/b1+rWS2gMSeF3pn5/SpAwxWaMRYvyHWUha
-	 eE/1Ut/DZGHuSvfyZ67uB8Ua2DOWxDLzcEIdAegXlKqVwNVJdWKIBZhDMwX+BiLbRCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuhkI8lt;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798815758;
+	b=e5rVYFfjh/NAOq01gW76DTAxofm2W1cKDpUO1zmgQNTTfZ1UIgNsp1zDzawTTtq3JglE
+	 D2LpXJqNgZM7ZW1c/k2JI4O6+63iS7/OUs077YLfG83cg3M9lDCdqcS6mOsLM+q4rrQBT
+	 COKOXKPcsFffnYDs/wPV+v6zvbDInouw3AyDeYEkiWWw5pS+GRGIodUI9IfWkic7mqW3e
+	 3Ih0R2rsxlD5D6vI0ESqt7LEyb/rIxsg8p+vQpPGjZy1ibOTDYIB7shZVuQaXaFMK//2v
+	 qi18NzxDNyJPIOAC2JZbLr5/zRWo0WWulM6RwtT57A2zXj7ZasTBJOGdThB4/THIfpw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798815758;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cvKXYqxbRugqa2V/Zcq1i14dnlTcaSy8/fmYvsrPB0s=;
+	b=sc5LVu76HNaxjICO+xGMFh74d1YFDZWrMHIvQOn6jYZc2NO/I26w8k9woV96/hWX6TVL
+	 SzowYTDWz3Q3iMZwLPUQNxFNrUUpjJeJSulEpF/mAA+2Z58axkVfWrr5VZyUmId81Japi
+	 xnYQqHFbS8AyBGei8XiWbBV8UvA22txxf6QfFrn4S+24WMCRgDT1Tn3WL90rzpOgb81kr
+	 jS9Pyh2FIZ8UXDjbWxZDLrsU2HWHhf20btnJP8PNQ/8WrKF787BnZEkilmbV0vHplWgd6
+	 V/RA2BWTOcAKjQ0MiWab3wcdQtXOH2brYR3D4rqtlKqDxDLCADJT9iy5QHMHV9/FVeQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2l3voXd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8EB8606A31F
-	for <linux-fbdev@vger.kernel.org>; Fri,  1 Jan 2027 14:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E144606A31F;
+	Fri,  1 Jan 2027 15:02:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuhkI8lt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA29F1F000C4;
-	Fri,  1 Jan 2027 14:42:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2l3voXd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798815758;
+	b=Q5nZFI62d2MN78Og2ePPOosDXBXKVDkh1/28XxgmawJQJeX5WX54oID5k0GArSq6nIPz
+	 SvaqtdVdtSC57st1Hzn5KevJhIRg/RrCyc9dFZZjH4+o0X9v6+UIjTU1tVr+SaVHRBkiq
+	 Q3zw/h2GV1271J2FoJQqiU0bbc0ieXx3XJI9iIne68TH1fKcPpJ14iriEnSksf0BWAddt
+	 4MzLBhUpIz8HxZkbZBJ30PJacmCyHCL9RwFEXU3Zf3ENKdafGcgvBG4EtZbIWFv6b8BKP
+	 iEn8Z9a8mVXtlwwRfMrIwiSeurg2CQMYAYqQm4l2hDJ39/TWk/tD6fkbsz982y6I84g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798815758;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cvKXYqxbRugqa2V/Zcq1i14dnlTcaSy8/fmYvsrPB0s=;
+	b=BkaudcwAm+wvY4M9epOn9Ow9LSzgcMOl3gCjFfB4xMUVmlfRtPVlyhDzwzgo+T16iZ1M
+	 OehzPfmenA+Oglm8PUjjOEy2vG5nG55PpVdouwC/hbvPE04dtZND2jRRKsRnlZ57EWaUo
+	 DnBLtH+Z6BZntMxsCWeIl2EGuvmTVglH+B/gz1Rhp37+8xkYxmc3WnWwuqoXKuuZH5ek6
+	 adGNopMNpdlDEXLfjogMyeU/WzgaBgTvNzQ0NtnuiSQanbzzL/RKe7U0dVu2l34IQLJ9p
+	 02KVFDB6TLAJPqsOTm9d5aEy//nOS8LATRD7LRPaWjlRsR2/NNkr3Qfkp1OJe/8+2Xw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8B7991F000C4;
+	Fri,  1 Jan 2027 15:02:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798814546;
-	bh=yf62B27mTkg3VjSKdysskLVm/FD2L0vOgkVguTIMLrY=;
-	h=From:To:Cc:Subject:Date;
-	b=EuhkI8lt0VHxfoIun+QvzaDJ8aqVbavkWYB7CaFgNaVSlJRlWOs86QNtCsdskjmCc
-	 BaY+J64DRQEzh+G7BAI/yQRMQ5b41HVdqLxywDa6WKuDUSRmYiCBlOC0SBLVJ4scqp
-	 jmhTCKPB9hLMSfJ9qyTXOiG15/I+xhRVbEBQLa/6tmpTvnICJTebtEhl0rijhIsGRv
-	 FQp1djz6mWLcgk+LiefU4moD70u8WA97NaAafFtlAYwNFFh6roNQRkhbpSj5bnqf63
-	 fgIaKBR0fYPi4jUjqOx68HwCEXnIH1B6uUsMxnhgvBd/K0lNAioy6fPnPC3PXqcysx
-	 Q7BJm6PtNFTmQ==
-From: Thorsten Blum <blum@kernel.org>
-To: Lee Jones <lee@kernel.org>,
-	Daniel Thompson <danielt@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Helge Deller <deller@gmx.de>
-Cc: Thorsten Blum <blum@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org
-Subject: [PATCH] backlight: Use swap() in bl_power_store()
-Date: Fri,  1 Jan 2027 15:41:28 +0100
-Message-ID: <20270101144126.85287-3-blum@kernel.org>
-X-Mailer: git-send-email 2.98.0
+	s=k20260515; t=1798815758;
+	bh=cvKXYqxbRugqa2V/Zcq1i14dnlTcaSy8/fmYvsrPB0s=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=k2l3voXdycrLNFRA4FXTLkKumigwwoI5rIR66xzsd7jHoDhpA9UTNhwPUVjbs3WlS
+	 B/08zewQPWM2ks9r7XOSwtJ3Co8g5ymMaQV4YVxre/4PbixiIy6qVJrRvPZQ3UU7dP
+	 76OZRbLx3GZS73G5uY1Fgk8SB1+jvIxL90/03T2X7/8IOgB+v8YeZhRPxCxxh+F4O2
+	 5dQUK2dNfGWuTy0gPKH92ybmMm2IZLS517f2r+xrW1+gbp5p85W7sh1pW0e9t7zt0S
+	 HoFP3DjwqpBL2b+cNoceJVys70NQDflwVvA5aOtr2GivNgi+eJc7DJ/jeFs9TXlpOW
+	 qyA79LKxh8KFQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E013C550C6;
+	Fri,  1 Jan 2027 15:02:36 +0000 (UTC)
+From: Joseph Morse via B4 Relay <devnull+still_.mailum.com@kernel.org>
+Date: Fri, 01 Jan 2027 10:02:09 -0500
+Subject: [PATCH] staging: fbtft: fix alignment in init_display()
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -61,52 +82,60 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1465; i=blum@kernel.org; h=from:subject; bh=ADr0A4mn9lzUr2jU7k6dNypSyQWexuLFw3xwyFaljFg=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNnmu8US2OJvXjYK8johHuck8lR9apGYhURVz2sW1kULb m9Zz7K5o5SFQYyLQVZMkeXBrB8zfEtrKjeZROyEmcPKBDKEgYtTACaSYcHIcM3MQLpOkWlPXvAu FhvuP2eiHHgkOp1q/s/c0Wj69I3hHEaG/x8eJZbt/lEj5i36nu97eMmBbr4vskxvPlw1zFSrTfH mAAA=
-X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-fbtft-tinylcd-clean-v1-1-359e5e94477d@mailum.com>
+X-B4-Tracking: v=1; b=H4sIAPC/N2sC/x3MQQqAIBBA0avErBsYM0i6SrQwG2sgLFSiiO6et
+ HyL/x9IHIUT9NUDkU9JsocCVVfgVhsWRpmLoaGmI0UK/ZR9xizh3tyMbmMb0GgyndXGKWqhlEd
+ kL9d/Hcb3/QDbpWEpZQAAAA==
+X-Change-ID: 20270101-fbtft-tinylcd-clean-83087a38c104
+To: Andy Shevchenko <andy@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
+ linux-staging@lists.linux.dev, Joseph Morse <still_@mailum.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798815756; l=1094;
+ i=still_@mailum.com; h=from:subject:message-id;
+ bh=Nxs83Ddp6fzNqWNLgnVWibIug9oiSp1yEodfCfb7lgE=;
+ b=tCC3lDYJJ4h6UR9nb2RUHtzfW/B77ZoLqKnVgf57f/0L2idFG1643HyYjZjwYp94ZVt1jvUzt
+ s9OnJ3zbn08BYC6bSX5MrEu2YKD0Tivaxd0BUPnDAL8qPpxSSSRtzGw
+X-Developer-Key: i=still_@mailum.com; a=ed25519;
+ pk=d7bcGc+qnTDxWd1aJoR3V3NFdLQI+2CPCFcfY0+641o=
+X-Endpoint-Received: by B4 Relay for still_@mailum.com/default with
+ auth_id=2077
+X-Original-From: Joseph Morse <still_@mailum.com>
+Reply-To: still_@mailum.com
+Content-Transfer-Encoding: 7bit
 
-Swap the requested power with bd->props.power and swap it back if
-backlight_update_status() fails. Drop the now-unused old_power variable.
+From: Joseph Morse <still_@mailum.com>
 
-No functional change.
+Align the continuation line in write_reg() with the opening parenthesis,
+as flagged by checkpatch.
 
-Signed-off-by: Thorsten Blum <blum@kernel.org>
+Signed-off-by: Joseph Morse <still_@mailum.com>
 ---
- drivers/video/backlight/backlight.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/staging/fbtft/fb_tinylcd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/video/backlight/backlight.c b/drivers/video/backlight/backlight.c
-index fc9bb303e8c5..ed0ff23fa99e 100644
---- a/drivers/video/backlight/backlight.c
-+++ b/drivers/video/backlight/backlight.c
-@@ -8,6 +8,7 @@
- 
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
-+#include <linux/minmax.h>
- #include <linux/module.h>
- #include <linux/init.h>
- #include <linux/device.h>
-@@ -147,7 +148,7 @@ static ssize_t bl_power_store(struct device *dev, struct device_attribute *attr,
- {
- 	int rc;
- 	struct backlight_device *bd = to_backlight_device(dev);
--	unsigned long power, old_power;
-+	unsigned long power;
- 
- 	rc = kstrtoul(buf, 0, &power);
- 	if (rc)
-@@ -158,11 +159,10 @@ static ssize_t bl_power_store(struct device *dev, struct device_attribute *attr,
- 	if (bd->ops) {
- 		pr_debug("set power to %lu\n", power);
- 		if (bd->props.power != power) {
--			old_power = bd->props.power;
--			bd->props.power = power;
-+			swap(bd->props.power, power);
- 			rc = backlight_update_status(bd);
- 			if (rc)
--				bd->props.power = old_power;
-+				swap(bd->props.power, power);
- 			else
- 				rc = count;
- 		} else {
+diff --git a/drivers/staging/fbtft/fb_tinylcd.c b/drivers/staging/fbtft/fb_tinylcd.c
+index afa8f1c740c568ae675ab1e658c73e75edbf3b8b..d58b1247262bd5459457b55e63388922181ffed1 100644
+--- a/drivers/staging/fbtft/fb_tinylcd.c
++++ b/drivers/staging/fbtft/fb_tinylcd.c
+@@ -38,7 +38,7 @@ static int init_display(struct fbtft_par *par)
+ 	write_reg(par, 0xE5, 0x00);
+ 	write_reg(par, 0xF0, 0x36, 0xA5, 0x53);
+ 	write_reg(par, 0xE0, 0x00, 0x35, 0x33, 0x00, 0x00, 0x00,
+-		       0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
++		  0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
+ 	write_reg(par, MIPI_DCS_SET_PIXEL_FORMAT, 0x55);
+ 	write_reg(par, MIPI_DCS_EXIT_SLEEP_MODE);
+ 	fsleep(250);
+
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270101-fbtft-tinylcd-clean-83087a38c104
+
+Best regards,
+-- 
+Joseph Morse <still_@mailum.com>
+
+

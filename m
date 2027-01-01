@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798740799;
-	b=KUci+Txy24957ha9xi9KI0HVceysWQGteEUqGTX4T695ETgHEtQHJXgZjU0Ib/qYDtod
-	 Q+7EYiv/PbNuInleMuTBAN4NotatMzRFm9wgSLB7qITIfvyoTsP46Gj3vwKAcA8I4HHiV
-	 vavw9DJbzDeiq18yI/mvAuIXbne3Tfosno/wo50gf2QzcwikpuR+gc+69EwrfWYVki0J8
-	 VaEFYQ28S87SdFXWw6BoAsVV6Xr5xPPp818Eko8iqHqdDNP8eMJxk/mDQl+IL1ANjfF8i
-	 6kSw/dYjTLapuLlWkZu6pgkDb202teZQy/0sWYpdK+/KqFRnpr7ig/rHMxJvuG3eqCg==
+	t=1798790704;
+	b=bbT4MGdYr2oxXAiXi76E6rNlg6nmO2DSrI+01L9lj/4Wwj8G7lQS4isdIDD+2sF6f5wK
+	 en3CPfpuyaQJbK+s7SzubKPChLtCqZ3VMKIveWHt3a6VzJLZId6KKxt+AS5ONAMWoAek+
+	 1pKrriTjP+wnhz08LfFkiOOK/zUB0NdDF9uaTuIK7ZtKJ0RBq+0CWI6yZcf3G8gyKZ7aj
+	 iC9h3BnaPRgFZrkuWHaXgxdKkSOwwtF/LOBAtT98Xe2cyUAQFrhMg6BUKT+F0L/OL8zc5
+	 Ul3pgD8qI0rVpvGfIoPfixn/JH0p+nqfhU8YxBeAxghyXcD0y9tIvMHZyL2kN3oOSjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740799;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=PIsyU0kvVJrprhbX+d0LRN38zXZc1e+ocDKZopxTQ04=;
-	b=YiD9jzf3kv4z5foiJrJIuAMGzH0+xhSs3OZPxnMbi+yEE5Itskek7mTppw84xpdbXzw6
-	 cYKmQ/8elD0OCwQm0t40AqAoIXibR2Joy8s+UbeKMxxTo618ai128qFl36zmXyAZiTC2d
-	 4G5r77ImUDaWlpPVAtV1TmIz606HijSa5G9qkBwgMIw2NVlSPJYjDJZYs8TMfutw3OUBX
-	 qdjtm7A5L1aDNOAsklKfjD3XlwQi6nh7n1L2mfyHHrE93qZqsfqhDgShO7PwNuFmSfVS6
-	 QISTsiLx7fyI2wL/T/V5F28NCFCIdmu/sl70+/7SN/1GThSLSMRZA+o4+WcCbYx0MSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790704;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pZjQLYIF/I3Gct97SHpKNKbQqqdrMcu2Q1jstzOV9aM=;
+	b=iZa3QQixNbAEcdsDfo8KSwz2HR8yoX9jfPGmo5DSiCEhbEwnIErVwmDAvMjcBzwAFdCN
+	 ipX0O6ruTlbV00sGBw3XBvBQM/AQWtx7edPQ+ZsiMH+Pjv5x3ZNHNvoaqHWIZCAcYOMQ0
+	 7KrWSbqCO8KIiT2GsmthfL3QlNoICVN+HE7lFof5SvNL9YQKdaXpBRlwHO5LurZQ0YPRN
+	 CaIBoJJue5OkENqpfYGiEkc1vW5jqjVsyhkGzjZ5ZucxISip8sm17Al7BuIEs6gN3B3zf
+	 ea8Xw0sOkMUaSEEH95fGhXdA2vM98Zm7vCzAJ0mmeGMoXEX5kzofRkTkp8YNtYZI7XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Qehythg9;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E69606A31F;
-	Thu, 31 Dec 2026 18:13:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E69606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Qehythg9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798740796;
-	bh=0Z2PZbO5Hi136g8Z5yjGssFqRRXL5eIuR1AyMVR0+uo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Qehythg9vsYcJJoFIRDLikk4Xbz1Vng3Z6qxo2wDEIYGRb87s4VcHt4MJtpgYQ+nz
-	 hy4Z0ee7hRJBI1+EX9506heNyTWxxS5zViU1ayPV+IX4MsrOWxlAEhaTxVkcunBRrq
-	 Bpd32AxszmLYNIqOho4fohQMdsznu4kfBfA2WFsOhwtNHkBQs00hUDL7/ZJiLqHaH6
-	 dMokVGi2Jx9Owvp9Yaf4hW3IvVab8HDdDu8x5LKELr51uoWB+zaaEMFOjYtrfeFO/i
-	 rwRLTH5HqWwWtc5/1guVE3hYXvyEqB0nl+YVfL4y/nL4+2dOu5tSvILpNpAIfDEcjK
-	 rYl5WwKleklUA==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FW8OsIxc;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519MLKEM768)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7A47A17E082A;
-	Thu, 31 Dec 2026 19:13:15 +0100 (CET)
-Message-ID: <2463a2ef-f736-4614-a3cb-ae7a898a5a2a@collabora.com>
-Date: Thu, 31 Dec 2026 20:13:15 +0200
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3E2606A31F
+	for <linux-fbdev@vger.kernel.org>; Fri,  1 Jan 2027 08:05:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D3E2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FW8OsIxc
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce4b5e2cc88so932799a12.1
+        for <linux-fbdev@vger.kernel.org>; Fri, 01 Jan 2027 00:05:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798790703; x=1799395503; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pZjQLYIF/I3Gct97SHpKNKbQqqdrMcu2Q1jstzOV9aM=;
+        b=FW8OsIxcQyvr3upVrMUCfQg2FRPjEB+/wi8w51VwMcyPjFSbJQ1BwH6FkFyPnHR353
+         3yQwjyn7QCyyGvnxlfpNuVWARCPB6yIYOrNshkjcfVjyxr75U+Tc26DMTROEcNTPv826
+         CAJ4dOTSIhdZiiTWsGh5fmkQPAfPR+1Qx4PDDdW3SybrdqVOmgTxRN2jhI9KsuHetOUf
+         wh8BPx6DTBsGpHkGMQo835HuacWqMhCbKk6PHW3kJnWt2I2JlT4IFDLly974Icw07wzN
+         t4Yw3ngUtTjK46BFNGZEvbpjnqwrARNCx1GbHQqU/k+qpMAAjwOUf1R+tFxV2h9SJHc9
+         WPSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798790703; x=1799395503;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pZjQLYIF/I3Gct97SHpKNKbQqqdrMcu2Q1jstzOV9aM=;
+        b=YrL7K72/w47aXDlaA1OXABE9nLtqA6/3/BjsS9yLVZgQaOdbIwTP2KbvDLuSw1lidq
+         Rx/DLlsY6hHINw1mhrDe3Iu+Tkxoxf943R6YFDsJKh+1cOFvSqTn16mCeSHCefOxaWhW
+         L9GG0IBZF7gUwIPoDfAoSecVG3XPJCrw0JhqsDBslJOVjw3QkeNhLLIjV1+B7MSbMYgY
+         kB5Ud8jUNYUyt8S5yU5IJDva/6unPuBLjx8f422+2WHfLFKSyx9Au8fpoz/y251pwKWC
+         4ogxwz5kvN06Hglo886KJ33ea0l0MvY4LqGeZZneQE7IHgeP5tZSukGtnkH/f+F+GdRi
+         pvxA==
+X-Forwarded-Encrypted: i=1; AL+hErHyjgtRQPqORSYS+TPy0B6Sqi62xaMLJeqOSXteqpNZ39mSZ8Lz/3RqYESwfQMJX/o40pqeByCvDcvZ6A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnKlA9nlzBm+AKupT6jGKLbrafGQDs7wdb2mJZs6y+DEw7qEaU
+	qAwGuUgv96gHR1d/fX7qWWQAo5baLW7C+QIPW4+IHOGtHBPgmgMRgQNf
+X-Gm-Gg: AZFdTZdaBKMD8Umoc0dBB+4T3dOVdNTBqT6StTVC/A3GroZVZIjpwjR0llT1yiiehDF
+	QyduCHxWvjZsdaiW5EueniLW6zYAOkvgP0OvQGCIscTHB5cqn+Zg7fVM0+0UlomEuvKcKlAGn45
+	C1ddyUu6hqZqHFskwpRE3+IvWAG+/eDm3n4TKd2dvBged1c5Log8S0mQPn0NNzlN4sW62wDBmaJ
+	M79HHCYt6cdAxvxFxMJaSJwjj1EhvXij5ZYwrwhhUon2EzgRs/CXJaM/xqu9sbzcTnuHfjdeMmz
+	FW6MUmEDPD7aBmyoch339mCFJkXHTPpSxj20YrW6i8DWQJZr0bETqQz8itk0IpAol9Hw84mzcQw
+	SrVOyeUWI8P33tIMP+Rp6gWPj1h5PH26rUqPTK4Jz43doVYsAbI7S5UEa5Nws+iVhAo9hI+04UK
+	yNvqghNsYWKER+9vkeq9aHqWUg0t0Xz6d9VNYcfjI5lp9WdDUjrG3E78lj/6sNsb9bFv3TOSrKS
+	/JK3KuXy+T7i19knvqxCqZRUa1mJRL7Q4AamUvX5fzRIWg4EvWiQ0hDgFES858EtANoYSWcLZdW
+	tdbbg/NfkpArbSe3vSgTnwCMvgwT+5n9XFFidD9GbkOlxKCtqKYDnhy6AjxqtzFIxho5uTQIQg/
+	5hgIlj5Y5/D0oxXYII67e+hnHX1LMSGot1GnquJjCqC/I3mnNyy1+lfsVpLx2/vktidTsGFGB6b
+	yx11IqG2fYo6bXYsJInQ==
+X-Received: by 2002:a17:90a:6c96:b0:3bc:4f6f:e42 with SMTP id 98e67ed59e1d1-3bc4f6f1496mr6211030a91.20.1798790702932;
+        Fri, 01 Jan 2027 00:05:02 -0800 (PST)
+Received: from LAPTOP-OTIGOKOF ([89.167.172.7])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm60554951a91.5.2027.01.01.00.05.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 00:05:02 -0800 (PST)
+From: Carson White <carsonwhite060@gmail.com>
+To: lee@kernel.org,
+	danielt@kernel.org,
+	jingoohan1@gmail.com
+Cc: deller@gmx.de,
+	mka@chromium.org,
+	dri-devel@lists.freedesktop.org,
+	linux-fbdev@vger.kernel.org
+Subject: [PATCH] backlight: pwm_bl: Use the interval count for the linearity check
+Date: Fri,  1 Jan 2027 17:04:56 +0900
+Message-ID: <20270101080456.2304-1-carsonwhite060@gmail.com>
+X-Mailer: git-send-email 2.54.0.windows.1
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -61,77 +100,47 @@ List-Unsubscribe: <mailto:linux-fbdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 16/27] drm/rockchip: dw_hdmi_qp: Wire up FRL operating
- mode
-To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-Cc: Helge Deller <deller@gmx.de>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Sandy Huang <hjc@rock-chips.com>,
- Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- kernel@collabora.com, linux-fbdev@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
- <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
- <20261226080411.59917-1-pavone.lawyer@gmail.com>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <20261226080411.59917-1-pavone.lawyer@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/26/26 10:04 AM, Francesco Saverio Pavone wrote:
-> Hi Cristian,
-> 
-> On 2026-12-23, Cristian Ciocaltea wrote:
->> +	if (conn_state->hdmi.frl_rate_per_lane) {
->> +		s->frl_enabled = true;
->> +		mode = PHY_HDMI_MODE_FRL;
-> 
-> On a ROCK 5B+ with an LG C1, sway going from 2560x1440@120 (TMDS) to
-> 3840x2160@120 (FRL) failed every time I tried:
-> 
->   FRL LTS:3 timed out
->   POST_BUF_EMPTY irq err at vp0
-> 
-> I tested your branch of 12 December, not v1, but this function is the
-> same in both.
-> 
-> wlroots tests a mode with DRM_MODE_ATOMIC_TEST_ONLY before it commits
-> it. The test switches the PHY to FRL and updates hdmi->tmds_char_rate,
-> but frl_enabled is set in a state that is thrown away. The real commit
-> then finds the same rate, takes the early return above this hunk, and
-> keeps the old frl_enabled. So the frl-enable GPIO stayed off, and
-> ACLK_VOP stayed at 500 MHz.
-> 
-> What works for me is to fill in the CRTC state on every check, only call
-> phy_validate() there, and move phy_set_mode_ext() and phy_configure() to
-> atomic_mode_set(). 
+pwm_backlight_is_linear() divides the difference between the last
+and first brightness levels by the number of levels. This
+underestimates the slope and can cause a linear table to be reported
+as non-linear through the backlight scale attribute in sysfs.
 
-This was actually one of the items on my TODO list, so I guess it's time to
-raise its priority :)
+For example, the AM3517 EVM has 11 levels from 0 to 100 in steps
+of 10. At index 6 the driver predicts 54 instead of 60. The error
+of 6 exceeds the allowed margin of 5.
 
-In TMDS-only mode, this doesn't seem to cause visible issues in practice - the
-PHY keeps the config cached by the test commit, so the real commit still ends up
-with the right rate.  Hence, I'd rather handle this as part of the series to
-avoid adding new dependencies.
+Divide by the number of intervals instead. Use a divisor of one for
+a single level, where there are no intervals to check.
 
-> With that, the same switch trains at 10 Gbps on 4
-> lanes and runs at 120 Hz:
-> 
-> https://github.com/beryllium-org/linux-beryllium/commit/49cdc635ea37
-> 
-> It needs a small fix in the PHY driver, where validate() ignores
-> submode. I'll send that one separately.
+Fixes: c0b64faf0fe6 ("backlight: pwm_bl: Set scale type for brightness curves specified in the DT")
+Signed-off-by: Carson White <carsonwhite060@gmail.com>
+---
+I used Coevon to trace the scale calculation and Codex to help find
+the issue, prepare this patch, test it and write the description.
 
-I've seen the patch, LGTM.  I'll provide a formal review/test as soon as I
-integrate all the required changes.
+I cross-compiled pwm_bl.o for ARM and ran the extracted C function
+before and after the change with brightness levels read from the
+compiled DTBs. The AM3517 EVM and Dserve DSRV9703C tables changed
+from non-linear to linear. The Anbernic RG Nano table remained
+non-linear. A single-level test still returned linear.
 
-Cristian
+No hardware testing.
+
+ drivers/video/backlight/pwm_bl.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/video/backlight/pwm_bl.c b/drivers/video/backlight/pwm_bl.c
+index 3ad71ee36..8b2818eec 100644
+--- a/drivers/video/backlight/pwm_bl.c
++++ b/drivers/video/backlight/pwm_bl.c
+@@ -377,7 +377,7 @@ static bool pwm_backlight_is_linear(struct platform_pwm_backlight_data *data)
+ 	 * as (max_val - min_val) == nlevels the error at max_val is less
+ 	 * than 1%.
+ 	 */
+-	unsigned int slope = (128 * (max_val - min_val)) / nlevels;
++	unsigned int slope = (128 * (max_val - min_val)) / (nlevels - 1 ?: 1);
+ 	unsigned int margin = (max_val - min_val) / 20; /* 5% */
+ 	int i;
+ 

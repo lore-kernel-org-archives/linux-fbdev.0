@@ -1,96 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790704;
-	b=bbT4MGdYr2oxXAiXi76E6rNlg6nmO2DSrI+01L9lj/4Wwj8G7lQS4isdIDD+2sF6f5wK
-	 en3CPfpuyaQJbK+s7SzubKPChLtCqZ3VMKIveWHt3a6VzJLZId6KKxt+AS5ONAMWoAek+
-	 1pKrriTjP+wnhz08LfFkiOOK/zUB0NdDF9uaTuIK7ZtKJ0RBq+0CWI6yZcf3G8gyKZ7aj
-	 iC9h3BnaPRgFZrkuWHaXgxdKkSOwwtF/LOBAtT98Xe2cyUAQFrhMg6BUKT+F0L/OL8zc5
-	 Ul3pgD8qI0rVpvGfIoPfixn/JH0p+nqfhU8YxBeAxghyXcD0y9tIvMHZyL2kN3oOSjg==
+	t=1798798319;
+	b=klW5N0Jbcl+OoJ+/lFIyBO+UBCsfEYWEA+yK/NKePXd0eqRF7Paa2CyJ4rzUAmdxucq5
+	 25ultuW3FpzAHhm/RtaEz5wbZGUUB3GJ3egFoEyDn51FWMT+J8U0hlrc4G3pLm7vjyC6g
+	 GU18Kpt1RQ+sEBpflGZ74Lpuc7dO6Kop7aRshw9KJwo0ki0fliDhTuiqAm9UMDJkrTgJW
+	 PvLAitgIrDqubxtRhArF7WFt33VZzZqS184Z+6cKz+I+qcsM4nz/dWehZSsEkMNKFQooc
+	 rIj3HxvnfL8ahgX/kkauLPqT2V6LnqADjhDVDcDg7XP9cMGKJa2+33EVUYvwHnVL7LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790704;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pZjQLYIF/I3Gct97SHpKNKbQqqdrMcu2Q1jstzOV9aM=;
-	b=iZa3QQixNbAEcdsDfo8KSwz2HR8yoX9jfPGmo5DSiCEhbEwnIErVwmDAvMjcBzwAFdCN
-	 ipX0O6ruTlbV00sGBw3XBvBQM/AQWtx7edPQ+ZsiMH+Pjv5x3ZNHNvoaqHWIZCAcYOMQ0
-	 7KrWSbqCO8KIiT2GsmthfL3QlNoICVN+HE7lFof5SvNL9YQKdaXpBRlwHO5LurZQ0YPRN
-	 CaIBoJJue5OkENqpfYGiEkc1vW5jqjVsyhkGzjZ5ZucxISip8sm17Al7BuIEs6gN3B3zf
-	 ea8Xw0sOkMUaSEEH95fGhXdA2vM98Zm7vCzAJ0mmeGMoXEX5kzofRkTkp8YNtYZI7XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798319;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=j1V8fXCCmNDN5cKscsQct+T4V7tFf/n/dUzOYeKIkBk=;
+	b=sbg8Oxr3RY4sAvgdYjIRp/7m7VVqXap2IIgkQWya4jeBmlhBhbt+ieIBK/a244QgbbE7
+	 6+5I7/pvwKJGLGUwjlJM07Pucsh18QeQ4n0+MhzpKcjDhiECnYgb7exfSFM5Atxw08uz3
+	 cU9G8veThOWTFO3AkLcO7o6gY/TPcCYAaRcy0iKmsvT0LP+1mBqc0BicXd00N/Alzxuxs
+	 9qEqgBYHUtGC7BTZ0IIz2dHqcqbD5r7CuUP2KAW+ldD2IjXmRRxRkz0yPIJHLJCGPtVlY
+	 zsWBYjQ64aJD3W1rwKt7zHhnOfp8z54/++N9s8fFl3l+2Ok3ZhYD4dAtLh8LwGYubJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FW8OsIxc;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3E2606A31F
-	for <linux-fbdev@vger.kernel.org>; Fri,  1 Jan 2027 08:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D3E2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pACiNJ8e;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEE08606A683;
+	Fri,  1 Jan 2027 10:11:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEE08606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FW8OsIxc
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce4b5e2cc88so932799a12.1
-        for <linux-fbdev@vger.kernel.org>; Fri, 01 Jan 2027 00:05:03 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pACiNJ8e
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790703; x=1799395503; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pZjQLYIF/I3Gct97SHpKNKbQqqdrMcu2Q1jstzOV9aM=;
-        b=FW8OsIxcQyvr3upVrMUCfQg2FRPjEB+/wi8w51VwMcyPjFSbJQ1BwH6FkFyPnHR353
-         3yQwjyn7QCyyGvnxlfpNuVWARCPB6yIYOrNshkjcfVjyxr75U+Tc26DMTROEcNTPv826
-         CAJ4dOTSIhdZiiTWsGh5fmkQPAfPR+1Qx4PDDdW3SybrdqVOmgTxRN2jhI9KsuHetOUf
-         wh8BPx6DTBsGpHkGMQo835HuacWqMhCbKk6PHW3kJnWt2I2JlT4IFDLly974Icw07wzN
-         t4Yw3ngUtTjK46BFNGZEvbpjnqwrARNCx1GbHQqU/k+qpMAAjwOUf1R+tFxV2h9SJHc9
-         WPSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790703; x=1799395503;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pZjQLYIF/I3Gct97SHpKNKbQqqdrMcu2Q1jstzOV9aM=;
-        b=YrL7K72/w47aXDlaA1OXABE9nLtqA6/3/BjsS9yLVZgQaOdbIwTP2KbvDLuSw1lidq
-         Rx/DLlsY6hHINw1mhrDe3Iu+Tkxoxf943R6YFDsJKh+1cOFvSqTn16mCeSHCefOxaWhW
-         L9GG0IBZF7gUwIPoDfAoSecVG3XPJCrw0JhqsDBslJOVjw3QkeNhLLIjV1+B7MSbMYgY
-         kB5Ud8jUNYUyt8S5yU5IJDva/6unPuBLjx8f422+2WHfLFKSyx9Au8fpoz/y251pwKWC
-         4ogxwz5kvN06Hglo886KJ33ea0l0MvY4LqGeZZneQE7IHgeP5tZSukGtnkH/f+F+GdRi
-         pvxA==
-X-Forwarded-Encrypted: i=1; AL+hErHyjgtRQPqORSYS+TPy0B6Sqi62xaMLJeqOSXteqpNZ39mSZ8Lz/3RqYESwfQMJX/o40pqeByCvDcvZ6A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnKlA9nlzBm+AKupT6jGKLbrafGQDs7wdb2mJZs6y+DEw7qEaU
-	qAwGuUgv96gHR1d/fX7qWWQAo5baLW7C+QIPW4+IHOGtHBPgmgMRgQNf
-X-Gm-Gg: AZFdTZdaBKMD8Umoc0dBB+4T3dOVdNTBqT6StTVC/A3GroZVZIjpwjR0llT1yiiehDF
-	QyduCHxWvjZsdaiW5EueniLW6zYAOkvgP0OvQGCIscTHB5cqn+Zg7fVM0+0UlomEuvKcKlAGn45
-	C1ddyUu6hqZqHFskwpRE3+IvWAG+/eDm3n4TKd2dvBged1c5Log8S0mQPn0NNzlN4sW62wDBmaJ
-	M79HHCYt6cdAxvxFxMJaSJwjj1EhvXij5ZYwrwhhUon2EzgRs/CXJaM/xqu9sbzcTnuHfjdeMmz
-	FW6MUmEDPD7aBmyoch339mCFJkXHTPpSxj20YrW6i8DWQJZr0bETqQz8itk0IpAol9Hw84mzcQw
-	SrVOyeUWI8P33tIMP+Rp6gWPj1h5PH26rUqPTK4Jz43doVYsAbI7S5UEa5Nws+iVhAo9hI+04UK
-	yNvqghNsYWKER+9vkeq9aHqWUg0t0Xz6d9VNYcfjI5lp9WdDUjrG3E78lj/6sNsb9bFv3TOSrKS
-	/JK3KuXy+T7i19knvqxCqZRUa1mJRL7Q4AamUvX5fzRIWg4EvWiQ0hDgFES858EtANoYSWcLZdW
-	tdbbg/NfkpArbSe3vSgTnwCMvgwT+5n9XFFidD9GbkOlxKCtqKYDnhy6AjxqtzFIxho5uTQIQg/
-	5hgIlj5Y5/D0oxXYII67e+hnHX1LMSGot1GnquJjCqC/I3mnNyy1+lfsVpLx2/vktidTsGFGB6b
-	yx11IqG2fYo6bXYsJInQ==
-X-Received: by 2002:a17:90a:6c96:b0:3bc:4f6f:e42 with SMTP id 98e67ed59e1d1-3bc4f6f1496mr6211030a91.20.1798790702932;
-        Fri, 01 Jan 2027 00:05:02 -0800 (PST)
-Received: from LAPTOP-OTIGOKOF ([89.167.172.7])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm60554951a91.5.2027.01.01.00.05.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 00:05:02 -0800 (PST)
-From: Carson White <carsonwhite060@gmail.com>
-To: lee@kernel.org,
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=j1V8fXCCmNDN5cKscsQct+T4V7tFf/n/dU
+	zOYeKIkBk=; b=pACiNJ8ezdWBVT+PJN/zZTRbkWimmkBKygYj761SgUdASOv1Hb
+	FUlo7WQDL8WSQeQSc7tuSbHZwH+QPP7Qtf+i8R7a4wXwtWJ1NKGDZxY4QEUvGyvC
+	EefWi6VyZGhcafRe7N+LHwuPIR4rGAq0/FJ2bBo8n+poBI3azejqcvKkY=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.188.54])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgBH0ETaezdrYIu5AQ--.522S2;
+	Fri, 01 Jan 2027 18:11:38 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: lukapanio@gmail.com
+Cc: lee@kernel.org,
 	danielt@kernel.org,
-	jingoohan1@gmail.com
-Cc: deller@gmx.de,
-	mka@chromium.org,
+	jingoohan1@gmail.com,
+	pavel@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	deller@gmx.de,
+	griffin@kroah.com,
+	junjie.cao@linux.dev,
+	mitltlatltl@gmail.com,
+	andreas@kemnade.info,
 	dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org
-Subject: [PATCH] backlight: pwm_bl: Use the interval count for the linearity check
-Date: Fri,  1 Jan 2027 17:04:56 +0900
-Message-ID: <20270101080456.2304-1-carsonwhite060@gmail.com>
-X-Mailer: git-send-email 2.54.0.windows.1
+	linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-fbdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/6] backlight: aw99706: Enable the chip before reading its ID
+Date: Fri,  1 Jan 2027 18:11:11 +0800
+Message-ID: <20270101101134.2728054-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205005118.884885-4-lukapanio@gmail.com>
+References: <20261205005118.884885-1-lukapanio@gmail.com> <20261205005118.884885-4-lukapanio@gmail.com>
 X-Mailing-List: linux-fbdev@vger.kernel.org
 List-Id: <linux-fbdev.vger.kernel.org>
 List-Post: <mailto:linux-fbdev@vger.kernel.org>
@@ -101,46 +76,33 @@ List-Owner: <mailto:linux-fbdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgBH0ETaezdrYIu5AQ--.522S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYL7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j
+	6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gc
+	CE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxI
+	r21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87
+	Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIE
+	c7CjxVA2Y2ka0xkIwI1lc2xSY4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxAqzxv26xkF7I
+	0En4kS14v26r4a6rW5MxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
+	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWrXwCIc40Y0x0EwI
+	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWx
+	JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcV
+	C2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU87Ef5UUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARESB2s1lCiQ9gApso
 
-pwm_backlight_is_linear() divides the difference between the last
-and first brightness levels by the number of levels. This
-underestimates the slope and can cause a linear table to be reported
-as non-linear through the backlight scale attribute in sysfs.
+> +	ret = aw99706_chip_id_read(aw);
+> +	if (ret != AW99706_ID) {
 
-For example, the AM3517 EVM has 11 levels from 0 to 100 in steps
-of 10. At index 6 the driver predicts 54 instead of 60. The error
-of 6 exceeds the allowed margin of 5.
+The old code also reports a failed read as an unknown chip ID.
+In a host test with regmap_read() stubbed, probe returned -ENODEV
+both for -EIO and for a successful read of 0x00.
 
-Divide by the number of intervals instead. Use a divisor of one for
-a single level, where there are no intervals to check.
+Since you're moving this check and adding err_power_off, could
+you handle ret < 0 first and jump there with ret unchanged?
+That would preserve the I2C error and still deassert HWEN.
 
-Fixes: c0b64faf0fe6 ("backlight: pwm_bl: Set scale type for brightness curves specified in the DT")
-Signed-off-by: Carson White <carsonwhite060@gmail.com>
----
-I used Coevon to trace the scale calculation and Codex to help find
-the issue, prepare this patch, test it and write the description.
+Assisted-by: pi coding agent (LLM) for analysis, host testing and drafting
 
-I cross-compiled pwm_bl.o for ARM and ran the extracted C function
-before and after the change with brightness levels read from the
-compiled DTBs. The AM3517 EVM and Dserve DSRV9703C tables changed
-from non-linear to linear. The Anbernic RG Nano table remained
-non-linear. A single-level test still returned linear.
-
-No hardware testing.
-
- drivers/video/backlight/pwm_bl.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/video/backlight/pwm_bl.c b/drivers/video/backlight/pwm_bl.c
-index 3ad71ee36..8b2818eec 100644
---- a/drivers/video/backlight/pwm_bl.c
-+++ b/drivers/video/backlight/pwm_bl.c
-@@ -377,7 +377,7 @@ static bool pwm_backlight_is_linear(struct platform_pwm_backlight_data *data)
- 	 * as (max_val - min_val) == nlevels the error at max_val is less
- 	 * than 1%.
- 	 */
--	unsigned int slope = (128 * (max_val - min_val)) / nlevels;
-+	unsigned int slope = (128 * (max_val - min_val)) / (nlevels - 1 ?: 1);
- 	unsigned int margin = (max_val - min_val) / 20; /* 5% */
- 	int i;
- 
